@@ -1,6 +1,6 @@
 
 /* ==========================================
-   WAF ROADSIDE — MOBILE V7
+   WAF ROADSIDE — MOBILE V8
    Auto Play | Play Once | Mobile Only
 ========================================== */
 
@@ -206,7 +206,7 @@ function initRoadsideAnimation() {
 
     if (!Number.isFinite(duration)) {
 
-      return 9000;
+      return 5000;
 
     }
 

@@ -1,15 +1,14 @@
 /* ==========================================
-   WAF ROADSIDE — MOBILE V7
+   WAF ROADSIDE — MOBILE V8
    Cinematic mobile scene (phones only, < 768px)
 
-   Story (9s, plays once when the scene scrolls into view):
-   1. The van drives in from the far left.
-   2. The camera follows it across the desert.
-   3. The van speeds off to the right and disappears.
-   4. A short pause.
-   5. The camera pans right towards the car + technician
-      and keeps going until they sit on the left of the frame.
-   6. A soft shade comes in on the right, then the text and button.
+   Story (5s, plays once when the scene scrolls into view):
+   1. The van idles (engine shake) with "نجيك…".
+   2. It pulls away to the right: wheels spin, dust behind it.
+   3. A short pause on the empty desert.
+   4. The camera pans right (parallax: sky, dunes, ground); the car
+      and technician come in, ease on the right, then settle far left.
+   5. Scrim on the right, then the text, then the button.
 ========================================== */
 
 /* Hide mobile scene on desktop and tablet */
@@ -90,24 +89,27 @@
   ======================================== */
 
   .roadside-stage {
-    --t: 9s;
+    --t: 5s;
+
+    /* Ground line: wheels of both vehicles sit on it */
+    --ground: 7cqh;
 
     /* Van */
-    --van-w: 64cqw;
-    --van-bottom: 6cqh;
+    --van-w: 62cqw;
+    --van-left: 18cqw;
 
-    /* Car + technician, placed far to the right in the world */
+    /* Car + technician, parked further right in the world */
     --suv-w: 70cqw;
-    --suv-world-left: 404cqw;
-    --suv-bottom: 5cqh;
+    --suv-world-left: 200cqw;
 
-    /* Camera: where the world ends up (car on the left of the frame) */
-    --camera-end: -400cqw;
+    /* Camera stops: car on the right, then car on the far left */
+    --cam-mid: -168cqw;
+    --cam-end: -198cqw;
 
-    /* Desert tone: calmer than the raw photo */
-    --desert-saturation: .68;
-    --desert-contrast: .84;
-    --desert-brightness: 1.05;
+    /* One colour grade for the desert... */
+    --desert-grade: saturate(.7) contrast(.86) brightness(1.04);
+    /* ...and a matching one for the vehicles */
+    --vehicle-grade: saturate(.9) sepia(.1) contrast(.95) brightness(1.02);
 
     position: relative;
     width: 100%;
@@ -126,124 +128,195 @@
   }
 
   /* ========================================
-     04 — WORLD (moved by the "camera")
-     Holds the desert strip and the parked car, so panning the
-     world moves both together like a real camera.
+     04 — PARALLAX LAYERS
+     The same panorama three times, each masked to its band and
+     moved at its own speed: sky 0.15x, dunes 0.5x, ground 1x.
+     At rest they line up exactly, so it reads as one photo.
   ======================================== */
+
+  .roadside-layer,
+  .roadside-bg {
+    position: absolute;
+    inset-block: 0;
+    left: 0;
+    background: url("/images/roadside/desert-strip.webp") 0 0 / auto 100% repeat-x;
+    filter: var(--desert-grade);
+    pointer-events: none;
+  }
+
+  .roadside-layer--sky {
+    z-index: 0;
+    width: 160cqw;
+    translate: calc(var(--cam-end) * .15) 0;
+  }
+
+  .roadside-layer--dunes {
+    z-index: 0;
+    width: 240cqw;
+    translate: calc(var(--cam-end) * .5) 0;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 30%, #000 41%);
+    mask-image: linear-gradient(to bottom, transparent 30%, #000 41%);
+  }
 
   .roadside-world {
     position: absolute;
     inset-block: 0;
     left: 0;
-    z-index: 0;
-    width: 520cqw;
+    z-index: 1;
+    width: 320cqw;
     height: 100%;
     direction: ltr;
-    translate: var(--camera-end) 0;
+    translate: var(--cam-end) 0;
     pointer-events: none;
   }
 
-  /* Desert + its mirror in one image, so it repeats with no seam */
   .roadside-bg {
-    position: absolute;
-    inset: 0;
-    background: url("/images/roadside/desert-strip.webp") 0 0 / auto 100% repeat-x;
-    filter:
-      saturate(var(--desert-saturation))
-      contrast(var(--desert-contrast))
-      brightness(var(--desert-brightness));
+    width: 100%;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 50%, #000 61%);
+    mask-image: linear-gradient(to bottom, transparent 50%, #000 61%);
   }
 
-  .roadside-suv {
-    position: absolute;
-    left: var(--suv-world-left);
-    bottom: var(--suv-bottom);
-    z-index: 1;
-    width: var(--suv-w);
-    height: auto;
-    object-fit: contain;
-    filter: drop-shadow(0 6px 10px rgba(60, 40, 20, .22));
-  }
-
-  /* Soft haze + vignette, easy on the eye */
-  .roadside-soft-overlay {
+  /* Far-away haze: softens the horizon and sky */
+  .roadside-haze {
     position: absolute;
     inset: 0;
-    z-index: 1;
+    z-index: 2;
     pointer-events: none;
     background:
       linear-gradient(
         to bottom,
-        rgba(201, 210, 222, .55) 0%,
-        rgba(250, 246, 240, .10) 30%,
-        rgba(120, 90, 60, .10) 100%
+        rgba(214, 221, 230, .55) 0%,
+        rgba(240, 232, 220, .22) 38%,
+        rgba(240, 232, 220, 0) 58%
       ),
-      radial-gradient(ellipse at 50% 60%, transparent 55%, rgba(90, 70, 50, .16) 100%);
+      radial-gradient(ellipse at 50% 60%, transparent 55%, rgba(90, 70, 50, .14) 100%);
   }
 
-  /* Shade on the right for the final text (comes in at the end) */
-  .roadside-shade {
+  /* Very light film grain over everything, ties the layers together */
+  .roadside-grain {
     position: absolute;
     inset: 0;
     z-index: 4;
     pointer-events: none;
-    background: linear-gradient(
-      to left,
-      rgba(34, 27, 20, .58) 0%,
-      rgba(34, 27, 20, .30) 40%,
-      rgba(34, 27, 20, 0) 78%
-    );
+    opacity: .07;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Blend the bottom of the scene into the dark branches section below */
+  .roadside-fade-bottom {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: 7;
+    height: 9cqh;
+    pointer-events: none;
+    background: linear-gradient(to bottom, rgba(27, 25, 22, 0), rgba(27, 25, 22, .85));
   }
 
   /* ========================================
-     05 — VAN (screen space; the camera keeps it centred)
+     05 — GROUND CONTACT SHADOWS
+     Sun comes from the left in the photo, so shadows fall right.
+  ======================================== */
+
+  .roadside-contact-shadow {
+    position: absolute;
+    z-index: 0;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at 50% 50%, rgba(60, 40, 20, .55), rgba(60, 40, 20, 0) 70%);
+    mix-blend-mode: multiply;
+    filter: blur(4px);
+    pointer-events: none;
+  }
+
+  /* ========================================
+     06 — CAR + TECHNICIAN (parked in the world)
+  ======================================== */
+
+  .roadside-suv-wrap {
+    position: absolute;
+    left: var(--suv-world-left);
+    bottom: calc(var(--ground) - 2cqh);
+    width: var(--suv-w);
+  }
+
+  .roadside-suv-wrap .roadside-contact-shadow {
+    left: 14%;
+    right: -4%;
+    bottom: 2%;
+    height: 14%;
+  }
+
+  .roadside-suv {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: auto;
+    filter: var(--vehicle-grade);
+  }
+
+  /* ========================================
+     07 — VAN
   ======================================== */
 
   .roadside-van {
     position: absolute;
-    left: 0;
-    bottom: var(--van-bottom);
+    left: var(--van-left);
+    bottom: var(--ground);
     z-index: 3;
     width: var(--van-w);
     visibility: hidden;
   }
 
-  .roadside-van::after {
-    content: "";
-    position: absolute;
-    left: 6%;
-    right: 4%;
-    bottom: -2%;
-    z-index: 1;
-    height: 9%;
-    border-radius: 50%;
-    background: radial-gradient(ellipse, rgba(50, 35, 20, .38), transparent 70%);
-    filter: blur(3px);
+  .roadside-van .roadside-contact-shadow {
+    left: 4%;
+    right: -6%;
+    bottom: -3%;
+    height: 12%;
   }
 
   .roadside-van-img {
     position: relative;
-    z-index: 2;
+    z-index: 1;
     width: 100%;
     height: auto;
-    transform-origin: 50% 100%;
+    filter: var(--vehicle-grade);
+  }
+
+  /* Rims drawn over the photo's rims so they can spin */
+  .roadside-rim {
+    position: absolute;
+    z-index: 2;
+    width: 8.33%;
+    height: auto;
+    translate: -50% -50%;
+    filter: var(--vehicle-grade);
+  }
+
+  .roadside-rim--back {
+    left: 21.4%;
+    top: 84.1%;
+  }
+
+  .roadside-rim--front {
+    left: 84.4%;
+    top: 84.1%;
   }
 
   .roadside-dust {
     position: absolute;
-    right: 88%;
-    bottom: 0;
-    z-index: 1;
-    width: 38%;
+    right: 86%;
+    bottom: -2%;
+    z-index: 0;
+    width: 40%;
     aspect-ratio: 2.4 / 1;
     opacity: 0;
-    background: radial-gradient(ellipse, rgba(226, 196, 155, .6), transparent 70%);
+    background: radial-gradient(ellipse, rgba(226, 196, 155, .65), transparent 70%);
     filter: blur(6px);
     pointer-events: none;
   }
 
   /* ========================================
-     06 — TEXT
+     08 — TEXT
   ======================================== */
 
   .roadside-say {
@@ -254,20 +327,32 @@
     direction: rtl;
   }
 
-  /* "We're coming…": plain black text on the sky, no box */
+  /* "نجيك…": plain black, no box, no blur */
   .roadside-say--a {
     position: absolute;
     top: 7cqh;
     right: 6cqw;
     z-index: 5;
     font-size: clamp(24px, 7.5cqw, 34px);
-    color: #141414;
-    text-shadow: 0 1px 10px rgba(255, 255, 255, .45);
+    color: #000;
     opacity: 0;
     visibility: hidden;
   }
 
-  /* Final text + button, on the shaded right side */
+  /* Scrim on the right side only, for the final text */
+  .roadside-shade {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    background: linear-gradient(
+      to left,
+      rgba(52, 36, 22, .5) 0%,
+      rgba(52, 36, 22, .24) 42%,
+      rgba(52, 36, 22, 0) 76%
+    );
+  }
+
   .roadside-final-content {
     position: absolute;
     top: 31%;
@@ -289,7 +374,7 @@
   }
 
   /* ========================================
-     07 — CALL BUTTON (sand tone, matches the desert)
+     09 — CALL BUTTON (warm sand-orange, no card)
   ======================================== */
 
   .roadside-call {
@@ -302,15 +387,15 @@
     box-sizing: border-box;
     border: 0;
     border-radius: 999px;
-    background: #f4e6d2;
-    color: #2a2118;
+    background: #e9a24c;
+    color: #2a1c0e;
     font-size: 13px;
     font-weight: 700;
     line-height: 1.4;
     direction: rtl;
     white-space: nowrap;
     text-decoration: none;
-    box-shadow: 0 6px 18px rgba(30, 20, 10, .25);
+    box-shadow: 0 6px 18px rgba(30, 20, 10, .28);
   }
 
   .roadside-call svg {
@@ -320,7 +405,7 @@
   }
 
   .roadside-call:active {
-    background: #ead6b8;
+    background: #dc9238;
   }
 
   .roadside-call:focus-visible {
@@ -329,19 +414,25 @@
   }
 
   /* ========================================
-     08 — STATES
+     10 — STATES
      Default / is-complete: the final frame.
      is-ready: first frame, waiting to scroll into view.
      is-playing: the timeline below.
   ======================================== */
 
+  .roadside-mobile-scene.is-ready .roadside-layer--sky,
+  .roadside-mobile-scene.is-ready .roadside-layer--dunes,
   .roadside-mobile-scene.is-ready .roadside-world {
     translate: 0 0;
   }
 
   .roadside-mobile-scene.is-ready .roadside-van {
     visibility: visible;
-    translate: -72cqw 0;
+  }
+
+  .roadside-mobile-scene.is-ready .roadside-say--a {
+    visibility: visible;
+    opacity: 1;
   }
 
   .roadside-mobile-scene.is-ready .roadside-shade,
@@ -351,31 +442,45 @@
   }
 
   /* ========================================
-     09 — TIMELINE (percent of 9s)
-     0–20    van drives in
-     20–46   camera follows the van
-     46–55   van speeds off the right edge
-     55–59   short pause
-     59–82   camera pans to the car and on until it sits left
-     80–88   shade on the right
-     84–96   text, then button
+     11 — TIMELINE (percent of 5s)
+     0–24    van idles, engine shake; "نجيك…" on screen
+     24–40   van pulls away to the right, wheels spin, dust; text fades
+     40–52   pause on the empty desert
+     52–68   camera pans right; car comes in and eases on the right
+     68–88   camera keeps going, car settles on the far left (ease-out)
+     88–100  scrim, then text, then button
   ======================================== */
+
+  .roadside-mobile-scene.is-playing .roadside-layer--sky {
+    animation: waf-roadside-sky var(--t) both;
+  }
+
+  .roadside-mobile-scene.is-playing .roadside-layer--dunes {
+    animation: waf-roadside-dunes var(--t) both;
+  }
 
   .roadside-mobile-scene.is-playing .roadside-world {
     animation: waf-roadside-camera var(--t) both;
+  }
+
+  .roadside-mobile-scene.is-playing .roadside-layer--sky,
+  .roadside-mobile-scene.is-playing .roadside-layer--dunes,
+  .roadside-mobile-scene.is-playing .roadside-world,
+  .roadside-mobile-scene.is-playing .roadside-van {
     will-change: translate;
   }
 
   .roadside-mobile-scene.is-playing .roadside-van {
     visibility: visible;
     animation: waf-roadside-van var(--t) both;
-    will-change: translate, opacity;
   }
 
   .roadside-mobile-scene.is-playing .roadside-van-img {
-    animation:
-      waf-roadside-bob .22s ease-in-out 22 alternate,
-      waf-roadside-lean var(--t) both;
+    animation: waf-roadside-idle .1s linear 12 alternate;
+  }
+
+  .roadside-mobile-scene.is-playing .roadside-rim {
+    animation: waf-roadside-rim var(--t) both;
   }
 
   .roadside-mobile-scene.is-playing .roadside-dust {
@@ -400,127 +505,139 @@
     animation: waf-roadside-button var(--t) both;
   }
 
+  /* Camera (ground layer, 1x) */
   @keyframes waf-roadside-camera {
-    0% {
+    0%, 52% {
       translate: 0 0;
-      animation-timing-function: cubic-bezier(.5, 0, .9, .6);
+      animation-timing-function: cubic-bezier(.45, 0, .4, .8);
     }
-    20% {
-      translate: -18cqw 0;
-      animation-timing-function: linear;
+    68% {
+      translate: var(--cam-mid) 0;
+      animation-timing-function: cubic-bezier(.3, .3, .25, 1);
     }
-    46% {
-      translate: -200cqw 0;
-      animation-timing-function: cubic-bezier(.2, .6, .35, 1);
-    }
-    55%, 59% {
-      translate: -290cqw 0;
-      animation-timing-function: cubic-bezier(.45, 0, .2, 1);
-    }
-    82%, 100% {
-      translate: var(--camera-end) 0;
+    88%, 100% {
+      translate: var(--cam-end) 0;
     }
   }
 
+  /* Far dunes, 0.5x */
+  @keyframes waf-roadside-dunes {
+    0%, 52% {
+      translate: 0 0;
+      animation-timing-function: cubic-bezier(.45, 0, .4, .8);
+    }
+    68% {
+      translate: calc(var(--cam-mid) * .5) 0;
+      animation-timing-function: cubic-bezier(.3, .3, .25, 1);
+    }
+    88%, 100% {
+      translate: calc(var(--cam-end) * .5) 0;
+    }
+  }
+
+  /* Sky, 0.15x */
+  @keyframes waf-roadside-sky {
+    0%, 52% {
+      translate: 0 0;
+      animation-timing-function: cubic-bezier(.45, 0, .4, .8);
+    }
+    68% {
+      translate: calc(var(--cam-mid) * .15) 0;
+      animation-timing-function: cubic-bezier(.3, .3, .25, 1);
+    }
+    88%, 100% {
+      translate: calc(var(--cam-end) * .15) 0;
+    }
+  }
+
+  /* Van pulls away to the right and leaves the frame */
   @keyframes waf-roadside-van {
-    0% {
-      translate: -72cqw 0;
+    0%, 24% {
+      translate: 0 0;
       opacity: 1;
-      animation-timing-function: cubic-bezier(.15, .7, .35, 1);
+      animation-timing-function: cubic-bezier(.55, 0, .85, .4);
     }
-    20% {
-      translate: 18cqw 0;
-      animation-timing-function: ease-in-out;
-    }
-    33% {
-      translate: 21cqw 0;
-      animation-timing-function: ease-in-out;
-    }
-    46% {
-      translate: 18cqw 0;
-      opacity: 1;
-      animation-timing-function: cubic-bezier(.55, 0, .9, .45);
-    }
-    55% {
-      translate: 118cqw 0;
+    40% {
+      translate: 110cqw 0;
       opacity: 1;
     }
-    56%, 100% {
-      translate: 118cqw 0;
+    41%, 100% {
+      translate: 110cqw 0;
       opacity: 0;
     }
   }
 
-  @keyframes waf-roadside-bob {
+  /* Engine idle: a tiny shake */
+  @keyframes waf-roadside-idle {
+    from {
+      translate: 0 0;
+    }
     to {
-      translate: 0 -.35cqh;
+      translate: 0 -.25cqh;
     }
   }
 
-  @keyframes waf-roadside-lean {
-    0%, 45% {
+  @keyframes waf-roadside-rim {
+    0%, 24% {
       rotate: 0deg;
+      animation-timing-function: cubic-bezier(.55, 0, .85, .4);
     }
-    50%, 100% {
-      rotate: -1.2deg;
+    40%, 100% {
+      rotate: 1080deg;
     }
   }
 
   @keyframes waf-roadside-dust {
-    0% {
+    0%, 24% {
       opacity: 0;
     }
-    12%, 46% {
-      opacity: .6;
+    30%, 40% {
+      opacity: .7;
     }
-    55%, 100% {
+    44%, 100% {
       opacity: 0;
     }
   }
 
   @keyframes waf-roadside-first-text {
-    0%, 6% {
+    0% {
       opacity: 0;
-      translate: 14px 0;
+      translate: 10px 0;
     }
-    14%, 42% {
+    6%, 26% {
       opacity: 1;
       translate: 0 0;
     }
-    50%, 100% {
+    38%, 100% {
       opacity: 0;
       translate: 0 -6px;
     }
   }
 
   @keyframes waf-roadside-shade {
-    0%, 80% {
+    0%, 86% {
       opacity: 0;
     }
-    88%, 100% {
+    93%, 100% {
       opacity: 1;
     }
   }
 
   @keyframes waf-roadside-final {
-    0%, 84% {
+    0%, 89% {
       opacity: 0;
       translate: 0 calc(-50% + 12px);
     }
-    92%, 100% {
+    96%, 100% {
       opacity: 1;
       translate: 0 -50%;
     }
   }
 
   @keyframes waf-roadside-button {
-    0%, 89% {
+    0%, 93% {
       opacity: 0;
       scale: .92;
-    }
-    96% {
-      opacity: 1;
-      scale: 1;
     }
     100% {
       opacity: 1;
@@ -529,7 +646,7 @@
   }
 
   /* ========================================
-     10 — SMALL SCREENS
+     12 — SMALL SCREENS
   ======================================== */
 
   @media (max-width: 380px) {
@@ -545,13 +662,23 @@
   }
 
   /* ========================================
-     11 — REDUCED MOTION: final frame only
+     13 — REDUCED MOTION: final frame only
   ======================================== */
 
   @media (prefers-reduced-motion: reduce) {
+    .roadside-mobile-scene .roadside-layer--sky {
+      animation: none !important;
+      translate: calc(var(--cam-end) * .15) 0 !important;
+    }
+
+    .roadside-mobile-scene .roadside-layer--dunes {
+      animation: none !important;
+      translate: calc(var(--cam-end) * .5) 0 !important;
+    }
+
     .roadside-mobile-scene .roadside-world {
       animation: none !important;
-      translate: var(--camera-end) 0 !important;
+      translate: var(--cam-end) 0 !important;
     }
 
     .roadside-mobile-scene .roadside-van,
