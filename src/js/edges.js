@@ -64,7 +64,8 @@ let frame = 0;
 function update() {
     let colour = sectionColour(current);
     if (!colour) return;
-    const tint = headerTint();
+    // At the footer, use its colour as is (#0e0c0b) so the bars disappear
+    const tint = current && current.classList.contains("site-footer") ? null : headerTint();
     if (tint) colour = over(tint, colour);
     const hex = toHex(colour);
     if (hex === shown) return;
