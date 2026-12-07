@@ -1,0 +1,22 @@
+---
+import BaseLayout from "../../layouts/base-layout.astro";
+import SiteHeader from "../../components/site-header.astro";
+import HeroSection from "../../components/sections/hero-section.astro";
+import ServicesSection from "../../components/sections/services-section.astro";
+import RoadsideSection from "../../components/sections/roadside-section.astro";
+---
+
+<BaseLayout
+  title="شركة واف الحديث | الإطارات والبطاريات والزيوت وزينة السيارات"
+  description="شركة واف الحديث للإطارات والبطاريات والزيوت وخدمات المساعدة على الطريق. تعرف على خدماتنا وفروعنا."
+>
+  <SiteHeader />
+
+  <main>
+    <HeroSection />
+    <ServicesSection />
+    <RoadsideSection />
+
+    <!-- Next: branches-section, about-section, site-footer -->
+  </main>
+</BaseLayout>

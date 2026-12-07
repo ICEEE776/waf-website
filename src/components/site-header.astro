@@ -1,0 +1,53 @@
+---
+// Shared site header (desktop menu + mobile drawer).
+---
+
+<header class="site-header" id="site-header">
+  <nav class="navbar" aria-label="القائمة الرئيسية">
+    <a href="/ar/" class="brand" aria-label="واف - الرئيسية">
+      <img
+        src="/images/brand/waf-logo.png"
+        alt="شعار شركة واف الحديث"
+        width="130"
+        height="75"
+      />
+    </a>
+
+    <ul class="nav-links" id="nav-links">
+      <li>
+        <a href="/ar/" aria-current="page">الرئيسية</a>
+      </li>
+
+      <li>
+        <a href="/ar/branches/">الفروع</a>
+      </li>
+
+      <li>
+        <a href="/ar/about/">من نحن</a>
+      </li>
+
+      <li>
+        <a href="/ar/#roadside">المساعدة على الطريق</a>
+      </li>
+    </ul>
+
+    <a href="tel:+966566240110" class="contact-btn"> اتصل بنا </a>
+
+    <button
+      class="menu-toggle"
+      id="menu-toggle"
+      type="button"
+      aria-label="فتح القائمة"
+      aria-expanded="false"
+      aria-controls="nav-links"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+</header>
+
+<script>
+  import "../js/navbar.js";
+</script>
