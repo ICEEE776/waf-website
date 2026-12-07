@@ -143,8 +143,8 @@ if (hero) {
         pauseButton.setAttribute(
             'aria-label',
             isPaused
-                ? 'تشغيل الانتقال التلقائي'
-                : 'إيقاف الانتقال التلقائي'
+                ? pauseButton.dataset.labelPlay || 'تشغيل الانتقال التلقائي'
+                : pauseButton.dataset.labelPause || 'إيقاف الانتقال التلقائي'
         );
     }
 

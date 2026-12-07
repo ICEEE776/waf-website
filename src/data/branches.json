@@ -1,0 +1,77 @@
+[
+  {
+    "id": "al-narjis",
+    "name": {
+      "ar": "فرع تجريبي — النرجس",
+      "en": "Sample branch — Al Narjis"
+    },
+    "district": {
+      "ar": "النرجس",
+      "en": "Al Narjis"
+    },
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=WAF+Al+Narjis+Riyadh",
+    "location": null,
+    "phone": "+966566240110",
+    "hours": {
+      "ar": "يُضاف لاحقاً",
+      "en": "To be added"
+    },
+    "services": [
+      "tire-replacement",
+      "wheel-balancing",
+      "battery-replacement",
+      "oil-change"
+    ],
+    "placeholder": true
+  },
+  {
+    "id": "al-malqa",
+    "name": {
+      "ar": "فرع تجريبي — الملقا",
+      "en": "Sample branch — Al Malqa"
+    },
+    "district": {
+      "ar": "الملقا",
+      "en": "Al Malqa"
+    },
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=WAF+Al+Malqa+Riyadh",
+    "location": null,
+    "phone": "+966566240110",
+    "hours": {
+      "ar": "يُضاف لاحقاً",
+      "en": "To be added"
+    },
+    "services": [
+      "tire-replacement",
+      "alloy-wheel-sales",
+      "battery-check",
+      "car-accessories-install"
+    ],
+    "placeholder": true
+  },
+  {
+    "id": "al-sulay",
+    "name": {
+      "ar": "فرع تجريبي — السلي",
+      "en": "Sample branch — Al Sulay"
+    },
+    "district": {
+      "ar": "السلي",
+      "en": "Al Sulay"
+    },
+    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=WAF+Al+Sulay+Riyadh",
+    "location": null,
+    "phone": "+966566240110",
+    "hours": {
+      "ar": "يُضاف لاحقاً",
+      "en": "To be added"
+    },
+    "services": [
+      "tire-replacement",
+      "battery-replacement",
+      "roadside-tire-change",
+      "roadside-battery-boost"
+    ],
+    "placeholder": true
+  }
+]

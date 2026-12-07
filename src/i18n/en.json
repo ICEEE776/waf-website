@@ -1,0 +1,108 @@
+{
+  "meta": {
+    "homeTitle": "WAF Modern Company | Tires, Batteries, Oils and Car Accessories",
+    "homeDescription": "WAF Modern Company for tires, batteries, engine oils and roadside assistance in Riyadh. Explore our services and branches."
+  },
+  "header": {
+    "navLabel": "Main menu",
+    "brandLabel": "WAF - Home",
+    "logoAlt": "WAF Modern Company logo",
+    "home": "Home",
+    "branches": "Branches",
+    "about": "About us",
+    "roadside": "Roadside assistance",
+    "contact": "Call us",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu",
+    "switchLang": "العربية",
+    "switchLangLabel": "تصفح الموقع بالعربية"
+  },
+  "hero": {
+    "label": "WAF Modern Company",
+    "pause": "Pause autoplay",
+    "play": "Play autoplay",
+    "dots": [
+      "Show slide 1",
+      "Show slide 2",
+      "Show slide 3",
+      "Show slide 4",
+      "Show slide 5"
+    ],
+    "slides": [
+      {
+        "eyebrow": "WAF MODERN COMPANY",
+        "title": "Your complete destination",
+        "titleAccent": "for everything automotive.",
+        "description": "Tires, batteries, oils and car essentials, all in one place.",
+        "actions": [
+          "Explore our branches",
+          "About us"
+        ]
+      },
+      {
+        "eyebrow": "WAF AUTOMOTIVE",
+        "title": "More choices,",
+        "titleAccent": "the performance you deserve.",
+        "description": "A wide range of products for your car's needs.",
+        "actions": [
+          "Discover your options"
+        ]
+      },
+      {
+        "eyebrow": "ATTENTION TO DETAIL",
+        "title": "Because your car",
+        "titleAccent": "deserves the best.",
+        "description": "Products and services we choose carefully for you.",
+        "actions": [
+          "Visit our branches"
+        ]
+      },
+      {
+        "eyebrow": "WAF PERFORMANCE",
+        "title": "Drive with confidence,",
+        "titleAccent": "enjoy the road.",
+        "description": "Tire options that fit your car and the way you drive.",
+        "actions": [
+          "Find the nearest branch"
+        ]
+      },
+      {
+        "eyebrow": "WAF MOBILE SERVICE",
+        "title": "Wherever you stop,",
+        "titleAccent": "we come to you.",
+        "description": "Mobile tire and battery services within our service area.",
+        "actions": [
+          "Request help",
+          "Call us"
+        ]
+      }
+    ]
+  },
+  "services": {
+    "eyebrow": "OUR SERVICES",
+    "title": "Our services",
+    "description": "Everything your car needs, in one place.",
+    "more": "Learn more",
+    "moreIcon": "↗",
+    "prev": "Previous service",
+    "next": "Next service",
+    "progress": "Services progress"
+  },
+  "roadside": {
+    "eyebrow": "WAF ROADSIDE ASSISTANCE",
+    "label": "Roadside assistance",
+    "title": "We come",
+    "titleAccent": "to you.",
+    "description": "Wherever you stop, we are close by. Our mobile tire and battery team comes to your location and gets you back on the road with confidence.",
+    "button": "Request help",
+    "imageAlt": "WAF mobile tire and battery service",
+    "mobileLabel": "MOBILE SERVICES",
+    "mobileTitle": "Mobile services",
+    "mobileDescription": "We come to you, wherever you are",
+    "repairAlt": "WAF technician changing a tire",
+    "vanAlt": "WAF mobile service van",
+    "sayA": "We're coming…",
+    "sayB": "wherever you are",
+    "call": "Request now"
+  }
+}

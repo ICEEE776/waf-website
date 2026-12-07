@@ -8,15 +8,20 @@ import "../css/hero/responsive.css";
 import "../css/roadside/roadside.css";
 import "../css/roadside/mobile.css";
 
+import { langs, defaultLang, dirOf, switchLangPath } from "../i18n/index.js";
+
 interface Props {
+  lang: "ar" | "en";
   title: string;
   description: string;
 }
 
-const { title, description } = Astro.props;
-const lang = Astro.currentLocale ?? "ar";
-const dir = lang === "ar" ? "rtl" : "ltr";
-const canonical = new URL(Astro.url.pathname, Astro.site);
+const { lang, title, description } = Astro.props;
+const dir = dirOf(lang);
+const path = Astro.url.pathname;
+const canonical = new URL(path, Astro.site);
+const alternates = langs.map((l) => ({ lang: l, href: new URL(switchLangPath(path, l), Astro.site) }));
+const xDefault = new URL(switchLangPath(path, defaultLang), Astro.site);
 ---
 
 <!doctype html>
@@ -27,6 +32,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {alternates.map((alt) => <link rel="alternate" hreflang={alt.lang} href={alt.href} />)}
+    <link rel="alternate" hreflang="x-default" href={xDefault} />
     <meta name="theme-color" content="#101010" />
   </head>
 
