@@ -22,6 +22,52 @@ if (hero) {
 
     const slideDuration = 7000;
 
+
+    // Status bar / header colour follows the current slide.
+    // Each slide stores the colour at the top of its image per screen size.
+
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    const tabletQuery = window.matchMedia('(min-width: 768px) and (max-width: 1023px)');
+    const mobileQuery = window.matchMedia('(max-width: 767px)');
+    let themeFrame = 0;
+
+    function slideColor(slide) {
+        const key = mobileQuery.matches ? 'colorMobile'
+            : tabletQuery.matches ? 'colorTablet'
+            : 'colorDesktop';
+        return slide.dataset[key];
+    }
+
+    const toRgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+    const toHex = rgb => '#' + rgb.map(v => Math.round(v).toString(16).padStart(2, '0')).join('');
+
+    function applyHeroColor() {
+        const color = slideColor(slides[currentSlide]);
+        if (!color) return;
+
+        document.documentElement.style.setProperty('--hero-color', color);
+
+        if (!themeMeta) return;
+
+        // theme-color can't use CSS transitions, so ease it over 0.5s here
+        cancelAnimationFrame(themeFrame);
+        const from = toRgb(themeMeta.content.length === 7 ? themeMeta.content : color);
+        const to = toRgb(color);
+        const start = performance.now();
+        const duration = motionPreference.matches ? 0 : 500;
+
+        const step = now => {
+            const p = duration ? Math.min(1, (now - start) / duration) : 1;
+            const e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+            themeMeta.content = toHex(from.map((v, i) => v + (to[i] - v) * e));
+            if (p < 1) themeFrame = requestAnimationFrame(step);
+        };
+        themeFrame = requestAnimationFrame(step);
+    }
+
+    mobileQuery.addEventListener('change', applyHeroColor);
+    tabletQuery.addEventListener('change', applyHeroColor);
+
     totalLabel.textContent = String(slides.length).padStart(2, '0');
 
     // Cinematic animations
@@ -111,6 +157,7 @@ if (hero) {
             String(currentSlide + 1).padStart(2, '0');
 
         animateSlide(currentSlide);
+        applyHeroColor();
     }
 
     // Automatic transitions

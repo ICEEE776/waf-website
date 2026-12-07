@@ -11,6 +11,7 @@ import "../css/components/common.css";
 import "../css/components/branches.css";
 import "../css/components/about.css";
 import "../css/components/footer.css";
+import "../css/components/edges.css";
 import "../css/components/listing.css";
 
 import { langs, defaultLang, dirOf, switchLangPath } from "../i18n/index.js";
@@ -33,13 +34,13 @@ const xDefault = new URL(switchLangPath(path, defaultLang), Astro.site);
 <html lang={lang} dir={dir}>
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {alternates.map((alt) => <link rel="alternate" hreflang={alt.lang} href={alt.href} />)}
     <link rel="alternate" hreflang="x-default" href={xDefault} />
-    <meta name="theme-color" content="#101010" />
+    <meta name="theme-color" content="#1c1b1a" />
   </head>
 
   <body>

@@ -1,0 +1,64 @@
+---
+// Shared site footer.
+import { site, getCategories } from "../data/index.js";
+import { t, pick, localizePath } from "../i18n/index.js";
+
+interface Props {
+  lang: "ar" | "en";
+}
+
+const { lang } = Astro.props;
+const all = t(lang);
+const tx = all.footer;
+const nav = all.header;
+
+const quickLinks = [
+  { href: localizePath("/", lang), label: nav.home },
+  { href: localizePath("/services/", lang), label: nav.services },
+  { href: localizePath("/branches/", lang), label: nav.branches },
+  { href: localizePath("/#about", lang), label: nav.about },
+  { href: localizePath("/#roadside", lang), label: nav.roadside },
+];
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container site-footer-grid">
+    <div class="site-footer-brand">
+      <img src={site.logo} alt={nav.logoAlt} width="130" height="73" loading="lazy" />
+      <p>{tx.tagline}</p>
+    </div>
+
+    <nav aria-label={tx.links}>
+      <h2>{tx.links}</h2>
+      <ul>
+        {quickLinks.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <nav aria-label={tx.services}>
+      <h2>{tx.services}</h2>
+      <ul>
+        {
+          getCategories().map((category) => (
+            <li>
+              <a href={localizePath(`/services/#${category.id}`, lang)}>{pick(category.name, lang)}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div>
+      <h2>{tx.contact}</h2>
+      <ul>
+        <li><a href={`tel:${site.phone}`} dir="ltr">{site.phone}</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container site-footer-bottom">
+    <p>© {year} {pick(site.name, lang)}. {tx.rights}.</p>
+  </div>
+</footer>
