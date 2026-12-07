@@ -9,15 +9,16 @@
   "whatsapp": "966556240110",
   "footerLogo": "/images/brand/waf-logo-soft.webp",
   "social": {
-    "instagram": "",
-    "x": "",
-    "tiktok": "",
-    "snapchat": ""
+    "instagram": "https://www.instagram.com/",
+    "x": "https://x.com/",
+    "tiktok": "https://www.tiktok.com/",
+    "snapchat": "https://www.snapchat.com/"
   },
   "legal": {
-    "commercialRegistration": "[رقم السجل]",
-    "vatNumber": "[الرقم الضريبي]",
+    "commercialRegistration": "1010000000",
+    "vatNumber": "300000000000003",
     "privacyUrl": "",
     "termsUrl": ""
-  }
+  },
+  "_sample": "social + legal numbers are sample values; replace with the real ones"
 }
