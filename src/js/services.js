@@ -87,7 +87,7 @@ if (track && cards.length) {
         container.clientWidth - progressWheel.offsetWidth;
 
       progressWheel.style.transform =
-        `translate(${-ratio * distance}px, -50%)`;
+        `translate(${(isRTL ? -1 : 1) * ratio * distance}px, -50%)`;
 
       const wheelImage = progressWheel.querySelector("img");
 

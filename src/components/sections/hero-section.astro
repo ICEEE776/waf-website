@@ -1,0 +1,138 @@
+---
+// Home hero slider (separate images for mobile / tablet / desktop).
+// Images and links live here; the text comes from src/i18n/{ar,en}.json.
+import { site } from "../../data/index.js";
+import { t, localizePath } from "../../i18n/index.js";
+
+interface Props {
+  lang: "ar" | "en";
+}
+
+const { lang } = Astro.props;
+const tx = t(lang).hero;
+const call = `tel:${site.phone}`;
+
+const slides = [
+  {
+    modifier: "intro",
+    images: { mobile: "packgraond_7.jpg", tablet: "tair_3.jpg", desktop: "tair_3.jpg" },
+    actions: [
+      { href: localizePath("/branches/", lang), style: "primary" },
+      { href: localizePath("/about/", lang), style: "outline" },
+    ],
+  },
+  {
+    modifier: "products",
+    images: { mobile: "packgraond_8.jpg", tablet: "packgraond_5.jpg", desktop: "packgraond_5.jpg" },
+    actions: [{ href: localizePath("/branches/", lang), style: "primary" }],
+  },
+  {
+    modifier: "details",
+    images: { mobile: "packgraond_5.jpg", tablet: "packgraond_8.jpg", desktop: "packgraond_8.jpg" },
+    actions: [{ href: localizePath("/branches/", lang), style: "primary" }],
+  },
+  {
+    modifier: "performance",
+    images: { mobile: "tair_1.jpg", tablet: "packgraond_7.jpg", desktop: "packgraond_7.jpg" },
+    actions: [{ href: localizePath("/branches/", lang), style: "primary" }],
+  },
+  {
+    modifier: "mobile-service",
+    images: { mobile: "tair_4.jpg", tablet: "services_in_stor.jpg", desktop: "services_out_stor.jpg" },
+    actions: [
+      { href: localizePath("/#roadside", lang), style: "primary" },
+      { href: call, style: "outline" },
+    ],
+  },
+].map((slide, i) => ({ ...slide, text: tx.slides[i] }));
+
+const pad = (n: number) => String(n).padStart(2, "0");
+---
+
+<section class="hero" id="hero" aria-label={tx.label}>
+  {
+    slides.map((slide, i) => {
+      const Title = i === 0 ? "h1" : "h2";
+      return (
+        <article
+          class:list={["hero-slide", `hero-slide--${slide.modifier}`, { "is-active": i === 0 }]}
+          aria-hidden={i === 0 ? "false" : "true"}
+          inert={i !== 0}
+        >
+          <picture class="hero-picture">
+            <source media="(max-width: 767px)" srcset={`/images/hero/mobile/${slide.images.mobile}`} />
+            <source
+              media="(min-width: 768px) and (max-width: 1023px)"
+              srcset={`/images/hero/tablet/${slide.images.tablet}`}
+            />
+            <img
+              class="hero-image"
+              src={`/images/hero/desktop/${slide.images.desktop}`}
+              alt=""
+              fetchpriority={i === 0 ? "high" : undefined}
+              decoding={i === 0 ? undefined : "async"}
+            />
+          </picture>
+
+          <div class="hero-overlay" />
+
+          <div class="hero-content">
+            <span class="hero-eyebrow">{slide.text.eyebrow}</span>
+
+            <Title class="hero-title">
+              {slide.text.title}
+              <span>{slide.text.titleAccent}</span>
+            </Title>
+
+            <p class="hero-description">{slide.text.description}</p>
+
+            <div class="hero-actions">
+              {slide.actions.map((action, j) => (
+                <a href={action.href} class={`hero-btn hero-btn-${action.style}`}>
+                  {slide.text.actions[j]}
+                </a>
+              ))}
+            </div>
+          </div>
+        </article>
+      );
+    })
+  }
+
+  <!-- Hero Slider Controls -->
+  <div class="hero-controls">
+    <span id="hero-current">01</span>
+
+    <div class="hero-indicators">
+      {
+        slides.map((_, i) => (
+          <button
+            class:list={["hero-dot", { "is-active": i === 0 }]}
+            type="button"
+            data-slide={i}
+            aria-label={tx.dots[i]}
+            aria-pressed={i === 0 ? "true" : "false"}
+          />
+        ))
+      }
+    </div>
+
+    <span id="hero-total">{pad(slides.length)}</span>
+
+    <button
+      class="hero-pause"
+      id="hero-pause"
+      type="button"
+      aria-label={tx.pause}
+      aria-pressed="false"
+      data-label-pause={tx.pause}
+      data-label-play={tx.play}
+    >
+      II
+    </button>
+  </div>
+</section>
+
+<script>
+  import "../../js/hero.js";
+</script>

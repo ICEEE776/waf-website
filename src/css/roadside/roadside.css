@@ -65,7 +65,7 @@
 .roadside-content {
   width: 100%;
   max-width: 440px;
-  text-align: right;
+  text-align: start;
   color: #ffffff;
 }
 
@@ -260,4 +260,8 @@
     transform: none;
   }
 
+}
+/* LTR (English): keep the scene layout, set the text left-to-right */
+html[dir="ltr"] .roadside-content {
+  direction: ltr;
 }

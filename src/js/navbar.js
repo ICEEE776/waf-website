@@ -17,7 +17,7 @@ if (menuToggle && navLinks) {
         navLinks.classList.remove("is-open");
 
         menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", "فتح القائمة");
+        menuToggle.setAttribute("aria-label", menuToggle.dataset.labelOpen || "فتح القائمة");
     }
 
     menuToggle.addEventListener("click", () => {
@@ -31,7 +31,9 @@ if (menuToggle && navLinks) {
 
         menuToggle.setAttribute(
             "aria-label",
-            isOpen ? "إغلاق القائمة" : "فتح القائمة"
+            isOpen
+                ? menuToggle.dataset.labelClose || "إغلاق القائمة"
+                : menuToggle.dataset.labelOpen || "فتح القائمة"
         );
     });
 

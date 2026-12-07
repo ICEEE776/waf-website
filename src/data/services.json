@@ -1,0 +1,119 @@
+[
+  {
+    "id": "tire-replacement",
+    "category": "tires",
+    "name": {
+      "ar": "تبديل الإطارات",
+      "en": "Tire replacement"
+    },
+    "description": {
+      "ar": "وصف تجريبي — يُستبدل بالوصف الحقيقي.",
+      "en": "Placeholder description — replace with the real one."
+    },
+    "placeholder": true
+  },
+  {
+    "id": "wheel-balancing",
+    "category": "tires",
+    "name": {
+      "ar": "ترصيص الإطارات",
+      "en": "Wheel balancing"
+    },
+    "description": {
+      "ar": "وصف تجريبي — يُستبدل بالوصف الحقيقي.",
+      "en": "Placeholder description — replace with the real one."
+    },
+    "placeholder": true
+  },
+  {
+    "id": "alloy-wheel-sales",
+    "category": "wheels",
+    "name": {
+      "ar": "بيع الجنوط",
+      "en": "Alloy wheel sales"
+    },
+    "description": {
+      "ar": "وصف تجريبي — يُستبدل بالوصف الحقيقي.",
+      "en": "Placeholder description — replace with the real one."
+    },
+    "placeholder": true
+  },
+  {
+    "id": "battery-replacement",
+    "category": "batteries",
+    "name": {
+      "ar": "تبديل البطارية",
+      "en": "Battery replacement"
+    },
+    "description": {
+      "ar": "وصف تجريبي — يُستبدل بالوصف الحقيقي.",
+      "en": "Placeholder description — replace with the real one."
+    },
+    "placeholder": true
+  },
+  {
+    "id": "battery-check",
+    "category": "batteries",
+    "name": {
+      "ar": "فحص البطارية",
+      "en": "Battery check"
+    },
+    "description": {
+      "ar": "وصف تجريبي — يُستبدل بالوصف الحقيقي.",
+      "en": "Placeholder description — replace with the real one."
+    },
+    "placeholder": true
+  },
+  {
+    "id": "oil-change",
+    "category": "oils",
+    "name": {
+      "ar": "تغيير الزيت",
+      "en": "Oil change"
+    },
+    "description": {
+      "ar": "وصف تجريبي — يُستبدل بالوصف الحقيقي.",
+      "en": "Placeholder description — replace with the real one."
+    },
+    "placeholder": true
+  },
+  {
+    "id": "car-accessories-install",
+    "category": "accessories",
+    "name": {
+      "ar": "تركيب الإكسسوارات",
+      "en": "Accessories installation"
+    },
+    "description": {
+      "ar": "وصف تجريبي — يُستبدل بالوصف الحقيقي.",
+      "en": "Placeholder description — replace with the real one."
+    },
+    "placeholder": true
+  },
+  {
+    "id": "roadside-tire-change",
+    "category": "mobile-service",
+    "name": {
+      "ar": "تبديل الإطارات على الطريق",
+      "en": "Roadside tire change"
+    },
+    "description": {
+      "ar": "وصف تجريبي — يُستبدل بالوصف الحقيقي.",
+      "en": "Placeholder description — replace with the real one."
+    },
+    "placeholder": true
+  },
+  {
+    "id": "roadside-battery-boost",
+    "category": "mobile-service",
+    "name": {
+      "ar": "تشغيل البطارية على الطريق",
+      "en": "Roadside battery boost"
+    },
+    "description": {
+      "ar": "وصف تجريبي — يُستبدل بالوصف الحقيقي.",
+      "en": "Placeholder description — replace with the real one."
+    },
+    "placeholder": true
+  }
+]

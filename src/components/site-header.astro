@@ -1,0 +1,76 @@
+---
+// Shared site header (desktop menu + mobile drawer + language switch).
+import { site } from "../data/index.js";
+import { t, localizePath, switchLangPath } from "../i18n/index.js";
+
+interface Props {
+  lang: "ar" | "en";
+}
+
+const { lang } = Astro.props;
+const tx = t(lang).header;
+const otherLang = lang === "ar" ? "en" : "ar";
+const current = Astro.url.pathname;
+
+const links = [
+  { href: localizePath("/", lang), label: tx.home },
+  { href: localizePath("/branches/", lang), label: tx.branches },
+  { href: localizePath("/about/", lang), label: tx.about },
+  { href: localizePath("/#roadside", lang), label: tx.roadside },
+];
+
+const isCurrent = (href: string) =>
+  href.replace(/\/$/, "") === current.replace(/\/$/, "");
+---
+
+<header class="site-header" id="site-header">
+  <nav class="navbar" aria-label={tx.navLabel}>
+    <a href={localizePath("/", lang)} class="brand" aria-label={tx.brandLabel}>
+      <img src={site.logo} alt={tx.logoAlt} width="130" height="75" />
+    </a>
+
+    <ul class="nav-links" id="nav-links">
+      {
+        links.map((link) => (
+          <li>
+            <a href={link.href} aria-current={isCurrent(link.href) ? "page" : undefined}>
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+
+      <li class="nav-lang">
+        <a
+          href={switchLangPath(current, otherLang)}
+          hreflang={otherLang}
+          lang={otherLang}
+          aria-label={tx.switchLangLabel}
+        >
+          {tx.switchLang}
+        </a>
+      </li>
+    </ul>
+
+    <a href={`tel:${site.phone}`} class="contact-btn">{tx.contact}</a>
+
+    <button
+      class="menu-toggle"
+      id="menu-toggle"
+      type="button"
+      aria-label={tx.menuOpen}
+      aria-expanded="false"
+      aria-controls="nav-links"
+      data-label-open={tx.menuOpen}
+      data-label-close={tx.menuClose}
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+</header>
+
+<script>
+  import "../js/navbar.js";
+</script>

@@ -862,3 +862,9 @@
   }
 
 }
+
+/* LTR (English): text inside the animated scene reads left-to-right */
+html[dir="ltr"] .roadside-say,
+html[dir="ltr"] .roadside-call {
+  direction: ltr;
+}

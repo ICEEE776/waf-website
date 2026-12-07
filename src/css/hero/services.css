@@ -399,11 +399,11 @@
 }
 
 .services-prev {
-  right: 16px;
+  inset-inline-start: 16px;
 }
 
 .services-next {
-  left: 16px;
+  inset-inline-end: 16px;
 }
 
 .services-prev svg,
@@ -539,7 +539,7 @@
 .services-progress-wheel {
   position: absolute;
   top: 50%;
-  right: 0;
+  inset-inline-start: 0;
   transform: translate(0, -50%);
 }
 
@@ -548,4 +548,9 @@
   top: 50%;
   right: 0;
   transform: translateY(-50%);
+}
+/* LTR (English): arrows point the other way */
+html[dir="ltr"] .services-prev svg,
+html[dir="ltr"] .services-next svg {
+  transform: scaleX(-1);
 }
