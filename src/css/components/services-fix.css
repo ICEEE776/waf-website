@@ -1,0 +1,282 @@
+/* ========================================
+   WAF — Services section fixes (v2)
+   Loaded after the older services CSS, so these rules win.
+   - Desktop: cards never rise under the header (grow sideways/down only),
+     one clean crossfade for the text, readable sizes, less empty space,
+     bigger progress handle.
+   - Mobile: native horizontal swipe with snap, next card peeking,
+     gold dot pagination, shorter cards.
+   ======================================== */
+
+/* ---------- All sizes ---------- */
+
+.services .service-card {
+  background: #17130f;
+  will-change: transform;
+}
+
+.services .service-label {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.services .service-content h3 {
+  color: #ffffff;
+}
+
+/* Text crossfade: the label and the details never show at once.
+   Out: 150ms. In: 100ms delay then fade. */
+.services .service-label,
+.services .service-details {
+  will-change: opacity, transform;
+}
+
+.services .service-label {
+  transition: opacity 150ms ease;
+}
+
+.services .service-details {
+  transition:
+    opacity 150ms ease,
+    transform 150ms ease,
+    max-height 350ms ease;
+}
+
+.services .service-card.is-active .service-label,
+.services .service-card:focus-within .service-label {
+  opacity: 0;
+}
+
+.services .service-card.is-active .service-details,
+.services .service-card:focus-within .service-details {
+  transition:
+    opacity 220ms ease 100ms,
+    transform 220ms ease 100ms,
+    max-height 350ms ease;
+}
+
+.services .service-details p {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.services .service-details a {
+  min-height: 44px;
+  font-size: 14px;
+}
+
+/* Dots: mobile only; the tire progress: tablet and desktop */
+.services-dots {
+  display: none;
+}
+
+.services .services-progress {
+  height: 44px;
+  cursor: pointer;
+}
+
+.services .services-progress-wheel {
+  width: 38px;
+  height: 38px;
+}
+
+/* ---------- Desktop ---------- */
+
+@media (min-width: 1024px) {
+  .services {
+    padding: calc(var(--navbar-height) + 24px) 0 40px;
+  }
+
+  .services .services-heading {
+    margin-bottom: 24px;
+  }
+
+  /* Fixed row: nothing escapes the section */
+  .services .services-slider {
+    overflow: hidden;
+    perspective: none;
+  }
+
+  .services .services-track {
+    align-items: flex-start;
+    padding: 12px 65px 36px;
+  }
+
+  .services .service-card {
+    flex: 0 0 360px;
+    height: clamp(440px, 60vh, 540px);
+    transform-origin: center top;
+    transition:
+      transform 0.5s cubic-bezier(0.45, 0, 0.25, 1),
+      filter 0.5s ease,
+      box-shadow 0.5s ease;
+  }
+
+  .services .service-content h3 {
+    font-size: 26px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    /* Grow sideways and down only (origin at the top), stay under the header */
+    .services .service-card:hover,
+    .services .service-card.is-active,
+    .services .service-card:focus-within {
+      transform: scale(1.05);
+      z-index: 2;
+    }
+
+    .services .services-track:has(.service-card:hover) .service-card:not(:hover),
+    .services .services-track:has(.service-card.is-active) .service-card:not(.is-active) {
+      transform: scale(0.97);
+    }
+
+    .services .service-card:hover .service-label {
+      opacity: 0;
+    }
+
+    .services .service-card:hover .service-details {
+      transition:
+        opacity 220ms ease 100ms,
+        transform 220ms ease 100ms,
+        max-height 350ms ease;
+    }
+  }
+
+  .services .services-progress {
+    margin-top: 4px;
+  }
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 767px) {
+  .services {
+    padding: 28px 0 28px;
+  }
+
+  .services .services-container {
+    padding: 0;
+  }
+
+  .services .services-heading {
+    margin-bottom: 4px;
+    padding: 0 20px;
+  }
+
+  /* Peeking cards must stay visible: no edge fades */
+  .services .services-slider::before,
+  .services .services-slider::after {
+    display: none;
+  }
+
+  .services .services-track,
+  .services .services-track.is-auto-focus {
+    gap: 8px;
+    padding-block: 16px 12px;
+    padding-inline: 32px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 32px;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    touch-action: pan-x pan-y;
+  }
+
+  .services .service-card,
+  .services .services-track.is-auto-focus .service-card {
+    /* track is full width, so this is the screen width minus 64px:
+       each neighbour peeks by 32px - 8px gap = 24px */
+    flex: 0 0 calc(100vw - 64px);
+    max-width: none;
+    height: min(60svh, 68svh, 520px);
+    scroll-snap-align: center;
+    transform: none;
+    transition: filter 0.3s ease;
+  }
+
+  /* No zoom on mobile (it pushed cards out of the row) */
+  .services .service-card.is-active,
+  .services .services-track.is-auto-focus .service-card.is-active,
+  .services .services-track.is-auto-focus:has(.service-card.is-active) .service-card:not(.is-active) {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .services .services-track.is-auto-focus:has(.service-card.is-active) .service-card:not(.is-active) {
+    filter: brightness(0.7);
+  }
+
+  .services .service-content h3 {
+    font-size: 24px;
+  }
+
+  .services .service-details p {
+    font-size: 14px;
+    margin: 8px 0 12px;
+  }
+
+  /* Dots instead of the red line */
+  .services .services-progress {
+    display: none;
+  }
+
+  .services-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0;
+    margin-top: 4px;
+  }
+
+  .services-dot {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .services-dot span {
+    display: block;
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(23, 19, 15, 0.25);
+    transition: width 0.25s ease, background-color 0.25s ease;
+  }
+
+  .services-dot.is-active {
+    width: 44px;
+  }
+
+  .services-dot.is-active span {
+    width: 24px;
+    background: #f2b63d;
+  }
+
+  .services-dot:focus-visible {
+    outline: 2px solid #7a5638;
+    outline-offset: -6px;
+    border-radius: 12px;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .services .service-card,
+  .services .service-image,
+  .services .service-label,
+  .services .service-details,
+  .services-dot span {
+    transition: none !important;
+  }
+
+  .services .services-track {
+    scroll-behavior: auto;
+  }
+}

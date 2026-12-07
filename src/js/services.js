@@ -394,6 +394,70 @@ if (track && cards.length) {
 
   });
 
+
+  /* ========================================
+     Go to a card (dots + progress track)
+     ======================================== */
+
+  function goToCard(index) {
+    const card = cards[Math.max(0, Math.min(cards.length - 1, index))];
+    if (!card) return;
+    const rect = card.getBoundingClientRect();
+    const bounds = track.getBoundingClientRect();
+    track.scrollBy({
+      left: (rect.left + rect.right - bounds.left - bounds.right) / 2,
+      behavior: reducedMotion.matches ? "auto" : "smooth",
+    });
+  }
+
+  /* Mobile dots: follow the card in view, tap to jump */
+
+  const dots = [...document.querySelectorAll(".services-dot")];
+
+  function setDot(index) {
+    dots.forEach((dot, i) => {
+      const on = i === index;
+      dot.classList.toggle("is-active", on);
+      if (on) dot.setAttribute("aria-current", "true");
+      else dot.removeAttribute("aria-current");
+    });
+  }
+
+  dots.forEach((dot) => {
+    dot.addEventListener("click", () => goToCard(Number(dot.dataset.index)));
+  });
+
+  if (dots.length && "IntersectionObserver" in window) {
+    const seen = new Map();
+    const dotObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => seen.set(entry.target, entry.intersectionRatio));
+      let best = -1;
+      let bestRatio = 0;
+      cards.forEach((card, i) => {
+        const r = seen.get(card) || 0;
+        if (r > bestRatio) {
+          bestRatio = r;
+          best = i;
+        }
+      });
+      if (best >= 0) setDot(best);
+    }, { root: track, threshold: [0.25, 0.5, 0.75, 1] });
+    cards.forEach((card) => dotObserver.observe(card));
+  }
+
+  /* Progress track (desktop): click anywhere to jump to that card */
+
+  const progressTrack = document.querySelector(".services-progress");
+
+  if (progressTrack) {
+    progressTrack.addEventListener("click", (event) => {
+      const r = progressTrack.getBoundingClientRect();
+      let ratio = (event.clientX - r.left) / r.width;
+      if (isRTL) ratio = 1 - ratio;
+      goToCard(Math.round(Math.max(0, Math.min(1, ratio)) * (cards.length - 1)));
+    });
+  }
+
   /* ========================================
      Initialize Slider
      ======================================== */

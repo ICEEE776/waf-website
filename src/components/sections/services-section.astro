@@ -32,13 +32,17 @@ const pad = (n: number) => String(n).padStart(2, "0");
         {
           categories.map((category, i) => (
             <article class="service-card">
-              <img
-                class="service-image"
-                src={category.image}
-                alt={pick(category.imageAlt, lang)}
-                loading="lazy"
-                decoding="async"
-              />
+              <picture>
+                <source srcset={category.image.replace(/\.jpg$/i, "-900.webp")} type="image/webp" />
+                <img
+                  class="service-image"
+                  src={category.image}
+                  alt={pick(category.imageAlt, lang)}
+                  width="916"
+                  height="1717"
+                  decoding="async"
+                />
+              </picture>
 
               <div class="service-overlay" />
 
@@ -94,6 +98,22 @@ const pad = (n: number) => String(n).padStart(2, "0");
           <path d="m15 5-7 7 7 7"></path>
         </svg>
       </button>
+    </div>
+
+    <div class="services-dots" role="group" aria-label={tx.progress}>
+      {
+        categories.map((category, i) => (
+          <button
+            class:list={["services-dot", { "is-active": i === 0 }]}
+            type="button"
+            data-index={i}
+            aria-label={`${pad(i + 1)} ${pick(category.name, lang)}`}
+            aria-current={i === 0 ? "true" : undefined}
+          >
+            <span aria-hidden="true"></span>
+          </button>
+        ))
+      }
     </div>
 
     <div class="services-progress" aria-label={tx.progress}>
