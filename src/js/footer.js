@@ -74,7 +74,7 @@ if (footer) {
 
     /* Back to top */
 
-    footer.querySelector(".sf-top")?.addEventListener("click", () => {
+    footer.querySelectorAll(".sf-top").forEach((button) => button.addEventListener("click", () => {
         window.scrollTo({ top: 0, behavior: reduceMotion.matches ? "auto" : "smooth" });
-    });
+    }));
 }

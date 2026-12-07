@@ -7,5 +7,17 @@
   "phone": "+966556240110",
   "logo": "/images/brand/waf-logo-soft.webp",
   "whatsapp": "966556240110",
-  "footerLogo": "/images/brand/waf-logo-soft.webp"
+  "footerLogo": "/images/brand/waf-logo-soft.webp",
+  "social": {
+    "instagram": "",
+    "x": "",
+    "tiktok": "",
+    "snapchat": ""
+  },
+  "legal": {
+    "commercialRegistration": "[رقم السجل]",
+    "vatNumber": "[الرقم الضريبي]",
+    "privacyUrl": "",
+    "termsUrl": ""
+  }
 }

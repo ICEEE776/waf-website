@@ -162,7 +162,16 @@
     "contactLabel": "Ways to reach us",
     "quickLinks": "Quick links",
     "mapsAddress": "Riyadh",
-    "branchCountShort": "30+ branches"
+    "branchCountShort": "30+ branches",
+    "eyebrow": "Get in touch",
+    "headline": "Wherever you are, we come to you",
+    "company": "Company",
+    "follow": "Follow us",
+    "privacy": "Privacy policy",
+    "terms": "Terms & conditions",
+    "cr": "Commercial Registration",
+    "vat": "VAT number",
+    "soon": "Coming soon"
   },
   "servicesPage": {
     "title": "Our services | WAF Modern Company",

@@ -162,7 +162,16 @@
     "contactLabel": "طرق التواصل",
     "quickLinks": "روابط سريعة",
     "mapsAddress": "الرياض",
-    "branchCountShort": "+30 فرع"
+    "branchCountShort": "+30 فرع",
+    "eyebrow": "تواصل معنا",
+    "headline": "وين ما كنت، نوصلك",
+    "company": "الشركة",
+    "follow": "تابعنا",
+    "privacy": "سياسة الخصوصية",
+    "terms": "الشروط والأحكام",
+    "cr": "السجل التجاري",
+    "vat": "الرقم الضريبي",
+    "soon": "قريباً"
   },
   "servicesPage": {
     "title": "خدماتنا | شركة واف الحديث",
