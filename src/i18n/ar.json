@@ -159,7 +159,10 @@
     "maps": "فروعنا على الخرائط",
     "branchCount": "+30 فرع في الرياض",
     "toTop": "العودة للأعلى",
-    "contactLabel": "طرق التواصل"
+    "contactLabel": "طرق التواصل",
+    "quickLinks": "روابط سريعة",
+    "mapsAddress": "الرياض",
+    "branchCountShort": "+30 فرع"
   },
   "servicesPage": {
     "title": "خدماتنا | شركة واف الحديث",

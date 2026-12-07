@@ -159,7 +159,10 @@
     "maps": "Our branches on the map",
     "branchCount": "30+ branches in Riyadh",
     "toTop": "Back to top",
-    "contactLabel": "Ways to reach us"
+    "contactLabel": "Ways to reach us",
+    "quickLinks": "Quick links",
+    "mapsAddress": "Riyadh",
+    "branchCountShort": "30+ branches"
   },
   "servicesPage": {
     "title": "Our services | WAF Modern Company",

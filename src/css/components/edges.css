@@ -1,10 +1,16 @@
 /* ========================================
    WAF — Page edges (status bar / overscroll)
-   --hero-color follows the current hero slide (set by hero.js from
-   colours stored with each slide). It is never a fixed site colour.
+   --hero-color follows the current hero slide (hero.js). --edge-top is
+   whatever is under the top of the screen (edges.js). Never fixed.
    The bottom half of <html> uses the footer colour, so pulling past
    the end of the page shows the footer, not a stray brown.
    ======================================== */
+
+@property --edge-top {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #1c1b1a;
+}
 
 @property --hero-color {
   syntax: "<color>";
@@ -14,8 +20,9 @@
 
 html {
   --hero-color: #1c1b1a;
-  background: linear-gradient(to bottom, var(--hero-color) 0 50%, var(--dt-base) 50% 100%);
-  transition: --hero-color 0.5s ease;
+  --edge-top: #1c1b1a;
+  background: linear-gradient(to bottom, var(--edge-top) 0 50%, var(--dt-base) 50% 100%);
+  transition: --hero-color 0.5s ease, --edge-top 0.5s ease;
   overscroll-behavior-y: none;
 }
 
