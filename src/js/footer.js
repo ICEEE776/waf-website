@@ -2,7 +2,6 @@
    WAF — Footer v2
    - fade from the colour of the section above
    - scroll reveal (fade + 16px up, 60ms stagger)
-   - accordion link groups on mobile
    - tilt + sheen on the glass card (mouse only)
    - back to top
    ======================================== */
@@ -11,7 +10,6 @@ const footer = document.querySelector(".site-footer");
 
 if (footer) {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const mobile = window.matchMedia("(max-width: 899px)");
 
     /* Fade from the section above */
 
@@ -46,29 +44,6 @@ if (footer) {
         items.forEach((item) => io.observe(item));
     }
 
-    /* Accordion (mobile only) */
-
-    const groups = [...footer.querySelectorAll(".sf-group")];
-
-    function setGroup(group, open) {
-        group.classList.toggle("is-collapsed", !open);
-        group.querySelector(".sf-group-toggle").setAttribute("aria-expanded", String(open));
-    }
-
-    function syncGroups() {
-        groups.forEach((group) => setGroup(group, !mobile.matches));
-    }
-
-    groups.forEach((group) => {
-        group.querySelector(".sf-group-toggle").addEventListener("click", () => {
-            if (!mobile.matches) return;
-            setGroup(group, group.classList.contains("is-collapsed"));
-        });
-    });
-
-    syncGroups();
-    mobile.addEventListener("change", syncGroups);
-
     /* Tilt + sheen on the main card */
 
     const card = footer.querySelector("[data-tilt]");
@@ -99,7 +74,7 @@ if (footer) {
 
     /* Back to top */
 
-    footer.querySelector(".sf-top")?.addEventListener("click", () => {
+    footer.querySelectorAll(".sf-top").forEach((button) => button.addEventListener("click", () => {
         window.scrollTo({ top: 0, behavior: reduceMotion.matches ? "auto" : "smooth" });
-    });
+    }));
 }

@@ -4,8 +4,21 @@
     "ar": "شركة واف الحديث",
     "en": "WAF Modern Company"
   },
-  "phone": "+966566240110",
+  "phone": "+966556240110",
   "logo": "/images/brand/waf-logo.webp",
-  "whatsapp": "966566240110",
-  "footerLogo": "/images/brand/waf-logo-footer.webp"
+  "whatsapp": "966556240110",
+  "footerLogo": "/images/brand/waf-logo.webp",
+  "social": {
+    "instagram": "https://www.instagram.com/",
+    "x": "https://x.com/",
+    "tiktok": "https://www.tiktok.com/",
+    "snapchat": "https://www.snapchat.com/"
+  },
+  "legal": {
+    "commercialRegistration": "1010000000",
+    "vatNumber": "300000000000003",
+    "privacyUrl": "",
+    "termsUrl": ""
+  },
+  "_sample": "social + legal numbers are sample values; replace with the real ones"
 }

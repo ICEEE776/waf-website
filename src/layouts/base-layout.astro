@@ -45,5 +45,8 @@ const xDefault = new URL(switchLangPath(path, defaultLang), Astro.site);
 
   <body>
     <slot />
+    <script>
+      import "../js/edges.js";
+    </script>
   </body>
 </html>
