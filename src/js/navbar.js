@@ -1,3 +1,9 @@
+/* Remember the language the visitor is reading, so "/" sends them back to it. */
+try {
+    localStorage.setItem("waf-lang", document.documentElement.lang);
+} catch (error) {
+    /* storage blocked: the root page falls back to the browser language */
+}
 
 /* ========================================
    WAF — Navigation System

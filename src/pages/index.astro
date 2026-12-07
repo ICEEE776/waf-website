@@ -1,4 +1,41 @@
 ---
-// Root URL: send visitors to the Arabic home page (default language).
-return Astro.redirect("/ar/");
+// Root URL "/": send the visitor to /ar/ or /en/ straight away.
+// Order: the language they last viewed (saved by navbar.js) → browser
+// language → Arabic. Without JavaScript the meta refresh goes to /ar/.
 ---
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>شركة واف الحديث | WAF Modern Company</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="https://waf.sa/ar/" />
+    <link rel="alternate" hreflang="ar" href="https://waf.sa/ar/" />
+    <link rel="alternate" hreflang="en" href="https://waf.sa/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://waf.sa/ar/" />
+    <script is:inline>
+      (function () {
+        var lang = null;
+        try {
+          lang = localStorage.getItem("waf-lang");
+        } catch (e) {}
+        if (lang !== "ar" && lang !== "en") {
+          var prefs = navigator.languages || [navigator.language || ""];
+          lang = "ar";
+          for (var i = 0; i < prefs.length; i++) {
+            var code = String(prefs[i]).toLowerCase();
+            if (code.indexOf("ar") === 0) { lang = "ar"; break; }
+            if (code.indexOf("en") === 0) { lang = "en"; break; }
+          }
+        }
+        location.replace("/" + lang + "/" + location.search + location.hash);
+      })();
+    </script>
+    <noscript><meta http-equiv="refresh" content="0; url=/ar/" /></noscript>
+  </head>
+  <body>
+    <p><a href="/ar/">العربية</a> · <a href="/en/" lang="en">English</a></p>
+  </body>
+</html>

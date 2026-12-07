@@ -5,19 +5,8 @@
   command = "npm run build"
   publish = "dist"
 
-# Root URL: English browsers go to /en/, everyone else to /ar/.
-[[redirects]]
-  from = "/"
-  to = "/en/"
-  status = 302
-  force = true
-  conditions = { Language = ["en"] }
-
-[[redirects]]
-  from = "/"
-  to = "/ar/"
-  status = 302
-  force = true
+# The root URL "/" is handled by src/pages/index.astro (remembers the
+# visitor's language), so there is no server redirect for it here.
 
 # Astro's hashed files never change, so browsers can keep them.
 [[headers]]
