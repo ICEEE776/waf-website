@@ -41,7 +41,7 @@ const call = `tel:${site.phone}`;
 
   <!-- Mobile Animated Scene -->
   <div class="roadside-mobile-scene">
-    <div class="roadside-mobile-heading">
+    <div class="roadside-mobile-heading" data-header-theme="light">
       <span class="roadside-mobile-label">{tx.mobileLabel}</span>
 
       <h2 class="roadside-mobile-heading-title">{tx.mobileTitle}</h2>
@@ -50,25 +50,28 @@ const call = `tel:${site.phone}`;
     </div>
 
     <div class="roadside-stage">
+      <!-- World: desert + parked car, moved together by the "camera" -->
       <div class="roadside-world">
         <div class="roadside-bg" aria-hidden="true"></div>
+
+        <img
+          class="roadside-suv"
+          src="/images/roadside/repair-mobile.webp"
+          alt={tx.repairAlt}
+          width="1200"
+          height="630"
+        />
       </div>
 
       <div class="roadside-soft-overlay" aria-hidden="true"></div>
-
-      <img
-        class="roadside-suv"
-        src="/images/roadside/repair-mobile.webp"
-        alt={tx.repairAlt}
-        width="1200"
-        height="630"
-      />
 
       <div class="roadside-van">
         <img class="roadside-van-img" src="/images/roadside/van-mobile.webp" alt={tx.vanAlt} width="1200" height="624" />
 
         <span class="roadside-dust" aria-hidden="true"></span>
       </div>
+
+      <div class="roadside-shade" aria-hidden="true"></div>
 
       <p class="roadside-say roadside-say--a">{tx.sayA}</p>
 
