@@ -1,0 +1,111 @@
+---
+// Home services slider. Cards come from src/data/categories.json.
+import { getCategories } from "../../data/index.js";
+import { t, pick, localizePath } from "../../i18n/index.js";
+
+interface Props {
+  lang: "ar" | "en";
+}
+
+const { lang } = Astro.props;
+const tx = t(lang).services;
+const categories = getCategories();
+
+const linkFor = (category: { id: string; link?: string }) =>
+  localizePath(category.link ? `/${category.link}` : `/services/#${category.id}`, lang);
+
+const pad = (n: number) => String(n).padStart(2, "0");
+---
+
+<section class="services" id="services" data-header-theme="light" aria-labelledby="services-title">
+  <div class="services-container">
+    <div class="services-heading">
+      <span class="services-eyebrow">{tx.eyebrow}</span>
+
+      <h2 class="services-title" id="services-title">{tx.title}</h2>
+
+      <p class="services-description">{tx.description}</p>
+    </div>
+
+    <div class="services-slider">
+      <div class="services-track" id="services-track">
+        {
+          categories.map((category, i) => (
+            <article class="service-card">
+              <img
+                class="service-image"
+                src={category.image}
+                alt={pick(category.imageAlt, lang)}
+                loading="lazy"
+                decoding="async"
+              />
+
+              <div class="service-overlay" />
+
+              <div class="service-content">
+                <span class="service-number">{pad(i + 1)}</span>
+
+                <span class="service-label">{category.label}</span>
+
+                <h3>{pick(category.name, lang)}</h3>
+
+                <div class="service-details">
+                  <p>{pick(category.summary, lang)}</p>
+
+                  <a href={linkFor(category)} class="service-more">
+                    <span>{tx.more}</span>
+                    <span class="service-more-icon" aria-hidden="true">{tx.moreIcon}</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <button class="services-prev" type="button" aria-label={tx.prev} aria-controls="services-track">
+        <svg
+          viewBox="0 0 24 24"
+          width="24"
+          height="24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="m9 5 7 7-7 7"></path>
+        </svg>
+      </button>
+
+      <button class="services-next" type="button" aria-label={tx.next} aria-controls="services-track">
+        <svg
+          viewBox="0 0 24 24"
+          width="24"
+          height="24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="m15 5-7 7 7 7"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div class="services-progress" aria-label={tx.progress}>
+      <span class="services-progress-bar"></span>
+
+      <span class="services-progress-wheel" aria-hidden="true">
+        <img src="/images/services/car-wheel-256px.png" alt="" class="progress-wheel-image" />
+      </span>
+    </div>
+  </div>
+</section>
+
+<script>
+  import "../../js/services.js";
+</script>
