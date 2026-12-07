@@ -50,27 +50,36 @@ const call = `tel:${site.phone}`;
     </div>
 
     <div class="roadside-stage">
-      <!-- World: desert + parked car, moved together by the "camera" -->
+      <!-- Parallax layers: sky (slowest), far dunes, then the ground + parked car -->
+      <div class="roadside-layer roadside-layer--sky" aria-hidden="true"></div>
+      <div class="roadside-layer roadside-layer--dunes" aria-hidden="true"></div>
+
       <div class="roadside-world">
         <div class="roadside-bg" aria-hidden="true"></div>
 
-        <img
-          class="roadside-suv"
-          src="/images/roadside/repair-mobile.webp"
-          alt={tx.repairAlt}
-          width="1200"
-          height="630"
-        />
+        <div class="roadside-suv-wrap">
+          <span class="roadside-contact-shadow" aria-hidden="true"></span>
+          <img
+            class="roadside-suv"
+            src="/images/roadside/repair-mobile.webp"
+            alt={tx.repairAlt}
+            width="1200"
+            height="630"
+          />
+        </div>
       </div>
 
-      <div class="roadside-soft-overlay" aria-hidden="true"></div>
+      <div class="roadside-haze" aria-hidden="true"></div>
 
       <div class="roadside-van">
+        <span class="roadside-contact-shadow" aria-hidden="true"></span>
         <img class="roadside-van-img" src="/images/roadside/van-mobile.webp" alt={tx.vanAlt} width="1200" height="624" />
-
+        <img class="roadside-rim roadside-rim--back" src="/images/roadside/van-rim.webp" alt="" aria-hidden="true" width="100" height="100" />
+        <img class="roadside-rim roadside-rim--front" src="/images/roadside/van-rim.webp" alt="" aria-hidden="true" width="100" height="100" />
         <span class="roadside-dust" aria-hidden="true"></span>
       </div>
 
+      <div class="roadside-grain" aria-hidden="true"></div>
       <div class="roadside-shade" aria-hidden="true"></div>
 
       <p class="roadside-say roadside-say--a">{tx.sayA}</p>
@@ -98,6 +107,8 @@ const call = `tel:${site.phone}`;
           <span>{tx.call}</span>
         </a>
       </div>
+
+      <div class="roadside-fade-bottom" aria-hidden="true"></div>
     </div>
   </div>
 </section>
