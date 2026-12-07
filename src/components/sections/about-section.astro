@@ -1,0 +1,40 @@
+---
+// Home: short "About us" block with key numbers.
+import { t } from "../../i18n/index.js";
+
+interface Props {
+  lang: "ar" | "en";
+}
+
+const { lang } = Astro.props;
+const tx = t(lang).about;
+---
+
+<section class="section section--light about" id="about" data-header-theme="light" aria-labelledby="about-title">
+  <div class="container about-layout">
+    <div class="about-text">
+      <div class="section-heading">
+        <span class="section-eyebrow">{tx.eyebrow}</span>
+        <h2 class="section-title" id="about-title">{tx.title}</h2>
+      </div>
+
+      {tx.body.map((paragraph: string) => <p class="about-paragraph">{paragraph}</p>)}
+
+      <ul class="about-stats">
+        {
+          tx.stats.map((stat: { value: string; label: string }) => (
+            <li>
+              <strong>{stat.value}</strong>
+              <span>{stat.label}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <picture class="about-media">
+      <source media="(max-width: 767px)" srcset="/images/hero/mobile/packgraond_9.jpg" />
+      <img src="/images/hero/desktop/services_in_stor.jpg" alt={tx.imageAlt} loading="lazy" decoding="async" />
+    </picture>
+  </div>
+</section>

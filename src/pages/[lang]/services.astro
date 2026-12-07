@@ -1,0 +1,82 @@
+---
+// Services page — every service on one page, grouped by category,
+// with search and category filter. Each service has its own #id link.
+import BaseLayout from "../../layouts/base-layout.astro";
+import SiteHeader from "../../components/site-header.astro";
+import SiteFooter from "../../components/site-footer.astro";
+import PageHero from "../../components/page-hero.astro";
+import ServiceCard from "../../components/cards/service-card.astro";
+import { getCategories, getServicesByCategory } from "../../data/index.js";
+import { t, pick, getLangStaticPaths } from "../../i18n/index.js";
+
+export const getStaticPaths = getLangStaticPaths;
+
+const lang = Astro.params.lang as "ar" | "en";
+const all = t(lang);
+const tx = all.servicesPage;
+const common = all.common;
+
+const groups = getCategories()
+  .map((category) => ({ category, services: getServicesByCategory(category.id) }))
+  .filter((group) => group.services.length > 0);
+---
+
+<BaseLayout lang={lang} title={tx.title} description={tx.description}>
+  <SiteHeader lang={lang} />
+
+  <main>
+    <PageHero eyebrow={tx.eyebrow} title={tx.heading} intro={tx.intro} />
+
+    <section class="section section--light listing" data-header-theme="light" data-filter-root>
+      <div class="container">
+        <div class="filter-bar">
+          <label class="filter-search">
+            <span class="visually-hidden">{common.search}</span>
+            <input type="search" placeholder={tx.searchPlaceholder} data-filter-search autocomplete="off" />
+          </label>
+
+          <div class="filter-chips" role="group" aria-label={all.header.services}>
+            <button type="button" class="filter-chip" data-filter-chip data-value="" aria-pressed="true">
+              {common.all}
+            </button>
+            {
+              groups.map(({ category }) => (
+                <button type="button" class="filter-chip" data-filter-chip data-value={category.id} aria-pressed="false">
+                  {pick(category.name, lang)}
+                </button>
+              ))
+            }
+          </div>
+        </div>
+
+        {
+          groups.map(({ category, services }) => (
+            <section class="listing-group" id={category.id} data-filter-group aria-labelledby={`${category.id}-title`}>
+              <div class="listing-group-head">
+                <h2 id={`${category.id}-title`}>{pick(category.name, lang)}</h2>
+                <p>{pick(category.summary, lang)}</p>
+              </div>
+
+              <div class="listing-grid">
+                {services.map((service) => (
+                  <ServiceCard service={service} lang={lang} />
+                ))}
+              </div>
+            </section>
+          ))
+        }
+
+        <div class="filter-empty" data-filter-empty hidden>
+          <p>{common.noResults}</p>
+          <button type="button" class="btn btn--primary" data-filter-reset>{common.reset}</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter lang={lang} />
+</BaseLayout>
+
+<script>
+  import "../../js/list-filter.js";
+</script>

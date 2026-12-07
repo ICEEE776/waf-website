@@ -14,8 +14,9 @@ const current = Astro.url.pathname;
 
 const links = [
   { href: localizePath("/", lang), label: tx.home },
+  { href: localizePath("/services/", lang), label: tx.services },
   { href: localizePath("/branches/", lang), label: tx.branches },
-  { href: localizePath("/about/", lang), label: tx.about },
+  { href: localizePath("/#about", lang), label: tx.about },
   { href: localizePath("/#roadside", lang), label: tx.roadside },
 ];
 

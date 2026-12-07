@@ -1,0 +1,32 @@
+---
+// Home: short branches preview + link to the full branches page.
+import BranchCard from "../cards/branch-card.astro";
+import { getBranches } from "../../data/index.js";
+import { t, localizePath } from "../../i18n/index.js";
+
+interface Props {
+  lang: "ar" | "en";
+}
+
+const { lang } = Astro.props;
+const tx = t(lang).branchesSection;
+const preview = getBranches().slice(0, 3);
+---
+
+<section class="section section--dark branches-home" id="branches" aria-labelledby="branches-title">
+  <div class="container">
+    <div class="branches-home-top">
+      <div class="section-heading">
+        <span class="section-eyebrow">{tx.eyebrow}</span>
+        <h2 class="section-title" id="branches-title">{tx.title}</h2>
+        <p class="section-description">{tx.description}</p>
+      </div>
+
+      <a class="btn btn--outline branches-home-cta" href={localizePath("/branches/", lang)}>{tx.cta}</a>
+    </div>
+
+    <div class="branches-grid">
+      {preview.map((branch) => <BranchCard branch={branch} lang={lang} compact />)}
+    </div>
+  </div>
+</section>

@@ -15,7 +15,8 @@
     "menuOpen": "Open menu",
     "menuClose": "Close menu",
     "switchLang": "العربية",
-    "switchLangLabel": "تصفح الموقع بالعربية"
+    "switchLangLabel": "تصفح الموقع بالعربية",
+    "services": "Services"
   },
   "hero": {
     "label": "WAF Modern Company",
@@ -104,5 +105,72 @@
     "sayA": "We're coming…",
     "sayB": "wherever you are",
     "call": "Request now"
+  },
+  "common": {
+    "placeholder": "Sample data",
+    "viewOnMap": "Open in Google Maps",
+    "call": "Call",
+    "hours": "Opening hours",
+    "servicesHere": "Available services",
+    "search": "Search",
+    "all": "All",
+    "reset": "Reset search",
+    "noResults": "No results match your search.",
+    "results": "Results"
+  },
+  "branchesSection": {
+    "eyebrow": "OUR BRANCHES",
+    "title": "Our branches in Riyadh",
+    "description": "More than 30 branches across Riyadh's neighborhoods, close to you wherever you are.",
+    "cta": "View all branches"
+  },
+  "about": {
+    "eyebrow": "ABOUT WAF",
+    "title": "About us",
+    "body": [
+      "WAF Modern Company specializes in tires, batteries, engine oils and car accessories, sales and service.",
+      "With more than 30 branches across Riyadh and a mobile service team, we come to you wherever you are."
+    ],
+    "imageAlt": "A WAF Modern Company branch",
+    "stats": [
+      {
+        "value": "30+",
+        "label": "branches in Riyadh"
+      },
+      {
+        "value": "50+",
+        "label": "services for your car"
+      },
+      {
+        "value": "4",
+        "label": "departments: tires, batteries, oils, accessories"
+      }
+    ],
+    "_note": "Text from the project brief. Replace with final copy when available."
+  },
+  "footer": {
+    "tagline": "Your complete destination for everything automotive in Riyadh.",
+    "links": "Quick links",
+    "services": "Our services",
+    "contact": "Contact us",
+    "rights": "All rights reserved"
+  },
+  "servicesPage": {
+    "title": "Our services | WAF Modern Company",
+    "description": "WAF service directory: tires, wheels, batteries, oils, car accessories and mobile service, with the branches that offer each one.",
+    "eyebrow": "OUR SERVICES",
+    "heading": "Service directory",
+    "intro": "Find the service you need and the branches that offer it.",
+    "searchPlaceholder": "Search for a service…"
+  },
+  "branchesPage": {
+    "title": "Our branches in Riyadh | WAF Modern Company",
+    "description": "WAF Modern Company branches in Riyadh, with the services at each branch and its location on Google Maps.",
+    "eyebrow": "OUR BRANCHES",
+    "heading": "Our branches in Riyadh",
+    "intro": "Search by branch or district name, or pick a service to see which branches offer it.",
+    "searchPlaceholder": "Search by branch or district…",
+    "serviceFilter": "Service",
+    "anyService": "All services"
   }
 }
