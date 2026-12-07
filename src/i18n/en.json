@@ -149,11 +149,17 @@
     "_note": "Text from the project brief. Replace with final copy when available."
   },
   "footer": {
-    "tagline": "Your complete destination for everything automotive in Riyadh.",
+    "tagline": "Tires, batteries, oils and a mobile service that reaches you anywhere in Riyadh.",
     "links": "Quick links",
     "services": "Our services",
     "contact": "Contact us",
-    "rights": "All rights reserved"
+    "rights": "All rights reserved",
+    "call": "Call us",
+    "whatsapp": "WhatsApp",
+    "maps": "Our branches on the map",
+    "branchCount": "30+ branches in Riyadh",
+    "toTop": "Back to top",
+    "contactLabel": "Ways to reach us"
   },
   "servicesPage": {
     "title": "Our services | WAF Modern Company",

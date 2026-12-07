@@ -1,75 +1,562 @@
 /* ========================================
-   WAF — Site footer
+   WAF — Site footer (v2, Desert Titanium glass)
+   Old version: _archive/legacy-components/footer-v1.css
    ======================================== */
 
+:root {
+  /* Desert Titanium (like the iPhone 16 Pro finish) */
+  --dt-light: #d4c1b0;
+  --dt-base: #bfa48f;
+  --dt-dark: #a8896f;
+
+  /* Text on Desert Titanium. Secondary is 76% (65% only gives 3.8:1) */
+  --dt-ink: #1a1613;
+  --dt-ink-soft: rgba(26, 22, 19, 0.76);
+  /* Orange for text: darker than the button orange, 4.6:1 on --dt-base */
+  --dt-accent-text: #5c3200;
+
+  /* Glass */
+  --dt-glass-bg: rgba(255, 255, 255, 0.28);
+  --dt-glass-border: rgba(255, 255, 255, 0.45);
+  --dt-glass-shadow: 0 12px 32px rgba(70, 48, 28, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
 .site-footer {
-  background: #141414;
-  color: var(--color-text-muted);
-  padding-block: 64px 24px;
-  font-size: 14px;
+  /* --footer-from = colour of the section above; set by footer.js */
+  --footer-from: #1b1916;
+
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding-block: 132px calc(20px + env(safe-area-inset-bottom));
+  background: linear-gradient(
+    to bottom,
+    var(--footer-from) 0,
+    var(--dt-light) 112px,
+    #c9b29e 62%,
+    var(--dt-base) 100%
+  );
+  color: var(--dt-ink);
+  font-size: 15px;
 }
 
-.site-footer-grid {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr 1fr;
-  gap: 40px;
+.site-footer *,
+.site-footer *::before,
+.site-footer *::after {
+  box-sizing: border-box;
 }
 
-.site-footer-brand img {
-  width: 115px;
+/* ---------- Things behind the glass ---------- */
+
+.sf-backdrop {
+  position: absolute;
+  inset: 40px 0 0;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 160px);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 160px);
+  background:
+    radial-gradient(circle at 18% 18%, rgba(255, 246, 236, 0.75), transparent 42%),
+    radial-gradient(circle at 86% 46%, rgba(160, 118, 84, 0.38), transparent 46%),
+    radial-gradient(circle at 40% 96%, rgba(236, 196, 150, 0.45), transparent 40%);
+}
+
+.sf-watermark {
+  position: absolute;
+  inset-inline-end: -6%;
+  top: 2%;
+  width: min(560px, 90vw);
   height: auto;
-  margin-block-end: 16px;
+  opacity: 0.07;
+  filter: grayscale(1) contrast(1.4);
 }
 
-.site-footer-brand p {
-  margin: 0;
-  max-width: 300px;
+.sf-dunes {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: 46%;
+}
+
+.sf-dunes path {
+  fill: none;
+  stroke: rgba(26, 22, 19, 0.07);
+  stroke-width: 1.5;
+}
+
+/* ---------- Layout ---------- */
+
+.sf-inner {
+  display: grid;
+  gap: 18px;
+}
+
+/* ---------- Glass ---------- */
+
+.sf-glass {
+  background: var(--dt-glass-bg);
+  border: 1px solid var(--dt-glass-border);
+  box-shadow: var(--dt-glass-shadow);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+}
+
+/* ---------- Main card ---------- */
+
+.sf-card {
+  position: relative;
+  overflow: hidden;
+  padding: 24px 22px;
+  border-radius: 24px;
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.4s ease;
+}
+
+.sf-card-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.45), transparent 45%);
+  transition: opacity 0.4s ease;
+}
+
+.sf-card.is-tilting .sf-card-sheen {
+  opacity: 1;
+}
+
+.sf-logo {
+  display: inline-block;
+  border-radius: 12px;
+}
+
+.sf-logo img {
+  display: block;
+  width: 124px;
+  height: auto;
+}
+
+.sf-tagline {
+  margin: 14px 0 20px;
+  max-width: 34ch;
+  color: var(--dt-ink-soft);
   line-height: 1.8;
 }
 
-.site-footer h2 {
-  margin: 0 0 16px;
-  font-size: 15px;
-  color: #ffffff;
+.sf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
-.site-footer ul {
+/* ---------- Buttons ---------- */
+
+.sf-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+  transition: transform 0.18s ease, box-shadow 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sf-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+.sf-btn--primary {
+  background: var(--color-primary);
+  color: var(--dt-ink);
+  box-shadow: 0 6px 18px rgba(201, 120, 10, 0.28);
+}
+
+.sf-btn--glass {
+  background: var(--dt-glass-bg);
+  border: 1px solid var(--dt-glass-border);
+  color: var(--dt-ink);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+}
+
+/* Soft repeating pulse ring on WhatsApp */
+.sf-btn--whatsapp::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 2px solid rgba(37, 160, 90, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  animation: sf-pulse 2.6s ease-out infinite;
+}
+
+.sf-btn--whatsapp svg {
+  color: #1d7a45;
+}
+
+@keyframes sf-pulse {
+  0% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(1.14);
+  }
+}
+
+.sf-btn:active,
+.sf-chip:active,
+.sf-top:active {
+  transform: scale(0.97);
+}
+
+.sf-btn:focus-visible,
+.sf-chip:focus-visible,
+.sf-top:focus-visible,
+.sf-link:focus-visible,
+.sf-group-toggle:focus-visible,
+.sf-logo:focus-visible {
+  outline: 2px solid var(--dt-accent-text);
+  outline-offset: 3px;
+}
+
+/* ---------- Link groups (accordion on mobile) ---------- */
+
+.sf-groups {
   display: grid;
+  gap: 10px;
+}
+
+.sf-group {
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.sf-group-title {
+  margin: 0;
+  font-size: inherit;
+}
+
+.sf-group-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 52px;
+  padding: 0 18px;
+  border: 0;
+  background: none;
+  color: var(--dt-ink);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sf-group-toggle svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  transition: transform 0.35s ease;
+}
+
+.sf-group-toggle[aria-expanded="false"] svg {
+  transform: rotate(-90deg);
+}
+
+html[dir="ltr"] .sf-group-toggle[aria-expanded="false"] svg {
+  transform: rotate(90deg);
+}
+
+/* height + opacity, via grid rows 0fr -> 1fr */
+.sf-group-panel {
+  display: grid;
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition: grid-template-rows 0.38s cubic-bezier(.4, 0, .2, 1), opacity 0.3s ease;
+}
+
+.sf-group-panel > ul {
+  min-height: 0;
+  overflow: hidden;
+  margin: 0;
+  padding: 0 18px;
+  list-style: none;
+}
+
+.sf-group-panel > ul > li:last-child {
+  padding-bottom: 10px;
+}
+
+.sf-group.is-collapsed .sf-group-panel {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+
+/* Links: underline grows from the reading start */
+.sf-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--dt-ink-soft);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.sf-link::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 10px;
+  height: 1.5px;
+  background: var(--dt-accent-text);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s ease;
+}
+
+html[dir="ltr"] .sf-link::after {
+  transform-origin: left;
+}
+
+.sf-link:hover,
+.sf-link:focus-visible,
+.sf-link:active {
+  color: var(--dt-accent-text);
+}
+
+.sf-link:hover::after,
+.sf-link:focus-visible::after,
+.sf-link:active::after {
+  transform: scaleX(1);
+}
+
+/* ---------- Contact chips ---------- */
+
+.sf-contact {
+  display: flex;
+  flex-wrap: wrap;
   gap: 10px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.site-footer a {
-  color: inherit;
+.sf-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 16px;
+  border-radius: 999px;
+  color: var(--dt-ink);
+  font-size: 14px;
+  font-weight: 600;
   text-decoration: none;
+  transition: transform 0.18s ease, box-shadow 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.site-footer a:hover {
-  color: var(--color-primary);
+.sf-chip svg {
+  width: 17px;
+  height: 17px;
+  fill: var(--dt-accent-text);
+  flex-shrink: 0;
 }
 
-.site-footer-bottom {
-  margin-block-start: 48px;
-  padding-block-start: 20px;
-  border-block-start: 1px solid rgba(255, 255, 255, 0.08);
+/* ---------- Bottom bar ---------- */
+
+.sf-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  margin-top: 6px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(26, 22, 19, 0.14);
 }
 
-.site-footer-bottom p {
+.sf-rights,
+.sf-count {
   margin: 0;
-  font-size: 13px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--dt-ink-soft);
 }
 
-@media (max-width: 1023px) {
-  .site-footer-grid {
-    grid-template-columns: 1fr 1fr;
+.sf-count {
+  font-weight: 700;
+  color: var(--dt-accent-text);
+}
+
+.sf-sep {
+  display: none;
+}
+
+.sf-top {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-inline-start: auto;
+  border-radius: 50%;
+  border: 1px solid var(--dt-glass-border);
+  background: var(--dt-glass-bg);
+  color: var(--dt-ink);
+  cursor: pointer;
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  transition: transform 0.18s ease, box-shadow 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sf-top svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Hover (mouse only) ---------- */
+
+@media (hover: hover) and (pointer: fine) {
+  .sf-btn:hover,
+  .sf-chip:hover,
+  .sf-top:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(70, 48, 28, 0.22);
+  }
+
+  .sf-btn:active,
+  .sf-chip:active,
+  .sf-top:active {
+    transform: translateY(0) scale(0.97);
   }
 }
 
-@media (max-width: 767px) {
-  .site-footer-grid {
-    grid-template-columns: 1fr;
+/* ---------- Scroll reveal (only once JS is running) ---------- */
+
+.site-footer.sf-js [data-reveal] {
+  opacity: 0;
+  translate: 0 16px;
+  transition: opacity 0.6s ease, translate 0.6s cubic-bezier(.2, .7, .2, 1);
+  transition-delay: calc(var(--i, 0) * 60ms);
+}
+
+.site-footer.sf-js [data-reveal].is-visible {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* ---------- Desktop ---------- */
+
+@media (min-width: 900px) {
+  .site-footer {
+    padding-block-start: 150px;
+  }
+
+  .sf-inner {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    grid-template-areas:
+      "card groups"
+      "card contact"
+      "bottom bottom";
+    gap: 24px 48px;
+    align-items: start;
+  }
+
+  .sf-card {
+    grid-area: card;
+    padding: 34px 32px;
+  }
+
+  .sf-logo img {
+    width: 150px;
+  }
+
+  .sf-groups {
+    grid-area: groups;
+    grid-template-columns: 1fr 1fr;
     gap: 32px;
+  }
+
+  .sf-group {
+    border: 0;
+    background: none;
+  }
+
+  .sf-group-toggle {
+    min-height: 40px;
+    padding: 0;
+    cursor: default;
+  }
+
+  .sf-group-toggle svg {
+    display: none;
+  }
+
+  .sf-group-panel > ul {
+    padding: 0;
+  }
+
+  .sf-contact {
+    grid-area: contact;
+  }
+
+  .sf-bottom {
+    grid-area: bottom;
+    justify-content: center;
+  }
+
+  .sf-sep {
+    display: block;
+    width: 1px;
+    height: 14px;
+    background: rgba(26, 22, 19, 0.25);
+  }
+
+  .sf-top {
+    margin-inline-start: 0;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .site-footer *,
+  .site-footer *::before,
+  .site-footer *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .site-footer.sf-js [data-reveal] {
+    opacity: 1;
+    translate: none;
+  }
+
+  .sf-card {
+    transform: none !important;
   }
 }

@@ -1,0 +1,45 @@
+/* ========================================
+   WAF — Page edges (status bar / overscroll)
+   --hero-color follows the current hero slide (set by hero.js from
+   colours stored with each slide). It is never a fixed site colour.
+   The bottom half of <html> uses the footer colour, so pulling past
+   the end of the page shows the footer, not a stray brown.
+   ======================================== */
+
+@property --hero-color {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #1c1b1a;
+}
+
+html {
+  --hero-color: #1c1b1a;
+  background: linear-gradient(to bottom, var(--hero-color) 0 50%, var(--dt-base) 50% 100%);
+  transition: --hero-color 0.5s ease;
+  overscroll-behavior-y: none;
+}
+
+body {
+  overscroll-behavior-y: none;
+}
+
+/* Header reaches up behind the status bar */
+.site-header {
+  padding-top: env(safe-area-inset-top);
+}
+
+/* At the top of the page the see-through header takes the slide colour */
+.site-header:not(.is-scrolled):not(.is-light-section) {
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--hero-color) 92%, transparent) 0,
+    color-mix(in srgb, var(--hero-color) 55%, transparent) env(safe-area-inset-top, 0px),
+    color-mix(in srgb, var(--hero-color) 0%, transparent) 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    transition: none;
+  }
+}
