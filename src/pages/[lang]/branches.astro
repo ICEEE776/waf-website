@@ -1,0 +1,73 @@
+---
+// Branches page — every branch on one page, with search by name/district
+// and a filter by service. Phase 1: each card opens Google Maps.
+import BaseLayout from "../../layouts/base-layout.astro";
+import SiteHeader from "../../components/site-header.astro";
+import SiteFooter from "../../components/site-footer.astro";
+import PageHero from "../../components/page-hero.astro";
+import BranchCard from "../../components/cards/branch-card.astro";
+import { getBranches, getCategories, getServicesByCategory } from "../../data/index.js";
+import { t, pick, getLangStaticPaths } from "../../i18n/index.js";
+
+export const getStaticPaths = getLangStaticPaths;
+
+const lang = Astro.params.lang as "ar" | "en";
+const all = t(lang);
+const tx = all.branchesPage;
+const common = all.common;
+const branches = getBranches();
+
+const serviceOptions = getCategories()
+  .map((category) => ({ category, services: getServicesByCategory(category.id) }))
+  .filter((group) => group.services.length > 0);
+---
+
+<BaseLayout lang={lang} title={tx.title} description={tx.description}>
+  <SiteHeader lang={lang} />
+
+  <main>
+    <PageHero eyebrow={tx.eyebrow} title={tx.heading} intro={tx.intro} />
+
+    <section class="section section--light listing" data-header-theme="light" data-filter-root>
+      <div class="container">
+        <div class="filter-bar">
+          <label class="filter-search">
+            <span class="visually-hidden">{common.search}</span>
+            <input type="search" placeholder={tx.searchPlaceholder} data-filter-search autocomplete="off" />
+          </label>
+
+          <label class="filter-select">
+            <span>{tx.serviceFilter}</span>
+            <select data-filter-select>
+              <option value="">{tx.anyService}</option>
+              {
+                serviceOptions.map(({ category, services }) => (
+                  <optgroup label={pick(category.name, lang)}>
+                    {services.map((service) => (
+                      <option value={service.id}>{pick(service.name, lang)}</option>
+                    ))}
+                  </optgroup>
+                ))
+              }
+            </select>
+          </label>
+        </div>
+
+        <div class="listing-grid listing-grid--branches">
+          {branches.map((branch) => <BranchCard branch={branch} lang={lang} />)}
+        </div>
+
+        <div class="filter-empty" data-filter-empty hidden>
+          <p>{common.noResults}</p>
+          <button type="button" class="btn btn--primary" data-filter-reset>{common.reset}</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter lang={lang} />
+</BaseLayout>
+
+<script>
+  import "../../js/list-filter.js";
+</script>

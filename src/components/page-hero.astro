@@ -1,0 +1,18 @@
+---
+// Top banner for inner pages (services, branches). Holds the page's single H1.
+interface Props {
+  eyebrow: string;
+  title: string;
+  intro: string;
+}
+
+const { eyebrow, title, intro } = Astro.props;
+---
+
+<section class="page-hero">
+  <div class="container">
+    <span class="section-eyebrow">{eyebrow}</span>
+    <h1 class="page-hero-title">{title}</h1>
+    <p class="page-hero-intro">{intro}</p>
+  </div>
+</section>

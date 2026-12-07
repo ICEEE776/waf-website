@@ -26,3 +26,14 @@ export const switchLangPath = (pathname, lang) =>
   pathname.replace(/^\/(ar|en)(?=\/|$)/, `/${lang}`) || `/${lang}/`;
 
 export const getLangStaticPaths = () => langs.map((lang) => ({ params: { lang } }));
+
+/* "Available at 3 branches" with correct Arabic plural forms. */
+export const branchCount = (n, lang) => {
+  if (lang === "ar") {
+    if (n === 1) return "متوفرة في فرع واحد";
+    if (n === 2) return "متوفرة في فرعين";
+    if (n <= 10) return `متوفرة في ${n} فروع`;
+    return `متوفرة في ${n} فرعاً`;
+  }
+  return `Available at ${n} ${n === 1 ? "branch" : "branches"}`;
+};

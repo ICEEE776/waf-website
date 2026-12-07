@@ -1,0 +1,68 @@
+---
+// One branch: name, district, hours, phone, services offered, Google Maps link.
+// Used on the home page (compact) and on the branches page (full).
+import { getServicesForBranch } from "../../data/index.js";
+import { t, pick, localizePath } from "../../i18n/index.js";
+
+interface Props {
+  branch: any;
+  lang: "ar" | "en";
+  compact?: boolean;
+}
+
+const { branch, lang, compact = false } = Astro.props;
+const tx = t(lang).common;
+const services = getServicesForBranch(branch);
+const name = pick(branch.name, lang);
+const district = pick(branch.district, lang);
+
+// Text the search box matches against (both languages, so either works).
+const searchText = [branch.name.ar, branch.name.en, branch.district.ar, branch.district.en].join(" ");
+---
+
+<article
+  class:list={["branch-card", { "branch-card--compact": compact }]}
+  id={compact ? undefined : branch.id}
+  data-filter-item={compact ? undefined : ""}
+  data-search={compact ? undefined : searchText}
+  data-tags={compact ? undefined : branch.services.join(" ")}
+>
+  <div class="branch-card-head">
+    <h3 class="branch-card-name">{name}</h3>
+    <span class="branch-card-district">{district}</span>
+    {branch.placeholder && <span class="placeholder-badge">{tx.placeholder}</span>}
+  </div>
+
+  {
+    !compact && (
+      <dl class="branch-card-info">
+        <div>
+          <dt>{tx.hours}</dt>
+          <dd>{pick(branch.hours, lang)}</dd>
+        </div>
+      </dl>
+    )
+  }
+
+  {
+    !compact && (
+      <div class="branch-card-services">
+        <h4>{tx.servicesHere}</h4>
+        <ul>
+          {services.map((service) => (
+            <li>
+              <a href={localizePath(`/services/#${service.id}`, lang)}>{pick(service.name, lang)}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+
+  <div class="branch-card-actions">
+    <a class="btn btn--primary btn--small" href={branch.mapsUrl} target="_blank" rel="noopener">
+      {tx.viewOnMap}
+    </a>
+    <a class="btn btn--outline btn--small" href={`tel:${branch.phone}`}>{tx.call}</a>
+  </div>
+</article>

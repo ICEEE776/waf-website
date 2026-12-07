@@ -1,0 +1,161 @@
+/* ========================================
+   WAF — Shared building blocks
+   (sections, headings, buttons, badges)
+   Logical properties only, so RTL and LTR both work.
+   ======================================== */
+
+.section {
+  position: relative;
+  padding-block: 100px;
+}
+
+.section--light {
+  background: #f2ede5;
+  color: #141414;
+}
+
+.section--dark {
+  background: #1b1916;
+  color: #f5f5f5;
+}
+
+.container {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 48px;
+  box-sizing: border-box;
+}
+
+/* Section heading (same look as the services slider heading) */
+
+.section-heading {
+  margin-block-end: 40px;
+  max-width: 720px;
+}
+
+.section-eyebrow {
+  display: block;
+  margin-block-end: 12px;
+  font-family: "Manrope", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #62584d;
+}
+
+.section--dark .section-eyebrow {
+  color: var(--color-primary);
+}
+
+.section-title {
+  margin: 0 0 16px;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.section-description {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.8;
+  color: #62584d;
+}
+
+.section--dark .section-description {
+  color: var(--color-text-muted);
+}
+
+/* Buttons */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding-inline: 28px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.btn--primary {
+  background: var(--color-primary);
+  color: #141414;
+}
+
+.btn--primary:hover {
+  background: #ffbf61;
+}
+
+.btn--outline {
+  border-color: currentColor;
+  background: transparent;
+  color: inherit;
+}
+
+.btn--outline:hover {
+  background: rgba(255, 173, 54, 0.12);
+}
+
+.btn--small {
+  min-height: 40px;
+  padding-inline: 18px;
+  font-size: 14px;
+}
+
+/* "Sample data" badge — shown only on entries flagged placeholder */
+
+.placeholder-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px dashed currentColor;
+  font-size: 11px;
+  font-weight: 600;
+  color: #b36b00;
+  background: rgba(255, 173, 54, 0.12);
+}
+
+.section--dark .placeholder-badge {
+  color: var(--color-primary);
+}
+
+/* Responsive */
+
+@media (max-width: 1023px) {
+  .section {
+    padding-block: 80px;
+  }
+
+  .container {
+    padding-inline: 32px;
+  }
+
+  .section-title {
+    font-size: 38px;
+  }
+}
+
+@media (max-width: 767px) {
+  .section {
+    padding-block: 64px;
+  }
+
+  .container {
+    padding-inline: 20px;
+  }
+
+  .section-title {
+    font-size: 30px;
+  }
+}
