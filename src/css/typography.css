@@ -1,0 +1,35 @@
+
+@import "@fontsource/alexandria/400.css";
+@import "@fontsource/alexandria/500.css";
+@import "@fontsource/alexandria/600.css";
+@import "@fontsource/alexandria/700.css";
+
+@import "@fontsource/manrope/400.css";
+@import "@fontsource/manrope/500.css";
+@import "@fontsource/manrope/600.css";
+@import "@fontsource/manrope/700.css";
+
+html[lang="ar"] {
+    font-family: var(--font-arabic);
+    direction: rtl;
+}
+
+html[lang="en"] {
+    font-family: var(--font-english);
+    direction: ltr;
+}
+
+body {
+    font-family: inherit;
+    font-weight: 400;
+    line-height: 1.7;
+}
+
+h1, h2, h3, h4 {
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+button, input, textarea, select {
+    font-family: inherit;
+}

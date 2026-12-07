@@ -1,0 +1,45 @@
+
+:root {
+    /* WAF — Desert Titanium Identity */
+
+    /* Brand Colors */
+
+    --color-primary: #FFAD36;
+    --color-dark: #141414;
+    --color-light: #62584D;
+    --color-sand: #F2EDE5;
+    --color-titanium-dark: #62584D;
+    --color-titanium: #A69580;
+    --color-titanium-light: #C1AD94;
+    --color-white: #FFFFFF;
+    --color-navbar: #756858;
+
+    /* Text Colors */
+    --color-text: #F5F5F5;
+    --color-text-muted: #B5B5B5;
+
+    /* Typography */
+    --font-arabic: 'Alexandria', sans-serif;
+    --font-english: 'Manrope', sans-serif;
+
+    /* Layout */
+    --container-width: 1440px;
+    --navbar-height: 90px;
+
+    /* Spacing */
+    --spacing-xs: 8px;
+    --spacing-sm: 16px;
+    --spacing-md: 24px;
+    --spacing-lg: 48px;
+    --spacing-xl: 80px;
+
+    /* Border Radius */
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 24px;
+
+    /* Transitions */
+    --transition-fast: 200ms ease;
+    --transition-normal: 350ms ease;
+    --transition-slow: 600ms ease;
+}

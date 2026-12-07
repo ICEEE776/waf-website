@@ -1,0 +1,257 @@
+
+/* =========================================
+   WAF — Cinematic Hero Slider
+   Shared Base Styles
+   ========================================= */
+
+
+/* Hero Container */
+
+.hero {
+    position: relative;
+    min-height: 100svh;
+    overflow: hidden;
+    isolation: isolate;
+    background: var(--color-dark);
+}
+
+
+/* Slides */
+
+.hero-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    overflow: hidden;
+
+    transition:
+        opacity 1.2s ease,
+        visibility 1.2s ease;
+}
+
+.hero-slide.is-active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 1;
+}
+
+
+/* Hero Images */
+
+.hero-picture { position: absolute; inset: 0; display: block; }
+
+.hero-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+}
+
+
+/* Cinematic Overlay */
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+
+    background: linear-gradient(
+        to top,
+        rgba(98, 88, 77, 0.55) 0%,
+        rgba(98, 88, 77, 0.20) 10%,
+        transparent 30%,
+        rgba(98, 88, 77, 0.20) 100%
+    );
+}
+
+html[dir="ltr"] .hero-overlay {
+    background: linear-gradient(
+        to right,
+        rgba(0, 0, 0, 0.82),
+        rgba(0, 0, 0, 0.40),
+        rgba(0, 0, 0, 0.08)
+    );
+}
+
+.hero-slide::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+
+    background: linear-gradient(
+        to top,
+        rgba(166, 149, 128, 0.20),
+        transparent 30%
+    );
+}
+
+
+/* Hero Content */
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: var(--container-width);
+    min-height: 100svh;
+
+    margin-inline: auto;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+
+    color: var(--color-white);
+}
+
+
+/* Typography */
+
+.hero-eyebrow {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-primary);
+    margin-bottom: 24px;
+}
+
+.hero-title {
+    font-weight: 600;
+    line-height: 1.4;
+    margin: 0;
+}
+
+.hero-title span {
+    display: block;
+    color: var(--color-primary);
+}
+
+.hero-description {
+    margin-top: 24px;
+    color: #eeeeee;
+}
+
+
+/* Hero Actions */
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: 35px;
+}
+
+
+/* Buttons */
+
+.hero-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 52px;
+
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    text-decoration: none;
+
+    transition:
+        background 300ms ease,
+        color 300ms ease,
+        transform 300ms ease;
+}
+
+.hero-btn:hover {
+    transform: translateY(-3px);
+}
+
+.hero-btn-primary {
+    background: var(--color-primary);
+    color: var(--color-dark);
+    border: 1px solid var(--color-primary);
+}
+
+.hero-btn-primary:hover {
+    background: var(--color-white);
+    border-color: var(--color-white);
+}
+
+.hero-btn-outline {
+    border: 1px solid var(--color-white);
+    color: var(--color-white);
+}
+
+.hero-btn-outline:hover {
+    background: var(--color-white);
+    color: var(--color-dark);
+}
+
+
+/* Slider Controls */
+
+.hero-controls {
+    position: absolute;
+    z-index: 10;
+
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    color: var(--color-white);
+    font-family: var(--font-english);
+    font-size: 13px;
+}
+
+.hero-indicators {
+    display: flex;
+    gap: 8px;
+}
+
+.hero-dot {
+    position: relative;
+
+    width: 35px;
+    height: 44px;
+
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.hero-dot::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 50%;
+
+    height: 3px;
+    background: #ffffff66;
+
+    transition: background 300ms ease;
+}
+
+.hero-dot.is-active::after {
+    background: var(--color-primary);
+}
+
+.hero-pause {
+    width: 44px;
+    height: 44px;
+
+    background: transparent;
+    color: var(--color-white);
+
+    border: 1px solid #ffffff66;
+    border-radius: 50%;
+
+    cursor: pointer;
+}
+
+

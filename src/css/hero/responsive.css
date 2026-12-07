@@ -1,0 +1,7 @@
+/* WAF — Hero Responsive Controller */
+
+@import url("./mobile.css") (max-width: 767px);
+
+@import url("./tablet.css") (min-width: 768px) and (max-width: 1023px);
+
+@import url("./desktop.css") (min-width: 1024px);

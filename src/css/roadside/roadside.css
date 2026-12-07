@@ -1,0 +1,263 @@
+/* =========================================
+   ROADSIDE ASSISTANCE
+========================================= */
+
+.roadside {
+  position: relative;
+  width: 100%;
+  min-height: 750px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #292622;
+  direction: rtl;
+}
+
+/* Background */
+
+.roadside-background {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  overflow: hidden;
+}
+
+.roadside-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  transition: transform 1.8s ease;
+}
+
+/* Cinematic Overlay */
+
+.roadside-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+
+  background: linear-gradient(
+    to left,
+    rgba(24, 23, 21, 0.88) 0%,
+    rgba(24, 23, 21, 0.65) 22%,
+    rgba(24, 23, 21, 0.20) 45%,
+    transparent 68%
+  );
+
+  pointer-events: none;
+}
+
+/* Content Layout */
+
+.roadside-container {
+  width: min(100%, 1600px);
+  min-height: inherit;
+  margin-inline: auto;
+  padding: 100px 8%;
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.roadside-content {
+  width: 100%;
+  max-width: 440px;
+  text-align: right;
+  color: #ffffff;
+}
+
+/* Typography */
+
+.roadside-eyebrow {
+  display: block;
+  margin-bottom: 14px;
+
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: #ffad36;
+}
+
+.roadside-label {
+  display: block;
+  margin-bottom: 18px;
+
+  font-size: 16px;
+  color: #e2ddd5;
+}
+
+.roadside-title {
+  margin: 0 0 22px;
+  font-size: clamp(42px, 5vw, 72px);
+  font-weight: 800;
+  line-height: 1.25;
+  color: #ffffff;
+}
+
+.roadside-title span {
+  display: block;
+  color: #ffad36;
+}
+
+.roadside-description {
+  margin: 0 0 30px;
+  max-width: 370px;
+  font-size: 17px;
+  line-height: 2;
+  color: #e2ddd5;
+}
+
+/* Call Button */
+
+.roadside-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  min-height: 52px;
+  padding: 14px 28px;
+
+  border: 1px solid transparent;
+  border-radius: 8px;
+
+  background: #ffad36;
+  color: #171717;
+
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+
+  transition:
+    background 0.35s ease,
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.roadside-button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 5px;
+}
+
+/* Desktop Interaction */
+
+@media (hover: hover) and (pointer: fine) {
+
+  .roadside:hover .roadside-image {
+    transform: scale(1.025);
+  }
+
+  .roadside-button:hover {
+    background: #ffc16a;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px
+      rgba(255, 173, 54, 0.20);
+  }
+
+}
+
+/* Tablet */
+
+@media (768px <= width < 1024px) {
+
+  .roadside {
+    min-height: 620px;
+  }
+
+  .roadside-container {
+    padding: 70px 6%;
+  }
+
+  .roadside-content {
+    max-width: 330px;
+  }
+
+  .roadside-title {
+    font-size: 48px;
+  }
+
+  .roadside-description {
+    font-size: 15px;
+  }
+
+}
+
+/* Mobile */
+
+@media (width < 768px) {
+
+  .roadside {
+    min-height: auto;
+  }
+
+  .roadside-background {
+    position: relative;
+    height: auto;
+    aspect-ratio: 16 / 10;
+  }
+
+  .roadside-image {
+    object-fit: cover;
+    object-position: left center;
+  }
+
+  .roadside-overlay {
+    display: none;
+  }
+
+  .roadside-container {
+    min-height: auto;
+    padding: 30px 24px 45px;
+  }
+
+  .roadside-content {
+    max-width: 100%;
+  }
+
+  .roadside-eyebrow {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+  }
+
+  .roadside-label {
+    font-size: 13px;
+    margin-bottom: 12px;
+  }
+
+  .roadside-title {
+    font-size: 38px;
+    margin-bottom: 16px;
+  }
+
+  .roadside-description {
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 24px;
+  }
+
+  .roadside-button {
+    min-height: 46px;
+    padding: 12px 22px;
+    font-size: 14px;
+  }
+
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .roadside-image,
+  .roadside-button {
+    transition: none;
+  }
+
+  .roadside:hover .roadside-image,
+  .roadside-button:hover {
+    transform: none;
+  }
+
+}
