@@ -1,6 +1,6 @@
 
 /* ==========================================
-   WAF ROADSIDE — MOBILE V5
+   WAF ROADSIDE — MOBILE V7
    Auto Play | Play Once | Mobile Only
 ========================================== */
 
@@ -136,6 +136,18 @@ function initRoadsideAnimation() {
       ...scene.querySelectorAll("img")
     ];
 
+    /* The desert is a CSS background: load it too */
+    const background = scene.querySelector(".roadside-bg");
+    const backgroundUrl = background
+      ? getComputedStyle(background).backgroundImage.match(/url\(["']?(.*?)["']?\)/)?.[1]
+      : null;
+
+    if (backgroundUrl) {
+      const image = new Image();
+      image.src = backgroundUrl;
+      images.push(image);
+    }
+
     let timer;
 
     try {
@@ -194,7 +206,7 @@ function initRoadsideAnimation() {
 
     if (!Number.isFinite(duration)) {
 
-      return 5600;
+      return 9000;
 
     }
 
@@ -386,7 +398,7 @@ function initRoadsideAnimation() {
         event.target === world &&
 
         event.animationName ===
-          "waf-v5-camera"
+          "waf-roadside-camera"
 
       ) {
 
