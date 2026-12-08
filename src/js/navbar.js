@@ -10,60 +10,119 @@ try {
    ======================================== */
 
 const menuToggle = document.getElementById("menu-toggle");
-const navLinks = document.getElementById("nav-links");
+const mobileMenu = document.getElementById("mobile-menu");
+const menuClose = document.getElementById("menu-close");
 const header = document.getElementById("site-header");
 
 /* ========================================
-   Mobile Navigation
+   Language switch (AR | EN): keep the #hash of the page
    ======================================== */
 
-if (menuToggle && navLinks) {
+const langLinks = document.querySelectorAll("[data-lang-link]");
 
-    function closeMenu() {
-        navLinks.classList.remove("is-open");
+function syncLangHash() {
+    langLinks.forEach(link => {
+        const url = new URL(link.href, location.href);
+        url.hash = location.hash;
+        link.href = url.pathname + url.search + url.hash;
+    });
+}
 
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", menuToggle.dataset.labelOpen || "فتح القائمة");
+syncLangHash();
+window.addEventListener("hashchange", syncLangHash);
+
+/* ========================================
+   Mobile menu: full-screen sheet
+   ======================================== */
+
+if (menuToggle && mobileMenu) {
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sheetQuery = window.matchMedia("(max-width: 900px)");
+    const openLabel = menuToggle.getAttribute("aria-label");
+    const focusable = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+    let hideTimer = null;
+    let inertNodes = [];
+
+    const isOpen = () => mobileMenu.classList.contains("is-open");
+
+    function setInert(on) {
+        if (on) {
+            inertNodes = [...document.body.children].filter(el =>
+                el !== mobileMenu && el.tagName !== "SCRIPT" && !el.inert
+            );
+            inertNodes.forEach(el => { el.inert = true; });
+        } else {
+            inertNodes.forEach(el => { el.inert = false; });
+            inertNodes = [];
+        }
     }
 
-    menuToggle.addEventListener("click", () => {
+    function openMenu() {
+        if (isOpen()) return;
+        clearTimeout(hideTimer);
+        mobileMenu.hidden = false;
+        /* next frame, so the slide-in transition runs */
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => mobileMenu.classList.add("is-open"));
+        });
+        document.documentElement.classList.add("menu-locked");
+        setInert(true);
+        menuToggle.setAttribute("aria-expanded", "true");
+        (menuClose || mobileMenu.querySelector(focusable))?.focus();
+    }
 
-        const isOpen = navLinks.classList.toggle("is-open");
+    function closeMenu({ returnFocus = true } = {}) {
+        if (!isOpen() && mobileMenu.hidden) return;
+        mobileMenu.classList.remove("is-open");
+        document.documentElement.classList.remove("menu-locked");
+        setInert(false);
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", openLabel);
+        hideTimer = setTimeout(() => { mobileMenu.hidden = true; }, reduceMotion.matches ? 0 : 260);
+        if (returnFocus) menuToggle.focus();
+    }
 
-        menuToggle.setAttribute(
-            "aria-expanded",
-            String(isOpen)
-        );
+    menuToggle.addEventListener("click", openMenu);
+    menuClose?.addEventListener("click", () => closeMenu());
 
-        menuToggle.setAttribute(
-            "aria-label",
-            isOpen
-                ? menuToggle.dataset.labelClose || "إغلاق القائمة"
-                : menuToggle.dataset.labelOpen || "فتح القائمة"
-        );
-    });
-
-    navLinks.querySelectorAll("a").forEach(link => {
-        link.addEventListener("click", closeMenu);
+    mobileMenu.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", () => closeMenu({ returnFocus: false }));
     });
 
     document.addEventListener("keydown", event => {
+        if (!isOpen()) return;
 
         if (event.key === "Escape") {
-
-            const wasOpen =
-                navLinks.classList.contains("is-open");
-
+            event.preventDefault();
             closeMenu();
+            return;
+        }
 
-            if (wasOpen) {
-                menuToggle.focus();
+        /* Focus trap */
+        if (event.key === "Tab") {
+            const items = [...mobileMenu.querySelectorAll(focusable)]
+                .filter(el => el.offsetParent !== null);
+            if (!items.length) return;
+            const first = items[0];
+            const last = items[items.length - 1];
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+            } else if (!mobileMenu.contains(document.activeElement)) {
+                event.preventDefault();
+                first.focus();
             }
         }
     });
 
-    window.matchMedia("(max-width: 900px)")
-        .addEventListener("change", closeMenu);
+    /* Wider than the mobile layout: the sheet is not used */
+    sheetQuery.addEventListener("change", event => {
+        if (!event.matches) closeMenu({ returnFocus: false });
+    });
 }
 
 
