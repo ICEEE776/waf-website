@@ -1,5 +1,9 @@
 ---
-// Shared site header (desktop menu + mobile drawer + language switch).
+// Shared site header (apple-style).
+// Desktop: logo at the start, links in a thin pill in the middle with a sliding
+// indicator, "Contact us" + AR | EN at the end.
+// Mobile: menu button at the start, logo in the middle, AR | EN at the end.
+// The menu is a half-width panel that slides in from the button side.
 import { site } from "../data/index.js";
 import { t, localizePath, switchLangPath } from "../i18n/index.js";
 
@@ -22,14 +26,32 @@ const links = [
 
 const isCurrent = (href: string) =>
   href.replace(/\/$/, "") === current.replace(/\/$/, "");
+
+const langHref = switchLangPath(current, otherLang);
 ---
 
 <header class="site-header" id="site-header">
   <nav class="navbar" aria-label={tx.navLabel}>
+    <button
+      class="menu-toggle"
+      id="menu-toggle"
+      type="button"
+      aria-label={tx.menuOpen}
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      data-label-open={tx.menuOpen}
+      data-label-close={tx.menuClose}
+    >
+      <span></span>
+      <span></span>
+    </button>
+
     <a href={localizePath("/", lang)} class="brand" aria-label={tx.brandLabel}>
       <img src={site.logo} alt={tx.logoAlt} width="130" height="73" />
     </a>
 
+    <div class="nav-pill">
+    <span class="nav-indicator" aria-hidden="true"></span>
     <ul class="nav-links" id="nav-links">
       {
         links.map((link) => (
@@ -40,36 +62,35 @@ const isCurrent = (href: string) =>
           </li>
         ))
       }
-
-      <li class="nav-lang">
-        <a
-          href={switchLangPath(current, otherLang)}
-          hreflang={otherLang}
-          lang={otherLang}
-          aria-label={tx.switchLangLabel}
-        >
-          {tx.switchLang}
-        </a>
-      </li>
     </ul>
+    </div>
 
-    <a href={`tel:${site.phone}`} class="contact-btn">{tx.contact}</a>
+    <div class="nav-end">
+      <a href={`tel:${site.phone}`} class="contact-btn">{tx.contact}</a>
 
-    <button
-      class="menu-toggle"
-      id="menu-toggle"
-      type="button"
-      aria-label={tx.menuOpen}
-      aria-expanded="false"
-      aria-controls="nav-links"
-      data-label-open={tx.menuOpen}
-      data-label-close={tx.menuClose}
-    >
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
+      <a class="lang-switch" href={langHref} hreflang={otherLang} aria-label={tx.switchLangLabel}>
+        <span class:list={{ "is-current": lang === "ar" }} lang="ar">AR</span>
+        <span class="lang-sep" aria-hidden="true">|</span>
+        <span class:list={{ "is-current": lang === "en" }} lang="en">EN</span>
+      </a>
+    </div>
   </nav>
+
+  <div class="menu-scrim" id="menu-scrim" hidden></div>
+
+  <div class="mobile-menu" id="mobile-menu" aria-label={tx.navLabel} hidden>
+    <ul>
+      {
+        links.map((link) => (
+          <li>
+            <a href={link.href} aria-current={isCurrent(link.href) ? "page" : undefined}>
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
 </header>
 
 <script>

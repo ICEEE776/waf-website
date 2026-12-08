@@ -53,8 +53,9 @@ function sectionColour(el) {
 /* The header's own tint, using the target state (not mid-transition) */
 function headerTint() {
     if (!header) return null;
-    if (header.classList.contains("is-light-section")) return [246, 242, 236, 0.62];
-    if (header.classList.contains("is-scrolled")) return [18, 17, 16, 0.38];
+    /* apple-style header: flat colours (variables.css) */
+    if (header.classList.contains("is-light-section")) return [245, 245, 247, 1];
+    if (header.classList.contains("is-scrolled") || header.classList.contains("menu-open")) return [24, 24, 24, 1];
     return null;
 }
 

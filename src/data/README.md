@@ -22,3 +22,14 @@ Every page reads services and branches from these files. Nothing is typed twice.
 
 Entries with `"placeholder": true` are samples that only show the shape.
 Replace them with the real list (50+ services, 30+ branches), then remove the flag.
+
+## Added on the apple-style branch
+
+| File / field | What it holds |
+|---|---|
+| `site.json` → `foundedYear`, `branchCountLabel` | `{ value, ar, en }` — the line under the hero and the About counters |
+| `site.json` → `mapAttribution` | Map credit shown in the footer |
+| `branches.json` → `mapPin` | Temporary `{ lat, lng, placeholder: true }` used for the map pin while `location` is empty |
+| `riyadh-map.json` | Roads for the home branches map (placeholder sketch; `node scripts/build-riyadh-map.mjs` replaces it with OpenStreetMap data) |
+| `about.json` | Placeholder About texts (`placeholder: true`) |
+| `brands.json` | Brands marquee. Text placeholder until `logo` is set to an image path |

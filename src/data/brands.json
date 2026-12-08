@@ -1,0 +1,78 @@
+{
+  "_note": "PLACEHOLDER list for the brands marquee under About. Each brand shows as grey text until `logo` is set to an image path (e.g. /images/brands/michelin.svg); the marquee then shows the image, no code change needed. Replace the names with the brands WAF actually sells.",
+  "placeholder": true,
+  "brands": [
+    {
+      "name": "Michelin",
+      "type": "tires",
+      "logo": null,
+      "placeholder": true
+    },
+    {
+      "name": "Bridgestone",
+      "type": "tires",
+      "logo": null,
+      "placeholder": true
+    },
+    {
+      "name": "Pirelli",
+      "type": "tires",
+      "logo": null,
+      "placeholder": true
+    },
+    {
+      "name": "Continental",
+      "type": "tires",
+      "logo": null,
+      "placeholder": true
+    },
+    {
+      "name": "Goodyear",
+      "type": "tires",
+      "logo": null,
+      "placeholder": true
+    },
+    {
+      "name": "Hankook",
+      "type": "tires",
+      "logo": null,
+      "placeholder": true
+    },
+    {
+      "name": "Yokohama",
+      "type": "tires",
+      "logo": null,
+      "placeholder": true
+    },
+    {
+      "name": "Dunlop",
+      "type": "tires",
+      "logo": null,
+      "placeholder": true
+    },
+    {
+      "name": "Varta",
+      "type": "batteries",
+      "logo": null,
+      "placeholder": true
+    },
+    {
+      "name": "Bosch",
+      "type": "batteries",
+      "logo": null,
+      "placeholder": true
+    },
+    {
+      "name": "ACDelco",
+      "type": "batteries",
+      "logo": null,
+      "placeholder": true
+    },
+    {
+      "name": "Exide",
+      "type": "batteries",
+      "logo": null,
+      "placeholder": true
+    }
+  ]
+}

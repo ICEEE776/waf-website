@@ -10,60 +10,117 @@ try {
    ======================================== */
 
 const menuToggle = document.getElementById("menu-toggle");
-const navLinks = document.getElementById("nav-links");
+const mobileMenu = document.getElementById("mobile-menu");
+const scrim = document.getElementById("menu-scrim");
 const header = document.getElementById("site-header");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 /* ========================================
-   Mobile Navigation
+   Mobile menu: half-width panel from the button side.
+   Closes on the scrim, Esc, or a link. Locks page scroll while open.
    ======================================== */
 
-if (menuToggle && navLinks) {
+if (menuToggle && mobileMenu && scrim && header) {
+    let closeTimer = 0;
 
-    function closeMenu() {
-        navLinks.classList.remove("is-open");
+    const setLabel = (open) =>
+        menuToggle.setAttribute(
+            "aria-label",
+            open ? menuToggle.dataset.labelClose || "" : menuToggle.dataset.labelOpen || ""
+        );
 
+    function openMenu() {
+        clearTimeout(closeTimer);
+        mobileMenu.hidden = false;
+        scrim.hidden = false;
+        void mobileMenu.offsetWidth; /* start the slide from the closed position */
+        header.classList.add("menu-open");
+        menuToggle.setAttribute("aria-expanded", "true");
+        setLabel(true);
+        document.documentElement.style.overflow = "hidden";
+        const first = mobileMenu.querySelector("a");
+        if (first) first.focus({ preventScroll: true });
+    }
+
+    function closeMenu(returnFocus = false) {
+        if (menuToggle.getAttribute("aria-expanded") !== "true") return;
+        header.classList.remove("menu-open");
         menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.setAttribute("aria-label", menuToggle.dataset.labelOpen || "فتح القائمة");
+        setLabel(false);
+        document.documentElement.style.overflow = "";
+        const hide = () => {
+            mobileMenu.hidden = true;
+            scrim.hidden = true;
+        };
+        if (reduceMotion.matches) hide();
+        else closeTimer = setTimeout(hide, 340);
+        if (returnFocus) menuToggle.focus();
     }
 
     menuToggle.addEventListener("click", () => {
-
-        const isOpen = navLinks.classList.toggle("is-open");
-
-        menuToggle.setAttribute(
-            "aria-expanded",
-            String(isOpen)
-        );
-
-        menuToggle.setAttribute(
-            "aria-label",
-            isOpen
-                ? menuToggle.dataset.labelClose || "إغلاق القائمة"
-                : menuToggle.dataset.labelOpen || "فتح القائمة"
-        );
+        if (menuToggle.getAttribute("aria-expanded") === "true") closeMenu();
+        else openMenu();
     });
 
-    navLinks.querySelectorAll("a").forEach(link => {
-        link.addEventListener("click", closeMenu);
+    scrim.addEventListener("click", () => closeMenu());
+
+    mobileMenu.querySelectorAll("a").forEach((link) =>
+        link.addEventListener("click", () => closeMenu())
+    );
+
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeMenu(true);
     });
 
-    document.addEventListener("keydown", event => {
+    window.matchMedia("(max-width: 900px)").addEventListener("change", () => closeMenu());
+}
 
-        if (event.key === "Escape") {
+/* ========================================
+   Desktop: indicator that slides behind the hovered link (200ms)
+   and rests on the current one.
+   ======================================== */
 
-            const wasOpen =
-                navLinks.classList.contains("is-open");
+const pill = document.querySelector(".nav-pill");
+const indicator = pill && pill.querySelector(".nav-indicator");
 
-            closeMenu();
+if (pill && indicator) {
+    const links = [...pill.querySelectorAll(".nav-links a")];
+    const rtl = document.documentElement.dir === "rtl";
+    const active = () => links.find((a) => a.getAttribute("aria-current") === "page");
 
-            if (wasOpen) {
-                menuToggle.focus();
-            }
+    function moveTo(link) {
+        if (!link) {
+            indicator.classList.remove("is-ready");
+            return;
         }
+        const p = pill.getBoundingClientRect();
+        const r = link.getBoundingClientRect();
+        /* distance from the inline-start edge of the pill */
+        const x = rtl ? -(p.right - r.right) : r.left - p.left;
+        indicator.style.setProperty("--ind-x", `${x}px`);
+        indicator.style.setProperty("--ind-w", `${r.width}px`);
+        indicator.classList.add("is-ready");
+    }
+
+    links.forEach((link) => {
+        link.addEventListener("mouseenter", () => moveTo(link));
+        link.addEventListener("focus", () => moveTo(link));
+    });
+    pill.addEventListener("mouseleave", () => moveTo(active()));
+    pill.addEventListener("focusout", (e) => {
+        if (!pill.contains(e.relatedTarget)) moveTo(active());
     });
 
-    window.matchMedia("(max-width: 900px)")
-        .addEventListener("change", closeMenu);
+    /* place it without animating on first paint / resize */
+    const place = () => {
+        indicator.style.transition = "none";
+        moveTo(active());
+        void indicator.offsetWidth;
+        indicator.style.transition = "";
+    };
+    window.addEventListener("resize", place);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+    place();
 }
 
 
@@ -89,7 +146,7 @@ if (header) {
         /* Find Section Behind Header */
 
         const sections = document.querySelectorAll(
-            ".hero, .services, [data-header-theme]"
+            ".hero, [data-header-theme]"
         );
 
         const probe = headerHeight + 2;

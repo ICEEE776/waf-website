@@ -1,6 +1,12 @@
 ---
-// Home: short "About us" block with key numbers.
-import { t } from "../../i18n/index.js";
+// Home: About us — what WAF does, a large photo, numbers that count up,
+// and an endless marquee of tire / battery brands.
+// Texts: src/i18n (body, stats) + src/data/about.json (placeholder details).
+// Numbers: src/data/site.json. Brands: src/data/brands.json.
+import { site } from "../../data/index.js";
+import about from "../../data/about.json";
+import brandsData from "../../data/brands.json";
+import { t, pick } from "../../i18n/index.js";
 
 interface Props {
   lang: "ar" | "en";
@@ -8,21 +14,55 @@ interface Props {
 
 const { lang } = Astro.props;
 const tx = t(lang).about;
+const common = t(lang).common;
+
+// The two counters + the other existing stats (the "+30 branches" stat is the
+// same fact as the branch counter, so it is not shown twice).
+const counters = [
+  { value: site.foundedYear.value, from: site.foundedYear.value - 20, prefix: "", label: tx.statFounded },
+  { value: site.branchCountLabel.value, from: 0, prefix: tx.statBranchesPrefix, label: tx.statBranches },
+];
+const otherStats = tx.stats.slice(1);
+
+const brands = brandsData.brands;
 ---
 
-<section class="section section--light about" id="about" data-header-theme="light" aria-labelledby="about-title">
-  <div class="container about-layout">
-    <div class="about-text">
-      <div class="section-heading">
-        <span class="section-eyebrow">{tx.eyebrow}</span>
-        <h2 class="section-title" id="about-title">{tx.title}</h2>
-      </div>
+<section class="about-x" id="about" data-header-theme="light" aria-labelledby="about-title">
+  <div class="about-x-inner">
+    <div class="about-x-text">
+      <span class="about-x-eyebrow" data-reveal>{tx.eyebrow}</span>
+      <h2 class="about-x-title" id="about-title" data-reveal>{tx.title}</h2>
 
-      {tx.body.map((paragraph: string) => <p class="about-paragraph">{paragraph}</p>)}
+      {tx.body.map((paragraph: string) => <p class="about-x-lead" data-reveal>{paragraph}</p>)}
 
-      <ul class="about-stats">
+      <dl class="about-x-details">
         {
-          tx.stats.map((stat: { value: string; label: string }) => (
+          about.details.map((item) => (
+            <div data-reveal>
+              <dt>
+                {pick(item.title, lang)}
+                {about.placeholder && <span class="placeholder-badge">{common.placeholder}</span>}
+              </dt>
+              <dd>{pick(item.body, lang)}</dd>
+            </div>
+          ))
+        }
+      </dl>
+
+      <ul class="about-x-stats" data-reveal>
+        {
+          counters.map((c) => (
+            <li>
+              <strong>
+                {c.prefix}
+                <span data-count={c.value} data-from={c.from}>{c.value}</span>
+              </strong>
+              <span>{c.label}</span>
+            </li>
+          ))
+        }
+        {
+          otherStats.map((stat: { value: string; label: string }) => (
             <li>
               <strong>{stat.value}</strong>
               <span>{stat.label}</span>
@@ -32,9 +72,71 @@ const tx = t(lang).about;
       </ul>
     </div>
 
-    <picture class="about-media">
+    <picture class="about-x-media" data-reveal>
       <source media="(max-width: 767px)" srcset="/images/hero/mobile/packgraond_9.jpg" />
       <img src="/images/hero/desktop/services_in_stor.jpg" alt={tx.imageAlt} loading="lazy" decoding="async" />
     </picture>
   </div>
+
+  <div class="marquee" aria-label={tx.brandsLabel} role="region">
+    <div class="marquee-track">
+      {
+        [0, 1].map((copy) => (
+          <ul class="marquee-list" aria-hidden={copy === 1 ? "true" : undefined}>
+            {brands.map((brand) => (
+              <li>
+                {brand.logo ? (
+                  <img src={brand.logo} alt={copy === 1 ? "" : brand.name} loading="lazy" decoding="async" />
+                ) : (
+                  <span>{brand.name}</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        ))
+      }
+    </div>
+  </div>
 </section>
+
+<script>
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const section = document.querySelector(".about-x");
+
+  if (section && !reduce && "IntersectionObserver" in window) {
+    section.classList.add("is-js");
+
+    const countUp = (el: HTMLElement) => {
+      const to = Number(el.dataset.count);
+      const from = Number(el.dataset.from || 0);
+      const start = performance.now();
+      const duration = 1400;
+      const tick = (now: number) => {
+        const p = Math.min(1, (now - start) / duration);
+        const e = 1 - Math.pow(1 - p, 3);
+        el.textContent = String(Math.round(from + (to - from) * e));
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target as HTMLElement;
+          el.classList.add("is-visible");
+          el.querySelectorAll<HTMLElement>("[data-count]").forEach(countUp);
+          io.unobserve(el);
+        });
+      },
+      { threshold: 0.2 }
+    );
+
+    section.querySelectorAll<HTMLElement>("[data-reveal]").forEach((el, i) => {
+      el.style.setProperty("--reveal-delay", `${Math.min(i, 6) * 60}ms`);
+      el.querySelectorAll<HTMLElement>("[data-count]").forEach((n) => (n.textContent = n.dataset.from || "0"));
+      io.observe(el);
+    });
+  }
+</script>
