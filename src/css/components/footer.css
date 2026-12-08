@@ -1,7 +1,8 @@
 /* ========================================
-   WAF — Site footer (v5)
-   Dark, with a glass card over a car photo anchored at the bottom.
-   Earlier versions: _archive/legacy-components/
+   WAF — Site footer (v6)
+   Warm brown base, a soft 96px blend from the cream section above,
+   a car photo covering the footer and a glass card that leaves room
+   under it for the car. Earlier versions: _archive/legacy-components/
    ======================================== */
 
 .ft {
@@ -9,13 +10,15 @@
   --ft-text: #f5efe7;
   --ft-muted: rgba(245, 239, 231, 0.75);
   --ft-line: rgba(255, 255, 255, 0.14);
-  --ft-media-h: 420px;
+  --ft-blend: 96px;                 /* cream -> brown strip at the top */
+  --ft-under-card: 160px;           /* room under the card for the car */
+  --ft-base-top: #1b1612;
 
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  padding-block: 72px calc(40px + env(safe-area-inset-bottom));
-  background: linear-gradient(180deg, #0e0c0b 0%, #17130f 100%);
+  padding-block: calc(var(--ft-blend) + var(--spacing-lg)) calc(var(--ft-under-card) + env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, var(--ft-base-top) 0%, #241d17 55%, #2c231b 100%);
   color: var(--ft-text);
 }
 
@@ -25,58 +28,73 @@
   box-sizing: border-box;
 }
 
-/* ---------- Photo, stuck to the bottom, fading in from the top ---------- */
+/* Blend from the cream section above, no hard edge */
+.ft::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  z-index: -1;
+  height: var(--ft-blend);
+  background: linear-gradient(180deg, var(--color-sand) 0%, var(--ft-base-top) 100%);
+  pointer-events: none;
+}
+
+/* ---------- Car photo: covers the footer under the blend ---------- */
 
 .ft-media {
   position: absolute;
   inset-inline: 0;
+  top: var(--ft-blend);
   bottom: 0;
-  z-index: -2;
-  height: var(--ft-media-h);
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.6) 40%, #000 80%);
-  mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.6) 40%, #000 80%);
+  z-index: -3;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.85) 45%, #000 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.85) 45%, #000 100%);
 }
 
 .ft-media img {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover; /* = background-size: cover */
-  object-position: center 60%;
+  object-fit: cover;
+  object-position: center 70%;
+  filter: brightness(1.12) saturate(1.05);
 }
 
-/* Light golden sheen + a little shade at the very bottom for the text */
+/* Light vignette on the two sides only */
 .ft-glow {
   position: absolute;
   inset-inline: 0;
+  top: var(--ft-blend);
   bottom: 0;
-  z-index: -1;
-  height: var(--ft-media-h);
+  z-index: -2;
   pointer-events: none;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 35%);
-  mask-image: linear-gradient(180deg, transparent 0%, #000 35%);
-  background:
-    radial-gradient(circle at 85% 15%, rgba(242, 182, 61, 0.12), transparent 45%),
-    linear-gradient(180deg, transparent 55%, rgba(14, 12, 11, 0.35) 100%);
+  background: linear-gradient(
+    90deg,
+    rgba(27, 22, 18, 0.55) 0%,
+    rgba(27, 22, 18, 0) 18%,
+    rgba(27, 22, 18, 0) 82%,
+    rgba(27, 22, 18, 0.55) 100%
+  );
 }
 
 /* ---------- Glass card ---------- */
 
 .ft-card {
   position: relative;
-  margin-inline: 16px;
-  padding: 26px 22px;
-  border-radius: 24px;
-  background: rgba(16, 13, 11, 0.5);
-  border: 1.5px solid rgba(255, 255, 255, 0.16);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-  backdrop-filter: blur(20px) saturate(140%);
-  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  margin-inline: 12px;
+  padding: 20px 18px;
+  border-radius: var(--radius-lg);
+  background: rgba(20, 16, 13, 0.38);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
 }
 
 .top {
   display: grid;
-  gap: 32px;
+  gap: 20px;
 }
 
 .top > :is(.left, .right) {
@@ -84,25 +102,26 @@
 }
 
 .ft-eyebrow {
-  margin: 0 0 10px;
-  font-size: 13px;
+  margin: 0 0 6px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--ft-gold);
 }
 
 .ft-title {
-  margin: 0 0 22px;
-  font-size: 30px;
+  margin: 0 0 16px;
+  font-size: 26px;
   font-weight: 700;
   line-height: 1.3;
-  color: #ffffff;
+  color: var(--color-white);
 }
 
 /* ---------- Buttons ---------- */
 
 .ft-actions {
-  display: grid;
-  gap: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .ft-btn {
@@ -110,9 +129,9 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  height: 52px;
-  padding-inline: 24px;
-  border-radius: 26px;
+  height: 48px;
+  padding-inline: 20px;
+  border-radius: 999px;
   font-size: 15px;
   font-weight: 700;
   text-decoration: none;
@@ -121,6 +140,7 @@
 }
 
 .ft-btn--primary {
+  flex: 1;
   background: var(--ft-gold);
   color: #1b140c;
 }
@@ -131,7 +151,20 @@
   color: var(--ft-text);
 }
 
-.ft-arrow {
+/* Mobile: the call button is a 48px circle with a phone icon only */
+.ft-btn--call {
+  flex: 0 0 48px;
+  width: 48px;
+  padding: 0;
+}
+
+.ft-btn--call .ft-btn-label,
+.ft-btn--call .ft-arrow {
+  display: none;
+}
+
+.ft-arrow,
+.ft-phone {
   width: 18px;
   height: 18px;
   flex-shrink: 0;
@@ -141,6 +174,12 @@
   stroke-linecap: round;
   stroke-linejoin: round;
   transition: transform 0.2s ease;
+}
+
+.ft-phone {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.8;
 }
 
 html[dir="ltr"] .ft-arrow {
@@ -165,12 +204,11 @@ html[dir="ltr"] .ft-btn:hover .ft-arrow {
   outline-offset: 3px;
 }
 
-/* ---------- Link columns ---------- */
+/* ---------- Link groups: one under the other, links in two columns ---------- */
 
 .top > .left {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
+  gap: 16px;
 }
 
 .top ul,
@@ -180,22 +218,36 @@ html[dir="ltr"] .ft-btn:hover .ft-arrow {
   list-style: none;
 }
 
+.top > .left ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 16px;
+  row-gap: var(--spacing-xs);
+}
+
 .ft-link {
   position: relative;
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
-  font-size: 15px;
+  min-height: 32px;
+  font-size: 14.5px;
   font-weight: 500;
   color: var(--ft-text);
   text-decoration: none;
+}
+
+/* Touch area: 32px + 4px above and below = 40px */
+.ft-link::before {
+  content: "";
+  position: absolute;
+  inset: -4px 0;
 }
 
 .ft-link::after {
   content: "";
   position: absolute;
   inset-inline: 0;
-  bottom: 8px;
+  bottom: 4px;
   height: 1.5px;
   background: var(--ft-gold);
   transform: scaleX(0);
@@ -215,7 +267,7 @@ html[dir="ltr"] .ft-link::after {
 /* ---------- Bottom ---------- */
 
 .ft-sep {
-  margin-block: 24px;
+  margin-block: var(--spacing-sm);
   border: 0;
   border-top: 1px solid var(--ft-line);
 }
@@ -224,13 +276,13 @@ html[dir="ltr"] .ft-link::after {
   display: flex;
   flex-direction: column-reverse;
   align-items: center;
-  gap: 16px;
+  gap: 10px;
   text-align: center;
 }
 
 .ft-rights {
   margin: 0;
-  font-size: 13px;
+  font-size: 12px;
   color: var(--ft-muted);
 }
 
@@ -242,8 +294,8 @@ html[dir="ltr"] .ft-link::after {
 .ft-social-btn {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.28);
   color: var(--ft-text);
@@ -251,8 +303,8 @@ html[dir="ltr"] .ft-link::after {
 }
 
 .ft-social-btn svg {
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.7;
@@ -277,33 +329,133 @@ html[dir="ltr"] .ft-link::after {
   translate: 0 0;
 }
 
+/* ---------- Mobile: photo is a 360px band at the bottom ---------- */
+
+@media (max-width: 767px) {
+  .ft {
+    --ft-under-card: 140px;
+  }
+
+  .ft-media,
+  .ft-glow {
+    top: auto;
+    height: 360px;
+  }
+}
+
+/* ---------- Tablet and up ---------- */
+
+@media (min-width: 768px) {
+  .ft-card {
+    margin-inline: var(--spacing-md);
+    padding: 32px;
+    background: rgba(20, 16, 13, 0.42);
+  }
+
+  .ft-eyebrow {
+    margin-block-end: 10px;
+    font-size: 13px;
+  }
+
+  .ft-title {
+    margin-block-end: 22px;
+    font-size: 32px;
+  }
+
+  .ft-actions {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .ft-btn {
+    height: 52px;
+    padding-inline: 24px;
+  }
+
+  .ft-btn--primary {
+    flex: 0 1 auto;
+  }
+
+  .ft-btn--call {
+    flex: 0 1 auto;
+    width: auto;
+    padding-inline: 24px;
+  }
+
+  .ft-btn--call .ft-btn-label,
+  .ft-btn--call .ft-arrow {
+    display: inline;
+  }
+
+  .ft-btn--call .ft-arrow {
+    display: block;
+  }
+
+  .ft-btn--call .ft-phone {
+    display: none;
+  }
+
+  .top > .left {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-md);
+  }
+
+  .top > .left ul {
+    grid-template-columns: 1fr;
+    row-gap: 0;
+  }
+
+  .ft-link {
+    min-height: 40px;
+    font-size: 15px;
+  }
+
+  .ft-link::before {
+    inset: 0;
+  }
+
+  .ft-link::after {
+    bottom: 8px;
+  }
+
+  .ft-sep {
+    margin-block: var(--spacing-md);
+  }
+
+  .ft-rights {
+    font-size: 13px;
+  }
+
+  .ft-social-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .ft-social-btn svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
 /* ---------- Desktop ---------- */
 
 @media (min-width: 900px) {
-  .ft {
-    --ft-media-h: 440px;
-    padding-block-start: 96px;
-  }
-
   .ft-card {
     max-width: 1100px;
     margin-inline: auto;
-    padding: 48px;
+    padding: var(--spacing-lg);
     border-radius: 32px;
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
   }
 
   .top {
     grid-template-columns: 1fr 1fr;
-    gap: 48px;
+    gap: var(--spacing-lg);
   }
 
   .ft-title {
     font-size: 36px;
-  }
-
-  .ft-actions {
-    display: flex;
-    flex-wrap: wrap;
   }
 
   .bottom {
@@ -316,11 +468,13 @@ html[dir="ltr"] .ft-link::after {
 /* ---------- Reduced motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {
-  .ft *,
-  .ft *::before,
-  .ft *::after {
-    transition: none !important;
-    animation: none !important;
+  .ft-btn,
+  .ft-arrow,
+  .ft-phone,
+  .ft-link::after,
+  .ft-social-btn,
+  .ft.ft-js [data-reveal] {
+    transition: none;
   }
 
   .ft.ft-js [data-reveal] {
