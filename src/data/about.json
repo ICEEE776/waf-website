@@ -1,0 +1,36 @@
+{
+  "_note": "PLACEHOLDER texts for the home About section (what WAF does and its experience). Replace with the final copy, then set placeholder to false. No numbers are invented here: the numbers come from site.json (foundedYear, branchCountLabel) and the existing about.stats in src/i18n.",
+  "placeholder": true,
+  "details": [
+    {
+      "title": {
+        "ar": "ماذا نقدّم",
+        "en": "What we do"
+      },
+      "body": {
+        "ar": "نص مؤقت: وصف مختصر لأعمال الشركة في بيع وتركيب الإطارات والجنوط والبطاريات والزيوت وزينة السيارات.",
+        "en": "Placeholder: a short description of WAF's work selling and fitting tires, wheels, batteries, oils and car accessories."
+      }
+    },
+    {
+      "title": {
+        "ar": "خبرتنا",
+        "en": "Our experience"
+      },
+      "body": {
+        "ar": "نص مؤقت: نبذة عن خبرة فريق واف ومنذ متى يخدم عملاءه في الرياض.",
+        "en": "Placeholder: a few lines on the WAF team's experience and how long it has served customers in Riyadh."
+      }
+    },
+    {
+      "title": {
+        "ar": "كيف نعمل",
+        "en": "How we work"
+      },
+      "body": {
+        "ar": "نص مؤقت: طريقة العمل في الفروع والخدمة المتنقلة، وما يميز تجربة العميل.",
+        "en": "Placeholder: how the branches and the mobile service work, and what makes the customer experience different."
+      }
+    }
+  ]
+}

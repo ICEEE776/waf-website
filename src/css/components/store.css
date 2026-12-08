@@ -1,0 +1,405 @@
+/* ========================================
+   WAF — Strip under the hero + Services in the Apple Store card style
+   ======================================== */
+
+/* ---------- Strip ---------- */
+
+.hero-strip {
+    --strip-bg: var(--color-bg-dark);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: content-box;
+    height: var(--strip-height);
+    padding-block-end: var(--overlap); /* hidden under the services corners */
+    padding-inline: var(--page-pad);
+    background: var(--strip-bg);
+    transition: background-color 1.2s ease;
+}
+
+/* soft hand-over from the bottom of the photo to the strip colour */
+.hero-strip::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 100%;
+    height: 48px;
+    background: linear-gradient(to bottom, transparent, var(--strip-bg));
+    pointer-events: none;
+    z-index: 2;
+}
+
+.hero-strip p {
+    margin: 0;
+    font-size: var(--fs-body);
+    font-weight: var(--weight-regular);
+    line-height: var(--line-body);
+    color: var(--color-muted-on-dark);
+    text-align: center;
+}
+
+/* ---------- Section ---------- */
+
+.store {
+    position: relative;
+    z-index: 3;
+    margin-block-start: calc(var(--overlap) * -1);
+    padding-block: 64px var(--section-pad);
+    border-start-start-radius: var(--radius-card);
+    border-start-end-radius: var(--radius-card);
+    background: var(--color-bg-light);
+    color: var(--color-ink);
+    overflow: hidden;
+}
+
+.store-inner {
+    max-width: var(--container-width);
+    margin-inline: auto;
+    padding-inline: var(--page-pad);
+}
+
+/* Category icons row */
+
+.store-cats {
+    display: flex;
+    gap: 8px;
+    margin: 0 0 56px;
+    padding: 0;
+    list-style: none;
+    justify-content: center;
+}
+
+.store-cat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    min-width: 104px;
+    padding: 8px 4px;
+    color: var(--color-ink);
+    text-decoration: none;
+}
+
+.store-cat-icon {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius-pill);
+    background: var(--color-card-light);
+    border: 1px solid var(--color-border-light);
+    transition: border-color var(--transition-fast);
+}
+
+.store-cat-icon svg {
+    width: 28px;
+    height: 28px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.store-cat-name {
+    font-size: var(--fs-label);
+    font-weight: var(--weight-medium);
+    line-height: var(--line-heading);
+    text-align: center;
+    white-space: nowrap;
+}
+
+.store-cat:hover .store-cat-icon {
+    border-color: var(--color-ink);
+}
+
+/* Heading */
+
+.store-head {
+    margin-block-end: 40px;
+}
+
+.store-eyebrow,
+.card-label {
+    display: block;
+    font-family: var(--font-en);
+    font-size: var(--fs-label);
+    font-weight: var(--weight-semibold);
+    line-height: var(--line-heading);
+}
+
+.store-eyebrow {
+    margin-block-end: 10px;
+    color: var(--color-accent-on-light);
+}
+
+html[lang="en"] .store-eyebrow,
+html[lang="en"] .card-label {
+    letter-spacing: 0.08em;
+}
+
+.store-title {
+    margin: 0;
+    font-size: var(--fs-section-title);
+    font-weight: var(--weight-semibold);
+    line-height: var(--line-heading);
+    color: var(--color-muted-on-light);
+}
+
+.store-title strong {
+    font-weight: var(--weight-bold);
+    color: var(--color-ink);
+}
+
+.store-description {
+    margin: 12px 0 0;
+    font-size: var(--fs-body);
+    line-height: var(--line-body);
+    color: var(--color-muted-on-light);
+}
+
+/* ---------- Cards (horizontal, scroll-snap) ---------- */
+
+.store-track {
+    display: flex;
+    gap: var(--card-gap);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: max(var(--page-pad), calc((100% - var(--container-width)) / 2 + var(--page-pad)));
+    padding-inline: max(var(--page-pad), calc((100% - var(--container-width)) / 2 + var(--page-pad)));
+    padding-block: 4px;
+    scrollbar-width: none;
+}
+
+.store-track::-webkit-scrollbar {
+    display: none;
+}
+
+.store-track:focus-visible {
+    outline: 2px solid var(--color-accent-on-light);
+    outline-offset: 2px;
+}
+
+.store .service-card,
+.store .service-card:hover,
+.store .service-card:focus-within {
+    position: relative;
+    flex: 0 0 var(--card-w);
+    width: var(--card-w);
+    height: var(--card-h);
+    display: flex;
+    flex-direction: column;
+    padding: 32px;
+    border-radius: var(--radius-card);
+    scroll-snap-align: start;
+    overflow: hidden;
+    transform: none;
+    filter: none;
+    box-shadow: none;
+    z-index: auto;
+    transition: none;
+}
+
+.store .service-card::before,
+.store .service-card::after {
+    content: none;
+}
+
+.store .service-card--dark {
+    background: var(--color-card-dark);
+    color: var(--color-text-on-dark);
+    border: 1px solid var(--color-border-dark);
+}
+
+.store .service-card--light {
+    background: var(--color-card-light);
+    color: var(--color-ink);
+    border: 1px solid var(--color-border-light);
+}
+
+.card-label {
+    margin-block-end: 8px;
+    color: var(--color-accent);
+}
+
+.service-card--light .card-label {
+    color: var(--color-accent-on-light);
+}
+
+.card-title {
+    margin: 0 0 8px;
+    font-size: var(--fs-card-title);
+    font-weight: var(--weight-bold);
+    line-height: var(--line-heading);
+}
+
+.card-text {
+    margin: 0;
+    font-size: var(--fs-body);
+    line-height: var(--line-body);
+    color: var(--color-muted-on-dark);
+}
+
+.service-card--light .card-text {
+    color: var(--color-muted-on-light);
+}
+
+.card-media {
+    flex: 1 1 auto;
+    min-height: 0;
+    margin-block: 20px 16px;
+}
+
+.card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: calc(var(--radius-card) - 10px);
+}
+
+.card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.card-icon {
+    width: 48px;
+    height: 48px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0.9;
+}
+
+.card-more {
+    display: grid;
+    place-items: center;
+    width: var(--round-btn);
+    height: var(--round-btn);
+    border-radius: var(--radius-pill);
+    background: var(--color-accent);
+    color: var(--color-ink);
+    transition: transform var(--transition-fast);
+}
+
+.card-more::after {
+    /* the whole card is clickable */
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+}
+
+.card-more svg,
+.store-arrow svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* the icons point right: flip them where "forward" is left */
+html[dir="rtl"] .card-more svg,
+html[dir="rtl"] .store-next svg,
+html[dir="ltr"] .store-prev svg {
+    transform: scaleX(-1);
+}
+
+.service-card:hover .card-more {
+    transform: scale(1.06);
+}
+
+/* Arrows under the cards */
+
+.store-nav {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    max-width: var(--container-width);
+    margin: 24px auto 0;
+    padding-inline: var(--page-pad);
+}
+
+.store-arrow {
+    display: grid;
+    place-items: center;
+    width: var(--round-btn);
+    height: var(--round-btn);
+    padding: 0;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--color-border-light);
+    background: var(--color-card-light);
+    color: var(--color-ink);
+    cursor: pointer;
+    transition: opacity var(--transition-fast);
+}
+
+.store-arrow:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 767px) {
+    .store {
+        padding-block: 40px var(--section-pad-mobile);
+    }
+
+    .store-cats {
+        justify-content: flex-start;
+        overflow-x: auto;
+        margin-inline: calc(var(--page-pad) * -1);
+        padding-inline: var(--page-pad);
+        margin-block-end: 32px;
+        scrollbar-width: none;
+    }
+
+    .store-cats::-webkit-scrollbar {
+        display: none;
+    }
+
+    .store-cat {
+        min-width: 76px;
+    }
+
+    .store-title {
+        font-size: var(--fs-card-title);
+    }
+
+    .store .service-card,
+    .store .service-card:hover,
+    .store .service-card:focus-within {
+        flex-basis: var(--card-w-mobile);
+        width: var(--card-w-mobile);
+        height: var(--card-h-mobile);
+        padding: 24px;
+        border-radius: var(--radius-card-mobile);
+    }
+
+    .card-icon {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-strip,
+    .card-more,
+    .store-arrow,
+    .store-cat-icon {
+        transition: none;
+    }
+
+    .store-track {
+        scroll-behavior: auto;
+    }
+}

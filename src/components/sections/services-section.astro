@@ -1,6 +1,8 @@
 ---
-// Home services slider. Cards come from src/data/categories.json.
-import { getCategories } from "../../data/index.js";
+// Home: a clean strip under the hero + the services section in the
+// Apple Store card style. Cards and icons come from src/data/categories.json
+// (the same six categories as before, content unchanged).
+import { site, getCategories } from "../../data/index.js";
 import { t, pick, localizePath } from "../../i18n/index.js";
 
 interface Props {
@@ -9,123 +11,221 @@ interface Props {
 
 const { lang } = Astro.props;
 const tx = t(lang).services;
+const stripTx = t(lang).strip;
 const categories = getCategories();
 
 const linkFor = (category: { id: string; link?: string }) =>
   localizePath(category.link ? `/${category.link}` : `/services/#${category.id}`, lang);
 
-const pad = (n: number) => String(n).padStart(2, "0");
+// Line icons for each category (24×24, stroke = currentColor)
+const icons: Record<string, string> = {
+  tires:
+    '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/>',
+  wheels:
+    '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="1.8"/><path d="M12 10.2V4.5M13.7 12.6l5.4 1.8M10.3 12.6l-5.4 1.8M13.1 13.5l3.3 4.6M10.9 13.5l-3.3 4.6"/>',
+  batteries:
+    '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M7 7V4.5h3V7M14 7V4.5h3V7M7 13.5h3M15.5 12v3M14 13.5h3"/>',
+  oils:
+    '<path d="M3 10h9l3-2.5 6 2-3.5 7.5H5a2 2 0 0 1-2-2z"/><path d="M12 10V7.5H8.5M21 9.5l-1.5-1.5"/><path d="M20 15.5c0 .8-.6 1.5-1.3 1.5s-1.2-.7-1.2-1.5.6-1.8 1.2-2.5c.6.7 1.3 1.7 1.3 2.5z"/>',
+  accessories:
+    '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M3.5 10.5h6M14.5 10.5h6M12 14.5V21"/>',
+  "mobile-service":
+    '<path d="M2.5 16.5V7.5a1 1 0 0 1 1-1H14v10"/><path d="M14 9.5h4l3.5 4v3H20"/><circle cx="7" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/><path d="M9 17.5h6.5M2.5 16.5H5"/>',
+};
+
+const arrow = '<path d="M5 12h14M13 6l6 6-6 6"/>';
+const chevron = '<path d="m9 5 7 7-7 7"/>';
+const strip = `${pick(site.foundedYear, lang)} · ${pick(site.branchCountLabel, lang)}`;
 ---
 
-<section class="services" id="services" data-header-theme="light" aria-labelledby="services-title">
-  <div class="services-container">
-    <div class="services-heading">
-      <span class="services-eyebrow">{tx.eyebrow}</span>
+<section class="hero-strip" id="hero-strip" aria-label={stripTx.label}>
+  <p>{strip}</p>
+</section>
 
-      <h2 class="services-title" id="services-title">{tx.title}</h2>
-
-      <p class="services-description">{tx.description}</p>
-    </div>
-
-    <div class="services-slider">
-      <div class="services-track" id="services-track">
-        {
-          categories.map((category, i) => (
-            <article class="service-card">
-              <picture>
-                <source srcset={category.image.replace(/\.jpg$/i, "-900.webp")} type="image/webp" />
-                <img
-                  class="service-image"
-                  src={category.image}
-                  alt={pick(category.imageAlt, lang)}
-                  width="916"
-                  height="1717"
-                  decoding="async"
-                />
-              </picture>
-
-              <div class="service-overlay" />
-
-              <div class="service-content">
-                <span class="service-number">{pad(i + 1)}</span>
-
-                <span class="service-label">{category.label}</span>
-
-                <h3>{pick(category.name, lang)}</h3>
-
-                <div class="service-details">
-                  <p>{pick(category.summary, lang)}</p>
-
-                  <a href={linkFor(category)} class="service-more">
-                    <span>{tx.more}</span>
-                    <span class="service-more-icon" aria-hidden="true">{tx.moreIcon}</span>
-                  </a>
-                </div>
-              </div>
-            </article>
-          ))
-        }
-      </div>
-
-      <button class="services-prev" type="button" aria-label={tx.prev} aria-controls="services-track">
-        <svg
-          viewBox="0 0 24 24"
-          width="24"
-          height="24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="m9 5 7 7-7 7"></path>
-        </svg>
-      </button>
-
-      <button class="services-next" type="button" aria-label={tx.next} aria-controls="services-track">
-        <svg
-          viewBox="0 0 24 24"
-          width="24"
-          height="24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="m15 5-7 7 7 7"></path>
-        </svg>
-      </button>
-    </div>
-
-    <div class="services-dots" role="group" aria-label={tx.progress}>
+<section class="store" id="services" data-header-theme="light" aria-labelledby="services-title">
+  <div class="store-inner">
+    <ul class="store-cats" aria-label={tx.categoriesLabel}>
       {
-        categories.map((category, i) => (
-          <button
-            class:list={["services-dot", { "is-active": i === 0 }]}
-            type="button"
-            data-index={i}
-            aria-label={`${pad(i + 1)} ${pick(category.name, lang)}`}
-            aria-current={i === 0 ? "true" : undefined}
-          >
-            <span aria-hidden="true"></span>
-          </button>
+        categories.map((category) => (
+          <li>
+            <a class="store-cat" href={`#card-${category.id}`} data-card={`card-${category.id}`}>
+              <span class="store-cat-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons[category.id] ?? ""} />
+              </span>
+              <span class="store-cat-name">{pick(category.name, lang)}</span>
+            </a>
+          </li>
         ))
       }
-    </div>
+    </ul>
 
-    <div class="services-progress" aria-label={tx.progress}>
-      <span class="services-progress-bar"></span>
-
-      <span class="services-progress-wheel" aria-hidden="true">
-        <img src="/images/services/car-wheel-256px.png" alt="" class="progress-wheel-image" />
-      </span>
+    <div class="store-head">
+      <span class="store-eyebrow">{tx.eyebrow}</span>
+      <h2 class="store-title" id="services-title">
+        {tx.titleBefore}<strong>{tx.titleStrong}</strong>{tx.titleAfter}
+      </h2>
+      <p class="store-description">{tx.description}</p>
     </div>
+  </div>
+
+  <div class="store-track" id="services-track" aria-label={tx.cardsLabel} tabindex="0">
+    {
+      categories.map((category, i) => (
+        <article
+          class:list={["service-card", i % 2 === 0 ? "service-card--dark" : "service-card--light"]}
+          id={`card-${category.id}`}
+        >
+          <span class="card-label">{category.label}</span>
+          <h3 class="card-title">{pick(category.name, lang)}</h3>
+          <p class="card-text">{pick(category.summary, lang)}</p>
+
+          <picture class="card-media">
+            <source srcset={category.image.replace(/\.jpg$/i, "-900.webp")} type="image/webp" />
+            <img
+              src={category.image}
+              alt={pick(category.imageAlt, lang)}
+              width="916"
+              height="1717"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+
+          <div class="card-foot">
+            <svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true" set:html={icons[category.id] ?? ""} />
+            <a class="card-more" href={linkFor(category)}>
+              <span class="visually-hidden">
+                {tx.more} — {pick(category.name, lang)}
+              </span>
+              <svg viewBox="0 0 24 24" aria-hidden="true" set:html={arrow} />
+            </a>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+
+  <div class="store-nav">
+    <button class="store-arrow store-prev" type="button" aria-label={tx.prev} aria-controls="services-track">
+      <svg viewBox="0 0 24 24" aria-hidden="true" set:html={chevron} />
+    </button>
+    <button class="store-arrow store-next" type="button" aria-label={tx.next} aria-controls="services-track">
+      <svg viewBox="0 0 24 24" aria-hidden="true" set:html={chevron} />
+    </button>
   </div>
 </section>
 
 <script>
-  import "../../js/services.js";
+  /* Strip under the hero: same colour as the bottom of the current hero slide,
+     read from the slide image itself (+ the slide's overlay), so no line shows. */
+  const strip = document.getElementById("hero-strip");
+  const hero = document.querySelector(".hero");
+
+  const parseStops = (bg: string) => {
+    const dir = (bg.match(/linear-gradient\(\s*(to [a-z ]+|[\d.]+deg)/) || [])[1] || "to bottom";
+    const stops = [...bg.matchAll(/rgba?\(([^)]+)\)/g)].map((m) => m[1].split(",").map(Number));
+    if (!stops.length) return null;
+    const norm = stops.map(([r, g, b, a = 1]) => [r, g, b, a]);
+    if (dir === "to top" || dir === "0deg") return norm[0];
+    if (dir === "to bottom" || dir === "180deg") return norm[norm.length - 1];
+    // sideways gradient: its average along the bottom edge
+    const sum = norm.reduce((s, c) => s.map((v, i) => v + c[i]), [0, 0, 0, 0]);
+    return sum.map((v) => v / norm.length);
+  };
+
+  const canvas = document.createElement("canvas");
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+
+  function bottomColour(slide: Element) {
+    const img = slide.querySelector("img") as HTMLImageElement | null;
+    if (!img || !img.complete || !img.naturalWidth || !ctx) return null;
+    // visible part of the image (object-fit: cover, centred)
+    const box = img.getBoundingClientRect();
+    const scale = Math.max(box.width / img.naturalWidth, box.height / img.naturalHeight);
+    const visW = box.width / scale;
+    const visH = box.height / scale;
+    const sx = (img.naturalWidth - visW) / 2;
+    const sy = (img.naturalHeight - visH) / 2 + visH * 0.97;
+    canvas.width = 32;
+    canvas.height = 2;
+    try {
+      ctx.drawImage(img, sx, sy, visW, visH * 0.03, 0, 0, 32, 2);
+      const d = ctx.getImageData(0, 0, 32, 2).data;
+      let r = 0, g = 0, b = 0;
+      for (let i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; }
+      const n = d.length / 4;
+      let c = [r / n, g / n, b / n];
+      const overlay = slide.querySelector(".hero-overlay");
+      const o = overlay && parseStops(getComputedStyle(overlay).backgroundImage);
+      if (o) c = c.map((v, i) => o[i] * o[3] + v * (1 - o[3]));
+      return `rgb(${c.map(Math.round).join(",")})`;
+    } catch {
+      return null;
+    }
+  }
+
+  function syncStrip() {
+    if (!strip || !hero) return;
+    const slide = hero.querySelector(".hero-slide.is-active");
+    if (!slide) return;
+    const colour = bottomColour(slide);
+    if (colour) strip.style.setProperty("--strip-bg", colour);
+    else {
+      const img = slide.querySelector("img");
+      img?.addEventListener("load", syncStrip, { once: true });
+    }
+  }
+
+  if (strip && hero) {
+    syncStrip();
+    window.addEventListener("waf:hero-color", syncStrip);
+    window.addEventListener("resize", syncStrip);
+    new MutationObserver(syncStrip).observe(hero, { subtree: true, attributes: true, attributeFilter: ["class"] });
+  }
+
+  /* Services: arrows scroll one card; category icons jump to their card. */
+  const track = document.getElementById("services-track");
+  const prev = document.querySelector(".store-prev") as HTMLButtonElement | null;
+  const next = document.querySelector(".store-next") as HTMLButtonElement | null;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  if (track && prev && next) {
+    const rtl = document.documentElement.dir === "rtl";
+    const step = () => {
+      const card = track.querySelector(".service-card") as HTMLElement | null;
+      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      return card ? card.offsetWidth + gap : track.clientWidth * 0.8;
+    };
+    const go = (dir: number) =>
+      track.scrollBy({ left: dir * step() * (rtl ? -1 : 1), behavior: reduce.matches ? "auto" : "smooth" });
+
+    const update = () => {
+      const max = track.scrollWidth - track.clientWidth;
+      const pos = Math.abs(track.scrollLeft);
+      prev.disabled = pos < 4;
+      next.disabled = pos > max - 4;
+    };
+
+    prev.addEventListener("click", () => go(-1));
+    next.addEventListener("click", () => go(1));
+    track.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+
+    document.querySelectorAll<HTMLAnchorElement>(".store-cat").forEach((link) => {
+      link.addEventListener("click", (event) => {
+        const card = document.getElementById(link.dataset.card || "");
+        if (!card) return;
+        event.preventDefault();
+        const t = track.getBoundingClientRect();
+        const c = card.getBoundingClientRect();
+        const pad = parseFloat(getComputedStyle(track).scrollPaddingInlineStart) || 0;
+        const delta = rtl ? c.right - t.right + pad : c.left - t.left - pad;
+        track.scrollBy({ left: delta, behavior: reduce.matches ? "auto" : "smooth" });
+        if (track.getBoundingClientRect().top < 0 || track.getBoundingClientRect().bottom > innerHeight) {
+          track.scrollIntoView({ block: "nearest", behavior: reduce.matches ? "auto" : "smooth" });
+        }
+      });
+    });
+  }
 </script>

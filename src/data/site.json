@@ -8,6 +8,16 @@
   "logo": "/images/brand/waf-logo.webp",
   "whatsapp": "966556240110",
   "footerLogo": "/images/brand/waf-logo.webp",
+  "foundedYear": {
+    "value": 2010,
+    "ar": "تأسست عام 2010",
+    "en": "Founded in 2010"
+  },
+  "branchCountLabel": {
+    "value": 30,
+    "ar": "أكثر من 30 فرعاً في الرياض",
+    "en": "30+ branches in Riyadh"
+  },
   "social": {
     "instagram": "https://www.instagram.com/",
     "x": "https://x.com/",
@@ -20,5 +30,6 @@
     "privacyUrl": "",
     "termsUrl": ""
   },
-  "_sample": "social + legal numbers are sample values; replace with the real ones"
+  "_sample": "social + legal numbers are sample values; replace with the real ones",
+  "mapAttribution": "© OpenStreetMap contributors"
 }

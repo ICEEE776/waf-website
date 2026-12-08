@@ -1,303 +1,355 @@
 /* ========================================
-   WAF — Navigation System
+   WAF — Header (apple-style)
+   Flat colours only: no backdrop-filter, no shadows.
+   Every value comes from variables.css.
    ======================================== */
-
-/* Header */
 
 .site-header {
     position: fixed;
     inset: 0 0 auto;
     z-index: 1000;
-
-    background: rgba(81, 72, 63, 0.15);
-
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-
+    background: transparent;
+    border-block-end: 1px solid transparent;
+    color: var(--color-text-on-dark);
     transition:
-        background-color 0.5s ease,
-        backdrop-filter 0.5s ease,
-        border-color 0.5s ease;
+        background-color var(--transition-normal),
+        border-color var(--transition-normal),
+        color var(--transition-normal);
 }
 
-/* Header On Scroll */
-
-.site-header.is-scrolled {
-    background: rgba(81, 72, 63, 0.95);
-
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-
-    border-bottom-color: rgba(255, 255, 255, 0.10);
+.site-header.is-scrolled,
+.site-header.menu-open {
+    background: var(--color-bg-dark);
+    border-block-end-color: var(--color-border-dark);
 }
 
-/* Navbar Layout */
+.site-header.is-light-section,
+.site-header.is-light-section.is-scrolled {
+    background: var(--color-bg-light);
+    border-block-end-color: var(--color-border-light);
+    color: var(--color-ink);
+}
+
+.site-header.menu-open.is-light-section {
+    background: var(--color-bg-light);
+}
+
+/* Layout: start | middle | end */
 
 .navbar {
     max-width: var(--container-width);
-    min-height: var(--navbar-height);
+    min-height: var(--header-height);
     margin-inline: auto;
-    padding: 12px clamp(20px, 4vw, 60px);
-
-    display: flex;
+    padding-inline: var(--page-pad);
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    justify-content: space-between;
-    gap: 24px;
+    gap: var(--spacing-md);
 }
 
-/* Brand */
-
 .brand {
-    flex-shrink: 0;
-    background: transparent;
-    padding: 0;
-    border: none;
-    border-radius: 0;
-    box-shadow: none;
+    grid-column: 1;
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-size);
 }
 
 .brand img {
-    width: 115px;
+    width: 96px;
     height: auto;
     object-fit: contain;
-
-    filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.35));
 }
 
-/* Navigation Links */
+/* ---------- Desktop links: thin pill + sliding indicator ---------- */
 
-.nav-links {
+.nav-pill {
+    grid-column: 2;
+    position: relative;
     display: flex;
     align-items: center;
-    gap: 28px;
-    list-style: none;
-    padding: 0;
+    padding: 4px;
+    border: 1px solid var(--color-border-dark);
+    border-radius: var(--radius-pill);
+}
+
+.site-header:not(.is-scrolled):not(.is-light-section) .nav-pill {
+    border-color: rgba(255, 255, 255, 0.24);
+}
+
+.site-header.is-light-section .nav-pill {
+    border-color: var(--color-border-light);
+}
+
+.nav-links {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 2px;
     margin: 0;
+    padding: 0;
+    list-style: none;
 }
 
 .nav-links a {
-    position: relative;
-    display: block;
-    padding: 12px 0;
-
-    color: var(--color-white);
-    font-size: 15px;
-    font-weight: 600;
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    padding-inline: 16px;
+    border-radius: var(--radius-pill);
+    color: inherit;
+    font-size: var(--fs-nav);
+    font-weight: var(--weight-medium);
+    line-height: 1;
     text-decoration: none;
-
-    transition: color 300ms ease;
-}
-
-/* Navigation Underline */
-
-.nav-links a::after {
-    content: "";
-    position: absolute;
-    bottom: 3px;
-    inset-inline-start: 0;
-
-    width: 100%;
-    height: 2px;
-
-    background: var(--color-primary);
-
-    transform: scaleX(0);
-    transition: transform var(--transition-normal);
-}
-
-html[dir="rtl"] .nav-links a::after {
-    transform-origin: right;
-}
-
-html[dir="ltr"] .nav-links a::after {
-    transform-origin: left;
+    text-transform: none;
+    white-space: nowrap;
+    opacity: 0.82;
+    transition: opacity var(--nav-indicator-speed) ease;
 }
 
 .nav-links a:hover,
 .nav-links a[aria-current="page"] {
-    color: var(--color-primary);
+    opacity: 1;
 }
 
-.nav-links a:hover::after,
-.nav-links a[aria-current="page"]::after {
-    transform: scaleX(1);
+/* Indicator: placed by navbar.js behind the hovered / current link */
+.nav-indicator {
+    position: absolute;
+    inset-block: 4px;
+    inset-inline-start: 0;
+    width: var(--ind-w, 0px);
+    transform: translateX(var(--ind-x, 0px));
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.14);
+    opacity: 0;
+    transition:
+        transform var(--nav-indicator-speed) var(--ease),
+        width var(--nav-indicator-speed) var(--ease),
+        opacity var(--nav-indicator-speed) ease;
 }
 
-/* Contact Button */
+.nav-indicator.is-ready {
+    opacity: 1;
+}
+
+.site-header.is-light-section .nav-indicator {
+    background: rgba(29, 29, 31, 0.08);
+}
+
+/* ---------- End: Contact us + AR | EN ---------- */
+
+.nav-end {
+    grid-column: 3;
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
 
 .contact-btn {
-    background: var(--color-primary);
-    color: var(--color-dark);
-
-    padding: 12px 24px;
-    border-radius: var(--radius-sm);
-
-    font-weight: 700;
-    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding-inline: 20px;
+    border-radius: var(--radius-pill);
+    background: var(--color-accent);
+    color: var(--color-ink);
+    font-size: var(--fs-body);
+    font-weight: var(--weight-semibold);
     text-decoration: none;
     white-space: nowrap;
-
-    transition: background var(--transition-fast);
+    transition: background-color var(--transition-fast);
 }
 
 .contact-btn:hover {
-    background: #ffc66e;
+    background: #ffbf61;
 }
 
-/* Mobile Menu Button */
+.lang-switch {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: var(--tap-size);
+    min-height: var(--tap-size);
+    padding-inline: 8px;
+    color: inherit;
+    font-family: var(--font-en);
+    font-size: var(--fs-body);
+    font-weight: var(--weight-medium);
+    text-decoration: none;
+    direction: ltr;
+}
+
+.lang-switch span {
+    opacity: 0.55;
+    transition: opacity var(--transition-fast);
+}
+
+.lang-switch .is-current,
+.lang-switch:hover span:not(.lang-sep) {
+    opacity: 1;
+}
+
+.lang-switch .is-current {
+    font-weight: var(--weight-bold);
+}
+
+.lang-switch .lang-sep {
+    opacity: 0.35;
+}
+
+/* ---------- Menu button (mobile only) ---------- */
 
 .menu-toggle {
     display: none;
-    background: transparent;
+    grid-column: 1;
+    justify-self: start;
+    width: var(--tap-size);
+    height: var(--tap-size);
+    margin-inline-start: -12px;
+    padding: 0;
     border: 0;
-    padding: 10px;
+    background: transparent;
+    color: inherit;
     cursor: pointer;
+    position: relative;
 }
 
 .menu-toggle span {
-    display: block;
-    width: 25px;
-    height: 2px;
-    margin: 5px 0;
-    background: var(--color-white);
+    position: absolute;
+    inset-inline-start: 14px;
+    width: 20px;
+    height: 1.5px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform var(--menu-speed) var(--ease);
+}
+
+.menu-toggle span:first-child { top: 19px; }
+.menu-toggle span:last-child { top: 27px; }
+
+.menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(4px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-4px) rotate(-45deg); }
+
+/* ---------- Mobile menu panel ---------- */
+
+.menu-scrim,
+.mobile-menu {
+    position: fixed;
+    inset-block: calc(var(--header-height-mobile) + env(safe-area-inset-top)) 0;
+}
+
+.menu-scrim {
+    inset-inline: 0;
+    background: var(--color-scrim);
+    opacity: 0;
+    transition: opacity var(--menu-speed) ease;
+}
+
+.mobile-menu {
+    inset-inline-start: 0;
+    width: max(var(--menu-panel-width), 200px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-desert-titanium);
+    color: var(--color-ink);
+    transform: translateX(-100%);
+    transition: transform var(--menu-speed) var(--ease);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+html[dir="rtl"] .mobile-menu {
+    transform: translateX(100%);
+}
+
+.site-header.menu-open .menu-scrim { opacity: 1; }
+.site-header.menu-open .mobile-menu { transform: none; }
+
+.mobile-menu ul {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    padding: 24px 12px;
+    list-style: none;
+}
+
+.mobile-menu a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--tap-size);
+    padding: 8px 18px;
+    border-radius: var(--radius-pill);
+    line-height: var(--line-heading);
+    color: var(--color-ink);
+    font-size: var(--fs-nav);
+    font-weight: var(--weight-medium);
+    text-align: center;
+    text-decoration: none;
+}
+
+.mobile-menu a[aria-current="page"] {
+    background: var(--color-ink);
+    color: var(--color-white);
 }
 
 /* ========================================
-   Desktop Navigation
-   ======================================== */
-
-@media (width > 900px) {
-
-    .nav-links {
-        background: rgba(193, 173, 148, 0.95);
-
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-
-        padding: 4px 28px;
-        border-radius: 50px;
-        gap: 28px;
-    }
-
-    .nav-links a {
-        color: #141414;
-        font-size: 15px;
-        font-weight: 700;
-    }
-
-    .nav-links a:hover,
-    .nav-links a[aria-current="page"] {
-        color: #000000;
-    }
-
-    .nav-links a::after {
-        background: #141414;
-    }
-}
-
-/* ========================================
-   Tablet Navigation
+   Mobile / tablet header (≤ 900px)
    ======================================== */
 
 @media (max-width: 900px) {
-
     .navbar {
-        min-height: 76px;
-        gap: 12px;
-    }
-
-    .brand img {
-        width: 100px;
+        min-height: var(--header-height-mobile);
+        gap: 8px;
     }
 
     .menu-toggle {
         display: block;
     }
 
-    .contact-btn {
-        margin-inline-start: auto;
-        font-size: 12px;
-        padding: 10px 15px;
+    .brand {
+        grid-column: 2;
+        justify-self: center;
     }
 
-    .nav-links {
+    .brand img {
+        width: 72px;
+    }
+
+    .nav-pill,
+    .contact-btn {
         display: none;
-        position: absolute;
-        top: 100%;
-        inset-inline: 0;
-
-        padding: 24px;
-        background: var(--color-dark);
-
-        flex-direction: column;
-        align-items: stretch;
-        gap: 10px;
     }
 
-    .nav-links.is-open {
-        display: flex;
+    .nav-end {
+        margin-inline-end: -8px;
     }
 }
 
-/* ========================================
-   Mobile Navigation
-   ======================================== */
-
-@media (max-width: 768px) {
-
-    .navbar {
-        min-height: 64px;
-        padding: 8px 20px;
-        gap: 12px;
+@media (width > 900px) {
+    .menu-scrim,
+    .mobile-menu {
+        display: none !important;
     }
+}
 
-    .navbar .brand img {
-        width: 65px;
-        height: auto;
+/* Medium desktops: keep everything on one line */
+@media (min-width: 901px) and (max-width: 1180px) {
+    .nav-links a {
+        padding-inline: 10px;
+        font-size: var(--fs-body);
     }
 
     .contact-btn {
-        font-size: 11px;
-        padding: 9px 14px;
+        padding-inline: 14px;
     }
-
-    .menu-toggle span {
-        width: 22px;
-    }
-
-    .nav-links {
-        background: var(--color-navbar);
-    }
-}
-
-/* ========================================
-   Temporary Hero
-   ======================================== */
-
-.hero-preview {
-    min-height: 100svh;
-    padding: 120px 24px 40px;
-
-    background: var(--color-light);
-    color: var(--color-dark);
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-}
-
-.hero-preview h1 {
-    font-size: clamp(28px, 5vw, 72px);
-    font-weight: 700;
-}
-
-.hero-preview p {
-    color: var(--color-text-muted);
-    margin-top: 15px;
 }
 
 /* ========================================
@@ -306,208 +358,19 @@ html[dir="ltr"] .nav-links a::after {
 
 a:focus-visible,
 button:focus-visible {
-    outline: 2px solid var(--color-primary);
-    outline-offset: 5px;
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
 }
-
-@media (prefers-reduced-motion: reduce) {
-
-    .nav-links a,
-    .nav-links a::after,
-    .contact-btn {
-        transition: none;
-    }
-}
-
-
-/* ========================================
-   WAF — Adaptive Navbar
-   ======================================== */
-
-/* Light Sections */
-
-.site-header.is-light-section,
-.site-header.is-light-section.is-scrolled {
-    background: rgba(242, 237, 229, 0.96);
-
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-
-    border-bottom: 1px solid rgba(98, 88, 77, 0.12);
-}
-
-/* Navigation Links */
-
-.site-header.is-light-section .nav-links {
-    background: rgba(255, 255, 255, 0.42);
-    border: 1px solid rgba(98, 88, 77, 0.10);
-}
-
-.site-header.is-light-section .nav-links a {
-    color: #29241f;
-}
-
-.site-header.is-light-section .nav-links a:hover,
-.site-header.is-light-section .nav-links a[aria-current="page"] {
-    color: #a66a1c;
-}
-
-.site-header.is-light-section .nav-links a::after {
-    background: #a66a1c;
-}
-
-/* Menu Toggle */
-
-.site-header.is-light-section .menu-toggle span {
-    background: #29241f;
-}
-
-/* Mobile Menu */
-
-.site-header.is-light-section .nav-links {
-    background: #f2ede5;
-}
-
-/* Brand */
-
-.site-header.is-light-section .brand img {
-    filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.12));
-}
-
-/* Contact Button */
-
-.site-header.is-light-section .contact-btn {
-    background: #ffad36;
-    color: #141414;
-}
-
-/* Smooth Transition */
-
-.site-header,
-.site-header .nav-links,
-.site-header .nav-links a,
-.site-header .menu-toggle span,
-.site-header .brand img {
-    transition:
-        background-color 0.65s ease,
-        color 0.65s ease,
-        border-color 0.65s ease,
-        backdrop-filter 0.65s ease,
-        filter 0.65s ease;
-}
-
-/* Reduced Motion */
 
 @media (prefers-reduced-motion: reduce) {
     .site-header,
-    .site-header .nav-links,
-    .site-header .nav-links a,
-    .site-header .menu-toggle span {
+    .nav-links a,
+    .nav-indicator,
+    .contact-btn,
+    .lang-switch span,
+    .menu-toggle span,
+    .menu-scrim,
+    .mobile-menu {
         transition: none;
-    }
-}
-
-
-/* ========================================
-   WAF — Glass header (v2)
-   The bar is see-through glass that takes the colour of the page
-   behind it, instead of a solid brown bar. The call button is a
-   quiet outline pill instead of a bright orange block.
-   ======================================== */
-
-.site-header {
-    background: linear-gradient(to bottom, rgba(18, 17, 16, 0.45), rgba(18, 17, 16, 0));
-    border-bottom-color: transparent;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-}
-
-.site-header.is-scrolled {
-    background: rgba(18, 17, 16, 0.38);
-    backdrop-filter: blur(18px) saturate(140%);
-    -webkit-backdrop-filter: blur(18px) saturate(140%);
-    border-bottom-color: rgba(255, 255, 255, 0.08);
-}
-
-.site-header.is-light-section,
-.site-header.is-light-section.is-scrolled {
-    background: rgba(246, 242, 236, 0.62);
-    backdrop-filter: blur(18px) saturate(140%);
-    -webkit-backdrop-filter: blur(18px) saturate(140%);
-    border-bottom-color: rgba(43, 39, 35, 0.08);
-}
-
-/* Call button: outline pill that follows the header colour */
-.contact-btn,
-.site-header.is-light-section .contact-btn {
-    border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.45);
-    background: rgba(255, 255, 255, 0.08);
-    color: #ffffff;
-    font-weight: 600;
-    transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
-}
-
-.contact-btn:hover {
-    background: rgba(255, 173, 54, 0.22);
-    border-color: rgba(255, 173, 54, 0.8);
-}
-
-.site-header.is-light-section .contact-btn {
-    border-color: rgba(43, 39, 35, 0.35);
-    background: rgba(255, 255, 255, 0.35);
-    color: #2b2723;
-}
-
-.site-header.is-light-section .contact-btn:hover {
-    background: rgba(255, 173, 54, 0.25);
-    border-color: rgba(201, 120, 10, 0.7);
-}
-
-/* Logo: lighter shadow so it sits in the glass instead of floating */
-.brand img {
-    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.25));
-}
-
-.site-header.is-light-section .brand img {
-    filter: none;
-}
-
-/* Desktop menu pill: glass too */
-@media (width > 900px) {
-    .nav-links {
-        background: rgba(255, 255, 255, 0.08);
-        border: 1px solid rgba(255, 255, 255, 0.14);
-    }
-
-    .nav-links a {
-        color: rgba(255, 255, 255, 0.88);
-    }
-
-    .nav-links a:hover,
-    .nav-links a[aria-current="page"] {
-        color: #ffffff;
-    }
-
-    .nav-links a::after {
-        background: var(--color-primary);
-    }
-
-    .site-header.is-light-section .nav-links {
-        background: rgba(255, 255, 255, 0.5);
-        border-color: rgba(43, 39, 35, 0.1);
-    }
-}
-
-/* Mobile drawer follows the same tones */
-@media (max-width: 900px) {
-    .nav-links {
-        background: rgba(24, 22, 20, 0.92);
-        backdrop-filter: blur(18px);
-        -webkit-backdrop-filter: blur(18px);
-    }
-
-    .site-header.is-light-section .nav-links {
-        background: rgba(246, 242, 236, 0.96);
     }
 }

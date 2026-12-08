@@ -22,7 +22,12 @@
       "battery-replacement",
       "oil-change"
     ],
-    "placeholder": true
+    "placeholder": true,
+    "mapPin": {
+      "lat": 24.865,
+      "lng": 46.665,
+      "placeholder": true
+    }
   },
   {
     "id": "al-malqa",
@@ -47,7 +52,12 @@
       "battery-check",
       "car-accessories-install"
     ],
-    "placeholder": true
+    "placeholder": true,
+    "mapPin": {
+      "lat": 24.808,
+      "lng": 46.615,
+      "placeholder": true
+    }
   },
   {
     "id": "al-sulay",
@@ -72,6 +82,11 @@
       "roadside-tire-change",
       "roadside-battery-boost"
     ],
-    "placeholder": true
+    "placeholder": true,
+    "mapPin": {
+      "lat": 24.585,
+      "lng": 46.83,
+      "placeholder": true
+    }
   }
 ]

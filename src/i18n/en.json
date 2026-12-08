@@ -87,7 +87,12 @@
     "moreIcon": "↗",
     "prev": "Previous service",
     "next": "Next service",
-    "progress": "Services progress"
+    "progress": "Services progress",
+    "titleBefore": "Get to know ",
+    "titleStrong": "our services",
+    "titleAfter": " now",
+    "categoriesLabel": "Service categories",
+    "cardsLabel": "Service cards"
   },
   "roadside": {
     "eyebrow": "WAF ROADSIDE ASSISTANCE",
@@ -122,7 +127,13 @@
     "eyebrow": "OUR BRANCHES",
     "title": "Our branches in Riyadh",
     "description": "More than 30 branches across Riyadh's neighborhoods, close to you wherever you are.",
-    "cta": "View all branches"
+    "cta": "View all branches",
+    "searchPlaceholder": "Search by branch or district",
+    "searchLabel": "Search branches",
+    "listLabel": "Branch list",
+    "mapLabel": "Map of WAF branches in Riyadh",
+    "noResults": "No matching branch.",
+    "pinPlaceholder": "Temporary approximate location"
   },
   "about": {
     "eyebrow": "ABOUT WAF",
@@ -146,7 +157,11 @@
         "label": "departments: tires, batteries, oils, accessories"
       }
     ],
-    "_note": "Text from the project brief. Replace with final copy when available."
+    "_note": "Text from the project brief. Replace with final copy when available.",
+    "statFounded": "Founded",
+    "statBranches": "branches in Riyadh",
+    "statBranchesPrefix": "+",
+    "brandsLabel": "Tire and battery brands"
   },
   "footer": {
     "tagline": "Tires, batteries, oils and a mobile service that reaches you anywhere in Riyadh.",
@@ -173,7 +188,10 @@
     "vat": "VAT number",
     "soon": "Coming soon",
     "orderNow": "Request a service now",
-    "imageAlt": "Black alloy wheel and Pirelli P Zero tire on a black car with red stripes"
+    "imageAlt": "Black alloy wheel and Pirelli P Zero tire on a black car with red stripes",
+    "label": "WAF Modern",
+    "linkBranches": "Branches",
+    "linkAbout": "About us"
   },
   "servicesPage": {
     "title": "Our services | WAF Modern Company",
@@ -192,6 +210,9 @@
     "searchPlaceholder": "Search by branch or district…",
     "serviceFilter": "Service",
     "anyService": "All services"
+  },
+  "strip": {
+    "label": "WAF at a glance"
   },
   "servicesCatalog": {
     "title": "Our Services | WAF Modern Company",
