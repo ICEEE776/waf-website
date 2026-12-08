@@ -1,0 +1,22 @@
+---
+// Dark page header for the services pages: breadcrumb, the page's single H1, one intro line.
+import SvcBreadcrumb from "./svc-breadcrumb.astro";
+
+interface Props {
+  lang: "ar" | "en";
+  crumbs: { label: string; href?: string }[];
+  title: string;
+  intro: string;
+}
+
+const { lang, crumbs, title, intro } = Astro.props;
+---
+
+<section class="svc-head" data-header-theme="dark">
+  <div class="svc-wrap">
+    <SvcBreadcrumb lang={lang} items={crumbs} />
+    <h1 class="svc-title">{title}</h1>
+    <p class="svc-lead">{intro}</p>
+    <slot />
+  </div>
+</section>
