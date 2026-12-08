@@ -14,7 +14,7 @@
     {
       "slug": "tires",
       "catalogRef": "1",
-      "icon": "tire",
+      "icon": "circle-dashed",
       "name": {
         "ar": "الإطارات والجنوط",
         "en": "Tires & Wheels"
@@ -447,7 +447,7 @@
     {
       "slug": "oils",
       "catalogRef": "2",
-      "icon": "oil",
+      "icon": "droplet",
       "name": {
         "ar": "الزيوت والفلاتر",
         "en": "Oils & Filters"
@@ -748,7 +748,7 @@
     {
       "slug": "batteries",
       "catalogRef": "3",
-      "icon": "battery",
+      "icon": "battery-automotive",
       "name": {
         "ar": "البطاريات",
         "en": "Batteries"
@@ -1078,7 +1078,7 @@
     {
       "slug": "accessories",
       "catalogRef": "4",
-      "icon": "accessories",
+      "icon": "device-tv",
       "name": {
         "ar": "زينة وإكسسوارات السيارات",
         "en": "Car Accessories & Electronics"
@@ -1466,7 +1466,7 @@
     {
       "slug": "window-tinting",
       "catalogRef": "5",
-      "icon": "tint",
+      "icon": "sun-off",
       "name": {
         "ar": "العوازل الحرارية وتظليل النوافذ",
         "en": "Window Tinting & Heat Insulation"
@@ -1667,7 +1667,7 @@
     {
       "slug": "paint-protection",
       "catalogRef": "6",
-      "icon": "shield",
+      "icon": "shield-check",
       "name": {
         "ar": "حماية طلاء السيارة (PPF) والنانو سيراميك",
         "en": "Paint Protection Film & Ceramic Coating"
@@ -1880,7 +1880,7 @@
     {
       "slug": "roadside",
       "catalogRef": "7",
-      "icon": "roadside",
+      "icon": "car-crane",
       "name": {
         "ar": "المساعدة على الطريق",
         "en": "Roadside Assistance"

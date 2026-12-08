@@ -7,7 +7,7 @@ import BaseLayout from "../../../layouts/base-layout.astro";
 import SiteHeader from "../../../components/site-header.astro";
 import SiteFooter from "../../../components/site-footer.astro";
 import SvcPageHeader from "../../../components/services/svc-page-header.astro";
-import SvcIcon from "../../../components/services/svc-icon.astro";
+import Icon from "../../../components/Icon.astro";
 import SvcAvailability from "../../../components/services/svc-availability.astro";
 import SvcLegalNotes from "../../../components/services/svc-legal-notes.astro";
 import SvcCta from "../../../components/services/svc-cta.astro";
@@ -42,7 +42,7 @@ const lines = (field: any) => pick(field, lang).split("\n");
             domains.map((domain) => (
               <li>
                 <a href={`#${domain.slug}`}>
-                  <SvcIcon name={domain.icon} size={20} />
+                  <Icon name={domain.icon} size={20} class="svc-icon" />
                   {pick(domain.name, lang)}
                 </a>
               </li>
@@ -66,7 +66,7 @@ const lines = (field: any) => pick(field, lang).split("\n");
           >
             <div class="svc-wrap">
               <header class="svc-domain-head">
-                <SvcIcon name={domain.icon} size={64} />
+                <Icon name={domain.icon} size={64} class="svc-icon" />
                 <span class="svc-tag">{count(domain.subServices.length)}</span>
                 <h2 class="svc-h2" id={`${domain.slug}-title`}>{pick(domain.name, lang)}</h2>
                 <p class="svc-lead">

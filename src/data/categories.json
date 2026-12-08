@@ -15,7 +15,8 @@
     "imageAlt": {
       "ar": "إطارات السيارات",
       "en": "Car tires"
-    }
+    },
+    "icon": "circle-dashed"
   },
   {
     "id": "wheel-alignment",
@@ -35,7 +36,8 @@
       "ar": "الميزان الإلكتروني",
       "en": "Electronic wheel alignment"
     },
-    "placeholder": false
+    "placeholder": false,
+    "icon": "gradienter"
   },
   {
     "id": "wheels",
@@ -53,7 +55,8 @@
     "imageAlt": {
       "ar": "جنوط السيارات",
       "en": "Car alloy wheels"
-    }
+    },
+    "icon": "wheel"
   },
   {
     "id": "batteries",
@@ -71,7 +74,8 @@
     "imageAlt": {
       "ar": "بطاريات السيارات",
       "en": "Car batteries"
-    }
+    },
+    "icon": "battery-automotive"
   },
   {
     "id": "oils",
@@ -89,7 +93,8 @@
     "imageAlt": {
       "ar": "زيوت المحركات",
       "en": "Engine oils"
-    }
+    },
+    "icon": "droplet"
   },
   {
     "id": "accessories",
@@ -107,7 +112,8 @@
     "imageAlt": {
       "ar": "زينة ومستلزمات السيارات",
       "en": "Car accessories"
-    }
+    },
+    "icon": "device-tv"
   },
   {
     "id": "mobile-service",
@@ -126,6 +132,7 @@
       "ar": "خدمات واف المتنقلة والمساعدة على الطريق",
       "en": "WAF mobile service and roadside assistance"
     },
-    "link": "#roadside"
+    "link": "#roadside",
+    "icon": "car-crane"
   }
 ]
