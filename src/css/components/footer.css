@@ -1,237 +1,218 @@
 /* ========================================
-   WAF — Site footer (v5)
-   Dark, with a glass card over a car photo anchored at the bottom.
-   Earlier versions: _archive/legacy-components/
+   WAF — Site footer (design-pro)
+   1. Call-to-action card over the car photo
+   2. Logo + Company / Services / Contact columns
+   3. Copyright + social
+   Earlier versions: _archive/legacy-components/ and git history.
    ======================================== */
 
 .ft {
-  --ft-gold: #f2b63d;
   --ft-text: #f5efe7;
-  --ft-muted: rgba(245, 239, 231, 0.75);
-  --ft-line: rgba(255, 255, 255, 0.14);
-  --ft-media-h: 420px;
+  --ft-soft: var(--color-text-soft);
+  --ft-line: var(--color-line-dark);
 
   position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  padding-block: 72px calc(40px + env(safe-area-inset-bottom));
-  background: linear-gradient(180deg, #0e0c0b 0%, #17130f 100%);
-  color: var(--ft-text);
-}
-
-.ft *,
-.ft *::before,
-.ft *::after {
-  box-sizing: border-box;
-}
-
-/* ---------- Photo, stuck to the bottom, fading in from the top ---------- */
-
-.ft-media {
-  position: absolute;
-  inset-inline: 0;
-  bottom: 0;
-  z-index: -2;
-  height: var(--ft-media-h);
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.6) 40%, #000 80%);
-  mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.6) 40%, #000 80%);
-}
-
-.ft-media img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover; /* = background-size: cover */
-  object-position: center 60%;
-}
-
-/* Light golden sheen + a little shade at the very bottom for the text */
-.ft-glow {
-  position: absolute;
-  inset-inline: 0;
-  bottom: 0;
-  z-index: -1;
-  height: var(--ft-media-h);
-  pointer-events: none;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 35%);
-  mask-image: linear-gradient(180deg, transparent 0%, #000 35%);
+  padding-block: 56px calc(24px + env(safe-area-inset-bottom));
   background:
-    radial-gradient(circle at 85% 15%, rgba(242, 182, 61, 0.12), transparent 45%),
-    linear-gradient(180deg, transparent 55%, rgba(14, 12, 11, 0.35) 100%);
-}
-
-/* ---------- Glass card ---------- */
-
-.ft-card {
-  position: relative;
-  margin-inline: 16px;
-  padding: 26px 22px;
-  border-radius: 24px;
-  background: rgba(16, 13, 11, 0.5);
-  border: 1.5px solid rgba(255, 255, 255, 0.16);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-  backdrop-filter: blur(20px) saturate(140%);
-  -webkit-backdrop-filter: blur(20px) saturate(140%);
-}
-
-.top {
-  display: grid;
-  gap: 32px;
-}
-
-.top > :is(.left, .right) {
-  min-width: 0;
-}
-
-.ft-eyebrow {
-  margin: 0 0 10px;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--ft-gold);
-}
-
-.ft-title {
-  margin: 0 0 22px;
-  font-size: 30px;
-  font-weight: 700;
-  line-height: 1.3;
-  color: #ffffff;
-}
-
-/* ---------- Buttons ---------- */
-
-.ft-actions {
-  display: grid;
-  gap: 12px;
-}
-
-.ft-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  height: 52px;
-  padding-inline: 24px;
-  border-radius: 26px;
-  font-size: 15px;
-  font-weight: 700;
-  text-decoration: none;
-  transition: transform 0.18s ease;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.ft-btn--primary {
-  background: var(--ft-gold);
-  color: #1b140c;
-}
-
-.ft-btn--ghost {
-  border: 1.5px solid rgba(255, 255, 255, 0.4);
-  background: transparent;
+    radial-gradient(80% 40% at 50% 0%, rgba(255, 173, 54, 0.07), transparent 70%),
+    linear-gradient(180deg, #14110f 0%, #0e0c0b 100%);
   color: var(--ft-text);
 }
 
-.ft-arrow {
-  width: 18px;
-  height: 18px;
-  flex-shrink: 0;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: transform 0.2s ease;
+.ft-wrap {
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 4vw, 48px);
 }
 
-html[dir="ltr"] .ft-arrow {
-  scale: -1 1;
-}
-
-.ft-btn:active,
-.ft-social-btn:active {
-  transform: scale(0.97);
-}
-
-.ft-btn:hover .ft-arrow {
-  transform: translateX(-4px);
-}
-
-html[dir="ltr"] .ft-btn:hover .ft-arrow {
-  transform: translateX(4px);
-}
-
-.ft a:focus-visible {
-  outline: 2px solid var(--ft-gold);
-  outline-offset: 3px;
-}
-
-/* ---------- Link columns ---------- */
-
-.top > .left {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-}
-
-.top ul,
-.ft-social {
+.ft ul {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.ft-link {
+/* ---------- 1. Call-to-action card ---------- */
+
+.ft-cta {
   position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 24px;
+  border: 1px solid var(--ft-line);
+  background: var(--color-ink-2);
+}
+
+.ft-cta__media {
+  display: block;
+  height: 200px;
+}
+
+.ft-cta__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+}
+
+/* Photo fades into the card under it */
+.ft-cta__media::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 200px;
+  background: linear-gradient(180deg, transparent 40%, var(--color-ink-2) 100%);
+  pointer-events: none;
+}
+
+.ft-cta__body {
+  position: relative;
+  padding: 4px 20px 24px;
+}
+
+.ft-eyebrow {
+  margin: 0 0 8px;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.ft-title {
+  margin: 0 0 10px;
+  font-size: var(--fs-2xl);
+  color: #ffffff;
+}
+
+.ft-lead {
+  margin: 0 0 24px;
+  max-width: 46ch;
+  font-size: var(--fs-base);
+  line-height: 1.7;
+  color: var(--ft-soft);
+}
+
+.ft-actions {
+  display: grid;
+  gap: 10px;
+}
+
+.ft-number {
+  font-family: var(--font-english);
+  letter-spacing: 0.02em;
+}
+
+/* ---------- 2. Columns ---------- */
+
+.ft-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px 24px;
+  padding-block: 48px 36px;
+}
+
+.ft-brand,
+.ft-contact {
+  grid-column: 1 / -1;
+}
+
+.ft-logo {
+  display: inline-block;
+  border-radius: 8px;
+}
+
+.ft-logo img {
+  width: 112px;
+  height: auto;
+}
+
+.ft-about {
+  margin: 16px 0 16px;
+  max-width: 38ch;
+  font-size: var(--fs-sm);
+  line-height: 1.8;
+  color: var(--ft-soft);
+}
+
+.ft-chip {
   display: inline-flex;
   align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 173, 54, 0.35);
+  background: rgba(255, 173, 54, 0.08);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.ft-chip .icon {
+  width: 16px;
+  height: 16px;
+}
+
+.ft-heading {
+  margin: 0 0 8px;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  line-height: 1.4;
+  color: rgba(245, 239, 231, 0.55);
+}
+
+html[lang="en"] .ft-heading {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ft-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   min-height: 40px;
-  font-size: 15px;
+  font-size: var(--fs-base);
   font-weight: 500;
   color: var(--ft-text);
   text-decoration: none;
+  transition: color var(--transition-fast);
 }
 
-.ft-link::after {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  bottom: 8px;
-  height: 1.5px;
-  background: var(--ft-gold);
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 0.3s ease;
+.ft-link:hover {
+  color: var(--color-primary);
 }
 
-html[dir="ltr"] .ft-link::after {
-  transform-origin: left;
+.ft-link .icon {
+  width: 18px;
+  height: 18px;
+  color: var(--color-primary);
 }
 
-.ft-link:hover::after,
-.ft-link:focus-visible::after {
-  transform: scaleX(1);
+.ft-city {
+  margin: 8px 0 0;
+  font-size: var(--fs-sm);
+  color: var(--ft-soft);
 }
 
-/* ---------- Bottom ---------- */
-
-.ft-sep {
-  margin-block: 24px;
-  border: 0;
-  border-top: 1px solid var(--ft-line);
+.ft a:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
 }
 
-.bottom {
+/* ---------- 3. Bottom ---------- */
+
+.ft-bottom {
   display: flex;
   flex-direction: column-reverse;
   align-items: center;
   gap: 16px;
+  padding-block-start: 24px;
+  border-top: 1px solid var(--ft-line);
   text-align: center;
 }
 
 .ft-rights {
   margin: 0;
-  font-size: 13px;
-  color: var(--ft-muted);
+  font-size: var(--fs-xs);
+  color: var(--ft-soft);
 }
 
 .ft-social {
@@ -239,37 +220,12 @@ html[dir="ltr"] .ft-link::after {
   gap: 10px;
 }
 
-.ft-social-btn {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  color: var(--ft-text);
-  transition: transform 0.18s ease, border-color 0.2s ease;
-}
-
-.ft-social-btn svg {
-  width: 20px;
-  height: 20px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.ft-social-btn:hover {
-  border-color: var(--ft-gold);
-}
-
-/* ---------- Reveal ---------- */
+/* ---------- Reveal (footer.js) ---------- */
 
 .ft.ft-js [data-reveal] {
   opacity: 0;
   translate: 0 16px;
-  transition: opacity 0.6s ease, translate 0.6s cubic-bezier(.2, .7, .2, 1);
+  transition: opacity 0.6s ease, translate 0.6s var(--ease-out);
 }
 
 .ft.ft-js [data-reveal].is-visible {
@@ -277,28 +233,11 @@ html[dir="ltr"] .ft-link::after {
   translate: 0 0;
 }
 
-/* ---------- Desktop ---------- */
+/* ---------- Tablet ---------- */
 
-@media (min-width: 900px) {
-  .ft {
-    --ft-media-h: 440px;
-    padding-block-start: 96px;
-  }
-
-  .ft-card {
-    max-width: 1100px;
-    margin-inline: auto;
-    padding: 48px;
-    border-radius: 32px;
-  }
-
-  .top {
-    grid-template-columns: 1fr 1fr;
-    gap: 48px;
-  }
-
-  .ft-title {
-    font-size: 36px;
+@media (min-width: 600px) {
+  .ft-cta__body {
+    padding: 4px 32px 32px;
   }
 
   .ft-actions {
@@ -306,25 +245,87 @@ html[dir="ltr"] .ft-link::after {
     flex-wrap: wrap;
   }
 
-  .bottom {
+  .ft-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .ft-contact {
+    grid-column: auto;
+  }
+
+  .ft-bottom {
     flex-direction: row;
     justify-content: space-between;
     text-align: start;
   }
 }
 
+/* ---------- Desktop: text sits on the asphalt, the wheel shows beside it ---------- */
+
+@media (min-width: 900px) {
+  .ft {
+    padding-block-start: 80px;
+  }
+
+  .ft-cta {
+    display: flex;
+    min-height: 380px;
+    border-radius: 32px;
+  }
+
+  .ft-cta__media {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    height: auto;
+  }
+
+  .ft-cta__media img {
+    object-position: left center;
+  }
+
+  /* The wheel is on the left of the photo in both languages, so the
+     shade and the text go on the right (physical sides on purpose). */
+  .ft-cta__media::after {
+    height: auto;
+    inset: 0;
+    background: linear-gradient(
+      to left,
+      rgba(17, 14, 12, 0.96) 0%,
+      rgba(17, 14, 12, 0.9) 38%,
+      rgba(17, 14, 12, 0.35) 68%,
+      rgba(17, 14, 12, 0.1) 100%
+    );
+  }
+
+  .ft-cta__body {
+    align-self: center;
+    width: min(560px, 56%);
+    margin-left: auto;
+    padding: 48px 56px;
+  }
+
+  .ft-grid {
+    grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+    gap: 40px;
+    padding-block: 64px 48px;
+  }
+
+  .ft-brand {
+    grid-column: auto;
+  }
+}
+
 /* ---------- Reduced motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {
-  .ft *,
-  .ft *::before,
-  .ft *::after {
-    transition: none !important;
-    animation: none !important;
-  }
-
   .ft.ft-js [data-reveal] {
     opacity: 1;
     translate: none;
+    transition: none;
+  }
+
+  .ft-link {
+    transition: none;
   }
 }

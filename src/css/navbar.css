@@ -1,513 +1,646 @@
 /* ========================================
-   WAF — Navigation System
+   WAF — Header (design-pro)
+   One bar for every page. It is see-through over the hero, then turns
+   into dark or sand glass depending on the section under it
+   (navbar.js sets .is-scrolled / .is-light-section).
+   Phone   < 600px : logo · call (icon) · menu
+   Tablet  600–1099: logo · AR|EN · call (number) · menu
+   Desktop ≥ 1100  : logo · links · AR|EN · call (number)
+   Earlier versions: git history of this file.
    ======================================== */
 
-/* Header */
+.skip-link {
+    position: fixed;
+    inset-block-start: 8px;
+    inset-inline-start: 8px;
+    z-index: 1100;
+    padding: 10px 16px;
+    border-radius: var(--btn-radius);
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    font-weight: 700;
+    text-decoration: none;
+    translate: 0 -150%;
+    transition: translate var(--transition-fast);
+}
+
+.skip-link:focus-visible {
+    translate: 0 0;
+}
+
+/* ---------- Bar ---------- */
 
 .site-header {
+    --hdr-fg: #ffffff;
+    --hdr-fg-soft: rgba(255, 255, 255, 0.78);
+    --hdr-line: rgba(255, 255, 255, 0.16);
+    --hdr-hover: rgba(255, 255, 255, 0.08);
+
     position: fixed;
     inset: 0 0 auto;
     z-index: 1000;
-
-    background: rgba(81, 72, 63, 0.15);
-
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-
+    color: var(--hdr-fg);
+    border-bottom: 1px solid transparent;
     transition:
-        background-color 0.5s ease,
-        backdrop-filter 0.5s ease,
-        border-color 0.5s ease;
+        background-color 0.45s ease,
+        border-color 0.45s ease,
+        color 0.3s ease;
 }
-
-/* Header On Scroll */
 
 .site-header.is-scrolled {
-    background: rgba(81, 72, 63, 0.95);
-
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-
-    border-bottom-color: rgba(255, 255, 255, 0.10);
+    background: rgba(15, 13, 12, 0.8);
+    border-bottom-color: var(--color-line-dark);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
 }
 
-/* Navbar Layout */
+.site-header.is-light-section {
+    --hdr-fg: #1a1511;
+    --hdr-fg-soft: rgba(26, 21, 17, 0.74);
+    --hdr-line: rgba(26, 21, 17, 0.16);
+    --hdr-hover: rgba(26, 21, 17, 0.06);
+
+    background: rgba(246, 242, 236, 0.9);
+    border-bottom-color: var(--color-line-light);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+}
 
 .navbar {
-    max-width: var(--container-width);
-    min-height: var(--navbar-height);
-    margin-inline: auto;
-    padding: 12px clamp(20px, 4vw, 60px);
-
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 24px;
+    gap: 12px;
+    max-width: var(--container-width);
+    min-height: var(--header-h);
+    margin-inline: auto;
+    padding-inline: clamp(16px, 4vw, 48px);
 }
 
-/* Brand */
+/* ---------- Logo (original colours, never recoloured) ---------- */
 
 .brand {
     flex-shrink: 0;
-    background: transparent;
-    padding: 0;
-    border: none;
-    border-radius: 0;
-    box-shadow: none;
+    display: block;
+    margin-inline-end: auto;
+    border-radius: 8px;
 }
 
 .brand img {
-    width: 115px;
+    width: 92px;
     height: auto;
-    object-fit: contain;
-
-    filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.35));
-}
-
-/* Navigation Links */
-
-.nav-links {
-    display: flex;
-    align-items: center;
-    gap: 28px;
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.nav-links a {
-    position: relative;
-    display: block;
-    padding: 12px 0;
-
-    color: var(--color-white);
-    font-size: 15px;
-    font-weight: 600;
-    text-decoration: none;
-
-    transition: color 300ms ease;
-}
-
-/* Navigation Underline */
-
-.nav-links a::after {
-    content: "";
-    position: absolute;
-    bottom: 3px;
-    inset-inline-start: 0;
-
-    width: 100%;
-    height: 2px;
-
-    background: var(--color-primary);
-
-    transform: scaleX(0);
-    transition: transform var(--transition-normal);
-}
-
-html[dir="rtl"] .nav-links a::after {
-    transform-origin: right;
-}
-
-html[dir="ltr"] .nav-links a::after {
-    transform-origin: left;
-}
-
-.nav-links a:hover,
-.nav-links a[aria-current="page"] {
-    color: var(--color-primary);
-}
-
-.nav-links a:hover::after,
-.nav-links a[aria-current="page"]::after {
-    transform: scaleX(1);
-}
-
-/* Contact Button */
-
-.contact-btn {
-    background: var(--color-primary);
-    color: var(--color-dark);
-
-    padding: 12px 24px;
-    border-radius: var(--radius-sm);
-
-    font-weight: 700;
-    font-size: 14px;
-    text-decoration: none;
-    white-space: nowrap;
-
-    transition: background var(--transition-fast);
-}
-
-.contact-btn:hover {
-    background: #ffc66e;
-}
-
-/* Mobile Menu Button */
-
-.menu-toggle {
-    display: none;
-    background: transparent;
-    border: 0;
-    padding: 10px;
-    cursor: pointer;
-}
-
-.menu-toggle span {
-    display: block;
-    width: 25px;
-    height: 2px;
-    margin: 5px 0;
-    background: var(--color-white);
-}
-
-/* ========================================
-   Desktop Navigation
-   ======================================== */
-
-@media (width > 900px) {
-
-    .nav-links {
-        background: rgba(193, 173, 148, 0.95);
-
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-
-        padding: 4px 28px;
-        border-radius: 50px;
-        gap: 28px;
-    }
-
-    .nav-links a {
-        color: #141414;
-        font-size: 15px;
-        font-weight: 700;
-    }
-
-    .nav-links a:hover,
-    .nav-links a[aria-current="page"] {
-        color: #000000;
-    }
-
-    .nav-links a::after {
-        background: #141414;
-    }
-}
-
-/* ========================================
-   Tablet Navigation
-   ======================================== */
-
-@media (max-width: 900px) {
-
-    .navbar {
-        min-height: 76px;
-        gap: 12px;
-    }
-
-    .brand img {
-        width: 100px;
-    }
-
-    .menu-toggle {
-        display: block;
-    }
-
-    .contact-btn {
-        margin-inline-start: auto;
-        font-size: 12px;
-        padding: 10px 15px;
-    }
-
-    .nav-links {
-        display: none;
-        position: absolute;
-        top: 100%;
-        inset-inline: 0;
-
-        padding: 24px;
-        background: var(--color-dark);
-
-        flex-direction: column;
-        align-items: stretch;
-        gap: 10px;
-    }
-
-    .nav-links.is-open {
-        display: flex;
-    }
-}
-
-/* ========================================
-   Mobile Navigation
-   ======================================== */
-
-@media (max-width: 768px) {
-
-    .navbar {
-        min-height: 64px;
-        padding: 8px 20px;
-        gap: 12px;
-    }
-
-    .navbar .brand img {
-        width: 65px;
-        height: auto;
-    }
-
-    .contact-btn {
-        font-size: 11px;
-        padding: 9px 14px;
-    }
-
-    .menu-toggle span {
-        width: 22px;
-    }
-
-    .nav-links {
-        background: var(--color-navbar);
-    }
-}
-
-/* ========================================
-   Temporary Hero
-   ======================================== */
-
-.hero-preview {
-    min-height: 100svh;
-    padding: 120px 24px 40px;
-
-    background: var(--color-light);
-    color: var(--color-dark);
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-}
-
-.hero-preview h1 {
-    font-size: clamp(28px, 5vw, 72px);
-    font-weight: 700;
-}
-
-.hero-preview p {
-    color: var(--color-text-muted);
-    margin-top: 15px;
-}
-
-/* ========================================
-   Accessibility
-   ======================================== */
-
-a:focus-visible,
-button:focus-visible {
-    outline: 2px solid var(--color-primary);
-    outline-offset: 5px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-    .nav-links a,
-    .nav-links a::after,
-    .contact-btn {
-        transition: none;
-    }
-}
-
-
-/* ========================================
-   WAF — Adaptive Navbar
-   ======================================== */
-
-/* Light Sections */
-
-.site-header.is-light-section,
-.site-header.is-light-section.is-scrolled {
-    background: rgba(242, 237, 229, 0.96);
-
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-
-    border-bottom: 1px solid rgba(98, 88, 77, 0.12);
-}
-
-/* Navigation Links */
-
-.site-header.is-light-section .nav-links {
-    background: rgba(255, 255, 255, 0.42);
-    border: 1px solid rgba(98, 88, 77, 0.10);
-}
-
-.site-header.is-light-section .nav-links a {
-    color: #29241f;
-}
-
-.site-header.is-light-section .nav-links a:hover,
-.site-header.is-light-section .nav-links a[aria-current="page"] {
-    color: #a66a1c;
-}
-
-.site-header.is-light-section .nav-links a::after {
-    background: #a66a1c;
-}
-
-/* Menu Toggle */
-
-.site-header.is-light-section .menu-toggle span {
-    background: #29241f;
-}
-
-/* Mobile Menu */
-
-.site-header.is-light-section .nav-links {
-    background: #f2ede5;
-}
-
-/* Brand */
-
-.site-header.is-light-section .brand img {
-    filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.12));
-}
-
-/* Contact Button */
-
-.site-header.is-light-section .contact-btn {
-    background: #ffad36;
-    color: #141414;
-}
-
-/* Smooth Transition */
-
-.site-header,
-.site-header .nav-links,
-.site-header .nav-links a,
-.site-header .menu-toggle span,
-.site-header .brand img {
-    transition:
-        background-color 0.65s ease,
-        color 0.65s ease,
-        border-color 0.65s ease,
-        backdrop-filter 0.65s ease,
-        filter 0.65s ease;
-}
-
-/* Reduced Motion */
-
-@media (prefers-reduced-motion: reduce) {
-    .site-header,
-    .site-header .nav-links,
-    .site-header .nav-links a,
-    .site-header .menu-toggle span {
-        transition: none;
-    }
-}
-
-
-/* ========================================
-   WAF — Glass header (v2)
-   The bar is see-through glass that takes the colour of the page
-   behind it, instead of a solid brown bar. The call button is a
-   quiet outline pill instead of a bright orange block.
-   ======================================== */
-
-.site-header {
-    background: linear-gradient(to bottom, rgba(18, 17, 16, 0.45), rgba(18, 17, 16, 0));
-    border-bottom-color: transparent;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-}
-
-.site-header.is-scrolled {
-    background: rgba(18, 17, 16, 0.38);
-    backdrop-filter: blur(18px) saturate(140%);
-    -webkit-backdrop-filter: blur(18px) saturate(140%);
-    border-bottom-color: rgba(255, 255, 255, 0.08);
-}
-
-.site-header.is-light-section,
-.site-header.is-light-section.is-scrolled {
-    background: rgba(246, 242, 236, 0.62);
-    backdrop-filter: blur(18px) saturate(140%);
-    -webkit-backdrop-filter: blur(18px) saturate(140%);
-    border-bottom-color: rgba(43, 39, 35, 0.08);
-}
-
-/* Call button: outline pill that follows the header colour */
-.contact-btn,
-.site-header.is-light-section .contact-btn {
-    border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.45);
-    background: rgba(255, 255, 255, 0.08);
-    color: #ffffff;
-    font-weight: 600;
-    transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
-}
-
-.contact-btn:hover {
-    background: rgba(255, 173, 54, 0.22);
-    border-color: rgba(255, 173, 54, 0.8);
-}
-
-.site-header.is-light-section .contact-btn {
-    border-color: rgba(43, 39, 35, 0.35);
-    background: rgba(255, 255, 255, 0.35);
-    color: #2b2723;
-}
-
-.site-header.is-light-section .contact-btn:hover {
-    background: rgba(255, 173, 54, 0.25);
-    border-color: rgba(201, 120, 10, 0.7);
-}
-
-/* Logo: lighter shadow so it sits in the glass instead of floating */
-.brand img {
-    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.25));
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
 }
 
 .site-header.is-light-section .brand img {
     filter: none;
 }
 
-/* Desktop menu pill: glass too */
-@media (width > 900px) {
-    .nav-links {
-        background: rgba(255, 255, 255, 0.08);
-        border: 1px solid rgba(255, 255, 255, 0.14);
+/* ---------- Desktop links ---------- */
+
+.nav-primary {
+    display: none;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.nav-links a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 16px;
+    border-radius: 999px;
+    color: var(--hdr-fg-soft);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.nav-links a:hover {
+    color: var(--hdr-fg);
+    background: var(--hdr-hover);
+}
+
+/* Current page: full colour + a small gold mark under the word */
+.nav-links a[aria-current="page"] {
+    color: var(--hdr-fg);
+}
+
+.nav-links a[aria-current="page"]::after {
+    content: "";
+    position: absolute;
+    inset-block-end: 5px;
+    inset-inline-start: 50%;
+    width: 16px;
+    height: 3px;
+    margin-inline-start: -8px;
+    border-radius: 3px;
+    background: var(--color-primary);
+}
+
+/* ---------- Actions ---------- */
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* AR | EN */
+.lang-switch {
+    display: none;
+    padding: 3px;
+    border: 1px solid var(--hdr-line);
+    border-radius: 999px;
+}
+
+.lang-switch a {
+    display: grid;
+    place-items: center;
+    min-width: 48px;
+    height: 36px;
+    padding-inline: 12px;
+    border-radius: 999px;
+    color: var(--hdr-fg-soft);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    text-decoration: none;
+    transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.lang-switch a[lang="en"] {
+    font-family: var(--font-english);
+    letter-spacing: 0.04em;
+}
+
+.lang-switch a[lang="ar"] {
+    font-family: var(--font-arabic);
+}
+
+.lang-switch a:hover {
+    color: var(--hdr-fg);
+}
+
+.lang-switch a[aria-current="true"] {
+    background: var(--hdr-fg);
+    color: var(--color-ink);
+}
+
+.site-header.is-light-section .lang-switch a[aria-current="true"] {
+    color: #f6f2ec;
+}
+
+/* Call: gold, square icon on phones, shows the number from tablet up */
+.site-header .nav-call {
+    min-height: 44px;
+    min-width: 44px;
+    padding-inline: 0;
+    gap: 8px;
+}
+
+.site-header .nav-call .icon {
+    width: 18px;
+    height: 18px;
+}
+
+.nav-call__number {
+    display: none;
+    font-family: var(--font-english);
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+/* Menu button: two lines, the short one on the reading side */
+.menu-toggle {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--hdr-line);
+    border-radius: var(--btn-radius);
+    background: transparent;
+    color: var(--hdr-fg);
+    cursor: pointer;
+    transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.menu-toggle:hover {
+    background: var(--hdr-hover);
+}
+
+.menu-toggle__bars {
+    position: relative;
+    width: 20px;
+    height: 12px;
+}
+
+.menu-toggle__bars::before,
+.menu-toggle__bars::after {
+    content: "";
+    position: absolute;
+    inset-inline-end: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+}
+
+.menu-toggle__bars::before {
+    top: 0;
+    width: 100%;
+}
+
+.menu-toggle__bars::after {
+    bottom: 0;
+    width: 65%;
+}
+
+/* ---------- Focus ---------- */
+
+.site-header a:focus-visible,
+.site-header button:focus-visible,
+.mobile-menu a:focus-visible,
+.mobile-menu button:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+/* ---------- Tablet ---------- */
+
+@media (min-width: 600px) {
+    .brand img {
+        width: 108px;
     }
 
-    .nav-links a {
-        color: rgba(255, 255, 255, 0.88);
+    .lang-switch {
+        display: flex;
     }
 
-    .nav-links a:hover,
-    .nav-links a[aria-current="page"] {
-        color: #ffffff;
+    .site-header .nav-call {
+        padding-inline: 16px 18px;
     }
 
-    .nav-links a::after {
-        background: var(--color-primary);
-    }
-
-    .site-header.is-light-section .nav-links {
-        background: rgba(255, 255, 255, 0.5);
-        border-color: rgba(43, 39, 35, 0.1);
+    .nav-call__number {
+        display: inline;
     }
 }
 
-/* Mobile drawer follows the same tones */
-@media (max-width: 900px) {
-    .nav-links {
-        background: rgba(24, 22, 20, 0.92);
-        backdrop-filter: blur(18px);
-        -webkit-backdrop-filter: blur(18px);
+/* ---------- Desktop ---------- */
+
+@media (min-width: 1100px) {
+    .navbar {
+        gap: 24px;
     }
 
-    .site-header.is-light-section .nav-links {
-        background: rgba(246, 242, 236, 0.96);
+    .brand {
+        margin-inline-end: 0;
+    }
+
+    .brand img {
+        width: 118px;
+    }
+
+    .nav-primary {
+        display: block;
+        flex: 1;
+    }
+
+    .nav-links {
+        justify-content: center;
+    }
+
+    .menu-toggle {
+        display: none;
+    }
+}
+
+@media (min-width: 1100px) and (max-width: 1259px) {
+    .nav-links a {
+        padding-inline: 11px;
+        font-size: var(--fs-sm);
+    }
+}
+
+/* ========================================
+   Mobile / tablet menu (<dialog>)
+   Phone: full screen. Tablet: side panel over a dimmed page.
+   ======================================== */
+
+.mobile-menu {
+    --mm-dir: 1;
+
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background:
+        radial-gradient(120% 60% at 100% 0%, rgba(255, 173, 54, 0.12), transparent 60%),
+        var(--color-ink);
+    color: #f5efe7;
+}
+
+html[dir="rtl"] .mobile-menu {
+    --mm-dir: -1;
+}
+
+html:has(.mobile-menu[open]) {
+    overflow: hidden;
+}
+
+.mobile-menu::backdrop {
+    background: rgba(8, 7, 6, 0.6);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+.mm-inner {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    padding:
+        calc(env(safe-area-inset-top) + 4px)
+        clamp(20px, 5vw, 32px)
+        calc(env(safe-area-inset-bottom) + 24px);
+}
+
+.mm-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: var(--header-h);
+}
+
+.mm-brand img {
+    width: 92px;
+    height: auto;
+}
+
+.mm-close {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--color-line-dark);
+    border-radius: var(--btn-radius);
+    background: rgba(255, 255, 255, 0.04);
+    color: inherit;
+    cursor: pointer;
+}
+
+.mm-close .icon {
+    width: 22px;
+    height: 22px;
+}
+
+/* Links */
+
+.mm-links {
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: none;
+}
+
+.mm-links li {
+    border-bottom: 1px solid var(--color-line-dark);
+}
+
+.mm-links a {
+    display: grid;
+    grid-template-columns: 36px 1fr auto;
+    align-items: center;
+    min-height: 64px;
+    color: #f5efe7;
+    text-decoration: none;
+}
+
+.mm-index {
+    font-family: var(--font-english);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: rgba(245, 239, 231, 0.5);
+}
+
+.mm-label {
+    font-size: var(--fs-xl);
+    font-weight: 600;
+    line-height: var(--lh-tight);
+}
+
+.mm-arrow {
+    width: 20px;
+    height: 20px;
+    color: rgba(245, 239, 231, 0.5);
+    scale: var(--mm-dir) 1;
+    transition: translate var(--transition-fast), color var(--transition-fast);
+}
+
+.mm-links a:hover .mm-arrow {
+    color: var(--color-primary);
+    translate: calc(var(--mm-dir) * 4px) 0;
+}
+
+.mm-links a[aria-current="page"] :is(.mm-index, .mm-label, .mm-arrow) {
+    color: var(--color-primary);
+}
+
+/* Language */
+
+.mm-lang {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-block: 24px 32px;
+}
+
+.mm-lang > .icon {
+    width: 20px;
+    height: 20px;
+    margin-inline-end: 4px;
+    color: rgba(245, 239, 231, 0.6);
+}
+
+.mm-lang a {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding-inline: 18px;
+    border: 1px solid var(--color-line-dark);
+    border-radius: 999px;
+    color: var(--color-text-soft);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.mm-lang a[lang="ar"] {
+    font-family: var(--font-arabic);
+}
+
+.mm-lang a[lang="en"] {
+    font-family: var(--font-english);
+}
+
+.mm-lang a[aria-current="true"] {
+    border-color: var(--color-primary);
+    background: rgba(255, 173, 54, 0.12);
+    color: var(--color-primary);
+}
+
+/* Contact card */
+
+.mm-contact {
+    margin-block-start: auto;
+    padding: 20px;
+    border: 1px solid var(--color-line-dark);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.mm-reach {
+    margin: 0;
+    font-size: var(--fs-sm);
+    color: var(--color-text-soft);
+}
+
+.mm-phone {
+    display: inline-block;
+    margin-block: 4px 16px;
+    color: #ffffff;
+    font-family: var(--font-english);
+    font-size: var(--fs-xl);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+}
+
+.mm-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.mm-actions .btn {
+    padding-inline: 12px;
+}
+
+.mm-note {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 14px 0 0;
+    font-size: var(--fs-xs);
+    color: var(--color-text-soft);
+}
+
+.mm-note .icon {
+    width: 16px;
+    height: 16px;
+    color: var(--color-primary);
+}
+
+.mm-social {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Tablet: side panel on the reading-end side */
+@media (min-width: 600px) {
+    .mobile-menu {
+        inset-inline-start: auto;
+        width: min(440px, 100%);
+        border-inline-start: 1px solid var(--color-line-dark);
+        box-shadow: 0 0 80px rgba(0, 0, 0, 0.5);
+    }
+}
+
+/* ---------- Motion: enter 280ms, exit 180ms ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+    .mobile-menu[open] {
+        transition: opacity 0.28s var(--ease-out), translate 0.28s var(--ease-out);
+    }
+
+    .mobile-menu[open]::backdrop {
+        transition: opacity 0.28s ease;
+    }
+
+    @starting-style {
+        .mobile-menu[open] {
+            opacity: 0;
+            translate: 0 12px;
+        }
+
+        .mobile-menu[open]::backdrop {
+            opacity: 0;
+        }
+    }
+
+    .mobile-menu.is-closing {
+        opacity: 0;
+        translate: 0 8px;
+        transition: opacity 0.18s var(--ease-in), translate 0.18s var(--ease-in);
+    }
+
+    .mobile-menu.is-closing::backdrop {
+        opacity: 0;
+        transition: opacity 0.18s ease;
+    }
+
+    .mobile-menu[open] .mm-links li {
+        animation: mm-in 0.4s var(--ease-out) both;
+        animation-delay: calc(var(--i) * 40ms + 80ms);
+    }
+
+    @media (min-width: 600px) {
+        @starting-style {
+            .mobile-menu[open] {
+                opacity: 1;
+                translate: calc(var(--mm-dir) * 100%) 0;
+            }
+        }
+
+        .mobile-menu.is-closing {
+            opacity: 1;
+            translate: calc(var(--mm-dir) * 100%) 0;
+        }
+    }
+}
+
+@keyframes mm-in {
+    from {
+        opacity: 0;
+        translate: 0 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .site-header,
+    .nav-links a,
+    .lang-switch a,
+    .skip-link {
+        transition: none;
     }
 }

@@ -50,14 +50,15 @@
 
 .section-title {
   margin: 0 0 16px;
-  font-size: 48px;
+  font-size: var(--fs-3xl);
   font-weight: 700;
-  line-height: 1.4;
+  line-height: var(--lh-heading);
+  text-wrap: balance;
 }
 
 .section-description {
   margin: 0;
-  font-size: 16px;
+  font-size: var(--fs-md);
   line-height: 1.8;
   color: #62584d;
 }
@@ -66,35 +67,94 @@
   color: var(--color-text-muted);
 }
 
-/* Buttons */
+/* ========================================
+   Buttons (design-pro)
+   One system for the whole site: header, menu, footer, cards, filters.
+   Sizes:    .btn--sm 40px · .btn 48px · .btn--lg 56px
+   Variants: --primary (gold) · --dark · --outline (follows text colour)
+             · --ghost (on dark surfaces)
+   ======================================== */
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  min-height: 48px;
-  padding-inline: 28px;
-  border-radius: 8px;
-  border: 1px solid transparent;
+  gap: 10px;
+  min-height: var(--btn-h);
+  padding-inline: 24px;
+  border-radius: var(--btn-radius);
+  border: 1.5px solid transparent;
   font: inherit;
-  font-size: 15px;
-  font-weight: 600;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.2;
   text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
+  touch-action: manipulation;
   transition:
     background-color var(--transition-fast),
+    border-color var(--transition-fast),
     color var(--transition-fast),
-    border-color var(--transition-fast);
+    box-shadow var(--transition-fast),
+    scale 120ms ease;
+}
+
+.btn:active {
+  scale: 0.98;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.btn .icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/* Arrow points the reading way and nudges forward on hover */
+.btn .btn__arrow {
+  transition: translate var(--transition-fast);
+}
+
+html[dir="rtl"] .btn .btn__arrow {
+  scale: -1 1;
+}
+
+.btn:hover .btn__arrow {
+  translate: 3px 0;
+}
+
+html[dir="rtl"] .btn:hover .btn__arrow {
+  translate: -3px 0;
 }
 
 .btn--primary {
   background: var(--color-primary);
-  color: #141414;
+  color: var(--color-on-primary);
+  box-shadow:
+    inset 0 -2px 0 rgba(0, 0, 0, 0.12),
+    0 8px 20px -10px rgba(255, 173, 54, 0.7);
 }
 
 .btn--primary:hover {
-  background: #ffbf61;
+  background: var(--color-primary-hover);
+}
+
+.btn--primary:active {
+  background: var(--color-primary-press);
+}
+
+.btn--dark {
+  background: var(--color-ink);
+  color: #ffffff;
+}
+
+.btn--dark:hover {
+  background: var(--color-ink-3);
 }
 
 .btn--outline {
@@ -104,13 +164,77 @@
 }
 
 .btn--outline:hover {
-  background: rgba(255, 173, 54, 0.12);
+  background: color-mix(in srgb, currentColor 8%, transparent);
 }
 
+.btn--ghost {
+  border-color: rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+}
+
+.btn--ghost:hover {
+  border-color: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.btn--sm,
 .btn--small {
-  min-height: 40px;
-  padding-inline: 18px;
-  font-size: 14px;
+  min-height: var(--btn-h-sm);
+  padding-inline: 16px;
+  font-size: var(--fs-sm);
+}
+
+.btn--lg {
+  min-height: var(--btn-h-lg);
+  padding-inline: 28px;
+  font-size: var(--fs-base);
+}
+
+.btn--block {
+  width: 100%;
+}
+
+/* Round icon button (social links, small tools) */
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: inherit;
+  transition: border-color var(--transition-fast), color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.icon-btn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  background: rgba(255, 173, 54, 0.08);
+}
+
+.icon-btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.icon-btn .icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* Stroke icons (src/components/ui/icon.astro) */
+
+.icon {
+  display: block;
+  width: 1.25em;
+  height: 1.25em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* "Sample data" badge — shown only on entries flagged placeholder */
@@ -140,10 +264,6 @@
   .container {
     padding-inline: 32px;
   }
-
-  .section-title {
-    font-size: 38px;
-  }
 }
 
 @media (max-width: 767px) {
@@ -153,9 +273,5 @@
 
   .container {
     padding-inline: 20px;
-  }
-
-  .section-title {
-    font-size: 30px;
   }
 }

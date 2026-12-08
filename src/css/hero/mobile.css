@@ -181,10 +181,10 @@
     box-sizing: border-box;
 
     max-width: 100%;
-    min-height: 42px;
+    min-height: var(--btn-h);
 
-    padding: 10px 16px;
-    font-size: 11px;
+    padding: 10px 20px;
+    font-size: var(--fs-sm);
   }
 
   /* ========================================

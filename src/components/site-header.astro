@@ -1,7 +1,9 @@
 ---
-// Shared site header (desktop menu + mobile drawer + language switch).
+// Shared site header: bar (logo, menu, AR | EN, call) + mobile/tablet menu.
+// The menu is a native <dialog>: focus trap, Escape and inert page for free.
 import { site } from "../data/index.js";
-import { t, localizePath, switchLangPath } from "../i18n/index.js";
+import { t, localizePath, switchLangPath, langs } from "../i18n/index.js";
+import Icon from "./ui/icon.astro";
 
 interface Props {
   lang: "ar" | "en";
@@ -9,68 +11,177 @@ interface Props {
 
 const { lang } = Astro.props;
 const tx = t(lang).header;
-const otherLang = lang === "ar" ? "en" : "ar";
 const current = Astro.url.pathname;
+const call = `tel:${site.phone}`;
+const whatsapp = `https://wa.me/${site.whatsapp}`;
 
 const links = [
   { href: localizePath("/", lang), label: tx.home },
   { href: localizePath("/services/", lang), label: tx.services },
   { href: localizePath("/branches/", lang), label: tx.branches },
-  { href: localizePath("/#about", lang), label: tx.about },
   { href: localizePath("/#roadside", lang), label: tx.roadside },
+  { href: localizePath("/#about", lang), label: tx.about },
 ];
 
 const isCurrent = (href: string) =>
   href.replace(/\/$/, "") === current.replace(/\/$/, "");
+
+// AR | EN: short label in the bar, full name in the menu.
+const langOptions = langs.map((code) => ({
+  code,
+  href: switchLangPath(current, code),
+  short: code === "ar" ? "عربي" : "EN",
+  full: code === "ar" ? "العربية" : "English",
+  label: t(code).header.switchLangLabel,
+  active: code === lang,
+}));
+
+const socialNames: Record<string, string> = { instagram: "Instagram", x: "X", tiktok: "TikTok", snapchat: "Snapchat" };
+const social = Object.entries(site.social ?? {}).map(([key, url]) => ({
+  key: key as "instagram" | "x" | "tiktok" | "snapchat",
+  url: url as string,
+  name: socialNames[key] ?? key,
+}));
 ---
 
+<a class="skip-link" href="#main-content">{lang === "ar" ? "تخطَّ إلى المحتوى" : "Skip to content"}</a>
+
 <header class="site-header" id="site-header">
-  <nav class="navbar" aria-label={tx.navLabel}>
+  <div class="navbar">
     <a href={localizePath("/", lang)} class="brand" aria-label={tx.brandLabel}>
       <img src={site.logo} alt={tx.logoAlt} width="130" height="73" />
     </a>
 
-    <ul class="nav-links" id="nav-links">
+    <nav class="nav-primary" aria-label={tx.navLabel}>
+      <ul class="nav-links">
+        {
+          links.map((link) => (
+            <li>
+              <a href={link.href} aria-current={isCurrent(link.href) ? "page" : undefined}>
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="nav-actions">
+      <nav class="lang-switch" aria-label={tx.language}>
+        {
+          langOptions.map((option) => (
+            <a
+              href={option.href}
+              hreflang={option.code}
+              lang={option.code}
+              data-lang-link
+              aria-current={option.active ? "true" : undefined}
+              aria-label={option.active ? option.full : option.label}
+            >
+              {option.short}
+            </a>
+          ))
+        }
+      </nav>
+
+      <a href={call} class="btn btn--primary nav-call" aria-label={tx.callLabel}>
+        <Icon name="phone" />
+        <span class="nav-call__number" dir="ltr">{site.phoneDisplay}</span>
+      </a>
+
+      <button
+        class="menu-toggle"
+        id="menu-toggle"
+        type="button"
+        aria-label={tx.menuOpen}
+        aria-haspopup="dialog"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <span class="menu-toggle__bars" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<dialog class="mobile-menu" id="mobile-menu" aria-label={tx.menuTitle}>
+  <div class="mm-inner">
+    <div class="mm-head">
+      <a href={localizePath("/", lang)} class="mm-brand" aria-label={tx.brandLabel}>
+        <img src={site.logo} alt="" width="130" height="73" />
+      </a>
+      <button class="mm-close" type="button" id="menu-close" aria-label={tx.menuClose}>
+        <Icon name="close" />
+      </button>
+    </div>
+
+    <nav class="mm-nav" aria-label={tx.navLabel}>
+      <ol class="mm-links">
+        {
+          links.map((link, index) => (
+            <li style={`--i:${index}`}>
+              <a href={link.href} aria-current={isCurrent(link.href) ? "page" : undefined}>
+                <span class="mm-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                <span class="mm-label">{link.label}</span>
+                <Icon name="arrow" class="mm-arrow" />
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+
+    <nav class="mm-lang" aria-label={tx.language}>
+      <Icon name="globe" />
       {
-        links.map((link) => (
+        langOptions.map((option) => (
+          <a
+            href={option.href}
+            hreflang={option.code}
+            lang={option.code}
+            data-lang-link
+            aria-current={option.active ? "true" : undefined}
+          >
+            {option.full}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="mm-contact">
+      <p class="mm-reach">{tx.reach}</p>
+      <a class="mm-phone" href={call} aria-label={tx.callLabel}>
+        <span dir="ltr">{site.phoneDisplay}</span>
+      </a>
+      <div class="mm-actions">
+        <a class="btn btn--primary btn--lg" href={call}>
+          <Icon name="phone" />
+          <span>{tx.callNow}</span>
+        </a>
+        <a class="btn btn--ghost btn--lg" href={whatsapp} target="_blank" rel="noopener">
+          <Icon name="whatsapp" />
+          <span>{tx.whatsapp}</span>
+        </a>
+      </div>
+      <p class="mm-note">
+        <Icon name="pin" />
+        <span>{tx.branchesNote}</span>
+      </p>
+    </div>
+
+    <ul class="mm-social" aria-label={t(lang).footer.follow}>
+      {
+        social.map((item) => (
           <li>
-            <a href={link.href} aria-current={isCurrent(link.href) ? "page" : undefined}>
-              {link.label}
+            <a class="icon-btn" href={item.url || "#"} target="_blank" rel="noopener" aria-label={item.name}>
+              <Icon name={item.key} />
             </a>
           </li>
         ))
       }
-
-      <li class="nav-lang">
-        <a
-          href={switchLangPath(current, otherLang)}
-          hreflang={otherLang}
-          lang={otherLang}
-          aria-label={tx.switchLangLabel}
-        >
-          {tx.switchLang}
-        </a>
-      </li>
     </ul>
-
-    <a href={`tel:${site.phone}`} class="contact-btn">{tx.contact}</a>
-
-    <button
-      class="menu-toggle"
-      id="menu-toggle"
-      type="button"
-      aria-label={tx.menuOpen}
-      aria-expanded="false"
-      aria-controls="nav-links"
-      data-label-open={tx.menuOpen}
-      data-label-close={tx.menuClose}
-    >
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
-  </nav>
-</header>
+  </div>
+</dialog>
 
 <script>
   import "../js/navbar.js";

@@ -1,4 +1,3 @@
-
 @import "@fontsource/alexandria/400.css";
 @import "@fontsource/alexandria/500.css";
 @import "@fontsource/alexandria/600.css";
@@ -9,25 +8,47 @@
 @import "@fontsource/manrope/600.css";
 @import "@fontsource/manrope/700.css";
 
+/* ========================================
+   Type (design-pro)
+   Alexandria for Arabic, Manrope for English and for numbers in both.
+   Sizes come from the scale in variables.css (--fs-*).
+   Arabic needs a little more line height than Latin.
+   ======================================== */
+
 html[lang="ar"] {
     font-family: var(--font-arabic);
     direction: rtl;
+    --lh-heading: 1.4;
 }
 
 html[lang="en"] {
     font-family: var(--font-english);
     direction: ltr;
+    --lh-heading: 1.2;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
 }
 
 body {
     font-family: inherit;
+    font-size: var(--fs-base);
     font-weight: 400;
-    line-height: 1.7;
+    line-height: var(--lh-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
 h1, h2, h3, h4 {
     font-weight: 700;
-    line-height: 1.4;
+    line-height: var(--lh-heading);
+    text-wrap: balance;
+}
+
+p {
+    text-wrap: pretty;
 }
 
 button, input, textarea, select {

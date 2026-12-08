@@ -1,9 +1,11 @@
 ---
-// Shared site footer — v5: dark, glass card over a car photo.
-// Phone / WhatsApp / social / logo data: src/data/site.json. Text: src/i18n.
-// Earlier versions: _archive/legacy-components/
+// Shared site footer (design-pro): call-to-action card over the car photo,
+// then logo + three link columns, then copyright and social links.
+// Phone / WhatsApp / social / logo: src/data/site.json. Text: src/i18n.
+// Earlier versions: _archive/legacy-components/ and git history.
 import { site, getCategories } from "../data/index.js";
 import { t, pick, localizePath } from "../i18n/index.js";
+import Icon from "./ui/icon.astro";
 
 interface Props {
   lang: "ar" | "en";
@@ -18,9 +20,10 @@ const call = `tel:${site.phone}`;
 const whatsapp = `https://wa.me/${site.whatsapp}`;
 
 const companyLinks = [
+  { href: localizePath("/", lang), label: nav.home },
   { href: localizePath("/#about", lang), label: nav.about },
+  { href: localizePath("/branches/", lang), label: nav.branches },
   { href: localizePath("/#roadside", lang), label: nav.roadside },
-  { href: localizePath("/branches/", lang), label: tx.maps },
 ];
 
 const serviceLinks = getCategories().map((category) => ({
@@ -31,83 +34,112 @@ const serviceLinks = getCategories().map((category) => ({
   label: pick(category.name, lang),
 }));
 
-const socialIcons: Record<string, string> = {
-  instagram: '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/>',
-  x: '<path d="M4 4l16 16M20 4L4 20"/>',
-  tiktok: '<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.4 2.6 2.2 4.4 5 4.6"/>',
-  snapchat: '<path d="M12 3.5c3 0 5 2.2 5 5.2v2.3l1.8.6c.4.1.4.6 0 .8l-1.9.9c.5 1.5 1.6 2.6 3.1 3.1-.4.8-1.7 1-2.9 1.1-.3.6-.3 1.2-.9 1.2-.9 0-1.7-.5-3.2.5-.5.3-1 .6-1.9.6s-1.4-.3-1.9-.6c-1.5-1-2.3-.5-3.2-.5-.6 0-.6-.6-.9-1.2-1.2-.1-2.5-.3-2.9-1.1 1.5-.5 2.6-1.6 3.1-3.1l-1.9-.9c-.4-.2-.4-.7 0-.8L7 11V8.7c0-3 2-5.2 5-5.2z"/>',
-};
 const socialNames: Record<string, string> = { instagram: "Instagram", x: "X", tiktok: "TikTok", snapchat: "Snapchat" };
 const social = Object.entries(site.social ?? {}).map(([key, url]) => ({
-  key,
+  key: key as "instagram" | "x" | "tiktok" | "snapchat",
   url: url as string,
   name: socialNames[key] ?? key,
-  icon: socialIcons[key] ?? "",
 }));
 
 const year = new Date().getFullYear();
-const arrow = '<path d="M19 12H5M11 6l-6 6 6 6"/>';
 ---
 
 <footer class="site-footer ft" data-edge-color="#0e0c0b">
-  <picture class="ft-media" aria-hidden="false">
-    <source media="(max-width: 767px)" srcset="/images/footer/footer-car-800.webp" type="image/webp" />
-    <img
-      src="/images/footer/footer-car-1600.webp"
-      alt={tx.imageAlt}
-      width="1600"
-      height="489"
-      loading="lazy"
-      decoding="async"
-    />
-  </picture>
-  <div class="ft-glow" aria-hidden="true"></div>
+  <div class="ft-wrap">
+    <section class="ft-cta" aria-labelledby="ft-cta-title" data-reveal>
+      <picture class="ft-cta__media">
+        <source media="(max-width: 767px)" srcset="/images/footer/footer-car-800.webp" type="image/webp" />
+        <img
+          src="/images/footer/footer-car-1600.webp"
+          alt={tx.imageAlt}
+          width="1600"
+          height="489"
+          loading="lazy"
+          decoding="async"
+        />
+      </picture>
 
-  <div class="ft-card" data-reveal>
-    <div class="top">
-      <div class="right">
+      <div class="ft-cta__body">
         <p class="ft-eyebrow">{tx.eyebrow}</p>
-        <h2 class="ft-title">{tx.headline}</h2>
+        <h2 class="ft-title" id="ft-cta-title">{tx.headline}</h2>
+        <p class="ft-lead">{tx.tagline}</p>
         <div class="ft-actions">
-          <a class="ft-btn ft-btn--primary" href={whatsapp} target="_blank" rel="noopener">
+          <a class="btn btn--primary btn--lg" href={whatsapp} target="_blank" rel="noopener">
+            <Icon name="whatsapp" />
             <span>{tx.orderNow}</span>
-            <svg class="ft-arrow" viewBox="0 0 24 24" aria-hidden="true" set:html={arrow} />
           </a>
-          <a class="ft-btn ft-btn--ghost" href={call}>
-            <span>{tx.call}</span>
-            <svg class="ft-arrow" viewBox="0 0 24 24" aria-hidden="true" set:html={arrow} />
+          <a class="btn btn--ghost btn--lg" href={call} aria-label={nav.callLabel}>
+            <Icon name="phone" />
+            <span dir="ltr" class="ft-number">{site.phoneDisplay}</span>
           </a>
         </div>
       </div>
+    </section>
 
-      <div class="left">
-        <nav aria-labelledby="ft-company">
-          <h3 class="ft-eyebrow" id="ft-company">{tx.company}</h3>
-          <ul>
-            {companyLinks.map((link) => <li><a class="ft-link" href={link.href}>{link.label}</a></li>)}
-          </ul>
-        </nav>
-        <nav aria-labelledby="ft-services">
-          <h3 class="ft-eyebrow" id="ft-services">{tx.services}</h3>
-          <ul>
-            {serviceLinks.map((link) => <li><a class="ft-link" href={link.href}>{link.label}</a></li>)}
-          </ul>
-        </nav>
+    <div class="ft-grid">
+      <div class="ft-brand">
+        <a href={localizePath("/", lang)} class="ft-logo" aria-label={nav.brandLabel}>
+          <img src={site.footerLogo} alt={nav.logoAlt} width="130" height="73" loading="lazy" />
+        </a>
+        <p class="ft-about">{tx.brandLine}</p>
+        <p class="ft-chip">
+          <Icon name="pin" />
+          <span>{nav.branchesNote}</span>
+        </p>
+      </div>
+
+      <nav class="ft-col" aria-labelledby="ft-company">
+        <h3 class="ft-heading" id="ft-company">{tx.company}</h3>
+        <ul>
+          {companyLinks.map((link) => <li><a class="ft-link" href={link.href}>{link.label}</a></li>)}
+        </ul>
+      </nav>
+
+      <nav class="ft-col" aria-labelledby="ft-services">
+        <h3 class="ft-heading" id="ft-services">{tx.services}</h3>
+        <ul>
+          {serviceLinks.map((link) => <li><a class="ft-link" href={link.href}>{link.label}</a></li>)}
+        </ul>
+      </nav>
+
+      <div class="ft-col ft-contact">
+        <h3 class="ft-heading" id="ft-contact">{tx.contact}</h3>
+        <ul aria-labelledby="ft-contact">
+          <li>
+            <a class="ft-link ft-link--icon" href={call}>
+              <Icon name="phone" />
+              <span dir="ltr" class="ft-number">{site.phoneDisplay}</span>
+            </a>
+          </li>
+          <li>
+            <a class="ft-link ft-link--icon" href={whatsapp} target="_blank" rel="noopener">
+              <Icon name="whatsapp" />
+              <span>{tx.whatsapp}</span>
+            </a>
+          </li>
+          <li>
+            <a class="ft-link ft-link--icon" href={localizePath("/branches/", lang)}>
+              <Icon name="pin" />
+              <span>{tx.maps}</span>
+            </a>
+          </li>
+        </ul>
+        <p class="ft-city">{tx.city}</p>
       </div>
     </div>
 
-    <hr class="ft-sep" />
-
-    <div class="bottom">
+    <div class="ft-bottom">
       <p class="ft-rights">© {year} {pick(site.name, lang)}. {tx.rights}.</p>
       <ul class="ft-social" aria-label={tx.follow}>
-        {social.map((item) => (
-          <li>
-            <a class="ft-social-btn" href={item.url || "#"} target="_blank" rel="noopener" aria-label={item.name}>
-              <svg viewBox="0 0 24 24" aria-hidden="true" set:html={item.icon} />
-            </a>
-          </li>
-        ))}
+        {
+          social.map((item) => (
+            <li>
+              <a class="icon-btn" href={item.url || "#"} target="_blank" rel="noopener" aria-label={item.name}>
+                <Icon name={item.key} />
+              </a>
+            </li>
+          ))
+        }
       </ul>
     </div>
   </div>

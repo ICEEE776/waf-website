@@ -16,7 +16,14 @@
     "menuClose": "Close menu",
     "switchLang": "العربية",
     "switchLangLabel": "تصفح الموقع بالعربية",
-    "services": "Services"
+    "services": "Services",
+    "callNow": "Call now",
+    "callLabel": "Call us on 0556240110",
+    "language": "Language",
+    "menuTitle": "Menu",
+    "reach": "Need a hand? We're one call away",
+    "whatsapp": "WhatsApp",
+    "branchesNote": "30+ branches across Riyadh"
   },
   "hero": {
     "label": "WAF Modern Company",
@@ -173,7 +180,10 @@
     "vat": "VAT number",
     "soon": "Coming soon",
     "orderNow": "Request a service now",
-    "imageAlt": "Black alloy wheel and Pirelli P Zero tire on a black car with red stripes"
+    "imageAlt": "Black alloy wheel and Pirelli P Zero tire on a black car with red stripes",
+    "brandLine": "Tires, batteries, oils and car accessories, with a mobile service that reaches you anywhere in Riyadh.",
+    "callUs": "Call us",
+    "city": "Riyadh, Saudi Arabia"
   },
   "servicesPage": {
     "title": "Our services | WAF Modern Company",
