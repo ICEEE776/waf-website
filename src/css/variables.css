@@ -43,3 +43,97 @@
     --transition-normal: 350ms ease;
     --transition-slow: 600ms ease;
 }
+
+/* ========================================
+   WAF — Apple-style tokens (apple-style branch)
+   Every new section reads its values from here.
+   ======================================== */
+
+:root {
+    /* Colours */
+    --color-accent: #FFAD36;           /* the only accent: main buttons + small labels */
+    --color-accent-on-light: #A65700;  /* accent text on white / light grey */
+    --color-bg-dark: #181818;
+    --color-card-dark: #181818;
+    --color-card-light: #ffffff;
+    --color-bg-light: #f5f5f7;
+    --color-ink: #1d1d1f;              /* main text on light */
+    --color-text-on-dark: #f5f5f7;     /* main text on dark */
+    --color-muted-on-dark: #b8b8b8;
+    --color-muted-on-light: #6e6e73;
+    --color-border-dark: #303030;
+    --color-border-light: #d2d2d2;
+    --color-desert-titanium: #C2AB95;  /* mobile menu panel */
+    --color-scrim: rgba(0, 0, 0, 0.5); /* behind the mobile menu */
+    --color-footer-shade: rgba(14, 12, 11, 0.82); /* 82% over the footer photo */
+
+    /* Fonts */
+    --font-ar: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+    --font-en: 'Inter', system-ui, sans-serif;
+    --weight-regular: 400;
+    --weight-medium: 500;
+    --weight-semibold: 600;
+    --weight-bold: 700;
+    --line-body: 1.6;
+    --line-heading: 1.25;
+
+    /* Font sizes */
+    --fs-label: 12px;        /* small labels / eyebrows */
+    --fs-footer-mobile: 12px;
+    --fs-footer-mobile-small: 11px;
+    --fs-body: 14px;         /* body text */
+    --fs-nav: 17px;          /* menu links */
+    --fs-card-title: 28px;   /* card titles */
+    --fs-footer-title: 32px;
+    --fs-section-title: 40px;/* section titles */
+    --fs-stat: 40px;         /* count-up numbers */
+    --fs-marquee: 20px;      /* text placeholders for brand logos */
+
+    /* Radius */
+    --radius-card: 28px;     /* cards + images, desktop */
+    --radius-card-mobile: 24px;
+    --radius-pill: 9999px;   /* buttons + inputs */
+
+    /* Header */
+    --header-height: 72px;
+    --header-height-mobile: 60px;
+    --nav-indicator-speed: 200ms;
+    --tap-size: 48px;
+    --menu-panel-width: 50vw;
+    --menu-speed: 320ms;
+
+    /* Strip under the hero */
+    --strip-height: 72px;
+    --overlap: 28px;         /* services climbs over the strip by this much */
+
+    /* Services cards */
+    --card-w: 400px;
+    --card-h: 500px;
+    --card-w-mobile: 272px;
+    --card-h-mobile: 400px;
+    --card-gap: 20px;
+    --round-btn: 44px;
+
+    /* Branches map */
+    --map-h: 860px;
+    --map-h-mobile: 900px;
+    --branch-row-h: 64px;    /* 5 rows visible, the rest scroll */
+    --map-road: #3a3a3a;
+    --map-ring: #5c5c5c;
+
+    /* About + marquee */
+    --marquee-speed: 40s;
+    --marquee-gap: 64px;
+    --reveal-distance: 24px;
+    --reveal-speed: 700ms;
+
+    /* Footer */
+    --footer-logo-w: min(560px, 70vw);
+    --footer-logo-w-mobile: 220px;
+
+    /* Layout */
+    --page-pad: clamp(20px, 4vw, 60px);
+    --section-pad: 120px;
+    --section-pad-mobile: 72px;
+    --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+}

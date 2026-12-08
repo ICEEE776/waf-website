@@ -1,8 +1,10 @@
 ---
-// Shared site footer — v5: dark, glass card over a car photo.
-// Phone / WhatsApp / social / logo data: src/data/site.json. Text: src/i18n.
-// Earlier versions: _archive/legacy-components/
-import { site, getCategories } from "../data/index.js";
+// Shared site footer (apple-style, Terrafirma layout over a car photo).
+// Desktop: label + title + "Order a service now" / huge logo /
+//          links · tagline between two lines · social icons / copyright row.
+// Mobile:  huge logo, tagline, social icons, copyright row only.
+// Data: src/data/site.json. Text: src/i18n. Earlier versions: _archive/legacy-components/
+import { site } from "../data/index.js";
 import { t, pick, localizePath } from "../i18n/index.js";
 
 interface Props {
@@ -10,26 +12,14 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const all = t(lang);
-const tx = all.footer;
-const nav = all.header;
+const tx = t(lang).footer;
 
-const call = `tel:${site.phone}`;
 const whatsapp = `https://wa.me/${site.whatsapp}`;
 
-const companyLinks = [
-  { href: localizePath("/#about", lang), label: nav.about },
-  { href: localizePath("/#roadside", lang), label: nav.roadside },
-  { href: localizePath("/branches/", lang), label: tx.maps },
+const links = [
+  { href: localizePath("/branches/", lang), label: tx.linkBranches },
+  { href: localizePath("/#about", lang), label: tx.linkAbout },
 ];
-
-const serviceLinks = getCategories().map((category) => ({
-  href:
-    category.id === "mobile-service"
-      ? localizePath("/#roadside", lang)
-      : localizePath(`/services/#${category.id}`, lang),
-  label: pick(category.name, lang),
-}));
 
 const socialIcons: Record<string, string> = {
   instagram: '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/>',
@@ -45,12 +35,17 @@ const social = Object.entries(site.social ?? {}).map(([key, url]) => ({
   icon: socialIcons[key] ?? "",
 }));
 
+const legal = [
+  { url: site.legal?.privacyUrl, label: tx.privacy },
+  { url: site.legal?.termsUrl, label: tx.terms },
+];
+
 const year = new Date().getFullYear();
-const arrow = '<path d="M19 12H5M11 6l-6 6 6 6"/>';
+const arrow = '<path d="M5 12h14M13 6l6 6-6 6"/>';
 ---
 
 <footer class="site-footer ft" data-edge-color="#0e0c0b">
-  <picture class="ft-media" aria-hidden="false">
+  <picture class="ft-media">
     <source media="(max-width: 767px)" srcset="/images/footer/footer-car-800.webp" type="image/webp" />
     <img
       src="/images/footer/footer-car-1600.webp"
@@ -61,58 +56,66 @@ const arrow = '<path d="M19 12H5M11 6l-6 6 6 6"/>';
       decoding="async"
     />
   </picture>
-  <div class="ft-glow" aria-hidden="true"></div>
+  <div class="ft-shade" aria-hidden="true"></div>
 
-  <div class="ft-card" data-reveal>
-    <div class="top">
-      <div class="right">
-        <p class="ft-eyebrow">{tx.eyebrow}</p>
+  <div class="ft-inner">
+    <div class="ft-top">
+      <div>
+        <p class="ft-label">{tx.eyebrow}</p>
         <h2 class="ft-title">{tx.headline}</h2>
-        <div class="ft-actions">
-          <a class="ft-btn ft-btn--primary" href={whatsapp} target="_blank" rel="noopener">
-            <span>{tx.orderNow}</span>
-            <svg class="ft-arrow" viewBox="0 0 24 24" aria-hidden="true" set:html={arrow} />
-          </a>
-          <a class="ft-btn ft-btn--ghost" href={call}>
-            <span>{tx.call}</span>
-            <svg class="ft-arrow" viewBox="0 0 24 24" aria-hidden="true" set:html={arrow} />
-          </a>
-        </div>
       </div>
-
-      <div class="left">
-        <nav aria-labelledby="ft-company">
-          <h3 class="ft-eyebrow" id="ft-company">{tx.company}</h3>
-          <ul>
-            {companyLinks.map((link) => <li><a class="ft-link" href={link.href}>{link.label}</a></li>)}
-          </ul>
-        </nav>
-        <nav aria-labelledby="ft-services">
-          <h3 class="ft-eyebrow" id="ft-services">{tx.services}</h3>
-          <ul>
-            {serviceLinks.map((link) => <li><a class="ft-link" href={link.href}>{link.label}</a></li>)}
-          </ul>
-        </nav>
-      </div>
+      <a class="ft-btn" href={whatsapp} target="_blank" rel="noopener">
+        <span>{tx.orderNow}</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true" set:html={arrow} />
+      </a>
     </div>
 
-    <hr class="ft-sep" />
+    <a class="ft-logo" href={localizePath("/", lang)} aria-label={t(lang).header.brandLabel}>
+      <img src={site.footerLogo} alt={t(lang).header.logoAlt} width="1674" height="940" loading="lazy" decoding="async" />
+    </a>
 
-    <div class="bottom">
-      <p class="ft-rights">© {year} {pick(site.name, lang)}. {tx.rights}.</p>
+    <div class="ft-row">
+      <nav class="ft-links" aria-label={tx.quickLinks}>
+        <ul>
+          {links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+        </ul>
+      </nav>
+
+      <p class="ft-tagline">
+        <span class="ft-line" aria-hidden="true"></span>
+        <span class="ft-tagline-text">{tx.tagline}</span>
+        <span class="ft-line" aria-hidden="true"></span>
+      </p>
+
       <ul class="ft-social" aria-label={tx.follow}>
-        {social.map((item) => (
-          <li>
-            <a class="ft-social-btn" href={item.url || "#"} target="_blank" rel="noopener" aria-label={item.name}>
-              <svg viewBox="0 0 24 24" aria-hidden="true" set:html={item.icon} />
-            </a>
-          </li>
-        ))}
+        {
+          social.map((item) => (
+            <li>
+              <a href={item.url || "#"} target="_blank" rel="noopener" aria-label={item.name}>
+                <svg viewBox="0 0 24 24" aria-hidden="true" set:html={item.icon} />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="ft-bottom">
+      <p class="ft-rights">© {year} {pick(site.name, lang)}. {tx.rights}.</p>
+      <ul class="ft-legal">
+        {
+          legal.map((item) => (
+            <li>
+              {item.url ? <a href={item.url}>{item.label}</a> : <span title={tx.soon}>{item.label}</span>}
+            </li>
+          ))
+        }
+        <li>
+          <a class="ft-osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">
+            {site.mapAttribution}
+          </a>
+        </li>
       </ul>
     </div>
   </div>
 </footer>
-
-<script>
-  import "../js/footer.js";
-</script>
