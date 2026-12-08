@@ -3,43 +3,38 @@
    Same visual language as the unified site design: dark #181818 headers,
    #f5f5f7 light sections, 28px radii that overlap the section before,
    one accent (#FFAD36), no shadows, no glass.
+   Values come from the design tokens in src/css/variables.css.
    Everything is scoped under .svc-page so the home page is untouched.
    ======================================== */
 
-@import "@fontsource/ibm-plex-sans-arabic/400.css";
-@import "@fontsource/ibm-plex-sans-arabic/500.css";
-@import "@fontsource/ibm-plex-sans-arabic/600.css";
-@import "@fontsource/ibm-plex-sans-arabic/700.css";
-
 .svc-page {
-  --svc-dark: #181818;
-  --svc-light: #f5f5f7;
-  --svc-ink: #1d1d1f;
-  --svc-muted-dark: #b8b8b8;
-  --svc-muted-light: #6e6e73;
-  --svc-line-dark: #303030;
-  --svc-line-light: #d2d2d2;
-  --svc-accent: #ffad36;
-  --svc-accent-on-light: #a65700;
-  --svc-radius: 28px;
-  --svc-pad: clamp(20px, 4vw, 60px);
-  --svc-section-pad: 120px;
+  --svc-dark: var(--color-bg-dark);
+  --svc-light: var(--color-bg-light);
+  --svc-ink: var(--color-ink);
+  --svc-muted-dark: var(--color-muted-on-dark);
+  --svc-muted-light: var(--color-muted-on-light);
+  --svc-line-dark: var(--color-border-dark);
+  --svc-line-light: var(--color-border-light);
+  --svc-accent: var(--color-accent);
+  --svc-accent-on-light: var(--color-accent-on-light);
+  --svc-radius: var(--radius-card);
+  --svc-pad: var(--page-pad);
+  --svc-section-pad: var(--section-pad);
 
   display: block;
   background: var(--svc-dark);
-  color: #f5f5f7;
+  color: var(--color-text-on-dark);
   letter-spacing: 0;
 }
 
 html[lang="ar"] .svc-page {
-  font-family: "IBM Plex Sans Arabic", system-ui, sans-serif;
-  line-height: 1.6;
+  font-family: var(--font-ar);
+  line-height: var(--line-body);
 }
 
-/* Inter is used when present (the apple-style branch installs it); until then the system UI font. */
 html[lang="en"] .svc-page {
-  font-family: "Inter", system-ui, sans-serif;
-  line-height: 1.6;
+  font-family: var(--font-en);
+  line-height: var(--line-body);
 }
 
 .svc-page h1,
@@ -47,7 +42,7 @@ html[lang="en"] .svc-page {
 .svc-page h3 {
   text-transform: none;
   letter-spacing: 0;
-  line-height: 1.25;
+  line-height: var(--line-heading);
 }
 
 html[lang="ar"] .svc-page h1,
@@ -80,7 +75,7 @@ html[lang="ar"] .svc-page h3 {
 
 .svc-section--dark {
   background: var(--svc-dark);
-  color: #f5f5f7;
+  color: var(--color-text-on-dark);
 }
 
 /* The section before the footer keeps its bottom edge square */
@@ -93,14 +88,14 @@ html[lang="ar"] .svc-page h3 {
 .svc-head {
   position: relative;
   background: var(--svc-dark);
-  padding-block: calc(var(--navbar-height) + 56px) calc(72px + var(--svc-radius));
+  padding-block: calc(var(--header-height) + 56px) calc(72px + var(--svc-radius));
 }
 
 .svc-title {
   margin: 0 0 16px;
   font-size: clamp(36px, 5.2vw, 64px);
   font-weight: 700;
-  color: #f5f5f7;
+  color: var(--color-text-on-dark);
 }
 
 .svc-lead {
@@ -116,7 +111,7 @@ html[lang="ar"] .svc-page h3 {
 
 .svc-h2 {
   margin: 0 0 32px;
-  font-size: clamp(28px, 3.2vw, 40px);
+  font-size: clamp(28px, 3.2vw, var(--fs-section-title));
   font-weight: 700;
 }
 
@@ -153,13 +148,13 @@ html[lang="ar"] .svc-page h3 {
 
 .svc-crumbs a:hover,
 .svc-crumbs a:focus-visible {
-  color: #f5f5f7;
+  color: var(--color-text-on-dark);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 
 .svc-crumbs [aria-current="page"] {
-  color: #f5f5f7;
+  color: var(--color-text-on-dark);
 }
 
 /* ---------- Accent tag ---------- */
@@ -168,10 +163,10 @@ html[lang="ar"] .svc-page h3 {
   display: inline-block;
   align-self: flex-start;
   padding: 4px 12px;
-  border-radius: 9999px;
+  border-radius: var(--radius-pill);
   background: var(--svc-accent);
-  color: #1d1d1f;
-  font-size: 12px;
+  color: var(--color-ink);
+  font-size: var(--fs-label);
   font-weight: 600;
 }
 
@@ -190,11 +185,11 @@ html[lang="ar"] .svc-page h3 {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 44px;
+  min-height: var(--tap-size);
   padding-inline: 18px;
-  border-radius: 9999px;
+  border-radius: var(--radius-pill);
   border: 1px solid #3a3a3a;
-  color: #f5f5f7;
+  color: var(--color-text-on-dark);
   font-size: 15px;
   text-decoration: none;
   transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
@@ -208,12 +203,12 @@ html[lang="ar"] .svc-page h3 {
 .svc-jump a:focus-visible {
   background: var(--svc-accent);
   border-color: var(--svc-accent);
-  color: #1d1d1f;
+  color: var(--color-ink);
 }
 
 .svc-jump a:hover .svc-icon,
 .svc-jump a:focus-visible .svc-icon {
-  color: #1d1d1f;
+  color: var(--color-ink);
 }
 
 .svc-branch-note {
@@ -225,7 +220,7 @@ html[lang="ar"] .svc-page h3 {
 /* ---------- One area ---------- */
 
 .svc-domain {
-  scroll-margin-top: calc(var(--navbar-height) - var(--svc-radius));
+  scroll-margin-top: calc(var(--header-height) - var(--svc-radius));
 }
 
 .svc-domain-head {
@@ -266,14 +261,14 @@ html[lang="ar"] .svc-page h3 {
   gap: 12px;
   padding: 28px;
   border-radius: var(--svc-radius);
-  background: #ffffff;
+  background: var(--color-card-light);
   color: var(--svc-ink);
-  scroll-margin-top: calc(var(--navbar-height) + 16px);
+  scroll-margin-top: calc(var(--header-height) + 16px);
 }
 
 .svc-section--dark .svc-sub {
   background: #242424;
-  color: #f5f5f7;
+  color: var(--color-text-on-dark);
 }
 
 .svc-sub h3 {
@@ -319,13 +314,13 @@ html[lang="ar"] .svc-page h3 {
 
 .svc-options li {
   padding: 6px 14px;
-  border-radius: 9999px;
+  border-radius: var(--radius-pill);
   background: var(--svc-light);
   font-size: 14px;
 }
 
 .svc-section--dark .svc-options li {
-  background: #303030;
+  background: var(--color-border-dark);
 }
 
 /* ---------- Availability (verified + branches only) ---------- */
@@ -356,7 +351,7 @@ html[lang="ar"] .svc-page h3 {
   padding: 24px 28px;
   border-radius: 20px;
   border: 1px solid var(--svc-line-light);
-  background: #ffffff;
+  background: var(--color-card-light);
   color: #3a3a3c;
 }
 
@@ -452,9 +447,9 @@ html[lang="ar"] .svc-page h3 {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
+  min-height: var(--tap-size);
   padding-inline: 28px;
-  border-radius: 9999px;
+  border-radius: var(--radius-pill);
   font-size: 16px;
   font-weight: 600;
   text-decoration: none;
@@ -463,7 +458,7 @@ html[lang="ar"] .svc-page h3 {
 
 .svc-pill--accent {
   background: var(--svc-accent);
-  color: #1d1d1f;
+  color: var(--color-ink);
 }
 
 .svc-pill--accent:hover {
@@ -472,11 +467,11 @@ html[lang="ar"] .svc-page h3 {
 
 .svc-pill--ghost {
   border: 1px solid #5c5c5c;
-  color: #f5f5f7;
+  color: var(--color-text-on-dark);
 }
 
 .svc-pill--ghost:hover {
-  border-color: #f5f5f7;
+  border-color: var(--color-text-on-dark);
 }
 
 /* ---------- Tablet / mobile: one column ---------- */
@@ -489,12 +484,12 @@ html[lang="ar"] .svc-page h3 {
 
 @media (max-width: 767px) {
   .svc-page {
-    --svc-radius: 24px;
-    --svc-section-pad: 72px;
+    --svc-radius: var(--radius-card-mobile);
+    --svc-section-pad: var(--section-pad-mobile);
   }
 
   .svc-head {
-    padding-block: calc(var(--navbar-height) + 32px) calc(48px + var(--svc-radius));
+    padding-block: calc(var(--header-height-mobile) + 32px) calc(48px + var(--svc-radius));
   }
 
   .svc-lead {
