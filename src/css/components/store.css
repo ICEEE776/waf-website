@@ -403,3 +403,18 @@ html[dir="ltr"] .store-prev svg {
         scroll-behavior: auto;
     }
 }
+
+/* Card without a photo yet: a plain placeholder in the photo's place */
+.card-media--pending {
+    display: grid;
+    place-items: center;
+    border-radius: calc(var(--radius-card) - 10px);
+    background: var(--color-border-dark);
+    color: var(--color-muted-on-dark);
+    font-size: var(--fs-body);
+}
+
+.service-card--light .card-media--pending {
+    background: var(--color-bg-light);
+    color: var(--color-muted-on-light);
+}

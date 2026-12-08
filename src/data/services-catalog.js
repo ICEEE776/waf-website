@@ -12,7 +12,13 @@ const visibleDomain = (domain) => ({
   subServices: domain.subServices.filter(isVisible),
 });
 
-export const getDomains = () => catalog.domains.filter(isVisible).map(visibleDomain);
+const byOrder = (a, b) => (a.order ?? 0) - (b.order ?? 0);
+
+export const getDomains = () =>
+  catalog.domains
+    .filter(isVisible)
+    .map((d) => ({ ...visibleDomain(d), subServices: visibleDomain(d).subServices.sort(byOrder) }))
+    .sort(byOrder);
 
 export const getDomain = (slug) => getDomains().find((d) => d.slug === slug);
 

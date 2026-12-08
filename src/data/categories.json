@@ -4,67 +4,120 @@
     "order": 1,
     "image": "/images/services/Tires.jpg",
     "label": "TIRES",
-    "name": { "ar": "الإطارات", "en": "Tires" },
+    "name": {
+      "ar": "الإطارات",
+      "en": "Tires"
+    },
     "summary": {
       "ar": "خيارات متنوعة من الإطارات لمختلف السيارات والمقاسات.",
       "en": "A wide range of tires for all car types and sizes."
     },
-    "imageAlt": { "ar": "إطارات السيارات", "en": "Car tires" }
+    "imageAlt": {
+      "ar": "إطارات السيارات",
+      "en": "Car tires"
+    }
+  },
+  {
+    "id": "wheel-alignment",
+    "order": 2,
+    "image": null,
+    "label": "WHEEL ALIGNMENT",
+    "link": "services/#electronic-wheel-alignment",
+    "name": {
+      "ar": "الميزان الإلكتروني",
+      "en": "Electronic Wheel Alignment"
+    },
+    "summary": {
+      "ar": "ضبط زوايا العجلات بدقة بجهاز إلكتروني.",
+      "en": "Precise wheel alignment with an electronic system."
+    },
+    "imageAlt": {
+      "ar": "الميزان الإلكتروني",
+      "en": "Electronic wheel alignment"
+    },
+    "placeholder": false
   },
   {
     "id": "wheels",
-    "order": 2,
+    "order": 3,
     "image": "/images/services/Wheel.jpg",
     "label": "ALLOY WHEELS",
-    "name": { "ar": "الجنوط", "en": "Alloy Wheels" },
+    "name": {
+      "ar": "الجنوط",
+      "en": "Alloy Wheels"
+    },
     "summary": {
       "ar": "تصاميم ومقاسات متنوعة تجمع بين الأناقة والأداء.",
       "en": "Designs and sizes that combine style and performance."
     },
-    "imageAlt": { "ar": "جنوط السيارات", "en": "Car alloy wheels" }
+    "imageAlt": {
+      "ar": "جنوط السيارات",
+      "en": "Car alloy wheels"
+    }
   },
   {
     "id": "batteries",
-    "order": 3,
+    "order": 4,
     "image": "/images/services/Batteries.jpg",
     "label": "BATTERIES",
-    "name": { "ar": "البطاريات", "en": "Batteries" },
+    "name": {
+      "ar": "البطاريات",
+      "en": "Batteries"
+    },
     "summary": {
       "ar": "خيارات متعددة من البطاريات تناسب احتياجات سيارتك.",
       "en": "Battery options to suit your car's needs."
     },
-    "imageAlt": { "ar": "بطاريات السيارات", "en": "Car batteries" }
+    "imageAlt": {
+      "ar": "بطاريات السيارات",
+      "en": "Car batteries"
+    }
   },
   {
     "id": "oils",
-    "order": 4,
+    "order": 5,
     "image": "/images/services/oils.jpg",
     "label": "ENGINE OILS",
-    "name": { "ar": "الزيوت", "en": "Engine Oils" },
+    "name": {
+      "ar": "الزيوت",
+      "en": "Engine Oils"
+    },
     "summary": {
       "ar": "زيوت متنوعة للعناية بمحرك سيارتك والمحافظة على أدائه.",
       "en": "Engine oils that protect your engine and keep it performing."
     },
-    "imageAlt": { "ar": "زيوت المحركات", "en": "Engine oils" }
+    "imageAlt": {
+      "ar": "زيوت المحركات",
+      "en": "Engine oils"
+    }
   },
   {
     "id": "accessories",
-    "order": 5,
+    "order": 6,
     "image": "/images/services/Accessories.jpg",
     "label": "CAR ACCESSORIES",
-    "name": { "ar": "زينة السيارات", "en": "Car Accessories" },
+    "name": {
+      "ar": "زينة السيارات",
+      "en": "Car Accessories"
+    },
     "summary": {
       "ar": "مستلزمات وإكسسوارات تضيف الراحة والأناقة إلى سيارتك.",
       "en": "Accessories that add comfort and style to your car."
     },
-    "imageAlt": { "ar": "زينة ومستلزمات السيارات", "en": "Car accessories" }
+    "imageAlt": {
+      "ar": "زينة ومستلزمات السيارات",
+      "en": "Car accessories"
+    }
   },
   {
     "id": "mobile-service",
-    "order": 6,
+    "order": 7,
     "image": "/images/services/servicess_in_home.jpg",
     "label": "MOBILE SERVICE",
-    "name": { "ar": "الخدمات المتنقلة", "en": "Mobile Service" },
+    "name": {
+      "ar": "الخدمات المتنقلة",
+      "en": "Mobile Service"
+    },
     "summary": {
       "ar": "خدمات الإطارات والبطاريات أينما كنت، ضمن نطاق تغطية خدمات واف المتنقلة.",
       "en": "Tire and battery services wherever you are, within WAF's mobile service coverage."

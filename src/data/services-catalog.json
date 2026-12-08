@@ -98,7 +98,8 @@
           ],
           "image": null,
           "status": "needs-verification",
-          "branches": []
+          "branches": [],
+          "order": 1
         },
         {
           "slug": "tire-mounting",
@@ -119,7 +120,8 @@
           "options": [],
           "image": null,
           "status": "needs-verification",
-          "branches": []
+          "branches": [],
+          "order": 2
         },
         {
           "slug": "wheel-balancing",
@@ -157,45 +159,27 @@
           ],
           "image": null,
           "status": "needs-verification",
-          "branches": []
+          "branches": [],
+          "order": 3
         },
         {
-          "slug": "wheel-alignment",
+          "slug": "electronic-wheel-alignment",
           "catalogRef": "1.4",
           "name": {
-            "ar": "ضبط زوايا العجلات (الميزان)",
-            "en": "Wheel Alignment"
+            "ar": "الميزان الإلكتروني",
+            "en": "Electronic Wheel Alignment"
           },
           "summary": {
-            "ar": "ضبط زوايا العجلات وفق مواصفات الشركة المصنعة.\nلثبات أفضل على الطريق.",
-            "en": "Setting wheel angles to the manufacturer's specification.\nFor steadier handling on the road."
+            "ar": "ضبط زوايا العجلات وفق مواصفات الشركة المصنعة، للمساعدة في ثبات السيارة وتقليل التآكل غير الطبيعي للإطارات.",
+            "en": "Wheel alignment set to the manufacturer's specifications, helping keep the car stable and reduce uneven tyre wear."
           },
-          "placeholder": true,
-          "description": {
-            "ar": "ضبط زوايا العجلات وفق مواصفات الشركة المصنعة للسيارة، للمساعدة في تحسين ثبات المركبة وتقليل التآكل غير الطبيعي للإطارات.",
-            "en": "Setting the wheel angles to the car manufacturer's specification, to help vehicle stability and reduce uneven tire wear."
-          },
-          "options": [
-            {
-              "ar": "ضبط زوايا العجلات الأمامية",
-              "en": "Front Wheel Alignment"
-            },
-            {
-              "ar": "ضبط زوايا العجلات الأربع",
-              "en": "Four-Wheel Alignment"
-            },
-            {
-              "ar": "ميزان زوايا ثلاثي الأبعاد",
-              "en": "3D Wheel Alignment"
-            },
-            {
-              "ar": "ميزان زوايا إلكتروني بالكمبيوتر",
-              "en": "Computerized Wheel Alignment"
-            }
-          ],
+          "placeholder": false,
+          "description": null,
+          "options": [],
           "image": null,
           "status": "needs-verification",
-          "branches": []
+          "branches": [],
+          "order": 4
         },
         {
           "slug": "tire-repair",
@@ -241,49 +225,8 @@
           ],
           "image": null,
           "status": "needs-verification",
-          "branches": []
-        },
-        {
-          "slug": "tire-rotation",
-          "catalogRef": "1.6",
-          "name": {
-            "ar": "تدوير الإطارات",
-            "en": "Tire Rotation"
-          },
-          "summary": {
-            "ar": "تبديل مواقع الإطارات وفق النمط الموصى به.\nلتآكل أكثر توازناً بين الإطارات.",
-            "en": "Moving tires between positions in the recommended pattern.\nFor more even wear across all four."
-          },
-          "placeholder": true,
-          "description": {
-            "ar": "تبديل مواقع الإطارات بين المحاور أو الجوانب وفق نمط التدوير الموصى به من الشركة المصنعة.",
-            "en": "Swapping tire positions between axles or sides following the manufacturer's recommended rotation pattern."
-          },
-          "options": [],
-          "image": null,
-          "status": "needs-verification",
-          "branches": []
-        },
-        {
-          "slug": "tire-pressure",
-          "catalogRef": "1.7",
-          "name": {
-            "ar": "فحص ضغط الإطارات وتعبئة الهواء",
-            "en": "Tire Pressure Check & Inflation"
-          },
-          "summary": {
-            "ar": "قياس ضغط الإطارات وتعبئتها بالقيمة المناسبة.\nبما فيها الإطار الاحتياطي.",
-            "en": "Checking tire pressure and inflating to the right level.\nSpare tire included."
-          },
-          "placeholder": true,
-          "description": {
-            "ar": "قياس ضغط الإطارات وتعبئتها بالقيمة المناسبة وفق توصيات الشركة المصنعة.",
-            "en": "Measuring tire pressure and inflating to the right value according to the manufacturer's recommendations."
-          },
-          "options": [],
-          "image": null,
-          "status": "needs-verification",
-          "branches": []
+          "branches": [],
+          "order": 5
         },
         {
           "slug": "nitrogen-inflation",
@@ -304,50 +247,8 @@
           "options": [],
           "image": null,
           "status": "needs-verification",
-          "branches": []
-        },
-        {
-          "slug": "tire-valves",
-          "catalogRef": "1.9",
-          "name": {
-            "ar": "صيانة واستبدال بلف الإطار",
-            "en": "Tire Valve Services"
-          },
-          "summary": {
-            "ar": "فحص بلف الإطار واستبداله عند الحاجة.\nخطوة صغيرة تحافظ على ضغط الإطار.",
-            "en": "Checking and replacing tire valves when needed.\nA small step that keeps pressure where it should be."
-          },
-          "placeholder": true,
-          "description": null,
-          "options": [
-            {
-              "ar": "استبدال بلف الهواء التقليدي",
-              "en": "Standard valve replacement"
-            },
-            {
-              "ar": "استبدال قلب البلف",
-              "en": "Valve core replacement"
-            },
-            {
-              "ar": "استبدال غطاء البلف",
-              "en": "Valve cap replacement"
-            },
-            {
-              "ar": "تركيب بلف معدني",
-              "en": "Metal valve installation"
-            },
-            {
-              "ar": "فحص تسرب البلف",
-              "en": "Valve leak check"
-            },
-            {
-              "ar": "استبدال بلف حساس ضغط الإطارات عند الحاجة",
-              "en": "TPMS sensor valve replacement when needed"
-            }
-          ],
-          "image": null,
-          "status": "needs-verification",
-          "branches": []
+          "branches": [],
+          "order": 6
         },
         {
           "slug": "tpms",
@@ -393,7 +294,8 @@
           ],
           "image": null,
           "status": "needs-verification",
-          "branches": []
+          "branches": [],
+          "order": 7
         },
         {
           "slug": "wheels",
@@ -448,9 +350,99 @@
           ],
           "image": null,
           "status": "needs-verification",
-          "branches": []
+          "branches": [],
+          "order": 8
+        },
+        {
+          "slug": "tire-rotation",
+          "catalogRef": "1.6",
+          "name": {
+            "ar": "تدوير الإطارات",
+            "en": "Tire Rotation"
+          },
+          "summary": {
+            "ar": "تبديل مواقع الإطارات وفق النمط الموصى به.\nلتآكل أكثر توازناً بين الإطارات.",
+            "en": "Moving tires between positions in the recommended pattern.\nFor more even wear across all four."
+          },
+          "placeholder": true,
+          "description": {
+            "ar": "تبديل مواقع الإطارات بين المحاور أو الجوانب وفق نمط التدوير الموصى به من الشركة المصنعة.",
+            "en": "Swapping tire positions between axles or sides following the manufacturer's recommended rotation pattern."
+          },
+          "options": [],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "order": 9
+        },
+        {
+          "slug": "tire-pressure",
+          "catalogRef": "1.7",
+          "name": {
+            "ar": "فحص ضغط الإطارات وتعبئة الهواء",
+            "en": "Tire Pressure Check & Inflation"
+          },
+          "summary": {
+            "ar": "قياس ضغط الإطارات وتعبئتها بالقيمة المناسبة.\nبما فيها الإطار الاحتياطي.",
+            "en": "Checking tire pressure and inflating to the right level.\nSpare tire included."
+          },
+          "placeholder": true,
+          "description": {
+            "ar": "قياس ضغط الإطارات وتعبئتها بالقيمة المناسبة وفق توصيات الشركة المصنعة.",
+            "en": "Measuring tire pressure and inflating to the right value according to the manufacturer's recommendations."
+          },
+          "options": [],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "order": 10
+        },
+        {
+          "slug": "tire-valves",
+          "catalogRef": "1.9",
+          "name": {
+            "ar": "صيانة واستبدال بلف الإطار",
+            "en": "Tire Valve Services"
+          },
+          "summary": {
+            "ar": "فحص بلف الإطار واستبداله عند الحاجة.\nخطوة صغيرة تحافظ على ضغط الإطار.",
+            "en": "Checking and replacing tire valves when needed.\nA small step that keeps pressure where it should be."
+          },
+          "placeholder": true,
+          "description": null,
+          "options": [
+            {
+              "ar": "استبدال بلف الهواء التقليدي",
+              "en": "Standard valve replacement"
+            },
+            {
+              "ar": "استبدال قلب البلف",
+              "en": "Valve core replacement"
+            },
+            {
+              "ar": "استبدال غطاء البلف",
+              "en": "Valve cap replacement"
+            },
+            {
+              "ar": "تركيب بلف معدني",
+              "en": "Metal valve installation"
+            },
+            {
+              "ar": "فحص تسرب البلف",
+              "en": "Valve leak check"
+            },
+            {
+              "ar": "استبدال بلف حساس ضغط الإطارات عند الحاجة",
+              "en": "TPMS sensor valve replacement when needed"
+            }
+          ],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "order": 11
         }
-      ]
+      ],
+      "order": 1
     },
     {
       "slug": "oils",
@@ -523,7 +515,8 @@
           ],
           "image": null,
           "status": "needs-verification",
-          "branches": []
+          "branches": [],
+          "order": 1
         },
         {
           "slug": "oil-filter",
@@ -544,7 +537,8 @@
           "options": [],
           "image": null,
           "status": "needs-verification",
-          "branches": []
+          "branches": [],
+          "order": 2
         },
         {
           "slug": "air-filter",
@@ -565,7 +559,8 @@
           "options": [],
           "image": null,
           "status": "needs-verification",
-          "branches": []
+          "branches": [],
+          "order": 3
         },
         {
           "slug": "cabin-filter",
@@ -586,7 +581,8 @@
           "options": [],
           "image": null,
           "status": "needs-verification",
-          "branches": []
+          "branches": [],
+          "order": 4
         },
         {
           "slug": "transmission-fluid",
@@ -624,7 +620,8 @@
           ],
           "image": null,
           "status": "needs-verification",
-          "branches": []
+          "branches": [],
+          "order": 5
         },
         {
           "slug": "differential-oil",
@@ -645,7 +642,8 @@
           "options": [],
           "image": null,
           "status": "needs-verification",
-          "branches": []
+          "branches": [],
+          "order": 6
         },
         {
           "slug": "brake-fluid",
@@ -683,7 +681,8 @@
           ],
           "image": null,
           "status": "needs-verification",
-          "branches": []
+          "branches": [],
+          "order": 7
         },
         {
           "slug": "coolant",
@@ -704,7 +703,8 @@
           "options": [],
           "image": null,
           "status": "needs-verification",
-          "branches": []
+          "branches": [],
+          "order": 8
         },
         {
           "slug": "other-fluids",
@@ -739,9 +739,11 @@
           ],
           "image": null,
           "status": "needs-verification",
-          "branches": []
+          "branches": [],
+          "order": 9
         }
-      ]
+      ],
+      "order": 2
     },
     {
       "slug": "batteries",
@@ -810,7 +812,8 @@
           ],
           "image": null,
           "status": "needs-verification",
-          "branches": []
+          "branches": [],
+          "order": 1
         },
         {
           "slug": "battery-testing",
@@ -852,7 +855,8 @@
           ],
           "image": null,
           "status": "needs-verification",
-          "branches": []
+          "branches": [],
+          "order": 2
         },
         {
           "slug": "battery-replacement",
@@ -873,7 +877,8 @@
           "options": [],
           "image": null,
           "status": "needs-verification",
-          "branches": []
+          "branches": [],
+          "order": 3
         },
         {
           "slug": "battery-charging",
@@ -894,7 +899,8 @@
           "options": [],
           "image": null,
           "status": "needs-verification",
-          "branches": []
+          "branches": [],
+          "order": 4
         },
         {
           "slug": "jump-start",
@@ -915,7 +921,47 @@
           "options": [],
           "image": null,
           "status": "needs-verification",
-          "branches": []
+          "branches": [],
+          "order": 5
+        },
+        {
+          "slug": "battery-registration",
+          "catalogRef": "3.7",
+          "name": {
+            "ar": "برمجة البطارية",
+            "en": "Battery Registration & Coding"
+          },
+          "summary": {
+            "ar": "تسجيل البطارية الجديدة في نظام السيارة.\nللسيارات الحديثة التي تتطلب ذلك.",
+            "en": "Registering a new battery with the car's system.\nFor modern cars that require it."
+          },
+          "placeholder": true,
+          "description": {
+            "ar": "بعض السيارات الحديثة تحتاج إلى تسجيل البطارية الجديدة في نظام إدارة البطارية.",
+            "en": "Some modern cars need a new battery to be registered in the battery management system."
+          },
+          "options": [
+            {
+              "ar": "Battery Registration",
+              "en": "Battery Registration"
+            },
+            {
+              "ar": "Battery Coding",
+              "en": "Battery Coding"
+            },
+            {
+              "ar": "BMS Reset",
+              "en": "BMS Reset"
+            },
+            {
+              "ar": "Battery Adaptation",
+              "en": "Battery Adaptation"
+            }
+          ],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "order": 6
         },
         {
           "slug": "charging-system",
@@ -957,45 +1003,8 @@
           ],
           "image": null,
           "status": "needs-verification",
-          "branches": []
-        },
-        {
-          "slug": "battery-registration",
-          "catalogRef": "3.7",
-          "name": {
-            "ar": "برمجة البطارية",
-            "en": "Battery Registration & Coding"
-          },
-          "summary": {
-            "ar": "تسجيل البطارية الجديدة في نظام السيارة.\nللسيارات الحديثة التي تتطلب ذلك.",
-            "en": "Registering a new battery with the car's system.\nFor modern cars that require it."
-          },
-          "placeholder": true,
-          "description": {
-            "ar": "بعض السيارات الحديثة تحتاج إلى تسجيل البطارية الجديدة في نظام إدارة البطارية.",
-            "en": "Some modern cars need a new battery to be registered in the battery management system."
-          },
-          "options": [
-            {
-              "ar": "Battery Registration",
-              "en": "Battery Registration"
-            },
-            {
-              "ar": "Battery Coding",
-              "en": "Battery Coding"
-            },
-            {
-              "ar": "BMS Reset",
-              "en": "BMS Reset"
-            },
-            {
-              "ar": "Battery Adaptation",
-              "en": "Battery Adaptation"
-            }
-          ],
-          "image": null,
-          "status": "needs-verification",
-          "branches": []
+          "branches": [],
+          "order": 7
         },
         {
           "slug": "terminal-cleaning",
@@ -1016,7 +1025,8 @@
           "options": [],
           "image": null,
           "status": "needs-verification",
-          "branches": []
+          "branches": [],
+          "order": 8
         },
         {
           "slug": "battery-accessories",
@@ -1059,9 +1069,11 @@
           ],
           "image": null,
           "status": "needs-verification",
-          "branches": []
+          "branches": [],
+          "order": 9
         }
-      ]
+      ],
+      "order": 3
     },
     {
       "slug": "accessories",
@@ -1134,7 +1146,8 @@
           ],
           "image": null,
           "status": "needs-verification",
-          "branches": []
+          "branches": [],
+          "order": 1
         },
         {
           "slug": "car-cameras",
@@ -1173,7 +1186,8 @@
           ],
           "image": null,
           "status": "needs-verification",
-          "branches": []
+          "branches": [],
+          "order": 2
         },
         {
           "slug": "parking-sensors",
@@ -1207,7 +1221,8 @@
           ],
           "image": null,
           "status": "needs-verification",
-          "branches": []
+          "branches": [],
+          "order": 3
         },
         {
           "slug": "car-audio",
@@ -1249,7 +1264,8 @@
           ],
           "image": null,
           "status": "needs-verification",
-          "branches": []
+          "branches": [],
+          "order": 4
         },
         {
           "slug": "lighting",
@@ -1291,7 +1307,8 @@
           ],
           "image": null,
           "status": "needs-verification",
-          "branches": []
+          "branches": [],
+          "order": 5
         },
         {
           "slug": "gps-tracking",
@@ -1312,85 +1329,8 @@
           "options": [],
           "image": null,
           "status": "needs-verification",
-          "branches": []
-        },
-        {
-          "slug": "car-chargers",
-          "catalogRef": "4.7",
-          "name": {
-            "ar": "شواحن السيارات",
-            "en": "Car Chargers"
-          },
-          "summary": {
-            "ar": "شواحن ومنافذ شحن داخل السيارة.\nسلكية ولاسلكية.",
-            "en": "Chargers and charging ports for your car.\nWired and wireless."
-          },
-          "placeholder": true,
-          "description": null,
-          "options": [
-            {
-              "ar": "USB Car Chargers",
-              "en": "USB Car Chargers"
-            },
-            {
-              "ar": "Fast Charging Adapters",
-              "en": "Fast Charging Adapters"
-            },
-            {
-              "ar": "USB-C Chargers",
-              "en": "USB-C Chargers"
-            },
-            {
-              "ar": "Wireless Charging Mounts",
-              "en": "Wireless Charging Mounts"
-            },
-            {
-              "ar": "Charging Ports",
-              "en": "Charging Ports"
-            }
-          ],
-          "image": null,
-          "status": "needs-verification",
-          "branches": []
-        },
-        {
-          "slug": "security-systems",
-          "catalogRef": "4.8",
-          "name": {
-            "ar": "أنظمة الإنذار والحماية",
-            "en": "Car Security Systems"
-          },
-          "summary": {
-            "ar": "أنظمة إنذار وقفل مركزي وتشغيل عن بعد.\nبيع وتركيب.",
-            "en": "Alarms, central locking and remote start.\nSold and fitted."
-          },
-          "placeholder": true,
-          "description": null,
-          "options": [
-            {
-              "ar": "Car Alarm Systems",
-              "en": "Car Alarm Systems"
-            },
-            {
-              "ar": "Remote Central Locking",
-              "en": "Remote Central Locking"
-            },
-            {
-              "ar": "Keyless Entry",
-              "en": "Keyless Entry"
-            },
-            {
-              "ar": "Remote Start Systems",
-              "en": "Remote Start Systems"
-            },
-            {
-              "ar": "Security Sensors",
-              "en": "Security Sensors"
-            }
-          ],
-          "image": null,
-          "status": "needs-verification",
-          "branches": []
+          "branches": [],
+          "order": 6
         },
         {
           "slug": "interior-exterior",
@@ -1437,9 +1377,91 @@
           ],
           "image": null,
           "status": "needs-verification",
-          "branches": []
+          "branches": [],
+          "order": 7
+        },
+        {
+          "slug": "car-chargers",
+          "catalogRef": "4.7",
+          "name": {
+            "ar": "شواحن السيارات",
+            "en": "Car Chargers"
+          },
+          "summary": {
+            "ar": "شواحن ومنافذ شحن داخل السيارة.\nسلكية ولاسلكية.",
+            "en": "Chargers and charging ports for your car.\nWired and wireless."
+          },
+          "placeholder": true,
+          "description": null,
+          "options": [
+            {
+              "ar": "USB Car Chargers",
+              "en": "USB Car Chargers"
+            },
+            {
+              "ar": "Fast Charging Adapters",
+              "en": "Fast Charging Adapters"
+            },
+            {
+              "ar": "USB-C Chargers",
+              "en": "USB-C Chargers"
+            },
+            {
+              "ar": "Wireless Charging Mounts",
+              "en": "Wireless Charging Mounts"
+            },
+            {
+              "ar": "Charging Ports",
+              "en": "Charging Ports"
+            }
+          ],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "order": 8
+        },
+        {
+          "slug": "security-systems",
+          "catalogRef": "4.8",
+          "name": {
+            "ar": "أنظمة الإنذار والحماية",
+            "en": "Car Security Systems"
+          },
+          "summary": {
+            "ar": "أنظمة إنذار وقفل مركزي وتشغيل عن بعد.\nبيع وتركيب.",
+            "en": "Alarms, central locking and remote start.\nSold and fitted."
+          },
+          "placeholder": true,
+          "description": null,
+          "options": [
+            {
+              "ar": "Car Alarm Systems",
+              "en": "Car Alarm Systems"
+            },
+            {
+              "ar": "Remote Central Locking",
+              "en": "Remote Central Locking"
+            },
+            {
+              "ar": "Keyless Entry",
+              "en": "Keyless Entry"
+            },
+            {
+              "ar": "Remote Start Systems",
+              "en": "Remote Start Systems"
+            },
+            {
+              "ar": "Security Sensors",
+              "en": "Security Sensors"
+            }
+          ],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "order": 9
         }
-      ]
+      ],
+      "order": 4
     },
     {
       "slug": "window-tinting",
@@ -1527,7 +1549,8 @@
               "ar": "يجب توضيح قيم الفيلم للعميل بناءً على بيانات الشركة المصنعة للفيلم، وعدم الاكتفاء بعبارات تسويقية عامة مثل عازل 100%.",
               "en": "Film values are explained to the customer from the film manufacturer's data, not with general marketing claims such as \"100% insulation\"."
             }
-          ]
+          ],
+          "order": 1
         },
         {
           "slug": "ceramic-film",
@@ -1555,7 +1578,8 @@
               "ar": "يجب توضيح قيم الفيلم للعميل بناءً على بيانات الشركة المصنعة للفيلم، وعدم الاكتفاء بعبارات تسويقية عامة مثل عازل 100%.",
               "en": "Film values are explained to the customer from the film manufacturer's data, not with general marketing claims such as \"100% insulation\"."
             }
-          ]
+          ],
+          "order": 2
         },
         {
           "slug": "carbon-film",
@@ -1583,7 +1607,8 @@
               "ar": "يجب توضيح قيم الفيلم للعميل بناءً على بيانات الشركة المصنعة للفيلم، وعدم الاكتفاء بعبارات تسويقية عامة مثل عازل 100%.",
               "en": "Film values are explained to the customer from the film manufacturer's data, not with general marketing claims such as \"100% insulation\"."
             }
-          ]
+          ],
+          "order": 3
         },
         {
           "slug": "nano-ceramic-film",
@@ -1611,7 +1636,8 @@
               "ar": "يجب توضيح قيم الفيلم للعميل بناءً على بيانات الشركة المصنعة للفيلم، وعدم الاكتفاء بعبارات تسويقية عامة مثل عازل 100%.",
               "en": "Film values are explained to the customer from the film manufacturer's data, not with general marketing claims such as \"100% insulation\"."
             }
-          ]
+          ],
+          "order": 4
         },
         {
           "slug": "tint-removal",
@@ -1632,9 +1658,11 @@
           "options": [],
           "image": null,
           "status": "needs-verification",
-          "branches": []
+          "branches": [],
+          "order": 5
         }
-      ]
+      ],
+      "order": 5
     },
     {
       "slug": "paint-protection",
@@ -1703,7 +1731,8 @@
           ],
           "image": null,
           "status": "needs-verification",
-          "branches": []
+          "branches": [],
+          "order": 1
         },
         {
           "slug": "ppf-front",
@@ -1742,7 +1771,8 @@
           ],
           "image": null,
           "status": "needs-verification",
-          "branches": []
+          "branches": [],
+          "order": 2
         },
         {
           "slug": "ppf-full-body",
@@ -1760,25 +1790,8 @@
           "options": [],
           "image": null,
           "status": "needs-verification",
-          "branches": []
-        },
-        {
-          "slug": "headlight-protection",
-          "catalogRef": "6.2",
-          "name": {
-            "ar": "حماية المصابيح",
-            "en": "Headlight Protection"
-          },
-          "summary": {
-            "ar": "فيلم حماية على المصابيح الأمامية.\nضمن مناطق تركيب PPF.",
-            "en": "Protection film on the headlights.\nOne of the PPF fitting areas."
-          },
-          "placeholder": true,
-          "description": null,
-          "options": [],
-          "image": null,
-          "status": "needs-verification",
-          "branches": []
+          "branches": [],
+          "order": 3
         },
         {
           "slug": "ceramic-coating",
@@ -1820,7 +1833,27 @@
           ],
           "image": null,
           "status": "needs-verification",
-          "branches": []
+          "branches": [],
+          "order": 4
+        },
+        {
+          "slug": "headlight-protection",
+          "catalogRef": "6.2",
+          "name": {
+            "ar": "حماية المصابيح",
+            "en": "Headlight Protection"
+          },
+          "summary": {
+            "ar": "فيلم حماية على المصابيح الأمامية.\nضمن مناطق تركيب PPF.",
+            "en": "Protection film on the headlights.\nOne of the PPF fitting areas."
+          },
+          "placeholder": true,
+          "description": null,
+          "options": [],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "order": 5
         },
         {
           "slug": "additional-protection-films",
@@ -1838,9 +1871,11 @@
           "options": [],
           "image": null,
           "status": "hidden",
-          "branches": []
+          "branches": [],
+          "order": 6
         }
-      ]
+      ],
+      "order": 6
     },
     {
       "slug": "roadside",
@@ -1909,7 +1944,8 @@
           ],
           "image": null,
           "status": "needs-verification",
-          "branches": []
+          "branches": [],
+          "order": 1
         },
         {
           "slug": "mobile-jump-start",
@@ -1930,7 +1966,8 @@
           "options": [],
           "image": null,
           "status": "needs-verification",
-          "branches": []
+          "branches": [],
+          "order": 2
         },
         {
           "slug": "mobile-battery-replacement",
@@ -1951,7 +1988,8 @@
           "options": [],
           "image": null,
           "status": "needs-verification",
-          "branches": []
+          "branches": [],
+          "order": 3
         },
         {
           "slug": "mobile-tire-inflation",
@@ -1972,7 +2010,8 @@
           "options": [],
           "image": null,
           "status": "needs-verification",
-          "branches": []
+          "branches": [],
+          "order": 4
         },
         {
           "slug": "towing",
@@ -2006,7 +2045,8 @@
           ],
           "image": null,
           "status": "needs-verification",
-          "branches": []
+          "branches": [],
+          "order": 5
         },
         {
           "slug": "fuel-delivery",
@@ -2033,7 +2073,8 @@
               "ar": "توصيل الوقود يُقدَّم إذا كانت الخدمة مسموحة ومجهزة وفق المتطلبات النظامية.",
               "en": "Fuel delivery is provided only where the service is permitted and equipped in line with regulatory requirements."
             }
-          ]
+          ],
+          "order": 6
         },
         {
           "slug": "lockout-assistance",
@@ -2060,9 +2101,11 @@
               "ar": "تتطلب هذه الخدمة فنيين متخصصين والتحقق من ملكية المركبة أو صلاحية العميل لطلب الخدمة، والالتزام بالأنظمة.",
               "en": "This service requires specialist technicians, verification of vehicle ownership or the customer's authority to request it, and compliance with regulations."
             }
-          ]
+          ],
+          "order": 7
         }
-      ]
+      ],
+      "order": 7
     }
   ]
 }
