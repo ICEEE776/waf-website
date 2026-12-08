@@ -53,9 +53,9 @@ function sectionColour(el) {
 /* The header's own tint, using the target state (not mid-transition) */
 function headerTint() {
     if (!header) return null;
-    if (header.classList.contains("is-light-section")) return [246, 242, 236, 0.62];
-    if (header.classList.contains("is-scrolled")) return [18, 17, 16, 0.38];
-    return null;
+    /* v2 header: solid black strip on desktop, solid paper bar on smaller screens */
+    if (window.matchMedia("(min-width: 1100px)").matches && !header.classList.contains("is-scrolled")) return [11, 11, 11, 1];
+    return [250, 249, 246, 1];
 }
 
 let shown = null;

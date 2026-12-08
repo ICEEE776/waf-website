@@ -1,7 +1,9 @@
 ---
-// Shared site header (desktop menu + mobile drawer + language switch).
-import { site } from "../data/index.js";
-import { t, localizePath, switchLangPath } from "../i18n/index.js";
+// Shared site header (v2 "pit wall"): solid paper bar, black info strip on
+// desktop, chamfered call button. Phone/tablet menu is a native <dialog>.
+import { site, getCategories } from "../data/index.js";
+import { t, pick, localizePath, switchLangPath } from "../i18n/index.js";
+import Icon from "./ui/icon.astro";
 
 interface Props {
   lang: "ar" | "en";
@@ -11,66 +13,168 @@ const { lang } = Astro.props;
 const tx = t(lang).header;
 const otherLang = lang === "ar" ? "en" : "ar";
 const current = Astro.url.pathname;
+const call = `tel:${site.phone}`;
+const whatsapp = `https://wa.me/${site.whatsapp}`;
+const otherLangHref = switchLangPath(current, otherLang);
+const otherLangName = otherLang === "ar" ? "العربية" : "English";
 
 const links = [
   { href: localizePath("/", lang), label: tx.home },
   { href: localizePath("/services/", lang), label: tx.services },
   { href: localizePath("/branches/", lang), label: tx.branches },
-  { href: localizePath("/#about", lang), label: tx.about },
   { href: localizePath("/#roadside", lang), label: tx.roadside },
+  { href: localizePath("/#about", lang), label: tx.about },
 ];
 
 const isCurrent = (href: string) =>
   href.replace(/\/$/, "") === current.replace(/\/$/, "");
+
+// Department tiles in the menu (from the categories data file)
+const tileIcons: Record<string, "tire" | "battery" | "oil" | "spark"> = {
+  tires: "tire",
+  batteries: "battery",
+  oils: "oil",
+  accessories: "spark",
+};
+const tiles = getCategories()
+  .filter((category) => tileIcons[category.id])
+  .map((category) => ({
+    href: localizePath(`/services/#${category.id}`, lang),
+    label: pick(category.name, lang),
+    icon: tileIcons[category.id],
+  }));
 ---
 
+<a class="skip-link" href="#main-content">{tx.skip}</a>
+
 <header class="site-header" id="site-header">
-  <nav class="navbar" aria-label={tx.navLabel}>
+  <div class="hdr-strip">
+    <div class="hdr-strip__inner">
+      <p class="hdr-strip__note">
+        <Icon name="pin" />
+        <span>{tx.branchesNote}</span>
+      </p>
+      <a class="hdr-strip__link" href={localizePath("/#roadside", lang)}>{tx.mobileService}</a>
+      <a
+        class="hdr-strip__lang"
+        href={otherLangHref}
+        hreflang={otherLang}
+        lang={otherLang}
+        data-lang-link
+        aria-label={tx.switchLangLabel}
+      >
+        <Icon name="globe" />
+        <span>{otherLangName}</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="navbar">
     <a href={localizePath("/", lang)} class="brand" aria-label={tx.brandLabel}>
       <img src={site.logo} alt={tx.logoAlt} width="130" height="73" />
     </a>
 
-    <ul class="nav-links" id="nav-links">
-      {
-        links.map((link) => (
-          <li>
-            <a href={link.href} aria-current={isCurrent(link.href) ? "page" : undefined}>
-              {link.label}
-            </a>
-          </li>
-        ))
-      }
+    <nav class="nav-primary" aria-label={tx.navLabel}>
+      <ul class="nav-links">
+        {
+          links.map((link) => (
+            <li>
+              <a href={link.href} aria-current={isCurrent(link.href) ? "page" : undefined}>
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
 
-      <li class="nav-lang">
-        <a
-          href={switchLangPath(current, otherLang)}
-          hreflang={otherLang}
-          lang={otherLang}
-          aria-label={tx.switchLangLabel}
-        >
-          {tx.switchLang}
-        </a>
-      </li>
-    </ul>
+    <div class="nav-actions">
+      <a href={call} class="btn btn--dark nav-call" aria-label={tx.callLabel}>
+        <Icon name="phone" />
+        <span class="nav-call__number num" dir="ltr">{site.phoneDisplay}</span>
+      </a>
 
-    <a href={`tel:${site.phone}`} class="contact-btn">{tx.contact}</a>
-
-    <button
-      class="menu-toggle"
-      id="menu-toggle"
-      type="button"
-      aria-label={tx.menuOpen}
-      aria-expanded="false"
-      aria-controls="nav-links"
-      data-label-open={tx.menuOpen}
-      data-label-close={tx.menuClose}
-    >
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
-  </nav>
+      <button
+        class="menu-toggle"
+        id="menu-toggle"
+        type="button"
+        aria-label={tx.menuOpen}
+        aria-haspopup="dialog"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <span class="menu-toggle__bars" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="menu-toggle__text" aria-hidden="true">{tx.menuTitle}</span>
+      </button>
+    </div>
+  </div>
 </header>
+
+<dialog class="mobile-menu" id="mobile-menu" aria-label={tx.menuTitle}>
+  <div class="mm-bar">
+    <a href={localizePath("/", lang)} class="mm-brand" aria-label={tx.brandLabel}>
+      <img src={site.logo} alt="" width="130" height="73" />
+    </a>
+    <a
+      class="mm-lang"
+      href={otherLangHref}
+      hreflang={otherLang}
+      lang={otherLang}
+      data-lang-link
+      aria-label={tx.switchLangLabel}
+    >
+      <Icon name="globe" />
+      <span>{otherLangName}</span>
+    </a>
+    <button class="mm-close" type="button" id="menu-close" aria-label={tx.menuClose}>
+      <Icon name="close" />
+    </button>
+  </div>
+
+  <div class="mm-body">
+    <nav aria-label={tx.navLabel}>
+      <ul class="mm-links">
+        {
+          links.map((link, index) => (
+            <li style={`--i:${index}`}>
+              <a href={link.href} aria-current={isCurrent(link.href) ? "page" : undefined}>
+                <span>{link.label}</span>
+                <Icon name="chevron" class="mm-chevron" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <section class="mm-tiles" aria-labelledby="mm-tiles-title">
+      <h2 class="mm-kicker" id="mm-tiles-title">{tx.quick}</h2>
+      <ul>
+        {
+          tiles.map((tile) => (
+            <li>
+              <a href={tile.href}>
+                <Icon name={tile.icon} />
+                <span>{tile.label}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </div>
+
+  <div class="mm-callbar">
+    <a class="btn btn--primary btn--lg mm-call" href={call} aria-label={tx.callLabel}>
+      <Icon name="phone" />
+      <span class="num" dir="ltr">{site.phoneDisplay}</span>
+    </a>
+    <a class="btn btn--wa btn--lg" href={whatsapp} target="_blank" rel="noopener" aria-label={tx.whatsapp}>
+      <Icon name="whatsapp" />
+      <span class="mm-wa-text">{tx.whatsapp}</span>
+    </a>
+  </div>
+</dialog>
 
 <script>
   import "../js/navbar.js";

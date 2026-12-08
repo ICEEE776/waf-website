@@ -1,33 +1,68 @@
+/* ========================================
+   Type (v2 "pit wall")
+   Arabic: IBM Plex Sans Arabic — engineered, clear at small sizes.
+   English: Barlow — the look of road signs and number plates;
+   Barlow Condensed for English headings and every phone number.
+   Sizes come from --fs-* in variables.css.
+   ======================================== */
 
-@import "@fontsource/alexandria/400.css";
-@import "@fontsource/alexandria/500.css";
-@import "@fontsource/alexandria/600.css";
-@import "@fontsource/alexandria/700.css";
+@import "@fontsource/ibm-plex-sans-arabic/400.css";
+@import "@fontsource/ibm-plex-sans-arabic/500.css";
+@import "@fontsource/ibm-plex-sans-arabic/600.css";
+@import "@fontsource/ibm-plex-sans-arabic/700.css";
 
-@import "@fontsource/manrope/400.css";
-@import "@fontsource/manrope/500.css";
-@import "@fontsource/manrope/600.css";
-@import "@fontsource/manrope/700.css";
+@import "@fontsource/barlow/400.css";
+@import "@fontsource/barlow/500.css";
+@import "@fontsource/barlow/600.css";
+@import "@fontsource/barlow/700.css";
+
+@import "@fontsource/barlow-condensed/600.css";
+@import "@fontsource/barlow-condensed/700.css";
 
 html[lang="ar"] {
     font-family: var(--font-arabic);
     direction: rtl;
+    --lh-heading: 1.35;
+    --heading-font: var(--font-arabic);
 }
 
 html[lang="en"] {
     font-family: var(--font-english);
     direction: ltr;
+    --lh-heading: 1.08;
+    --heading-font: var(--font-display);
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
 }
 
 body {
     font-family: inherit;
+    font-size: var(--fs-base);
     font-weight: 400;
-    line-height: 1.7;
+    line-height: var(--lh-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
 h1, h2, h3, h4 {
+    font-family: var(--heading-font);
     font-weight: 700;
-    line-height: 1.4;
+    line-height: var(--lh-heading);
+    text-wrap: balance;
+}
+
+p {
+    text-wrap: pretty;
+}
+
+/* Phone numbers and counters: condensed, tabular, always left-to-right */
+.num {
+    font-family: var(--font-display);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
 }
 
 button, input, textarea, select {

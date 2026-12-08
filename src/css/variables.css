@@ -19,8 +19,9 @@
     --color-text-muted: #B5B5B5;
 
     /* Typography */
-    --font-arabic: 'Alexandria', sans-serif;
-    --font-english: 'Manrope', sans-serif;
+    --font-arabic: 'IBM Plex Sans Arabic', 'Barlow', sans-serif;
+    --font-english: 'Barlow', sans-serif;
+    --font-display: 'Barlow Condensed', 'Barlow', sans-serif;   /* English headings + all numbers */
 
     /* Layout */
     --container-width: 1440px;
@@ -42,4 +43,62 @@
     --transition-fast: 200ms ease;
     --transition-normal: 350ms ease;
     --transition-slow: 600ms ease;
+
+    /* ---------- v2 "pit wall" additions ---------- */
+
+    /* Paper, ink and the exact amber of the logo */
+    --color-paper: #faf9f6;
+    --color-paper-2: #f0eee9;
+    --color-ink: #0b0b0b;
+    --color-ink-2: #161616;
+    --color-ink-3: #262626;
+    --color-amber: #fda301;          /* logo amber; ink text on it: 10.6:1 */
+    --color-amber-hover: #ffb733;
+    --color-amber-text: #8f5600;     /* amber as text on paper: 5.4:1 */
+    --color-wa: #128c4a;             /* WhatsApp green; white text: 4.6:1 */
+    --color-muted-ink: #5c5a55;      /* on paper: 6.6:1 */
+    --color-muted-paper: #a8a5a0;    /* on ink: 8.2:1 */
+    --line-ink: rgba(11, 11, 11, 0.12);
+    --line-paper: rgba(255, 255, 255, 0.12);
+
+    /* Type scale (fluid 375 → 1440) — a sharper ratio than before */
+    --fs-2xs: 0.75rem;                                    /* 12 */
+    --fs-xs: 0.8125rem;                                   /* 13 */
+    --fs-sm: 0.875rem;                                    /* 14 */
+    --fs-base: 1rem;                                      /* 16 */
+    --fs-md: 1.125rem;                                    /* 18 */
+    --fs-lg: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);      /* 20 → 24 */
+    --fs-xl: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem);     /* 24 → 34 */
+    --fs-2xl: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);       /* 32 → 52 */
+    --fs-3xl: clamp(2.5rem, 1.5rem + 4.2vw, 4.75rem);     /* 40 → 76 */
+    --fs-mega: clamp(3rem, 1.2rem + 7.6vw, 8rem);         /* 48 → 128: phone number */
+
+    --lh-heading: 1.25;
+    --lh-body: 1.7;
+
+    /* Shapes: square with one cut corner, like a stamped metal plate */
+    --cut: 10px;
+    --radius-0: 2px;
+    --btn-h-sm: 40px;
+    --btn-h: 48px;
+    --btn-h-lg: 56px;
+
+    --header-strip: 0px;
+    --header-bar: 64px;
+
+    --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --ease-in: cubic-bezier(0.4, 0, 1, 1);
+}
+
+@media (min-width: 600px) {
+    :root {
+        --header-bar: 72px;
+    }
+}
+
+@media (min-width: 1100px) {
+    :root {
+        --header-strip: 36px;
+        --header-bar: 80px;
+    }
 }

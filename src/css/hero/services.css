@@ -31,7 +31,7 @@
 .services-eyebrow {
   display: block;
   margin-bottom: 12px;
-  font-family: "Manrope", sans-serif;
+  font-family: var(--font-english);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 3px;
@@ -238,7 +238,7 @@
 .service-number {
   display: block;
   margin-bottom: 12px;
-  font-family: "Manrope", sans-serif;
+  font-family: var(--font-english);
   font-size: 13px;
   font-weight: 600;
   color: #ffad36;
@@ -247,7 +247,7 @@
 .service-label {
   display: block;
   margin-bottom: 8px;
-  font-family: "Manrope", sans-serif;
+  font-family: var(--font-english);
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 2px;

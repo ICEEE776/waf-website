@@ -37,7 +37,7 @@
 .section-eyebrow {
   display: block;
   margin-block-end: 12px;
-  font-family: "Manrope", sans-serif;
+  font-family: var(--font-english);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 3px;
@@ -50,14 +50,21 @@
 
 .section-title {
   margin: 0 0 16px;
-  font-size: 48px;
+  font-size: var(--fs-2xl);
   font-weight: 700;
-  line-height: 1.4;
+  line-height: var(--lh-heading);
+  text-wrap: balance;
+}
+
+html[lang="en"] .section-title {
+  font-size: var(--fs-3xl);
+  text-transform: uppercase;
+  letter-spacing: -0.005em;
 }
 
 .section-description {
   margin: 0;
-  font-size: 16px;
+  font-size: var(--fs-md);
   line-height: 1.8;
   color: #62584d;
 }
@@ -66,51 +73,191 @@
   color: var(--color-text-muted);
 }
 
-/* Buttons */
+/* ========================================
+   Buttons (v2 "pit wall")
+   Square with one cut corner, like a stamped metal plate.
+   Sizes:    .btn--sm 40px · .btn 48px · .btn--lg 56px
+   Variants: --primary (amber) · --dark (ink) · --wa (WhatsApp green)
+             · --outline (2px, follows the text colour, no cut)
+   ======================================== */
 
 .btn {
+  --btn-cut: var(--cut);
+
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  min-height: 48px;
-  padding-inline: 28px;
-  border-radius: 8px;
-  border: 1px solid transparent;
+  gap: 10px;
+  min-height: var(--btn-h);
+  padding-inline: 24px;
+  border: 0;
+  border-radius: 0;
   font: inherit;
-  font-size: 15px;
-  font-weight: 600;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.2;
   text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
-  transition:
-    background-color var(--transition-fast),
-    color var(--transition-fast),
-    border-color var(--transition-fast);
+  touch-action: manipulation;
+  clip-path: polygon(0 0, calc(100% - var(--btn-cut)) 0, 100% var(--btn-cut), 100% 100%, 0 100%);
+  transition: background-color var(--transition-fast), color var(--transition-fast), scale 120ms ease;
+}
+
+html[dir="rtl"] .btn {
+  clip-path: polygon(var(--btn-cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--btn-cut));
+}
+
+html[lang="en"] .btn {
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.btn:active {
+  scale: 0.98;
+}
+
+/* The cut corner would clip an outside outline, so focus is drawn inside */
+.btn:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 3px var(--btn-ring, var(--color-amber));
+}
+
+.btn .icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.btn .num {
+  font-size: 1.15em;
+  text-transform: none;
+}
+
+/* Arrow points the reading way and nudges forward on hover */
+.btn .btn__arrow {
+  transition: translate var(--transition-fast);
+}
+
+html[dir="rtl"] .btn .btn__arrow {
+  scale: -1 1;
+}
+
+.btn:hover .btn__arrow {
+  translate: 3px 0;
+}
+
+html[dir="rtl"] .btn:hover .btn__arrow {
+  translate: -3px 0;
 }
 
 .btn--primary {
-  background: var(--color-primary);
-  color: #141414;
+  --btn-ring: var(--color-ink);
+  background: var(--color-amber);
+  color: var(--color-ink);
 }
 
 .btn--primary:hover {
-  background: #ffbf61;
+  background: var(--color-amber-hover);
+}
+
+.btn--dark {
+  background: var(--color-ink);
+  color: #ffffff;
+}
+
+.btn--dark:hover {
+  background: var(--color-ink-3);
+}
+
+.btn--wa {
+  background: var(--color-wa);
+  color: #ffffff;
+}
+
+.btn--wa:hover {
+  background: #0f7a40;
+}
+
+/* No cut corner: it would break the 2px frame */
+html[dir] .btn--outline {
+  clip-path: none;
 }
 
 .btn--outline {
-  border-color: currentColor;
+  box-shadow: inset 0 0 0 2px currentColor;
   background: transparent;
   color: inherit;
 }
 
 .btn--outline:hover {
-  background: rgba(255, 173, 54, 0.12);
+  background: color-mix(in srgb, currentColor 8%, transparent);
 }
 
+.btn--outline:focus-visible {
+  box-shadow: inset 0 0 0 2px currentColor, 0 0 0 3px var(--color-amber);
+}
+
+.btn--sm,
 .btn--small {
-  min-height: 40px;
-  padding-inline: 18px;
-  font-size: 14px;
+  --btn-cut: 8px;
+  min-height: var(--btn-h-sm);
+  padding-inline: 16px;
+  font-size: var(--fs-sm);
+}
+
+.btn--lg {
+  --btn-cut: 12px;
+  min-height: var(--btn-h-lg);
+  padding-inline: 28px;
+  font-size: var(--fs-base);
+}
+
+.btn--block {
+  width: 100%;
+}
+
+/* Square icon button (social links, small tools) */
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-0);
+  box-shadow: inset 0 0 0 1px currentColor;
+  color: inherit;
+  transition: background-color var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.icon-btn:hover {
+  background: var(--color-amber);
+  box-shadow: inset 0 0 0 1px var(--color-amber);
+  color: var(--color-ink);
+}
+
+.icon-btn:focus-visible {
+  outline: 3px solid var(--color-amber);
+  outline-offset: 2px;
+}
+
+.icon-btn .icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* Stroke icons (src/components/ui/icon.astro) */
+
+.icon {
+  display: block;
+  width: 1.25em;
+  height: 1.25em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* "Sample data" badge — shown only on entries flagged placeholder */
@@ -140,10 +287,6 @@
   .container {
     padding-inline: 32px;
   }
-
-  .section-title {
-    font-size: 38px;
-  }
 }
 
 @media (max-width: 767px) {
@@ -153,9 +296,5 @@
 
   .container {
     padding-inline: 20px;
-  }
-
-  .section-title {
-    font-size: 30px;
   }
 }

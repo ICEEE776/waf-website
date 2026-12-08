@@ -35,15 +35,7 @@ body {
   padding-top: env(safe-area-inset-top);
 }
 
-/* At the top of the page the see-through header takes the slide colour */
-.site-header:not(.is-scrolled):not(.is-light-section) {
-  background: linear-gradient(
-    to bottom,
-    color-mix(in srgb, var(--hero-color) 92%, transparent) 0,
-    color-mix(in srgb, var(--hero-color) 55%, transparent) env(safe-area-inset-top, 0px),
-    color-mix(in srgb, var(--hero-color) 0%, transparent) 100%
-  );
-}
+/* v2: the header is solid paper, so it needs no slide-colour tint */
 
 @media (prefers-reduced-motion: reduce) {
   html {

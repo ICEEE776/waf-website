@@ -58,8 +58,8 @@
 }
 
 .hero-btn {
-  font-size: 14px;
-  padding: 14px 28px;
+  font-size: var(--fs-base);
+  padding: 14px 30px;
 }
 
 .hero-btn-outline {

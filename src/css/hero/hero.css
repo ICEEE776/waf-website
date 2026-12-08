@@ -151,46 +151,66 @@ html[dir="ltr"] .hero-overlay {
 
 /* Buttons */
 
+/* Same look as .btn (common.css): one cut corner, amber or see-through */
 .hero-btn {
     display: inline-flex;
     justify-content: center;
     align-items: center;
 
-    min-height: 52px;
+    min-height: var(--btn-h-lg);
 
-    border-radius: var(--radius-sm);
-    font-weight: 600;
+    border-radius: 0;
+    font-weight: 700;
     text-decoration: none;
+    touch-action: manipulation;
+    clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
 
     transition:
-        background 300ms ease,
-        color 300ms ease,
-        transform 300ms ease;
+        background-color var(--transition-fast),
+        color var(--transition-fast),
+        scale 120ms ease;
 }
 
-.hero-btn:hover {
-    transform: translateY(-3px);
+html[dir="rtl"] .hero-btn {
+    clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cut));
+}
+
+html[lang="en"] .hero-btn {
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.hero-btn:active {
+    scale: 0.98;
+}
+
+.hero-btn:focus-visible {
+    outline: none;
+    box-shadow: inset 0 0 0 3px var(--color-ink);
 }
 
 .hero-btn-primary {
-    background: var(--color-primary);
-    color: var(--color-dark);
-    border: 1px solid var(--color-primary);
+    background: var(--color-amber);
+    color: var(--color-ink);
 }
 
 .hero-btn-primary:hover {
-    background: var(--color-white);
-    border-color: var(--color-white);
+    background: var(--color-amber-hover);
 }
 
 .hero-btn-outline {
-    border: 1px solid var(--color-white);
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.85);
     color: var(--color-white);
+    clip-path: none;
 }
 
 .hero-btn-outline:hover {
     background: var(--color-white);
-    color: var(--color-dark);
+    color: var(--color-ink);
+}
+
+.hero-btn-outline:focus-visible {
+    box-shadow: inset 0 0 0 2px #ffffff, 0 0 0 3px var(--color-amber);
 }
 
 
