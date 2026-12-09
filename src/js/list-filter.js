@@ -43,6 +43,14 @@ document.querySelectorAll("[data-filter-root]").forEach((root) => {
 
   let activeChip = "";
 
+  /* Chrome shows a select's focus ring after a mouse click too:
+     mark pointer focus so the ring only shows for the keyboard. */
+  if (select) {
+    select.addEventListener("pointerdown", () => (select.dataset.pointer = ""));
+    select.addEventListener("keydown", () => delete select.dataset.pointer);
+    select.addEventListener("blur", () => delete select.dataset.pointer);
+  }
+
   function apply() {
     const query = normalize(search?.value);
     const tag = select ? select.value : activeChip;

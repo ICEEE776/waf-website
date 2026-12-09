@@ -1,92 +1,181 @@
-[
-  {
-    "id": "al-narjis",
-    "name": {
-      "ar": "فرع تجريبي — النرجس",
-      "en": "Sample branch — Al Narjis"
+{
+  "_comment": "تنبيه: كل ما عليه placeholder:true (اسم أو ترجمة مؤقتة) أو coordsPlaceholder:true (إحداثيات تقريبية مؤقتة) يُستبدل بالقيم الحقيقية قبل النشر. landmark داخلي للبحث فقط ولا يُعرض في الواجهة. Anything flagged placeholder or coordsPlaceholder must be replaced with real values before going live.",
+  "branches": [
+    {
+      "slug": "district-tbd-1",
+      "district": {
+        "ar": null,
+        "en": null
+      },
+      "shortName": {
+        "ar": "فرع (الحي يُحدد لاحقاً) 1",
+        "en": "Branch (district TBD) 1"
+      },
+      "landmark": {
+        "ar": "رمز الموقع VMJ2+9C",
+        "en": "Plus Code VMJ2+9C"
+      },
+      "lat": 24.880938,
+      "lng": 46.651063,
+      "coordsPlaceholder": false,
+      "phone": null,
+      "googleMapsUrl": null,
+      "services": [],
+      "placeholder": true
     },
-    "district": {
-      "ar": "النرجس",
-      "en": "Al Narjis"
+    {
+      "slug": "district-tbd-2",
+      "district": {
+        "ar": null,
+        "en": null
+      },
+      "shortName": {
+        "ar": "فرع (الحي يُحدد لاحقاً) 2",
+        "en": "Branch (district TBD) 2"
+      },
+      "landmark": {
+        "ar": "طريق الأمير سعود بن عبدالله بن جلوي · محطة الدريس · جوار عالم المركبات الجديدة",
+        "en": "Prince Saud bin Abdullah bin Jalawi Rd · Aldrees station · next to New Vehicles World"
+      },
+      "lat": 24.839,
+      "lng": 46.5966,
+      "coordsPlaceholder": true,
+      "phone": null,
+      "googleMapsUrl": null,
+      "services": [],
+      "placeholder": true
     },
-    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=WAF+Al+Narjis+Riyadh",
-    "location": null,
-    "phone": "+966556240110",
-    "hours": {
-      "ar": "يُضاف لاحقاً",
-      "en": "To be added"
+    {
+      "slug": "al-arid-1",
+      "district": {
+        "ar": "العارض",
+        "en": "Al-Arid"
+      },
+      "shortName": {
+        "ar": "فرع العارض 1",
+        "en": "Al-Arid Branch 1"
+      },
+      "landmark": {
+        "ar": "طريق الملك فهد · محطة بترولي",
+        "en": "King Fahd Rd · Petroly station"
+      },
+      "lat": 24.915,
+      "lng": 46.5692,
+      "coordsPlaceholder": true,
+      "phone": null,
+      "googleMapsUrl": null,
+      "services": [],
+      "placeholder": true
     },
-    "services": [
-      "tire-replacement",
-      "wheel-balancing",
-      "battery-replacement",
-      "oil-change"
-    ],
-    "placeholder": true,
-    "mapPin": {
-      "lat": 24.865,
-      "lng": 46.665,
+    {
+      "slug": "district-tbd-3",
+      "district": {
+        "ar": null,
+        "en": null
+      },
+      "shortName": {
+        "ar": "فرع (الحي يُحدد لاحقاً) 3",
+        "en": "Branch (district TBD) 3"
+      },
+      "landmark": {
+        "ar": "طريق الأمير سعود بن عبدالله بن جلوي · محطة الدريس · بجانب عنوان القهوة",
+        "en": "Prince Saud bin Abdullah bin Jalawi Rd · Aldrees station · next to Unwan Coffee"
+      },
+      "lat": 24.8575,
+      "lng": 46.6407,
+      "coordsPlaceholder": true,
+      "phone": null,
+      "googleMapsUrl": null,
+      "services": [],
+      "placeholder": true
+    },
+    {
+      "slug": "al-narjis",
+      "district": {
+        "ar": "النرجس",
+        "en": "Al-Narjis"
+      },
+      "shortName": {
+        "ar": "فرع النرجس",
+        "en": "Al-Narjis Branch"
+      },
+      "landmark": {
+        "ar": "شارع أبو بكر الصديق · محطة جي أويل",
+        "en": "Abu Bakr Al-Siddiq St · G Oil station"
+      },
+      "lat": 24.8826,
+      "lng": 46.6331,
+      "coordsPlaceholder": true,
+      "phone": null,
+      "googleMapsUrl": null,
+      "services": [],
+      "placeholder": true
+    },
+    {
+      "slug": "al-qirawan",
+      "district": {
+        "ar": "القيروان",
+        "en": "Al-Qirawan"
+      },
+      "shortName": {
+        "ar": "فرع القيروان",
+        "en": "Al-Qirawan Branch"
+      },
+      "landmark": {
+        "ar": "طريق الأمير محمد بن سعيد بن عبدالعزيز · محطة ساسكو",
+        "en": "Prince Mohammed bin Saeed bin Abdulaziz Rd · SASCO station"
+      },
+      "lat": 24.8455,
+      "lng": 46.5827,
+      "coordsPlaceholder": true,
+      "phone": null,
+      "googleMapsUrl": null,
+      "services": [],
+      "placeholder": true
+    },
+    {
+      "slug": "district-tbd-4",
+      "district": {
+        "ar": null,
+        "en": null
+      },
+      "shortName": {
+        "ar": "فرع (الحي يُحدد لاحقاً) 4",
+        "en": "Branch (district TBD) 4"
+      },
+      "landmark": {
+        "ar": "طريق الدمام الفرعي",
+        "en": "Dammam Road service road"
+      },
+      "lat": 24.8069,
+      "lng": 46.7571,
+      "coordsPlaceholder": true,
+      "phone": null,
+      "googleMapsUrl": null,
+      "services": [],
+      "placeholder": true
+    },
+    {
+      "slug": "al-arid-2",
+      "district": {
+        "ar": "العارض",
+        "en": "Al-Arid"
+      },
+      "shortName": {
+        "ar": "فرع العارض 2",
+        "en": "Al-Arid Branch 2"
+      },
+      "landmark": {
+        "ar": "طريق الأمير خالد بن بندر بن عبدالعزيز · محطة الدريس",
+        "en": "Prince Khalid bin Bandar bin Abdulaziz Rd · Aldrees station"
+      },
+      "lat": 24.8858,
+      "lng": 46.6598,
+      "coordsPlaceholder": true,
+      "phone": null,
+      "googleMapsUrl": null,
+      "services": [],
       "placeholder": true
     }
-  },
-  {
-    "id": "al-malqa",
-    "name": {
-      "ar": "فرع تجريبي — الملقا",
-      "en": "Sample branch — Al Malqa"
-    },
-    "district": {
-      "ar": "الملقا",
-      "en": "Al Malqa"
-    },
-    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=WAF+Al+Malqa+Riyadh",
-    "location": null,
-    "phone": "+966556240110",
-    "hours": {
-      "ar": "يُضاف لاحقاً",
-      "en": "To be added"
-    },
-    "services": [
-      "tire-replacement",
-      "alloy-wheel-sales",
-      "battery-check",
-      "car-accessories-install"
-    ],
-    "placeholder": true,
-    "mapPin": {
-      "lat": 24.808,
-      "lng": 46.615,
-      "placeholder": true
-    }
-  },
-  {
-    "id": "al-sulay",
-    "name": {
-      "ar": "فرع تجريبي — السلي",
-      "en": "Sample branch — Al Sulay"
-    },
-    "district": {
-      "ar": "السلي",
-      "en": "Al Sulay"
-    },
-    "mapsUrl": "https://www.google.com/maps/search/?api=1&query=WAF+Al+Sulay+Riyadh",
-    "location": null,
-    "phone": "+966556240110",
-    "hours": {
-      "ar": "يُضاف لاحقاً",
-      "en": "To be added"
-    },
-    "services": [
-      "tire-replacement",
-      "battery-replacement",
-      "roadside-tire-change",
-      "roadside-battery-boost"
-    ],
-    "placeholder": true,
-    "mapPin": {
-      "lat": 24.585,
-      "lng": 46.83,
-      "placeholder": true
-    }
-  }
-]
+  ]
+}

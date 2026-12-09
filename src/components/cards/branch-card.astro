@@ -1,51 +1,50 @@
 ---
-// One branch: name, district, hours, phone, services offered, Google Maps link.
-// Used on the home page (compact) and on the branches page (full).
+// One branch on the branches page: short name ("فرع + الحي"), services offered,
+// directions and call. Each card's id is the branch slug, so /ar/branches#<slug> lands on it.
+// The landmark is not shown; it only feeds the search box.
 import { getServicesForBranch } from "../../data/index.js";
 import { t, pick, localizePath } from "../../i18n/index.js";
+import { directionsUrl } from "../../js/branch-links.js";
 
 interface Props {
   branch: any;
   lang: "ar" | "en";
-  compact?: boolean;
 }
 
-const { branch, lang, compact = false } = Astro.props;
+const { branch, lang } = Astro.props;
 const tx = t(lang).common;
 const services = getServicesForBranch(branch);
-const name = pick(branch.name, lang);
-const district = pick(branch.district, lang);
+const name = pick(branch.shortName, lang);
+const directions = directionsUrl(branch);
 
 // Text the search box matches against (both languages, so either works).
-const searchText = [branch.name.ar, branch.name.en, branch.district.ar, branch.district.en].join(" ");
+const searchText = [
+  branch.shortName.ar,
+  branch.shortName.en,
+  branch.district?.ar,
+  branch.district?.en,
+  branch.landmark?.ar,
+  branch.landmark?.en,
+]
+  .filter(Boolean)
+  .join(" ");
+import { showPlaceholderBadges } from "../../data/flags.js";
 ---
 
 <article
-  class:list={["branch-card", { "branch-card--compact": compact }]}
-  id={compact ? undefined : branch.id}
-  data-filter-item={compact ? undefined : ""}
-  data-search={compact ? undefined : searchText}
-  data-tags={compact ? undefined : branch.services.join(" ")}
+  class="branch-card"
+  id={branch.slug}
+  data-filter-item=""
+  data-search={searchText}
+  data-tags={branch.services.join(" ")}
 >
   <div class="branch-card-head">
     <h3 class="branch-card-name">{name}</h3>
-    <span class="branch-card-district">{district}</span>
-    {branch.placeholder && <span class="placeholder-badge">{tx.placeholder}</span>}
+    {showPlaceholderBadges && branch.placeholder && <span class="placeholder-badge">{tx.placeholder}</span>}
   </div>
 
   {
-    !compact && (
-      <dl class="branch-card-info">
-        <div>
-          <dt>{tx.hours}</dt>
-          <dd>{pick(branch.hours, lang)}</dd>
-        </div>
-      </dl>
-    )
-  }
-
-  {
-    !compact && (
+    services.length > 0 && (
       <div class="branch-card-services">
         <h4>{tx.servicesHere}</h4>
         <ul>
@@ -59,10 +58,17 @@ const searchText = [branch.name.ar, branch.name.en, branch.district.ar, branch.d
     )
   }
 
+  <!-- Always present (even empty) so every card in a row keeps the same height -->
   <div class="branch-card-actions">
-    <a class="btn btn--primary btn--small" href={branch.mapsUrl} target="_blank" rel="noopener">
-      {tx.viewOnMap}
-    </a>
-    <a class="btn btn--outline btn--small" href={`tel:${branch.phone}`}>{tx.call}</a>
+    {directions && (
+      <a class="btn btn--primary btn--small" href={directions} target="_blank" rel="noopener">
+        {tx.directions}
+      </a>
+    )}
+    {branch.phone && (
+      <a class="btn btn--outline btn--small" href={`tel:${branch.phone}`}>
+        {tx.call}
+      </a>
+    )}
   </div>
 </article>

@@ -29,7 +29,7 @@ Replace them with the real list (50+ services, 30+ branches), then remove the fl
 |---|---|
 | `site.json` → `foundedYear`, `branchCountLabel` | `{ value, ar, en }` — the line under the hero and the About counters |
 | `site.json` → `mapAttribution` | Map credit shown in the footer |
-| `branches.json` → `mapPin` | Temporary `{ lat, lng, placeholder: true }` used for the map pin while `location` is empty |
-| `riyadh-map.json` | Roads for the home branches map (placeholder sketch; `node scripts/build-riyadh-map.mjs` replaces it with OpenStreetMap data) |
+| `branches.json` | `{ _comment, branches: [...] }`. Each branch: `slug`, `district{ar,en}`, `shortName{ar,en}` ("فرع + الحي", the only text shown), `landmark{ar,en}` (search only, never shown), `lat`, `lng`, `coordsPlaceholder`, `phone`, `googleMapsUrl`, `services[]`, `placeholder`. Anything flagged `placeholder` or `coordsPlaceholder` is replaced before going live |
+| `public/maps/riyadh.pmtiles` | Self-hosted Riyadh basemap (Protomaps build, bbox 46.35,24.35,47.10,25.05, maxzoom 14). Map data © OpenStreetMap contributors |
 | `about.json` | Placeholder About texts (`placeholder: true`) |
 | `brands.json` | Brands marquee. Text placeholder until `logo` is set to an image path |

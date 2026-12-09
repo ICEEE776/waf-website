@@ -111,6 +111,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+  min-height: 40px; /* room for the buttons even when a branch has none yet */
   margin-block-start: auto;
 }
 

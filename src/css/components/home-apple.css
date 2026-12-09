@@ -1,109 +1,9 @@
 /* ========================================
-   WAF — Home (apple-style): branches map, About, brands marquee
+   WAF — Home (apple-style): About, brands marquee
    ======================================== */
 
-/* ---------- Branches on the Riyadh map ---------- */
+/* ---------- Section heading (About) ---------- */
 
-.bmap {
-    position: relative;
-    isolation: isolate;
-    min-height: var(--map-h);
-    display: flex;
-    background: var(--color-bg-dark);
-    color: var(--color-text-on-dark);
-    overflow: hidden;
-}
-
-.bmap-map {
-    position: absolute;
-    inset: 0;
-    z-index: -2;
-    width: 100%;
-    height: 100%;
-}
-
-.bmap-major,
-.bmap-ring {
-    fill: none;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-.bmap-major {
-    stroke: var(--map-road);
-    stroke-width: 2.4;
-}
-
-.bmap-ring {
-    stroke: var(--map-ring);
-    stroke-width: 4.5;
-}
-
-/* Pins */
-
-.bmap-dot {
-    fill: var(--color-accent);
-    stroke: var(--color-bg-dark);
-    stroke-width: 3;
-    transition: transform var(--transition-fast);
-    transform-box: fill-box;
-    transform-origin: center;
-}
-
-.bmap-pulse {
-    fill: var(--color-accent);
-    opacity: 0;
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: bmap-pulse 2.4s var(--ease) infinite;
-}
-
-.bmap-pin.is-temporary .bmap-dot {
-    stroke-dasharray: 3 2;
-}
-
-.bmap.has-active .bmap-pin:not(.is-active) {
-    opacity: 0.35;
-}
-
-.bmap-pin.is-active .bmap-dot {
-    transform: scale(1.6);
-    stroke: var(--color-white);
-}
-
-.bmap-pin.is-filtered {
-    opacity: 0.15;
-}
-
-@keyframes bmap-pulse {
-    0% { opacity: 0.55; transform: scale(1); }
-    100% { opacity: 0; transform: scale(3.2); }
-}
-
-/* Fade to dark from the bottom */
-.bmap-shade {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background:
-        linear-gradient(to bottom, var(--color-bg-dark) 0, transparent 18%),
-        linear-gradient(to top, var(--color-bg-dark) 0, var(--color-bg-dark) 12%, rgba(24, 24, 24, 0.75) 32%, transparent 58%);
-    pointer-events: none;
-}
-
-.bmap-inner {
-    position: relative;
-    width: 100%;
-    max-width: var(--container-width);
-    margin-inline: auto;
-    padding: var(--section-pad) var(--page-pad) 72px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 48px;
-}
-
-.bmap-eyebrow,
 .about-x-eyebrow {
     display: block;
     margin-block-end: 10px;
@@ -113,175 +13,19 @@
     color: var(--color-accent);
 }
 
-html[lang="en"] .bmap-eyebrow,
 html[lang="en"] .about-x-eyebrow {
     letter-spacing: 0.08em;
 }
 
-.bmap-title,
+html[lang="ar"] .about-x-eyebrow {
+    font-family: var(--font-ar);
+}
+
 .about-x-title {
     margin: 0 0 12px;
     font-size: var(--fs-section-title);
     font-weight: var(--weight-bold);
     line-height: var(--line-heading);
-}
-
-.bmap-description {
-    max-width: 520px;
-    margin: 0;
-    font-size: var(--fs-body);
-    line-height: var(--line-body);
-    color: var(--color-muted-on-dark);
-}
-
-/* List + search */
-
-.bmap-panel {
-    width: min(440px, 100%);
-}
-
-.bmap-search {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-height: var(--tap-size);
-    padding-inline: 18px;
-    margin-block-end: 12px;
-    border-radius: var(--radius-pill);
-    border: 1px solid var(--color-border-dark);
-    background: var(--color-bg-dark);
-}
-
-.bmap-search:focus-within {
-    border-color: var(--color-accent);
-}
-
-.bmap-search svg {
-    flex: none;
-    width: 18px;
-    height: 18px;
-    fill: none;
-    stroke: var(--color-muted-on-dark);
-    stroke-width: 1.8;
-    stroke-linecap: round;
-}
-
-.bmap-search input {
-    flex: 1;
-    min-width: 0;
-    border: 0;
-    background: transparent;
-    color: var(--color-text-on-dark);
-    font-size: var(--fs-body);
-    outline: none;
-}
-
-.bmap-search input::placeholder {
-    color: var(--color-muted-on-dark);
-}
-
-.bmap-list {
-    max-height: calc(var(--branch-row-h) * 5);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    scrollbar-width: thin;
-    scrollbar-color: var(--color-border-dark) transparent;
-    border-block-start: 1px solid var(--color-border-dark);
-}
-
-.bmap-list li {
-    display: flex;
-    align-items: center;
-    min-height: var(--branch-row-h);
-    border-block-end: 1px solid var(--color-border-dark);
-}
-
-.bmap-list li[hidden] {
-    display: none;
-}
-
-.bmap-item {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 2px;
-    min-height: var(--branch-row-h);
-    justify-content: center;
-    padding: 8px 4px;
-    border: 0;
-    background: transparent;
-    color: inherit;
-    text-align: start;
-    cursor: pointer;
-}
-
-.bmap-item-name {
-    font-size: var(--fs-body);
-    font-weight: var(--weight-semibold);
-    line-height: var(--line-heading);
-}
-
-.bmap-item-district {
-    font-size: var(--fs-label);
-    color: var(--color-muted-on-dark);
-}
-
-.bmap-item[aria-pressed="true"] .bmap-item-name {
-    color: var(--color-accent);
-}
-
-.bmap-item-link {
-    display: grid;
-    place-items: center;
-    width: var(--tap-size);
-    height: var(--tap-size);
-    color: var(--color-muted-on-dark);
-}
-
-.bmap-item-link:hover {
-    color: var(--color-accent);
-}
-
-.bmap-item-link svg {
-    width: 18px;
-    height: 18px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.7;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-html[dir="rtl"] .bmap-item-link svg {
-    transform: scaleX(-1);
-}
-
-.bmap-empty {
-    margin: 16px 0 0;
-    font-size: var(--fs-body);
-    color: var(--color-muted-on-dark);
-}
-
-.bmap-cta {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--tap-size);
-    margin-block-start: 16px;
-    padding-inline: 24px;
-    border-radius: var(--radius-pill);
-    background: var(--color-accent);
-    color: var(--color-ink);
-    font-size: var(--fs-body);
-    font-weight: var(--weight-semibold);
-    text-decoration: none;
-}
-
-.bmap-cta:hover {
-    background: #ffbf61;
 }
 
 /* ---------- About ---------- */
@@ -381,9 +125,13 @@ html[dir="ltr"] .about-x-stats strong {
 }
 
 .about-x-media img {
+    display: block;
     width: 100%;
+    height: auto;
     aspect-ratio: 4 / 5;
     object-fit: cover;
+    /* Landscape photo in a 4:5 box: keep the WAF door logo and the technician */
+    object-position: 64% 50%;
     border-radius: var(--radius-card);
 }
 
@@ -435,7 +183,7 @@ html[dir="ltr"] .about-x-stats strong {
     list-style: none;
 }
 
-.marquee-list span {
+.marquee-list .marquee-text {
     font-family: var(--font-en);
     font-size: var(--fs-marquee);
     font-weight: var(--weight-semibold);
@@ -443,11 +191,38 @@ html[dir="ltr"] .about-x-stats strong {
     white-space: nowrap;
 }
 
-.marquee-list img {
+/* Original-colour logos, one height, the brand name small above */
+.marquee-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.marquee-list .marquee-name {
+    font-family: var(--font-en);
+    font-size: 11px;
+    font-weight: var(--weight-medium);
+    color: var(--color-muted-on-light);
+    white-space: nowrap;
+}
+
+.marquee-logo {
+    display: block;
     height: 32px;
     width: auto;
-    filter: grayscale(1);
-    opacity: 0.7;
+    max-width: none;
+}
+
+.marquee-note {
+    margin: 0;
+    padding-block-end: 28px;
+    padding-inline: var(--page-pad);
+    text-align: center;
+    font-size: 11px;
+    line-height: var(--line-body);
+    color: var(--color-muted-on-light);
+    opacity: 0.8;
 }
 
 @keyframes marquee {
@@ -469,21 +244,8 @@ html[dir="ltr"] .about-x-stats strong {
 }
 
 @media (max-width: 767px) {
-    .bmap {
-        min-height: var(--map-h-mobile);
-    }
-
-    .bmap-inner {
-        padding: var(--section-pad-mobile) var(--page-pad) 48px;
-    }
-
-    .bmap-title,
     .about-x-title {
         font-size: var(--fs-card-title);
-    }
-
-    .bmap-panel {
-        width: 100%;
     }
 
     .about-x {
@@ -505,14 +267,6 @@ html[dir="ltr"] .about-x-stats strong {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .bmap-pulse {
-        animation: none;
-    }
-
-    .bmap-dot {
-        transition: none;
-    }
-
     .marquee-track {
         animation: none;
     }

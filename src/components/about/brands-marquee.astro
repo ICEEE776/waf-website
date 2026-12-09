@@ -1,0 +1,47 @@
+---
+// Endless brands strip (home About section + About page).
+// Logos: original-colour SVGs in src/assets/brands/ (Wikimedia Commons,
+// sources in SOURCES.md), one height, brand name above. A brand without a
+// logo file shows its name as text. Stops moving with prefers-reduced-motion (home-apple.css).
+import brandsData from "../../data/brands.json";
+import { t } from "../../i18n/index.js";
+
+interface Props {
+  lang: "ar" | "en";
+}
+
+const { lang } = Astro.props;
+const tx = t(lang).about;
+
+const urls = import.meta.glob<string>("/src/assets/brands/*.svg", { query: "?url", import: "default", eager: true });
+const brands = brandsData.brands.map((brand) => ({
+  name: brand.name,
+  logo: brand.logo ? urls[`/src/assets/brands/${brand.logo}`] ?? null : null,
+}));
+---
+
+<div class="marquee-wrap">
+  <div class="marquee" aria-label={tx.brandsLabel} role="region">
+    <div class="marquee-track">
+      {
+        [0, 1].map((copy) => (
+          <ul class="marquee-list" aria-hidden={copy === 1 ? "true" : undefined}>
+            {brands.map((brand) => (
+              <li>
+                {brand.logo ? (
+                  <span class="marquee-brand" role={copy === 1 ? undefined : "img"} aria-label={copy === 1 ? undefined : brand.name}>
+                    <span class="marquee-name" aria-hidden="true">{brand.name}</span>
+                    <img class="marquee-logo" src={brand.logo} alt="" decoding="async" />
+                  </span>
+                ) : (
+                  <span class="marquee-text">{brand.name}</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        ))
+      }
+    </div>
+  </div>
+  <p class="marquee-note">{tx.brandsNote}</p>
+</div>

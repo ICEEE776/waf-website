@@ -122,47 +122,44 @@
     "all": "All",
     "reset": "Reset search",
     "noResults": "No results match your search.",
-    "results": "Results"
+    "results": "Results",
+    "directions": "Directions"
   },
   "branchesSection": {
     "eyebrow": "OUR BRANCHES",
     "title": "Our branches in Riyadh",
     "description": "More than 30 branches across Riyadh's neighborhoods, close to you wherever you are.",
     "cta": "View all branches",
-    "searchPlaceholder": "Search by branch or district",
+    "searchPlaceholder": "Search by branch, district or landmark",
     "searchLabel": "Search branches",
     "listLabel": "Branch list",
     "mapLabel": "Map of WAF branches in Riyadh",
     "noResults": "No matching branch.",
-    "pinPlaceholder": "Temporary approximate location"
+    "pinPlaceholder": "Temporary approximate location",
+    "nearest": "Nearest branch",
+    "locating": "Finding your location…",
+    "nearestFailed": "Couldn't get your location. You can search by branch or district.",
+    "viewServices": "View services",
+    "directions": "Directions",
+    "call": "Call",
+    "servicesLabel": "Services at this branch",
+    "yourLocation": "Your location",
+    "approximate": "Approximate location"
   },
   "about": {
-    "eyebrow": "ABOUT WAF",
-    "title": "About us",
+    "eyebrow": "About us",
+    "title": "Taking care of Riyadh's cars since 2010",
     "body": [
-      "WAF Modern Company specializes in tires, batteries, engine oils and car accessories, sales and service.",
-      "With more than 30 branches across Riyadh and a mobile service team, we come to you wherever you are."
+      "WAF Modern is a company specialising in tyres, batteries, oils and car accessories. We started in 2010 and today we have more than 30 branches across Riyadh, so we are always close to you."
     ],
-    "imageAlt": "A WAF Modern Company branch",
-    "stats": [
-      {
-        "value": "30+",
-        "label": "branches in Riyadh"
-      },
-      {
-        "value": "50+",
-        "label": "services for your car"
-      },
-      {
-        "value": "4",
-        "label": "departments: tires, batteries, oils, accessories"
-      }
-    ],
-    "_note": "Text from the project brief. Replace with final copy when available.",
+    "imageAlt": "A WAF Modern technician fitting a tyre next to the mobile service van",
     "statFounded": "Founded",
     "statBranches": "branches in Riyadh",
     "statBranchesPrefix": "+",
-    "brandsLabel": "Tire and battery brands"
+    "statAreas": "service areas",
+    "statYears": "years of experience",
+    "brandsLabel": "Brands",
+    "brandsNote": "All trademarks shown belong to their respective owners."
   },
   "footer": {
     "tagline": "Tires, batteries, oils and a mobile service that reaches you anywhere in Riyadh.",
@@ -237,5 +234,38 @@
     "servicesCountMany": "{n} services",
     "jumpLabel": "Jump to an area",
     "sectionServices": "{name} services"
+  },
+  "aboutPage": {
+    "title": "About us | WAF Modern Company",
+    "description": "WAF Modern has taken care of Riyadh's cars since 2010: tyres, batteries, oils and accessories across more than 30 branches and a mobile service.",
+    "home": "Home",
+    "heading": "About us",
+    "intro": "Taking care of Riyadh's cars since 2010.",
+    "storyTitle": "Our story",
+    "story": "WAF Modern began in 2010 with a clear aim: that every car in Riyadh finds the tyres, batteries, oils and accessories it needs close by. Over the years our network has grown to more than 30 branches across the city.",
+    "offerTitle": "What we offer",
+    "whyTitle": "Why WAF",
+    "why": [
+      {
+        "icon": "map-pin",
+        "title": "Close to you",
+        "text": "More than 30 branches across Riyadh."
+      },
+      {
+        "icon": "car-crane",
+        "title": "We come to you",
+        "text": "Mobile tyre and battery service wherever you are."
+      },
+      {
+        "icon": "layout-grid",
+        "title": "More than tyres",
+        "text": "Tyres, batteries, oils, accessories, window tint, paint protection and roadside assistance."
+      }
+    ],
+    "numbersTitle": "WAF in numbers",
+    "brandsTitle": "Brands",
+    "ctaTitle": "Visit your nearest branch",
+    "ctaBranches": "Visit your nearest branch",
+    "ctaCall": "Call us"
   }
 }

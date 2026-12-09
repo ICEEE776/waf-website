@@ -75,6 +75,14 @@
 
 .filter-search input:focus,
 .filter-select select:focus {
+  outline: none;
+}
+
+.filter-select select[data-pointer]:focus-visible {
+  outline: none;
+}
+
+.filter-select select:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 1px;
 }
@@ -134,6 +142,7 @@
 
 .listing-grid {
   display: grid;
+  align-items: stretch; /* equal-height cards in a row */
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
 }
@@ -260,4 +269,9 @@
   .filter-select {
     flex-basis: 100%;
   }
+}
+
+/* Branches page: Apple-style light grey instead of sand */
+.listing--branches {
+  background: var(--color-bg-light);
 }

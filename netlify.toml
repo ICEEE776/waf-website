@@ -13,3 +13,8 @@
   for = "/_astro/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# "Sample data" badges: shown on deploy previews only (src/data/flags.js).
+# Production builds leave the variable unset, so the badges are hidden.
+[context.deploy-preview.environment]
+  PUBLIC_SHOW_PLACEHOLDER_BADGES = "true"

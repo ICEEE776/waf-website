@@ -1,0 +1,155 @@
+/* ========================================
+   WAF — About page (/about). Builds on services-catalog.css (.svc-*).
+   ======================================== */
+
+/* Our story: text + photo */
+.ab-story {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 56px;
+  align-items: center;
+}
+
+.ab-text {
+  margin: 0;
+  max-width: 560px;
+  font-size: 18px;
+  line-height: var(--line-body);
+  color: var(--svc-muted-light);
+}
+
+.ab-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: 64% 50%;
+  border-radius: var(--radius-card);
+}
+
+/* What we offer: the seven areas */
+.ab-areas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ab-areas a {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: 100%;
+  padding: 24px;
+  border-radius: var(--radius-card-mobile);
+  border: 1px solid var(--svc-line-dark);
+  background: #1c1c1c;
+  color: var(--color-text-on-dark);
+  font-size: 17px;
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  transition: border-color 200ms var(--ease), background-color 200ms var(--ease);
+}
+
+.ab-areas a .icon {
+  color: var(--color-desert-titanium);
+}
+
+.ab-areas a:hover,
+.ab-areas a:focus-visible {
+  border-color: #474747;
+  background: #222222;
+}
+
+.ab-areas a:focus-visible {
+  outline: 2px solid var(--svc-accent);
+  outline-offset: 2px;
+}
+
+/* Why WAF: three points */
+.ab-why {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ab-why li {
+  padding: 28px;
+  border-radius: var(--radius-card-mobile);
+  background: var(--color-card-light);
+  border: 1px solid var(--svc-line-light);
+}
+
+.ab-why .icon {
+  color: var(--svc-accent-on-light);
+}
+
+.ab-why h3 {
+  margin: 16px 0 6px;
+  font-size: 20px;
+  font-weight: var(--weight-bold);
+}
+
+.ab-why p {
+  margin: 0;
+  font-size: 15px;
+  line-height: var(--line-body);
+  color: var(--svc-muted-light);
+}
+
+/* Numbers on dark */
+.about-x-stats.ab-stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+}
+
+.ab-stats li {
+  background: #1c1c1c;
+  border-color: var(--svc-line-dark);
+}
+
+.ab-stats li > span {
+  color: var(--svc-muted-dark);
+}
+
+/* Brands strip inside a light section */
+.ab-brands .marquee {
+  margin-block-start: 0;
+  border-block-start: 0;
+}
+
+@media (max-width: 1023px) {
+  .ab-story {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .about-x-stats.ab-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .ab-why {
+    grid-template-columns: 1fr;
+  }
+
+  .ab-areas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ab-areas a {
+    padding: 18px;
+    font-size: 15px;
+  }
+
+  .ab-photo {
+    border-radius: var(--radius-card-mobile);
+  }
+}

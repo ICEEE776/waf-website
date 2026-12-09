@@ -13,12 +13,13 @@ const { service, lang } = Astro.props;
 const tx = t(lang).common;
 const branches = getBranchesForService(service.id);
 const searchText = [service.name.ar, service.name.en, service.description.ar, service.description.en].join(" ");
+import { showPlaceholderBadges } from "../../data/flags.js";
 ---
 
 <article class="service-item" id={service.id} data-filter-item data-search={searchText} data-tags={service.category}>
   <div class="service-item-head">
     <h3>{pick(service.name, lang)}</h3>
-    {service.placeholder && <span class="placeholder-badge">{tx.placeholder}</span>}
+    {showPlaceholderBadges && service.placeholder && <span class="placeholder-badge">{tx.placeholder}</span>}
   </div>
 
   <p class="service-item-description">{pick(service.description, lang)}</p>
