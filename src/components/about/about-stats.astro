@@ -1,0 +1,81 @@
+---
+// The four WAF numbers (home About section + About page). They count up
+// once when they come into view (not with prefers-reduced-motion).
+// Years of experience = current year − founding year: worked out at build
+// time and again in the browser, so it stays right without a rebuild.
+import { site } from "../../data/index.js";
+import { getDomains } from "../../data/services-catalog.js";
+import { t } from "../../i18n/index.js";
+
+interface Props {
+  lang: "ar" | "en";
+  class?: string;
+}
+
+const { lang, class: className } = Astro.props;
+const tx = t(lang).about;
+const founded = site.foundedYear.value;
+
+const stats = [
+  { value: founded, from: founded - 20, prefix: "", label: tx.statFounded },
+  { value: site.branchCountLabel.value, from: 0, prefix: tx.statBranchesPrefix, label: tx.statBranches },
+  { value: getDomains().length, from: 0, prefix: "", label: tx.statAreas },
+  { value: new Date().getFullYear() - founded, from: 0, prefix: "", label: tx.statYears, since: founded },
+];
+---
+
+<ul class:list={["about-x-stats", className]} data-stats>
+  {
+    stats.map((s) => (
+      <li>
+        <strong>
+          {s.prefix}
+          <span data-count={s.value} data-from={s.from} data-since={s.since}>{s.value}</span>
+        </strong>
+        <span>{s.label}</span>
+      </li>
+    ))
+  }
+</ul>
+
+<script>
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  document.querySelectorAll<HTMLElement>("[data-stats]").forEach((list) => {
+    const numbers = [...list.querySelectorAll<HTMLElement>("[data-count]")];
+
+    // Years since founding, from today's date
+    numbers.forEach((el) => {
+      if (el.dataset.since) {
+        const years = new Date().getFullYear() - Number(el.dataset.since);
+        el.dataset.count = String(years);
+        el.textContent = String(years);
+      }
+    });
+
+    if (reduce || !("IntersectionObserver" in window)) return;
+
+    const countUp = (el: HTMLElement) => {
+      const to = Number(el.dataset.count);
+      const from = Number(el.dataset.from || 0);
+      const start = performance.now();
+      const tick = (now: number) => {
+        const p = Math.min(1, (now - start) / 1400);
+        el.textContent = String(Math.round(from + (to - from) * (1 - Math.pow(1 - p, 3))));
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+
+    numbers.forEach((el) => (el.textContent = el.dataset.from || "0"));
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        numbers.forEach(countUp);
+      },
+      { threshold: 0.3 }
+    );
+    io.observe(list);
+  });
+</script>

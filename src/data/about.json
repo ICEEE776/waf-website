@@ -1,25 +1,14 @@
 {
-  "_note": "PLACEHOLDER texts for the home About section (what WAF does and its experience). Replace with the final copy, then set placeholder to false. No numbers are invented here: the numbers come from site.json (foundedYear, branchCountLabel) and the existing about.stats in src/i18n.",
-  "placeholder": true,
+  "_note": "Final texts for the About blocks (home About section).",
   "details": [
-    {
-      "title": {
-        "ar": "ماذا نقدّم",
-        "en": "What we do"
-      },
-      "body": {
-        "ar": "نص مؤقت: وصف مختصر لأعمال الشركة في بيع وتركيب الإطارات والجنوط والبطاريات والزيوت وزينة السيارات.",
-        "en": "Placeholder: a short description of WAF's work selling and fitting tires, wheels, batteries, oils and car accessories."
-      }
-    },
     {
       "title": {
         "ar": "خبرتنا",
         "en": "Our experience"
       },
       "body": {
-        "ar": "نص مؤقت: نبذة عن خبرة فريق واف ومنذ متى يخدم عملاءه في الرياض.",
-        "en": "Placeholder: a few lines on the WAF team's experience and how long it has served customers in Riyadh."
+        "ar": "خبرة تمتد منذ 2010 في خدمة سيارات الرياض، من الإطارات والبطاريات إلى الزيوت والإكسسوارات.",
+        "en": "Experience serving Riyadh's cars since 2010, from tyres and batteries to oils and accessories."
       }
     },
     {
@@ -28,8 +17,8 @@
         "en": "How we work"
       },
       "body": {
-        "ar": "نص مؤقت: طريقة العمل في الفروع والخدمة المتنقلة، وما يميز تجربة العميل.",
-        "en": "Placeholder: how the branches and the mobile service work, and what makes the customer experience different."
+        "ar": "تزور أقرب فروعنا أو تطلب الخدمة المتنقلة، ويتولى فريقنا الباقي بسرعة وعناية.",
+        "en": "Visit your nearest branch or request our mobile service, and our team takes care of the rest."
       }
     }
   ]

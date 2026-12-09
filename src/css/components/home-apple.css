@@ -17,6 +17,10 @@ html[lang="en"] .about-x-eyebrow {
     letter-spacing: 0.08em;
 }
 
+html[lang="ar"] .about-x-eyebrow {
+    font-family: var(--font-ar);
+}
+
 .about-x-title {
     margin: 0 0 12px;
     font-size: var(--fs-section-title);
@@ -121,9 +125,13 @@ html[dir="ltr"] .about-x-stats strong {
 }
 
 .about-x-media img {
+    display: block;
     width: 100%;
+    height: auto;
     aspect-ratio: 4 / 5;
     object-fit: cover;
+    /* Landscape photo in a 4:5 box: keep the WAF door logo and the technician */
+    object-position: 64% 50%;
     border-radius: var(--radius-card);
 }
 
@@ -183,11 +191,33 @@ html[dir="ltr"] .about-x-stats strong {
     white-space: nowrap;
 }
 
-.marquee-list img {
+/* Monochrome logos, one height, neutral grey at ~65% until hover */
+.marquee-logo {
+    display: block;
     height: 32px;
     width: auto;
-    filter: grayscale(1);
-    opacity: 0.7;
+    aspect-ratio: 1;
+    color: var(--color-ink);
+    opacity: 0.65;
+    transition: opacity 200ms var(--ease);
+}
+
+.marquee-list li:hover .marquee-logo {
+    opacity: 1;
+}
+
+.marquee-list li:hover span {
+    color: var(--color-ink);
+}
+
+.marquee-note {
+    margin: 0;
+    padding-inline: var(--page-pad);
+    text-align: center;
+    font-size: 11px;
+    line-height: var(--line-body);
+    color: var(--color-muted-on-light);
+    opacity: 0.8;
 }
 
 @keyframes marquee {

@@ -108,12 +108,12 @@ export async function createMap(host, { lang, strings, branches, onPick, panelSi
   map.touchZoomRotate.disableRotation();
   map.keyboard.disableRotation();
 
-  const padding = () => {
+  const padding = (edge = 60) => {
     const side = panelSide();
-    const base = { top: 60, bottom: 60, left: 60, right: 60 };
-    if (!side) return { ...base, bottom: 80 };
+    const base = { top: edge, bottom: edge, left: edge, right: edge };
+    if (!side) return { ...base, bottom: edge + 28 }; // the panel climbs 28px over the map
     const panel = host.closest(".bx")?.querySelector(".bx-panel");
-    const width = (panel?.offsetWidth || 380) + 80;
+    const width = (panel?.offsetWidth || 380) + 28 + edge; // panel + its inset + margin
     return side === "rtl" ? { ...base, right: width } : { ...base, left: width };
   };
 
@@ -137,12 +137,25 @@ export async function createMap(host, { lang, strings, branches, onPick, panelSi
   let visitor = null;
 
   await new Promise((resolve) => (map.loaded() ? resolve() : map.once("load", resolve)));
-  // Keep the canvas the size of its box (lazy load, window resize, box shown later)
-  map.resize();
-  if ("ResizeObserver" in window) new ResizeObserver(() => map.resize()).observe(host);
+  // First view: the bounds of every branch pin with a margin (clear of the
+  // floating panel), never zoomed in on one district. Re-fitted when the box
+  // changes size (lazy load, window resize, box shown later) until the
+  // visitor moves the map or picks a branch.
+  let userMoved = false;
+  map.on("movestart", (event) => {
+    if (event.originalEvent) userMoved = true;
+  });
+  const fitAll = () =>
+    map.fitBounds(boundsOf(branches), { padding: padding(80), maxZoom: 12, duration: 0 });
 
-  // First view: every branch in sight, clear of the floating panel
-  map.fitBounds(boundsOf(branches), { padding: padding(), maxZoom: 13, duration: 0 });
+  map.resize();
+  fitAll();
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(() => {
+      map.resize();
+      if (!userMoved) fitAll();
+    }).observe(host);
+  }
   host.closest(".bx")?.classList.add("bx--map-ready");
 
   return {
@@ -155,6 +168,7 @@ export async function createMap(host, { lang, strings, branches, onPick, panelSi
       });
     },
     flyTo(branch) {
+      userMoved = true;
       map.flyTo({
         center: [branch.lng, branch.lat],
         zoom: Math.max(map.getZoom(), 13.5),
@@ -168,6 +182,7 @@ export async function createMap(host, { lang, strings, branches, onPick, panelSi
     fitTo(list) {
       const located = list.filter((b) => b.lat !== null);
       if (!located.length) return;
+      userMoved = true;
       if (located.length === 1) return this.flyTo(located[0]);
       map.fitBounds(boundsOf(located), { padding: padding(), maxZoom: 14, duration: reduceMotion ? 0 : 900 });
     },

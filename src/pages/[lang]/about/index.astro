@@ -1,0 +1,123 @@
+---
+// About page (/ar/about, /en/about). Same visual language as the services
+// pages: dark header with 28px corners, breadcrumb, alternating dark / light
+// sections. Only the texts written by WAF (src/i18n aboutPage + about): no other claims.
+import BaseLayout from "../../../layouts/base-layout.astro";
+import SiteHeader from "../../../components/site-header.astro";
+import SiteFooter from "../../../components/site-footer.astro";
+import SvcPageHeader from "../../../components/services/svc-page-header.astro";
+import Icon from "../../../components/Icon.astro";
+import AboutStats from "../../../components/about/about-stats.astro";
+import BrandsMarquee from "../../../components/about/brands-marquee.astro";
+import { site } from "../../../data/index.js";
+import { getDomains } from "../../../data/services-catalog.js";
+import { t, pick, localizePath, getLangStaticPaths } from "../../../i18n/index.js";
+import "../../../css/components/services-catalog.css";
+import "../../../css/components/about-page.css";
+
+export const getStaticPaths = getLangStaticPaths;
+
+const lang = Astro.params.lang as "ar" | "en";
+const tx = t(lang).aboutPage;
+const about = t(lang).about;
+const domains = getDomains();
+---
+
+<BaseLayout lang={lang} title={tx.title} description={tx.description}>
+  <SiteHeader lang={lang} />
+
+  <main class="svc-page about-page">
+    <SvcPageHeader
+      lang={lang}
+      crumbs={[{ label: tx.home, href: localizePath("/", lang) }, { label: tx.heading }]}
+      title={tx.heading}
+      intro={tx.intro}
+    />
+
+    <!-- 1. Our story -->
+    <section class="svc-section svc-section--light" data-header-theme="light" aria-labelledby="story-title">
+      <div class="svc-wrap ab-story">
+        <div>
+          <h2 class="svc-h2" id="story-title">{tx.storyTitle}</h2>
+          <p class="ab-text">{tx.story}</p>
+        </div>
+        <!-- TEMPORARY PHOTO (same as the home About section): replace with a real WAF branch photo. -->
+        <img
+          class="ab-photo"
+          src="/images/hero/services_out_stor.jpg"
+          alt={about.imageAlt}
+          width="1672"
+          height="941"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    </section>
+
+    <!-- 2. What we offer: the seven service areas -->
+    <section class="svc-section svc-section--dark" data-header-theme="dark" aria-labelledby="offer-title">
+      <div class="svc-wrap">
+        <h2 class="svc-h2" id="offer-title">{tx.offerTitle}</h2>
+        <ul class="ab-areas" role="list">
+          {
+            domains.map((domain) => (
+              <li>
+                <a href={localizePath(`/services/#${domain.slug}`, lang)}>
+                  <Icon name={domain.icon} size={32} />
+                  <span>{pick(domain.name, lang)}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. Why WAF -->
+    <section class="svc-section svc-section--light" data-header-theme="light" aria-labelledby="why-title">
+      <div class="svc-wrap">
+        <h2 class="svc-h2" id="why-title">{tx.whyTitle}</h2>
+        <ul class="ab-why" role="list">
+          {
+            tx.why.map((item: { icon: string; title: string; text: string }) => (
+              <li>
+                <Icon name={item.icon} size={32} />
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4. Numbers -->
+    <section class="svc-section svc-section--dark" data-header-theme="dark" aria-labelledby="numbers-title">
+      <div class="svc-wrap">
+        <h2 class="svc-h2" id="numbers-title">{tx.numbersTitle}</h2>
+        <AboutStats lang={lang} class="ab-stats" />
+      </div>
+    </section>
+
+    <!-- 5. Brands -->
+    <section class="svc-section svc-section--light ab-brands" data-header-theme="light" aria-labelledby="brands-title">
+      <div class="svc-wrap">
+        <h2 class="svc-h2" id="brands-title">{tx.brandsTitle}</h2>
+      </div>
+      <BrandsMarquee lang={lang} />
+    </section>
+
+    <!-- 6. Call to action -->
+    <section class="svc-section svc-section--dark svc-cta" data-header-theme="dark" aria-labelledby="cta-title">
+      <div class="svc-wrap">
+        <h2 class="svc-h2" id="cta-title">{tx.ctaTitle}</h2>
+        <div class="svc-cta-actions">
+          <a class="svc-pill svc-pill--accent" href={localizePath("/branches/", lang)}>{tx.ctaBranches}</a>
+          <a class="svc-pill svc-pill--ghost" href={`tel:${site.phone}`}>{tx.ctaCall}</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter lang={lang} />
+</BaseLayout>

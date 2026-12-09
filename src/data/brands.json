@@ -1,78 +1,77 @@
 {
-  "_note": "PLACEHOLDER list for the brands marquee under About. Each brand shows as grey text until `logo` is set to an image path (e.g. /images/brands/michelin.svg); the marquee then shows the image, no code change needed. Replace the names with the brands WAF actually sells.",
-  "placeholder": true,
+  "_note": "Brands in the marquee (home About section and the About page). `logo` is a file in src/assets/brands/ (monochrome SVG from Simple Icons, CC0), or null to show the name as text. `confirmed` turns true once WAF confirms it sells the brand. All trademarks belong to their respective owners.",
   "brands": [
     {
       "name": "Michelin",
       "type": "tires",
       "logo": null,
-      "placeholder": true
+      "confirmed": false
     },
     {
       "name": "Bridgestone",
       "type": "tires",
       "logo": null,
-      "placeholder": true
+      "confirmed": false
     },
     {
       "name": "Pirelli",
       "type": "tires",
       "logo": null,
-      "placeholder": true
+      "confirmed": false
     },
     {
       "name": "Continental",
       "type": "tires",
       "logo": null,
-      "placeholder": true
+      "confirmed": false
     },
     {
       "name": "Goodyear",
       "type": "tires",
       "logo": null,
-      "placeholder": true
+      "confirmed": false
     },
     {
       "name": "Hankook",
       "type": "tires",
       "logo": null,
-      "placeholder": true
+      "confirmed": false
     },
     {
       "name": "Yokohama",
       "type": "tires",
       "logo": null,
-      "placeholder": true
+      "confirmed": false
     },
     {
       "name": "Dunlop",
       "type": "tires",
       "logo": null,
-      "placeholder": true
+      "confirmed": false
     },
     {
       "name": "Varta",
       "type": "batteries",
       "logo": null,
-      "placeholder": true
+      "confirmed": false
     },
     {
       "name": "Bosch",
       "type": "batteries",
-      "logo": null,
-      "placeholder": true
+      "logo": "bosch.svg",
+      "confirmed": false
     },
     {
       "name": "ACDelco",
       "type": "batteries",
       "logo": null,
-      "placeholder": true
+      "confirmed": false
     },
     {
       "name": "Exide",
       "type": "batteries",
       "logo": null,
-      "placeholder": true
+      "confirmed": false
     }
   ]
 }

@@ -1,0 +1,57 @@
+---
+// Endless brands strip (home About section + About page).
+// Logos: monochrome SVGs in src/assets/brands/ (Simple Icons, CC0), drawn in
+// the site's neutral grey; a brand without a logo file shows its name as text.
+// Stops moving with prefers-reduced-motion (home-apple.css).
+import brandsData from "../../data/brands.json";
+import { t } from "../../i18n/index.js";
+
+interface Props {
+  lang: "ar" | "en";
+}
+
+const { lang } = Astro.props;
+const tx = t(lang).about;
+
+const files = import.meta.glob<string>("/src/assets/brands/*.svg", { query: "?raw", import: "default", eager: true });
+const logoOf = (file: string | null) => {
+  const raw = file ? files[`/src/assets/brands/${file}`] : undefined;
+  if (!raw) return null;
+  // Keep only the drawing; colour comes from CSS (currentColor)
+  const inner = raw.replace(/^[\s\S]*?<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "").replace(/<title>[\s\S]*?<\/title>/, "");
+  const viewBox = raw.match(/viewBox="([^"]+)"/)?.[1] ?? "0 0 24 24";
+  return { inner, viewBox };
+};
+
+const brands = brandsData.brands.map((brand) => ({ name: brand.name, logo: logoOf(brand.logo) }));
+---
+
+<div class="marquee-wrap">
+  <div class="marquee" aria-label={tx.brandsLabel} role="region">
+    <div class="marquee-track">
+      {
+        [0, 1].map((copy) => (
+          <ul class="marquee-list" aria-hidden={copy === 1 ? "true" : undefined}>
+            {brands.map((brand) => (
+              <li>
+                {brand.logo ? (
+                  <svg
+                    class="marquee-logo"
+                    viewBox={brand.logo.viewBox}
+                    fill="currentColor"
+                    role={copy === 1 ? undefined : "img"}
+                    aria-label={copy === 1 ? undefined : brand.name}
+                    set:html={brand.logo.inner}
+                  />
+                ) : (
+                  <span>{brand.name}</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        ))
+      }
+    </div>
+  </div>
+  <p class="marquee-note">{tx.brandsNote}</p>
+</div>
