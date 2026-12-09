@@ -47,7 +47,7 @@ function sectionColour(el) {
         const c = parse(getComputedStyle(node).backgroundColor);
         if (c && c[3] > 0) return c;
     }
-    return [28, 27, 26, 1];
+    return [24, 24, 24, 1];
 }
 
 /* The header's own tint, using the target state (not mid-transition) */

@@ -3,7 +3,9 @@
    status "hidden" never reaches a page, a path or a link. */
 
 import catalog from "./services-catalog.json";
-import branches from "./branches.json";
+import branchesFile from "./branches.json";
+
+const branches = branchesFile.branches;
 
 const isVisible = (item) => item.status !== "hidden";
 
@@ -26,7 +28,7 @@ export const getDomain = (slug) => getDomains().find((d) => d.slug === slug);
    "verified" AND has branches. Anything else shows nothing at all. */
 export const getAvailability = (item) => {
   if (item?.status !== "verified" || !item.branches?.length) return [];
-  return item.branches.map((id) => branches.find((b) => b.id === id)?.name ?? { ar: id, en: id });
+  return item.branches.map((id) => branches.find((b) => b.slug === id)?.shortName ?? { ar: id, en: id });
 };
 
 /* Legal notes for a page: its own notes plus, on an area page, those of
