@@ -1,0 +1,2111 @@
+{
+  "_meta": {
+    "source": "services-catalog.md",
+    "note": "Public content only. Equipment lists, PPF centre fit-out (6.8), equipment-level tiers (9), roadside request management (7.8), technician requirements (10), branch matrix (13) and any internal table or cost are intentionally excluded.",
+    "status": [
+      "needs-verification",
+      "verified",
+      "hidden"
+    ],
+    "placeholder": "true = contains marketing text (summary) written for the site, not taken verbatim from the catalog",
+    "englishText": "English name/description/options are translations of the Arabic catalog text where the catalog gives no English"
+  },
+  "domains": [
+    {
+      "slug": "tires",
+      "catalogRef": "1",
+      "icon": "circle-dashed",
+      "name": {
+        "ar": "الإطارات والجنوط",
+        "en": "Tires & Wheels"
+      },
+      "summary": {
+        "ar": "بيع الإطارات وتركيبها وصيانتها، مع خدمات الجنوط.\nخيارات تناسب سيارتك واستخدامك اليومي.",
+        "en": "Tire sales, fitting and care, plus wheel services.\nOptions that suit your car and your daily driving."
+      },
+      "placeholder": true,
+      "intro": {
+        "ar": "يختص هذا القسم ببيع الإطارات وتركيبها وإصلاحها وموازنتها وضبط زوايا العجلات وخدمات الجنوط.",
+        "en": "Tire sales, fitting, repair, balancing, wheel alignment and wheel services."
+      },
+      "image": null,
+      "imageAlt": {
+        "ar": "إطارات وجنوط سيارات",
+        "en": "Car tires and wheels"
+      },
+      "status": "needs-verification",
+      "branches": [],
+      "legalNotes": [],
+      "faq": [],
+      "subServices": [
+        {
+          "slug": "tire-sales",
+          "catalogRef": "1.1",
+          "name": {
+            "ar": "بيع الإطارات",
+            "en": "Tire Sales"
+          },
+          "summary": {
+            "ar": "إطارات بمقاسات وأنواع مختلفة.\nنساعدك في اختيار الإطار المناسب لسيارتك.",
+            "en": "Tires in a range of sizes and types.\nWe help you choose the right tire for your car."
+          },
+          "placeholder": true,
+          "description": {
+            "ar": "توفير إطارات السيارات بمختلف المقاسات والأنواع والاستخدامات.",
+            "en": "Car tires in a range of sizes, types and uses."
+          },
+          "options": [
+            {
+              "ar": "إطارات السيارات الصغيرة",
+              "en": "Passenger Car Tires"
+            },
+            {
+              "ar": "إطارات سيارات الدفع الرباعي",
+              "en": "SUV Tires"
+            },
+            {
+              "ar": "إطارات الشاحنات والمركبات التجارية",
+              "en": "Commercial Tires"
+            },
+            {
+              "ar": "إطارات الطرق الوعرة",
+              "en": "Off-Road Tires"
+            },
+            {
+              "ar": "إطارات الأداء العالي",
+              "en": "Performance Tires"
+            },
+            {
+              "ar": "إطارات جميع الفصول",
+              "en": "All-Season Tires"
+            },
+            {
+              "ar": "إطارات الصيف",
+              "en": "Summer Tires"
+            },
+            {
+              "ar": "إطارات الشتاء",
+              "en": "Winter Tires"
+            },
+            {
+              "ar": "إطارات Run-Flat",
+              "en": "Run-Flat Tires"
+            },
+            {
+              "ar": "إطارات منخفضة الضوضاء",
+              "en": "Low Noise Tires"
+            }
+          ],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "order": 1
+        },
+        {
+          "slug": "tire-mounting",
+          "catalogRef": "1.2",
+          "name": {
+            "ar": "تركيب وفك الإطارات",
+            "en": "Tire Mounting & Demounting"
+          },
+          "summary": {
+            "ar": "فك الإطار القديم وتركيب الجديد على الجنط.\nبعناية تحافظ على الإطار والجنط.",
+            "en": "Removing the old tire and fitting the new one on the rim.\nWith care for both tire and rim."
+          },
+          "placeholder": true,
+          "description": {
+            "ar": "فك الإطار القديم وتركيب إطار جديد على الجنط، مع التأكد من التثبيت الصحيح وعدم إتلاف الجنط أو الإطار.",
+            "en": "Removing the old tire and fitting a new one on the rim, making sure it is seated correctly without damaging the rim or tire."
+          },
+          "options": [],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "order": 2
+        },
+        {
+          "slug": "wheel-balancing",
+          "catalogRef": "1.3",
+          "name": {
+            "ar": "ترصيص الإطارات",
+            "en": "Wheel Balancing"
+          },
+          "summary": {
+            "ar": "توزيع الأوزان على العجلة لتحقيق التوازن.\nلقيادة أهدأ وأكثر راحة.",
+            "en": "Balancing the weight around each wheel.\nFor a smoother, more comfortable drive."
+          },
+          "placeholder": true,
+          "description": {
+            "ar": "ترصيص الإطارات هو عملية توزيع الأوزان على العجلة لتحقيق التوازن وتقليل الاهتزاز أثناء القيادة.",
+            "en": "Wheel balancing spreads weight evenly around the wheel to balance it and reduce vibration while driving."
+          },
+          "options": [
+            {
+              "ar": "الترصيص الإلكتروني",
+              "en": "Electronic Wheel Balancing"
+            },
+            {
+              "ar": "الترصيص الديناميكي",
+              "en": "Dynamic Balancing"
+            },
+            {
+              "ar": "الترصيص الثابت",
+              "en": "Static Balancing"
+            },
+            {
+              "ar": "الترصيص بتقنية Road Force",
+              "en": "Road Force Balancing"
+            }
+          ],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "order": 3
+        },
+        {
+          "slug": "electronic-wheel-alignment",
+          "catalogRef": "1.4",
+          "name": {
+            "ar": "الميزان الإلكتروني",
+            "en": "Electronic Wheel Alignment"
+          },
+          "summary": {
+            "ar": "ضبط زوايا العجلات وفق مواصفات الشركة المصنعة، للمساعدة في ثبات السيارة وتقليل التآكل غير الطبيعي للإطارات.",
+            "en": "Wheel alignment set to the manufacturer's specifications, helping keep the car stable and reduce uneven tyre wear."
+          },
+          "placeholder": false,
+          "description": null,
+          "options": [],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "order": 4
+        },
+        {
+          "slug": "tire-repair",
+          "catalogRef": "1.5",
+          "name": {
+            "ar": "إصلاح الإطارات والبنشر",
+            "en": "Tire & Puncture Repair"
+          },
+          "summary": {
+            "ar": "إصلاح الثقوب والتسريبات بعد فحص الإطار.\nحسب موقع الضرر وإمكانية الإصلاح.",
+            "en": "Repairing punctures and leaks after inspecting the tire.\nDepending on where the damage is and whether it can be repaired."
+          },
+          "placeholder": true,
+          "description": {
+            "ar": "إصلاح الثقوب والتسريبات في الإطارات وفق موقع الضرر ونوعه ومدى إمكانية الإصلاح الآمن. لا يمكن إصلاح جميع الثقوب؛ فموقع الضرر وحجمه وحالة الإطار عوامل تحدد إمكانية الإصلاح.",
+            "en": "Repairing punctures and leaks according to where the damage is, its type and whether it can be repaired safely. Not every puncture can be repaired: its position, size and the tire's condition decide."
+          },
+          "options": [
+            {
+              "ar": "إصلاح البنشر",
+              "en": "Puncture Repair"
+            },
+            {
+              "ar": "إصلاح الثقوب باستخدام الرقع الداخلية",
+              "en": "Patch Repair"
+            },
+            {
+              "ar": "إصلاح باستخدام السدادات المناسبة وفق شروط الإصلاح",
+              "en": "Plug Repair"
+            },
+            {
+              "ar": "فحص تسرب الهواء",
+              "en": "Air leak check"
+            },
+            {
+              "ar": "استبدال بلف الهواء",
+              "en": "Valve replacement"
+            },
+            {
+              "ar": "فحص حالة الإطار قبل الإصلاح",
+              "en": "Tire inspection before repair"
+            }
+          ],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "order": 5
+        },
+        {
+          "slug": "nitrogen-inflation",
+          "catalogRef": "1.8",
+          "name": {
+            "ar": "تعبئة النيتروجين",
+            "en": "Nitrogen Tire Inflation"
+          },
+          "summary": {
+            "ar": "تعبئة الإطارات بالنيتروجين بدل الهواء العادي.\nخيار إضافي عند تعبئة إطاراتك.",
+            "en": "Filling tires with nitrogen instead of regular air.\nAn extra option when inflating your tires."
+          },
+          "placeholder": true,
+          "description": {
+            "ar": "تعبئة الإطارات بغاز النيتروجين بدلاً من الهواء العادي.",
+            "en": "Inflating tires with nitrogen instead of regular air."
+          },
+          "options": [],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "order": 6
+        },
+        {
+          "slug": "tpms",
+          "catalogRef": "1.10",
+          "name": {
+            "ar": "نظام مراقبة ضغط الإطارات (TPMS)",
+            "en": "Tire Pressure Monitoring (TPMS)"
+          },
+          "summary": {
+            "ar": "فحص حساسات ضغط الإطارات واستبدالها وبرمجتها.\nلتصلك تنبيهات صحيحة عن حالة إطاراتك.",
+            "en": "Checking, replacing and programming tire pressure sensors.\nSo the alerts you get stay accurate."
+          },
+          "placeholder": true,
+          "description": {
+            "ar": "نظام مراقبة ضغط الإطارات، ويستخدم حساسات لمتابعة الضغط ودرجة الحرارة وتنبيه السائق عند وجود مشكلة.",
+            "en": "A tire pressure monitoring system uses sensors to track pressure and temperature and alert the driver to a problem."
+          },
+          "options": [
+            {
+              "ar": "فحص حساسات TPMS",
+              "en": "TPMS sensor check"
+            },
+            {
+              "ar": "استبدال الحساسات",
+              "en": "Sensor replacement"
+            },
+            {
+              "ar": "برمجة الحساسات",
+              "en": "TPMS Programming"
+            },
+            {
+              "ar": "إعادة تعلم الحساسات",
+              "en": "TPMS Relearn"
+            },
+            {
+              "ar": "فحص بطارية الحساس",
+              "en": "Sensor battery check"
+            },
+            {
+              "ar": "استبدال بلف الحساس",
+              "en": "Sensor valve replacement"
+            }
+          ],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "order": 7
+        },
+        {
+          "slug": "wheels",
+          "catalogRef": "1.11",
+          "name": {
+            "ar": "خدمات الجنوط",
+            "en": "Wheel & Rim Services"
+          },
+          "summary": {
+            "ar": "بيع الجنوط وفحصها وتركيبها.\nوإصلاح ما يمكن إصلاحه منها.",
+            "en": "Wheel sales, inspection and fitting.\nAnd repair where a wheel can be repaired."
+          },
+          "placeholder": true,
+          "description": null,
+          "options": [
+            {
+              "ar": "بيع الجنوط",
+              "en": "Wheel sales"
+            },
+            {
+              "ar": "استبدال الجنوط",
+              "en": "Wheel replacement"
+            },
+            {
+              "ar": "فحص الجنوط",
+              "en": "Wheel inspection"
+            },
+            {
+              "ar": "فحص اعوجاج الجنط",
+              "en": "Rim runout check"
+            },
+            {
+              "ar": "إصلاح الجنوط القابلة للإصلاح",
+              "en": "Repair of repairable wheels"
+            },
+            {
+              "ar": "تركيب أوزان الترصيص",
+              "en": "Balancing weights fitting"
+            },
+            {
+              "ar": "تركيب أغطية الجنوط",
+              "en": "Wheel Covers"
+            },
+            {
+              "ar": "تركيب صواميل العجلات",
+              "en": "Wheel nuts fitting"
+            },
+            {
+              "ar": "تركيب صواميل الأمان",
+              "en": "Locking Wheel Nuts"
+            }
+          ],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "order": 8
+        },
+        {
+          "slug": "tire-rotation",
+          "catalogRef": "1.6",
+          "name": {
+            "ar": "تدوير الإطارات",
+            "en": "Tire Rotation"
+          },
+          "summary": {
+            "ar": "تبديل مواقع الإطارات وفق النمط الموصى به.\nلتآكل أكثر توازناً بين الإطارات.",
+            "en": "Moving tires between positions in the recommended pattern.\nFor more even wear across all four."
+          },
+          "placeholder": true,
+          "description": {
+            "ar": "تبديل مواقع الإطارات بين المحاور أو الجوانب وفق نمط التدوير الموصى به من الشركة المصنعة.",
+            "en": "Swapping tire positions between axles or sides following the manufacturer's recommended rotation pattern."
+          },
+          "options": [],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "order": 9
+        },
+        {
+          "slug": "tire-pressure",
+          "catalogRef": "1.7",
+          "name": {
+            "ar": "فحص ضغط الإطارات وتعبئة الهواء",
+            "en": "Tire Pressure Check & Inflation"
+          },
+          "summary": {
+            "ar": "قياس ضغط الإطارات وتعبئتها بالقيمة المناسبة.\nبما فيها الإطار الاحتياطي.",
+            "en": "Checking tire pressure and inflating to the right level.\nSpare tire included."
+          },
+          "placeholder": true,
+          "description": {
+            "ar": "قياس ضغط الإطارات وتعبئتها بالقيمة المناسبة وفق توصيات الشركة المصنعة.",
+            "en": "Measuring tire pressure and inflating to the right value according to the manufacturer's recommendations."
+          },
+          "options": [],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "order": 10
+        },
+        {
+          "slug": "tire-valves",
+          "catalogRef": "1.9",
+          "name": {
+            "ar": "صيانة واستبدال بلف الإطار",
+            "en": "Tire Valve Services"
+          },
+          "summary": {
+            "ar": "فحص بلف الإطار واستبداله عند الحاجة.\nخطوة صغيرة تحافظ على ضغط الإطار.",
+            "en": "Checking and replacing tire valves when needed.\nA small step that keeps pressure where it should be."
+          },
+          "placeholder": true,
+          "description": null,
+          "options": [
+            {
+              "ar": "استبدال بلف الهواء التقليدي",
+              "en": "Standard valve replacement"
+            },
+            {
+              "ar": "استبدال قلب البلف",
+              "en": "Valve core replacement"
+            },
+            {
+              "ar": "استبدال غطاء البلف",
+              "en": "Valve cap replacement"
+            },
+            {
+              "ar": "تركيب بلف معدني",
+              "en": "Metal valve installation"
+            },
+            {
+              "ar": "فحص تسرب البلف",
+              "en": "Valve leak check"
+            },
+            {
+              "ar": "استبدال بلف حساس ضغط الإطارات عند الحاجة",
+              "en": "TPMS sensor valve replacement when needed"
+            }
+          ],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "order": 11
+        }
+      ],
+      "order": 1
+    },
+    {
+      "slug": "oils",
+      "catalogRef": "2",
+      "icon": "droplet",
+      "name": {
+        "ar": "الزيوت والفلاتر",
+        "en": "Oils & Filters"
+      },
+      "summary": {
+        "ar": "تغيير الزيوت والفلاتر وسوائل التشغيل.\nوفق مواصفات سيارتك.",
+        "en": "Oil, filter and fluid changes.\nMatched to your car's specification."
+      },
+      "placeholder": true,
+      "intro": {
+        "ar": "يختص هذا القسم ببيع زيوت السيارات والفلاتر وسوائل التشغيل وتوفير خدمات تغيير الزيوت وفق مواصفات المركبة.",
+        "en": "Car oils, filters and fluids, with oil change services that follow the vehicle's specification."
+      },
+      "image": null,
+      "imageAlt": {
+        "ar": "زيوت وفلاتر سيارات",
+        "en": "Car oils and filters"
+      },
+      "status": "needs-verification",
+      "branches": [],
+      "legalNotes": [],
+      "faq": [],
+      "subServices": [
+        {
+          "slug": "engine-oil",
+          "catalogRef": "2.1",
+          "name": {
+            "ar": "تغيير زيت المحرك",
+            "en": "Engine Oil Change"
+          },
+          "summary": {
+            "ar": "تغيير زيت المحرك بالنوع المناسب لسيارتك.\nحسب مواصفات الشركة المصنعة.",
+            "en": "Changing engine oil with the right type for your car.\nFollowing the manufacturer's specification."
+          },
+          "placeholder": true,
+          "description": {
+            "ar": "تغيير زيت المحرك باستخدام الزيت المناسب لمواصفات السيارة ودرجة اللزوجة المطلوبة. يجب عدم اختيار الزيت اعتماداً على اللزوجة وحدها؛ بل يجب مطابقة مواصفات واعتمادات الشركة المصنعة للمركبة.",
+            "en": "Changing the engine oil with an oil that matches the car's specification and required viscosity. Oil is not chosen on viscosity alone: it must match the vehicle manufacturer's specifications and approvals."
+          },
+          "options": [
+            {
+              "ar": "زيت تخليقي بالكامل",
+              "en": "Fully Synthetic"
+            },
+            {
+              "ar": "زيت شبه تخليقي",
+              "en": "Semi-Synthetic"
+            },
+            {
+              "ar": "زيت معدني",
+              "en": "Mineral Oil"
+            },
+            {
+              "ar": "زيت للمحركات ذات المسافات العالية",
+              "en": "High Mileage Oil"
+            },
+            {
+              "ar": "زيت محركات الديزل",
+              "en": "Diesel Engine Oil"
+            },
+            {
+              "ar": "زيت محركات البنزين",
+              "en": "Gasoline Engine Oil"
+            }
+          ],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "order": 1
+        },
+        {
+          "slug": "oil-filter",
+          "catalogRef": "2.2",
+          "name": {
+            "ar": "تغيير فلتر الزيت",
+            "en": "Oil Filter Replacement"
+          },
+          "summary": {
+            "ar": "استبدال فلتر الزيت مع تغيير الزيت.\nليبقى الزيت نظيفاً لفترة أطول.",
+            "en": "Replacing the oil filter with your oil change.\nSo the oil stays clean for longer."
+          },
+          "placeholder": true,
+          "description": {
+            "ar": "استبدال فلتر الزيت لتنقية الزيت من الشوائب والجزيئات الناتجة عن تشغيل المحرك.",
+            "en": "Replacing the oil filter, which cleans the oil of particles produced as the engine runs."
+          },
+          "options": [],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "order": 2
+        },
+        {
+          "slug": "air-filter",
+          "catalogRef": "2.3",
+          "name": {
+            "ar": "فلاتر الهواء",
+            "en": "Air Filter Replacement"
+          },
+          "summary": {
+            "ar": "استبدال فلتر هواء المحرك.\nبفلتر متوافق مع سيارتك.",
+            "en": "Replacing the engine air filter.\nWith a filter that fits your car."
+          },
+          "placeholder": true,
+          "description": {
+            "ar": "استبدال فلتر الهواء الذي ينقي الهواء الداخل إلى المحرك.",
+            "en": "Replacing the air filter that cleans the air going into the engine."
+          },
+          "options": [],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "order": 3
+        },
+        {
+          "slug": "cabin-filter",
+          "catalogRef": "2.4",
+          "name": {
+            "ar": "فلاتر المكيف",
+            "en": "Cabin Air Filter Replacement"
+          },
+          "summary": {
+            "ar": "استبدال فلتر هواء المقصورة.\nلهواء أنظف داخل السيارة.",
+            "en": "Replacing the cabin air filter.\nFor cleaner air inside the car."
+          },
+          "placeholder": true,
+          "description": {
+            "ar": "استبدال فلتر المقصورة الذي ينقي الهواء الداخل إلى نظام التكييف.",
+            "en": "Replacing the cabin filter that cleans the air going into the air-conditioning system."
+          },
+          "options": [],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "order": 4
+        },
+        {
+          "slug": "transmission-fluid",
+          "catalogRef": "2.5",
+          "name": {
+            "ar": "تغيير زيت ناقل الحركة",
+            "en": "Transmission Fluid Change"
+          },
+          "summary": {
+            "ar": "تغيير زيت القير وفق نوع ناقل الحركة.\nحسب توصيات الشركة المصنعة.",
+            "en": "Changing transmission fluid for your gearbox type.\nFollowing the manufacturer's recommendations."
+          },
+          "placeholder": true,
+          "description": {
+            "ar": "تغيير زيت ناقل الحركة وفق توصيات الشركة المصنعة ونوع ناقل الحركة.",
+            "en": "Changing transmission fluid according to the manufacturer's recommendations and the transmission type."
+          },
+          "options": [
+            {
+              "ar": "ATF",
+              "en": "Automatic Transmission Fluid (ATF)"
+            },
+            {
+              "ar": "CVT Fluid",
+              "en": "CVT Fluid"
+            },
+            {
+              "ar": "DCT Fluid",
+              "en": "DCT Fluid"
+            },
+            {
+              "ar": "زيت ناقل الحركة اليدوي",
+              "en": "Manual Transmission Gear Oil"
+            }
+          ],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "order": 5
+        },
+        {
+          "slug": "differential-oil",
+          "catalogRef": "2.6",
+          "name": {
+            "ar": "زيوت الدفرنس ونظام الدفع",
+            "en": "Differential & Gear Oils"
+          },
+          "summary": {
+            "ar": "تغيير زيوت الدفرنس ونظام الدفع.\nبالمنتج المناسب لسيارتك.",
+            "en": "Changing differential and drivetrain oils.\nWith the right product for your car."
+          },
+          "placeholder": true,
+          "description": {
+            "ar": "تغيير أو تعبئة الزيوت المخصصة للدفرنس وأنظمة نقل الحركة.",
+            "en": "Changing or topping up oils for the differential and drivetrain."
+          },
+          "options": [],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "order": 6
+        },
+        {
+          "slug": "brake-fluid",
+          "catalogRef": "2.7",
+          "name": {
+            "ar": "سوائل الفرامل",
+            "en": "Brake Fluid"
+          },
+          "summary": {
+            "ar": "بيع وتغيير سائل الفرامل.\nوفق مواصفات سيارتك.",
+            "en": "Brake fluid sales and changes.\nMatched to your car's specification."
+          },
+          "placeholder": true,
+          "description": {
+            "ar": "بيع وتغيير سائل الفرامل وفق مواصفات السيارة.",
+            "en": "Selling and changing brake fluid according to the car's specification."
+          },
+          "options": [
+            {
+              "ar": "DOT 3",
+              "en": "DOT 3"
+            },
+            {
+              "ar": "DOT 4",
+              "en": "DOT 4"
+            },
+            {
+              "ar": "DOT 5.1",
+              "en": "DOT 5.1"
+            },
+            {
+              "ar": "DOT 5، في التطبيقات التي تتطلبه تحديداً",
+              "en": "DOT 5, only where specifically required"
+            }
+          ],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "order": 7
+        },
+        {
+          "slug": "coolant",
+          "catalogRef": "2.8",
+          "name": {
+            "ar": "سائل التبريد",
+            "en": "Coolant"
+          },
+          "summary": {
+            "ar": "سوائل تبريد المحرك المتوافقة مع سيارتك.\nحسب مواصفات الشركة المصنعة.",
+            "en": "Engine coolants compatible with your car.\nFollowing the manufacturer's specification."
+          },
+          "placeholder": true,
+          "description": {
+            "ar": "بيع سوائل تبريد المحرك المتوافقة مع مواصفات الشركات المصنعة.",
+            "en": "Selling engine coolants that meet manufacturers' specifications."
+          },
+          "options": [],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "order": 8
+        },
+        {
+          "slug": "other-fluids",
+          "catalogRef": "2.9",
+          "name": {
+            "ar": "سوائل أخرى للسيارة",
+            "en": "Other Car Fluids"
+          },
+          "summary": {
+            "ar": "سوائل التشغيل الأخرى التي تحتاجها سيارتك.\nمثل سائل المساحات وزيت الدركسون.",
+            "en": "Other fluids your car needs.\nSuch as washer fluid and power steering fluid."
+          },
+          "placeholder": true,
+          "description": null,
+          "options": [
+            {
+              "ar": "زيت الدركسون الهيدروليكي في السيارات التي تستخدمه",
+              "en": "Power Steering Fluid, for cars that use it"
+            },
+            {
+              "ar": "سائل المساحات",
+              "en": "Windshield Washer Fluid"
+            },
+            {
+              "ar": "زيوت التشحيم المخصصة",
+              "en": "Specific lubricants"
+            },
+            {
+              "ar": "السوائل الأخرى التي توصي بها الشركة المصنعة",
+              "en": "Other manufacturer-recommended fluids"
+            }
+          ],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "order": 9
+        }
+      ],
+      "order": 2
+    },
+    {
+      "slug": "batteries",
+      "catalogRef": "3",
+      "icon": "battery-automotive",
+      "name": {
+        "ar": "البطاريات",
+        "en": "Batteries"
+      },
+      "summary": {
+        "ar": "بيع البطاريات وفحصها واستبدالها.\nمع خدمات الشحن والتشغيل.",
+        "en": "Battery sales, testing and replacement.\nWith charging and jump-start services."
+      },
+      "placeholder": true,
+      "intro": {
+        "ar": "يختص هذا القسم ببيع البطاريات وفحصها واستبدالها وشحنها وخدمات تشغيل المركبات المرتبطة بالبطارية ونظام الشحن.",
+        "en": "Battery sales, testing, replacement and charging, and vehicle start services related to the battery and charging system."
+      },
+      "image": null,
+      "imageAlt": {
+        "ar": "بطاريات سيارات",
+        "en": "Car batteries"
+      },
+      "status": "needs-verification",
+      "branches": [],
+      "legalNotes": [],
+      "faq": [],
+      "subServices": [
+        {
+          "slug": "battery-sales",
+          "catalogRef": "3.1",
+          "name": {
+            "ar": "بيع بطاريات السيارات",
+            "en": "Car Battery Sales"
+          },
+          "summary": {
+            "ar": "بطاريات بأنواع وسعات ومقاسات مختلفة.\nنساعدك في اختيار المناسبة لسيارتك.",
+            "en": "Batteries in different types, capacities and sizes.\nWe help you choose the right one for your car."
+          },
+          "placeholder": true,
+          "description": {
+            "ar": "توفير البطاريات بمختلف الأنواع والسعات والمقاسات.",
+            "en": "Batteries in a range of types, capacities and sizes."
+          },
+          "options": [
+            {
+              "ar": "Flooded Lead-Acid",
+              "en": "Flooded Lead-Acid Battery"
+            },
+            {
+              "ar": "Maintenance-Free",
+              "en": "Maintenance-Free Battery"
+            },
+            {
+              "ar": "AGM",
+              "en": "AGM Battery"
+            },
+            {
+              "ar": "EFB",
+              "en": "EFB Battery"
+            },
+            {
+              "ar": "Lithium، للمركبات والتطبيقات المتوافقة",
+              "en": "Lithium Battery, for compatible vehicles"
+            }
+          ],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "order": 1
+        },
+        {
+          "slug": "battery-testing",
+          "catalogRef": "3.2",
+          "name": {
+            "ar": "فحص البطارية",
+            "en": "Battery Testing"
+          },
+          "summary": {
+            "ar": "قياس حالة البطارية وقدرتها على التشغيل.\nلتعرف هل تحتاج شحناً أم استبدالاً.",
+            "en": "Checking battery condition and starting power.\nSo you know whether it needs charging or replacing."
+          },
+          "placeholder": true,
+          "description": {
+            "ar": "قياس حالة البطارية وتقييم قدرتها على تشغيل المركبة.",
+            "en": "Measuring the battery's condition and assessing its ability to start the vehicle."
+          },
+          "options": [
+            {
+              "ar": "فحص الجهد",
+              "en": "Voltage check"
+            },
+            {
+              "ar": "فحص حالة البطارية",
+              "en": "Battery health check"
+            },
+            {
+              "ar": "اختبار قدرة التشغيل",
+              "en": "Starting power test"
+            },
+            {
+              "ar": "فحص CCA",
+              "en": "CCA test"
+            },
+            {
+              "ar": "تحديد الحاجة إلى الشحن أو الاستبدال",
+              "en": "Charge or replace recommendation"
+            }
+          ],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "order": 2
+        },
+        {
+          "slug": "battery-replacement",
+          "catalogRef": "3.3",
+          "name": {
+            "ar": "استبدال البطارية",
+            "en": "Battery Replacement"
+          },
+          "summary": {
+            "ar": "فك البطارية القديمة وتركيب بطارية متوافقة.\nبخطوات تحافظ على إعدادات سيارتك.",
+            "en": "Removing the old battery and fitting a compatible one.\nIn a way that keeps your car's settings."
+          },
+          "placeholder": true,
+          "description": {
+            "ar": "فك البطارية القديمة وتركيب بطارية جديدة متوافقة مع المركبة.",
+            "en": "Removing the old battery and fitting a new one that is compatible with the vehicle."
+          },
+          "options": [],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "order": 3
+        },
+        {
+          "slug": "battery-charging",
+          "catalogRef": "3.4",
+          "name": {
+            "ar": "شحن البطاريات",
+            "en": "Battery Charging"
+          },
+          "summary": {
+            "ar": "شحن البطاريات القابلة للشحن.\nبطريقة تناسب نوع البطارية.",
+            "en": "Charging rechargeable batteries.\nIn the way that suits the battery type."
+          },
+          "placeholder": true,
+          "description": {
+            "ar": "شحن البطاريات القابلة للشحن بطريقة تناسب نوع البطارية.",
+            "en": "Charging rechargeable batteries in the way that suits the battery type."
+          },
+          "options": [],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "order": 4
+        },
+        {
+          "slug": "jump-start",
+          "catalogRef": "3.5",
+          "name": {
+            "ar": "تشغيل السيارة عند نفاد البطارية",
+            "en": "Jump Start"
+          },
+          "summary": {
+            "ar": "تشغيل سيارتك عند نفاد شحنة البطارية.\nبمصدر طاقة خارجي.",
+            "en": "Starting your car when the battery is flat.\nUsing an external power source."
+          },
+          "placeholder": true,
+          "description": {
+            "ar": "تشغيل المركبة عند نفاد شحنة البطارية باستخدام مصدر طاقة خارجي.",
+            "en": "Starting the vehicle when the battery is flat, using an external power source."
+          },
+          "options": [],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "order": 5
+        },
+        {
+          "slug": "battery-registration",
+          "catalogRef": "3.7",
+          "name": {
+            "ar": "برمجة البطارية",
+            "en": "Battery Registration & Coding"
+          },
+          "summary": {
+            "ar": "تسجيل البطارية الجديدة في نظام السيارة.\nللسيارات الحديثة التي تتطلب ذلك.",
+            "en": "Registering a new battery with the car's system.\nFor modern cars that require it."
+          },
+          "placeholder": true,
+          "description": {
+            "ar": "بعض السيارات الحديثة تحتاج إلى تسجيل البطارية الجديدة في نظام إدارة البطارية.",
+            "en": "Some modern cars need a new battery to be registered in the battery management system."
+          },
+          "options": [
+            {
+              "ar": "Battery Registration",
+              "en": "Battery Registration"
+            },
+            {
+              "ar": "Battery Coding",
+              "en": "Battery Coding"
+            },
+            {
+              "ar": "BMS Reset",
+              "en": "BMS Reset"
+            },
+            {
+              "ar": "Battery Adaptation",
+              "en": "Battery Adaptation"
+            }
+          ],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "order": 6
+        },
+        {
+          "slug": "charging-system",
+          "catalogRef": "3.6",
+          "name": {
+            "ar": "فحص نظام الشحن",
+            "en": "Charging System Testing"
+          },
+          "summary": {
+            "ar": "فحص الدينمو وتوصيلات الشحن.\nلمعرفة سبب ضعف البطارية.",
+            "en": "Checking the alternator and charging connections.\nTo find out why a battery runs low."
+          },
+          "placeholder": true,
+          "description": {
+            "ar": "فحص أداء نظام شحن البطارية، بما في ذلك الدينمو والتوصيلات ذات الصلة.",
+            "en": "Testing how the battery charging system performs, including the alternator and related connections."
+          },
+          "options": [
+            {
+              "ar": "فحص جهد الشحن",
+              "en": "Charging voltage check"
+            },
+            {
+              "ar": "اختبار أداء الدينمو",
+              "en": "Alternator test"
+            },
+            {
+              "ar": "فحص توصيلات البطارية",
+              "en": "Battery connection check"
+            },
+            {
+              "ar": "فحص هبوط الجهد",
+              "en": "Voltage drop check"
+            },
+            {
+              "ar": "التحقق من وجود مشكلة في نظام الشحن",
+              "en": "Charging system fault check"
+            }
+          ],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "order": 7
+        },
+        {
+          "slug": "terminal-cleaning",
+          "catalogRef": "3.8",
+          "name": {
+            "ar": "تنظيف أقطاب البطارية",
+            "en": "Battery Terminal Cleaning"
+          },
+          "summary": {
+            "ar": "تنظيف الأقطاب وإزالة الأملاح عنها.\nلتوصيل كهربائي أفضل.",
+            "en": "Cleaning terminals and removing corrosion.\nFor a better electrical connection."
+          },
+          "placeholder": true,
+          "description": {
+            "ar": "تنظيف الأقطاب وإزالة التآكل والأملاح التي قد تؤثر على التوصيل الكهربائي.",
+            "en": "Cleaning the terminals and removing corrosion and deposits that can affect the electrical connection."
+          },
+          "options": [],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "order": 8
+        },
+        {
+          "slug": "battery-accessories",
+          "catalogRef": "3.9",
+          "name": {
+            "ar": "البطاريات المساعدة والملحقات",
+            "en": "Auxiliary Batteries & Accessories"
+          },
+          "summary": {
+            "ar": "بطاريات الريموت وملحقات البطارية.\nقطع صغيرة تحتاجها سيارتك.",
+            "en": "Key fob batteries and battery accessories.\nThe small parts your car needs."
+          },
+          "placeholder": true,
+          "description": null,
+          "options": [
+            {
+              "ar": "بطاريات ريموت السيارة",
+              "en": "Key Fob Batteries"
+            },
+            {
+              "ar": "بطاريات الأنظمة المساعدة",
+              "en": "Auxiliary system batteries"
+            },
+            {
+              "ar": "أقطاب البطارية",
+              "en": "Battery Terminals"
+            },
+            {
+              "ar": "كابلات البطارية",
+              "en": "Battery cables"
+            },
+            {
+              "ar": "قواعد تثبيت البطارية",
+              "en": "Battery hold-downs"
+            },
+            {
+              "ar": "شواحن البطاريات المحمولة",
+              "en": "Portable battery chargers"
+            }
+          ],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "order": 9
+        }
+      ],
+      "order": 3
+    },
+    {
+      "slug": "accessories",
+      "catalogRef": "4",
+      "icon": "device-tv",
+      "name": {
+        "ar": "زينة وإكسسوارات السيارات",
+        "en": "Car Accessories & Electronics"
+      },
+      "summary": {
+        "ar": "إكسسوارات وتجهيزات للداخل والخارج.\nبيع وتركيب في مكان واحد.",
+        "en": "Accessories and add-ons for inside and out.\nSold and fitted in one place."
+      },
+      "placeholder": true,
+      "intro": {
+        "ar": "يختص هذا القسم ببيع وتركيب الإكسسوارات والتجهيزات الإضافية التي تحسن تجربة القيادة والراحة والترفيه والمظهر الخارجي والداخلي للسيارة.",
+        "en": "Selling and fitting accessories and add-ons for driving experience, comfort, entertainment and the car's interior and exterior look."
+      },
+      "image": null,
+      "imageAlt": {
+        "ar": "إكسسوارات سيارات",
+        "en": "Car accessories"
+      },
+      "status": "needs-verification",
+      "branches": [],
+      "legalNotes": [],
+      "faq": [],
+      "subServices": [
+        {
+          "slug": "multimedia-screens",
+          "catalogRef": "4.1",
+          "name": {
+            "ar": "شاشات السيارات",
+            "en": "Car Multimedia Systems"
+          },
+          "summary": {
+            "ar": "بيع وتركيب شاشات وأنظمة الوسائط.\nمتوافقة مع سيارتك.",
+            "en": "Multimedia screens, sold and fitted.\nCompatible with your car."
+          },
+          "placeholder": true,
+          "description": {
+            "ar": "بيع وتركيب شاشات السيارات وأنظمة الوسائط المتعددة.",
+            "en": "Selling and fitting car screens and multimedia systems."
+          },
+          "options": [
+            {
+              "ar": "Android Car Screens",
+              "en": "Android Car Screens"
+            },
+            {
+              "ar": "Android Head Units",
+              "en": "Android Head Units"
+            },
+            {
+              "ar": "Apple CarPlay Systems",
+              "en": "Apple CarPlay Systems"
+            },
+            {
+              "ar": "Android Auto Systems",
+              "en": "Android Auto Systems"
+            },
+            {
+              "ar": "OEM Replacement Screens",
+              "en": "OEM Replacement Screens"
+            },
+            {
+              "ar": "Touchscreen Multimedia Systems",
+              "en": "Touchscreen Multimedia Systems"
+            }
+          ],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "order": 1
+        },
+        {
+          "slug": "car-cameras",
+          "catalogRef": "4.2",
+          "name": {
+            "ar": "كاميرات السيارات",
+            "en": "Car Cameras"
+          },
+          "summary": {
+            "ar": "كاميرات خلفية وأمامية وكاميرات تسجيل.\nبيع وتركيب وتوصيل بالشاشة.",
+            "en": "Rear, front and dash cameras.\nSold, fitted and connected to your screen."
+          },
+          "placeholder": true,
+          "description": null,
+          "options": [
+            {
+              "ar": "كاميرا خلفية",
+              "en": "Rear View Camera"
+            },
+            {
+              "ar": "كاميرا أمامية",
+              "en": "Front Camera"
+            },
+            {
+              "ar": "كاميرا تسجيل القيادة",
+              "en": "Dash Cam"
+            },
+            {
+              "ar": "كاميرات 360 درجة",
+              "en": "360° Surround View Camera"
+            },
+            {
+              "ar": "كاميرات داخلية",
+              "en": "Interior Camera"
+            }
+          ],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "order": 2
+        },
+        {
+          "slug": "parking-sensors",
+          "catalogRef": "4.3",
+          "name": {
+            "ar": "حساسات الركن",
+            "en": "Parking Sensors"
+          },
+          "summary": {
+            "ar": "حساسات تساعدك عند الوقوف.\nأمامية أو خلفية.",
+            "en": "Sensors that help when parking.\nFront or rear."
+          },
+          "placeholder": true,
+          "description": {
+            "ar": "تركيب حساسات تساعد السائق على اكتشاف العوائق أثناء الوقوف.",
+            "en": "Fitting sensors that help the driver detect obstacles while parking."
+          },
+          "options": [
+            {
+              "ar": "حساسات خلفية",
+              "en": "Rear Parking Sensors"
+            },
+            {
+              "ar": "حساسات أمامية",
+              "en": "Front Parking Sensors"
+            },
+            {
+              "ar": "حساسات كهرومغناطيسية",
+              "en": "Electromagnetic Parking Sensors"
+            }
+          ],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "order": 3
+        },
+        {
+          "slug": "car-audio",
+          "catalogRef": "4.4",
+          "name": {
+            "ar": "أنظمة الصوت",
+            "en": "Car Audio Systems"
+          },
+          "summary": {
+            "ar": "سماعات ومضخمات وأنظمة صوت.\nبيع وتركيب.",
+            "en": "Speakers, amplifiers and sound systems.\nSold and fitted."
+          },
+          "placeholder": true,
+          "description": {
+            "ar": "بيع وتركيب أنظمة الصوت للسيارات.",
+            "en": "Selling and fitting car audio systems."
+          },
+          "options": [
+            {
+              "ar": "Car Speakers",
+              "en": "Car Speakers"
+            },
+            {
+              "ar": "Subwoofers",
+              "en": "Subwoofers"
+            },
+            {
+              "ar": "Amplifiers",
+              "en": "Amplifiers"
+            },
+            {
+              "ar": "Tweeters",
+              "en": "Tweeters"
+            },
+            {
+              "ar": "DSP Audio Processors",
+              "en": "DSP Audio Processors"
+            }
+          ],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "order": 4
+        },
+        {
+          "slug": "lighting",
+          "catalogRef": "4.5",
+          "name": {
+            "ar": "أنظمة الإضاءة",
+            "en": "Automotive Lighting"
+          },
+          "summary": {
+            "ar": "إضاءات خارجية وداخلية للسيارة.\nبيع وتركيب.",
+            "en": "Exterior and interior car lighting.\nSold and fitted."
+          },
+          "placeholder": true,
+          "description": {
+            "ar": "بيع وتركيب إضاءات السيارات. يجب مراعاة الأنظمة المرورية ومتطلبات السلامة وعدم تركيب إضاءة مخالفة.",
+            "en": "Selling and fitting car lighting. Traffic regulations and safety requirements are followed, and non-compliant lighting is not fitted."
+          },
+          "options": [
+            {
+              "ar": "LED Headlights",
+              "en": "LED Headlights"
+            },
+            {
+              "ar": "Xenon / HID Lights",
+              "en": "Xenon / HID Lights"
+            },
+            {
+              "ar": "LED Fog Lights",
+              "en": "LED Fog Lights"
+            },
+            {
+              "ar": "Interior Ambient Lighting",
+              "en": "Interior Ambient Lighting"
+            },
+            {
+              "ar": "LED Strips",
+              "en": "LED Strips"
+            }
+          ],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "order": 5
+        },
+        {
+          "slug": "gps-tracking",
+          "catalogRef": "4.6",
+          "name": {
+            "ar": "أنظمة تتبع المركبات",
+            "en": "GPS Tracking Systems"
+          },
+          "summary": {
+            "ar": "تركيب أجهزة تحديد موقع السيارة.\nلمتابعة مركبتك.",
+            "en": "Fitting vehicle location devices.\nTo keep track of your car."
+          },
+          "placeholder": true,
+          "description": {
+            "ar": "تركيب أجهزة تحديد مواقع المركبات ومتابعتها.",
+            "en": "Fitting devices that locate and track vehicles."
+          },
+          "options": [],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "order": 6
+        },
+        {
+          "slug": "interior-exterior",
+          "catalogRef": "4.9",
+          "name": {
+            "ar": "الإكسسوارات الداخلية والخارجية",
+            "en": "Interior & Exterior Accessories"
+          },
+          "summary": {
+            "ar": "فرش وأغطية وإكسسوارات للداخل والخارج.\nلمسات تناسب ذوقك.",
+            "en": "Mats, covers and accessories for inside and out.\nTouches that suit your taste."
+          },
+          "placeholder": true,
+          "description": null,
+          "options": [
+            {
+              "ar": "فرش أرضيات السيارة",
+              "en": "Car Floor Mats"
+            },
+            {
+              "ar": "أغطية المقاعد",
+              "en": "Seat Covers"
+            },
+            {
+              "ar": "أغطية عجلة القيادة",
+              "en": "Steering wheel covers"
+            },
+            {
+              "ar": "واقيات الشمس",
+              "en": "Sunshades"
+            },
+            {
+              "ar": "أغطية السيارات",
+              "en": "Car covers"
+            },
+            {
+              "ar": "دعاسات جانبية",
+              "en": "Side Steps"
+            },
+            {
+              "ar": "أغطية الجنوط",
+              "en": "Wheel covers"
+            }
+          ],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "order": 7
+        },
+        {
+          "slug": "car-chargers",
+          "catalogRef": "4.7",
+          "name": {
+            "ar": "شواحن السيارات",
+            "en": "Car Chargers"
+          },
+          "summary": {
+            "ar": "شواحن ومنافذ شحن داخل السيارة.\nسلكية ولاسلكية.",
+            "en": "Chargers and charging ports for your car.\nWired and wireless."
+          },
+          "placeholder": true,
+          "description": null,
+          "options": [
+            {
+              "ar": "USB Car Chargers",
+              "en": "USB Car Chargers"
+            },
+            {
+              "ar": "Fast Charging Adapters",
+              "en": "Fast Charging Adapters"
+            },
+            {
+              "ar": "USB-C Chargers",
+              "en": "USB-C Chargers"
+            },
+            {
+              "ar": "Wireless Charging Mounts",
+              "en": "Wireless Charging Mounts"
+            },
+            {
+              "ar": "Charging Ports",
+              "en": "Charging Ports"
+            }
+          ],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "order": 8
+        },
+        {
+          "slug": "security-systems",
+          "catalogRef": "4.8",
+          "name": {
+            "ar": "أنظمة الإنذار والحماية",
+            "en": "Car Security Systems"
+          },
+          "summary": {
+            "ar": "أنظمة إنذار وقفل مركزي وتشغيل عن بعد.\nبيع وتركيب.",
+            "en": "Alarms, central locking and remote start.\nSold and fitted."
+          },
+          "placeholder": true,
+          "description": null,
+          "options": [
+            {
+              "ar": "Car Alarm Systems",
+              "en": "Car Alarm Systems"
+            },
+            {
+              "ar": "Remote Central Locking",
+              "en": "Remote Central Locking"
+            },
+            {
+              "ar": "Keyless Entry",
+              "en": "Keyless Entry"
+            },
+            {
+              "ar": "Remote Start Systems",
+              "en": "Remote Start Systems"
+            },
+            {
+              "ar": "Security Sensors",
+              "en": "Security Sensors"
+            }
+          ],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "order": 9
+        }
+      ],
+      "order": 4
+    },
+    {
+      "slug": "window-tinting",
+      "catalogRef": "5",
+      "icon": "sun-off",
+      "name": {
+        "ar": "العوازل الحرارية وتظليل النوافذ",
+        "en": "Window Tinting & Heat Insulation"
+      },
+      "summary": {
+        "ar": "تظليل زجاج السيارة وأفلام العزل الحراري.\nضمن الدرجات المسموح بها نظاماً.",
+        "en": "Car window tinting and heat insulation films.\nWithin the legally permitted levels."
+      },
+      "placeholder": true,
+      "intro": {
+        "ar": "يختص هذا القسم ببيع وتركيب أفلام تظليل زجاج السيارات والعوازل الحرارية التي تساعد على تقليل انتقال الحرارة والأشعة فوق البنفسجية.",
+        "en": "Selling and fitting window tint and heat insulation films that help reduce heat and UV transmission."
+      },
+      "image": null,
+      "imageAlt": {
+        "ar": "تظليل زجاج سيارة",
+        "en": "Car window tint"
+      },
+      "status": "needs-verification",
+      "branches": [],
+      "legalNotes": [
+        {
+          "ar": "يجب الالتزام بالأنظمة والتعليمات السعودية المتعلقة بدرجات وأماكن التظليل المسموح بها، وعدم تسويق أو تركيب تظليل مخالف.",
+          "en": "Saudi regulations on permitted tint levels and tinted windows must be followed. Non-compliant tint is not marketed or installed."
+        },
+        {
+          "ar": "يجب توضيح قيم الفيلم للعميل بناءً على بيانات الشركة المصنعة للفيلم، وعدم الاكتفاء بعبارات تسويقية عامة مثل عازل 100%.",
+          "en": "Film values are explained to the customer from the film manufacturer's data, not with general marketing claims such as \"100% insulation\"."
+        }
+      ],
+      "faq": [],
+      "subServices": [
+        {
+          "slug": "window-tinting",
+          "catalogRef": "5.1",
+          "name": {
+            "ar": "تظليل زجاج السيارات",
+            "en": "Car Window Tinting"
+          },
+          "summary": {
+            "ar": "تركيب أفلام مخصصة على زجاج السيارة.\nوفق الأنظمة المعمول بها.",
+            "en": "Fitting dedicated films on your car's windows.\nIn line with the regulations."
+          },
+          "placeholder": true,
+          "description": {
+            "ar": "تركيب أفلام مخصصة على زجاج المركبة وفق الأنظمة المعمول بها.",
+            "en": "Fitting dedicated films on the vehicle's glass in line with the regulations in force."
+          },
+          "options": [
+            {
+              "ar": "تظليل الزجاج الجانبي",
+              "en": "Side window tinting"
+            },
+            {
+              "ar": "تظليل الزجاج الخلفي",
+              "en": "Rear window tinting"
+            },
+            {
+              "ar": "تظليل الزجاج الأمامي إذا كان مسموحاً",
+              "en": "Windshield tinting, where permitted"
+            },
+            {
+              "ar": "تظليل المركبة بالكامل وفق الأنظمة",
+              "en": "Full vehicle tinting, within regulations"
+            },
+            {
+              "ar": "استبدال الفيلم التالف",
+              "en": "Damaged film replacement"
+            }
+          ],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "legalNotes": [
+            {
+              "ar": "يجب الالتزام بالأنظمة والتعليمات السعودية المتعلقة بدرجات وأماكن التظليل المسموح بها، وعدم تسويق أو تركيب تظليل مخالف.",
+              "en": "Saudi regulations on permitted tint levels and tinted windows must be followed. Non-compliant tint is not marketed or installed."
+            },
+            {
+              "ar": "يجب توضيح قيم الفيلم للعميل بناءً على بيانات الشركة المصنعة للفيلم، وعدم الاكتفاء بعبارات تسويقية عامة مثل عازل 100%.",
+              "en": "Film values are explained to the customer from the film manufacturer's data, not with general marketing claims such as \"100% insulation\"."
+            }
+          ],
+          "order": 1
+        },
+        {
+          "slug": "ceramic-film",
+          "catalogRef": "5.1",
+          "name": {
+            "ar": "أفلام Ceramic",
+            "en": "Ceramic Window Film"
+          },
+          "summary": {
+            "ar": "أفلام تظليل من فئة Ceramic.\nتُعرض قيمها من بيانات الشركة المصنعة.",
+            "en": "Ceramic-class window films.\nValues shown from the manufacturer's data."
+          },
+          "placeholder": true,
+          "description": null,
+          "options": [],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "legalNotes": [
+            {
+              "ar": "يجب الالتزام بالأنظمة والتعليمات السعودية المتعلقة بدرجات وأماكن التظليل المسموح بها، وعدم تسويق أو تركيب تظليل مخالف.",
+              "en": "Saudi regulations on permitted tint levels and tinted windows must be followed. Non-compliant tint is not marketed or installed."
+            },
+            {
+              "ar": "يجب توضيح قيم الفيلم للعميل بناءً على بيانات الشركة المصنعة للفيلم، وعدم الاكتفاء بعبارات تسويقية عامة مثل عازل 100%.",
+              "en": "Film values are explained to the customer from the film manufacturer's data, not with general marketing claims such as \"100% insulation\"."
+            }
+          ],
+          "order": 2
+        },
+        {
+          "slug": "carbon-film",
+          "catalogRef": "5.1",
+          "name": {
+            "ar": "أفلام Carbon",
+            "en": "Carbon Window Film"
+          },
+          "summary": {
+            "ar": "أفلام تظليل من فئة Carbon.\nتُعرض قيمها من بيانات الشركة المصنعة.",
+            "en": "Carbon-class window films.\nValues shown from the manufacturer's data."
+          },
+          "placeholder": true,
+          "description": null,
+          "options": [],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "legalNotes": [
+            {
+              "ar": "يجب الالتزام بالأنظمة والتعليمات السعودية المتعلقة بدرجات وأماكن التظليل المسموح بها، وعدم تسويق أو تركيب تظليل مخالف.",
+              "en": "Saudi regulations on permitted tint levels and tinted windows must be followed. Non-compliant tint is not marketed or installed."
+            },
+            {
+              "ar": "يجب توضيح قيم الفيلم للعميل بناءً على بيانات الشركة المصنعة للفيلم، وعدم الاكتفاء بعبارات تسويقية عامة مثل عازل 100%.",
+              "en": "Film values are explained to the customer from the film manufacturer's data, not with general marketing claims such as \"100% insulation\"."
+            }
+          ],
+          "order": 3
+        },
+        {
+          "slug": "nano-ceramic-film",
+          "catalogRef": "5.1",
+          "name": {
+            "ar": "أفلام Nano Ceramic",
+            "en": "Nano Ceramic Film"
+          },
+          "summary": {
+            "ar": "أفلام تظليل من فئة Nano Ceramic.\nتُعرض قيمها من بيانات الشركة المصنعة.",
+            "en": "Nano Ceramic window films.\nValues shown from the manufacturer's data."
+          },
+          "placeholder": true,
+          "description": null,
+          "options": [],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "legalNotes": [
+            {
+              "ar": "يجب الالتزام بالأنظمة والتعليمات السعودية المتعلقة بدرجات وأماكن التظليل المسموح بها، وعدم تسويق أو تركيب تظليل مخالف.",
+              "en": "Saudi regulations on permitted tint levels and tinted windows must be followed. Non-compliant tint is not marketed or installed."
+            },
+            {
+              "ar": "يجب توضيح قيم الفيلم للعميل بناءً على بيانات الشركة المصنعة للفيلم، وعدم الاكتفاء بعبارات تسويقية عامة مثل عازل 100%.",
+              "en": "Film values are explained to the customer from the film manufacturer's data, not with general marketing claims such as \"100% insulation\"."
+            }
+          ],
+          "order": 4
+        },
+        {
+          "slug": "tint-removal",
+          "catalogRef": "5.5",
+          "name": {
+            "ar": "إزالة التظليل القديم",
+            "en": "Window Tint Removal"
+          },
+          "summary": {
+            "ar": "إزالة الفيلم القديم بعناية.\nمع الحفاظ على الزجاج.",
+            "en": "Removing old film carefully.\nWhile protecting the glass."
+          },
+          "placeholder": true,
+          "description": {
+            "ar": "إزالة الفيلم القديم دون إتلاف الزجاج أو خطوط تسخين الزجاج الخلفي.",
+            "en": "Removing old film without damaging the glass or the rear window's heating lines."
+          },
+          "options": [],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "order": 5
+        }
+      ],
+      "order": 5
+    },
+    {
+      "slug": "paint-protection",
+      "catalogRef": "6",
+      "icon": "shield-check",
+      "name": {
+        "ar": "حماية طلاء السيارة (PPF) والنانو سيراميك",
+        "en": "Paint Protection Film & Ceramic Coating"
+      },
+      "summary": {
+        "ar": "أفلام حماية الطلاء وطبقات النانو سيراميك.\nلحماية مظهر سيارتك.",
+        "en": "Paint protection film and ceramic coating.\nTo look after your car's finish."
+      },
+      "placeholder": true,
+      "intro": {
+        "ar": "يختص هذا القسم بحماية طلاء المركبات من الخدوش والعوامل الخارجية باستخدام أفلام الحماية والطلاءات الواقية.",
+        "en": "Protecting vehicle paint from scratches and external elements using protection films and protective coatings."
+      },
+      "image": null,
+      "imageAlt": {
+        "ar": "حماية طلاء سيارة",
+        "en": "Car paint protection"
+      },
+      "status": "needs-verification",
+      "branches": [],
+      "legalNotes": [],
+      "faq": [],
+      "subServices": [
+        {
+          "slug": "ppf",
+          "catalogRef": "6.1",
+          "name": {
+            "ar": "أفلام حماية الطلاء (PPF)",
+            "en": "Paint Protection Film (PPF)"
+          },
+          "summary": {
+            "ar": "فيلم شفاف أو ملون فوق طلاء السيارة.\nيحمي الطلاء الأصلي من الخدوش السطحية.",
+            "en": "A clear or coloured film over the paint.\nShields the original paint from surface scratches."
+          },
+          "placeholder": true,
+          "description": {
+            "ar": "تركيب فيلم شفاف أو ملون على أجزاء هيكل السيارة لحماية الطلاء الأصلي من العوامل الخارجية والخدوش السطحية.",
+            "en": "Fitting a clear or coloured film on body panels to protect the original paint from external elements and surface scratches."
+          },
+          "options": [
+            {
+              "ar": "فيلم شفاف",
+              "en": "Clear PPF"
+            },
+            {
+              "ar": "فيلم لامع",
+              "en": "Gloss PPF"
+            },
+            {
+              "ar": "فيلم مطفي",
+              "en": "Matte PPF"
+            },
+            {
+              "ar": "فيلم ملون",
+              "en": "Colored PPF"
+            },
+            {
+              "ar": "فيلم من البولي يوريثان الحراري",
+              "en": "TPU PPF"
+            }
+          ],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "order": 1
+        },
+        {
+          "slug": "ppf-front",
+          "catalogRef": "6.2",
+          "name": {
+            "ar": "حماية المقدمة",
+            "en": "Front PPF"
+          },
+          "summary": {
+            "ar": "حماية مقدمة السيارة بفيلم PPF.\nجزئياً أو للواجهة كاملة.",
+            "en": "PPF on the front of the car.\nPartial or the full front end."
+          },
+          "placeholder": true,
+          "description": null,
+          "options": [
+            {
+              "ar": "حماية مقدمة السيارة",
+              "en": "Partial Front PPF"
+            },
+            {
+              "ar": "حماية الواجهة الأمامية بالكامل",
+              "en": "Full Front PPF"
+            },
+            {
+              "ar": "حماية الصدام الأمامي",
+              "en": "Front Bumper Protection"
+            },
+            {
+              "ar": "حماية غطاء المحرك",
+              "en": "Hood Protection"
+            },
+            {
+              "ar": "حماية الرفارف الأمامية",
+              "en": "Fender Protection"
+            }
+          ],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "order": 2
+        },
+        {
+          "slug": "ppf-full-body",
+          "catalogRef": "6.2",
+          "name": {
+            "ar": "حماية السيارة بالكامل",
+            "en": "Full Body PPF"
+          },
+          "summary": {
+            "ar": "فيلم حماية على كامل هيكل السيارة.\nحماية تغطي كل الألواح.",
+            "en": "Protection film over the whole body.\nCoverage on every panel."
+          },
+          "placeholder": true,
+          "description": null,
+          "options": [],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "order": 3
+        },
+        {
+          "slug": "ceramic-coating",
+          "catalogRef": "6.5",
+          "name": {
+            "ar": "النانو سيراميك",
+            "en": "Ceramic Coating"
+          },
+          "summary": {
+            "ar": "طبقة حماية على سطح الطلاء.\nتسهّل التنظيف وتبرز اللمعان.",
+            "en": "A protective layer on the paint surface.\nEasier cleaning and a deeper shine."
+          },
+          "placeholder": true,
+          "description": {
+            "ar": "تطبيق طبقة حماية كيميائية على سطح الطلاء لتكوين طبقة واقية تساعد على مقاومة بعض الملوثات وتسهيل التنظيف وتحسين اللمعان أو الخصائص المائية بحسب المنتج. النانو سيراميك ليس بديلاً عن PPF؛ فـ PPF فيلم مادي يوفر حماية مختلفة من الصدمات والخدوش، بينما Ceramic Coating عبارة عن طبقة طلاء واقية بخصائص مختلفة.",
+            "en": "Applying a chemical protection layer to the paint that helps resist some contaminants, makes cleaning easier and improves gloss or water behaviour depending on the product. Ceramic coating is not a substitute for PPF: PPF is a physical film that protects differently against impacts and scratches, while ceramic coating is a protective layer with different properties."
+          },
+          "options": [
+            {
+              "ar": "تطبيق النانو سيراميك على طلاء السيارة",
+              "en": "Ceramic coating on paint"
+            },
+            {
+              "ar": "حماية الجنوط بمنتجات مخصصة",
+              "en": "Wheel protection with dedicated products"
+            },
+            {
+              "ar": "حماية الزجاج بمنتجات طاردة للماء",
+              "en": "Water-repellent glass protection"
+            },
+            {
+              "ar": "حماية بعض الأسطح الداخلية بمنتجات مخصصة",
+              "en": "Protection for some interior surfaces"
+            },
+            {
+              "ar": "تجديد طبقة الحماية وفق تعليمات المنتج",
+              "en": "Coating renewal per product instructions"
+            }
+          ],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "order": 4
+        },
+        {
+          "slug": "headlight-protection",
+          "catalogRef": "6.2",
+          "name": {
+            "ar": "حماية المصابيح",
+            "en": "Headlight Protection"
+          },
+          "summary": {
+            "ar": "فيلم حماية على المصابيح الأمامية.\nضمن مناطق تركيب PPF.",
+            "en": "Protection film on the headlights.\nOne of the PPF fitting areas."
+          },
+          "placeholder": true,
+          "description": null,
+          "options": [],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "order": 5
+        },
+        {
+          "slug": "additional-protection-films",
+          "catalogRef": "6.7",
+          "name": {
+            "ar": "أفلام الحماية الإضافية",
+            "en": "Additional Protection Films"
+          },
+          "summary": {
+            "ar": "أفلام حماية لأسطح إضافية.\nقيد الدراسة.",
+            "en": "Protection films for additional surfaces.\nUnder study."
+          },
+          "placeholder": true,
+          "description": null,
+          "options": [],
+          "image": null,
+          "status": "hidden",
+          "branches": [],
+          "order": 6
+        }
+      ],
+      "order": 6
+    },
+    {
+      "slug": "roadside",
+      "catalogRef": "7",
+      "icon": "car-crane",
+      "name": {
+        "ar": "المساعدة على الطريق",
+        "en": "Roadside Assistance"
+      },
+      "summary": {
+        "ar": "خدمات تصل إليك عند تعطل سيارتك.\nإطارات وبطاريات وسحب.",
+        "en": "Services that come to you when your car stops.\nTires, batteries and towing."
+      },
+      "placeholder": true,
+      "intro": {
+        "ar": "خدمات مساعدة السائقين خارج الفروع عند تعطل المركبة أو مواجهة مشكلة تمنعهم من مواصلة القيادة.",
+        "en": "Help for drivers away from the branches when the vehicle breaks down or a problem stops them from driving on."
+      },
+      "image": null,
+      "imageAlt": {
+        "ar": "مساعدة على الطريق",
+        "en": "Roadside assistance"
+      },
+      "status": "needs-verification",
+      "branches": [],
+      "legalNotes": [],
+      "faq": [],
+      "subServices": [
+        {
+          "slug": "mobile-tire-replacement",
+          "catalogRef": "7.1",
+          "name": {
+            "ar": "تبديل الإطارات المتنقل",
+            "en": "Mobile Tire Replacement"
+          },
+          "summary": {
+            "ar": "تبديل الإطار في موقع سيارتك.\nدون الحاجة للذهاب إلى الفرع.",
+            "en": "Changing a tire where your car is.\nNo need to drive to a branch."
+          },
+          "placeholder": true,
+          "description": {
+            "ar": "تقديم خدمة تبديل الإطار في موقع المركبة.",
+            "en": "Changing the tire at the vehicle's location."
+          },
+          "options": [
+            {
+              "ar": "تبديل الإطار التالف بالإطار الاحتياطي",
+              "en": "Swapping a damaged tire for the spare"
+            },
+            {
+              "ar": "تركيب إطار جديد عند توفر الخدمة والمنتج",
+              "en": "Fitting a new tire where service and product allow"
+            },
+            {
+              "ar": "فحص ضغط الإطار",
+              "en": "Tire pressure check"
+            },
+            {
+              "ar": "تعبئة الهواء",
+              "en": "Inflation"
+            },
+            {
+              "ar": "إصلاح البنشر ميدانياً إذا كانت حالة الإطار تسمح بذلك",
+              "en": "On-site puncture repair if the tire allows"
+            }
+          ],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "order": 1
+        },
+        {
+          "slug": "mobile-jump-start",
+          "catalogRef": "7.2",
+          "name": {
+            "ar": "تشغيل البطارية المتنقل",
+            "en": "Mobile Jump Start"
+          },
+          "summary": {
+            "ar": "تشغيل سيارتك في مكانها عند نفاد البطارية.\nلتكمل طريقك.",
+            "en": "Starting your car where it is when the battery is flat.\nSo you can carry on."
+          },
+          "placeholder": true,
+          "description": {
+            "ar": "تشغيل المركبة عند نفاد شحنة البطارية.",
+            "en": "Starting the vehicle when the battery is flat."
+          },
+          "options": [],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "order": 2
+        },
+        {
+          "slug": "mobile-battery-replacement",
+          "catalogRef": "7.3",
+          "name": {
+            "ar": "استبدال البطارية المتنقل",
+            "en": "Mobile Battery Replacement"
+          },
+          "summary": {
+            "ar": "توصيل بطارية جديدة إلى موقعك.\nوتركيبها في مكانها.",
+            "en": "A new battery brought to you.\nAnd fitted on the spot."
+          },
+          "placeholder": true,
+          "description": {
+            "ar": "توصيل بطارية جديدة إلى موقع العميل وتركيبها.",
+            "en": "Bringing a new battery to the customer's location and fitting it."
+          },
+          "options": [],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "order": 3
+        },
+        {
+          "slug": "mobile-tire-inflation",
+          "catalogRef": "7.4",
+          "name": {
+            "ar": "تعبئة الهواء المتنقلة",
+            "en": "Mobile Tire Inflation"
+          },
+          "summary": {
+            "ar": "تعبئة ضغط الإطارات في موقعك.\nخدمة سريعة على الطريق.",
+            "en": "Inflating your tires where you are.\nA quick service on the road."
+          },
+          "placeholder": true,
+          "description": {
+            "ar": "توفير خدمة تعبئة ضغط الإطارات في موقع العميل.",
+            "en": "Inflating tires at the customer's location."
+          },
+          "options": [],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "order": 4
+        },
+        {
+          "slug": "towing",
+          "catalogRef": "7.5",
+          "name": {
+            "ar": "خدمة سحب المركبات",
+            "en": "Vehicle Towing"
+          },
+          "summary": {
+            "ar": "نقل السيارة المتعطلة إلى الفرع أو وجهتك.\nبالتعاون مع مزود خدمة سحب.",
+            "en": "Moving a broken-down car to a branch or your destination.\nWith a towing service partner."
+          },
+          "placeholder": true,
+          "description": {
+            "ar": "نقل المركبات المتعطلة إلى الفرع أو الوجهة المطلوبة بالتعاون مع مزود خدمة سحب أو من خلال أسطول مجهز.",
+            "en": "Moving broken-down vehicles to the branch or the requested destination, with a towing provider or an equipped fleet."
+          },
+          "options": [
+            {
+              "ar": "Flatbed Towing",
+              "en": "Flatbed Towing"
+            },
+            {
+              "ar": "Wheel Lift Towing",
+              "en": "Wheel Lift Towing"
+            },
+            {
+              "ar": "Emergency Vehicle Recovery",
+              "en": "Emergency Vehicle Recovery"
+            }
+          ],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "order": 5
+        },
+        {
+          "slug": "fuel-delivery",
+          "catalogRef": "7.6",
+          "name": {
+            "ar": "توصيل الوقود",
+            "en": "Emergency Fuel Delivery"
+          },
+          "summary": {
+            "ar": "كمية مناسبة من الوقود عند نفاده.\nوفق المتطلبات النظامية.",
+            "en": "A suitable amount of fuel when you run out.\nIn line with regulatory requirements."
+          },
+          "placeholder": true,
+          "description": {
+            "ar": "توصيل كمية مناسبة من الوقود إلى العميل عند نفاد الوقود، إذا كانت الخدمة مسموحة ومجهزة وفق المتطلبات النظامية.",
+            "en": "Delivering a suitable amount of fuel to the customer who has run out, where the service is permitted and equipped in line with regulatory requirements."
+          },
+          "options": [],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "legalNotes": [
+            {
+              "ar": "توصيل الوقود يُقدَّم إذا كانت الخدمة مسموحة ومجهزة وفق المتطلبات النظامية.",
+              "en": "Fuel delivery is provided only where the service is permitted and equipped in line with regulatory requirements."
+            }
+          ],
+          "order": 6
+        },
+        {
+          "slug": "lockout-assistance",
+          "catalogRef": "7.7",
+          "name": {
+            "ar": "فتح المركبات",
+            "en": "Vehicle Lockout Assistance"
+          },
+          "summary": {
+            "ar": "مساعدتك في الوصول إلى سيارتك.\nعند فقدان المفتاح أو إغلاقها والمفتاح بداخلها.",
+            "en": "Helping you get back into your car.\nIf the key is lost or locked inside."
+          },
+          "placeholder": true,
+          "description": {
+            "ar": "مساعدة العميل في الوصول إلى مركبته عند فقدان المفتاح أو إغلاق السيارة مع وجود المفتاح بداخلها.",
+            "en": "Helping the customer get into their vehicle when the key is lost or locked inside."
+          },
+          "options": [],
+          "image": null,
+          "status": "needs-verification",
+          "branches": [],
+          "legalNotes": [
+            {
+              "ar": "تتطلب هذه الخدمة فنيين متخصصين والتحقق من ملكية المركبة أو صلاحية العميل لطلب الخدمة، والالتزام بالأنظمة.",
+              "en": "This service requires specialist technicians, verification of vehicle ownership or the customer's authority to request it, and compliance with regulations."
+            }
+          ],
+          "order": 7
+        }
+      ],
+      "order": 7
+    }
+  ]
+}

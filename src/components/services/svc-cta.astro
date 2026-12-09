@@ -1,0 +1,24 @@
+---
+// Closing "get in touch" block. The call button stays in the header only,
+// so this offers WhatsApp and the branches page instead.
+import { site } from "../../data/index.js";
+import { t, localizePath } from "../../i18n/index.js";
+
+interface Props {
+  lang: "ar" | "en";
+}
+
+const { lang } = Astro.props;
+const tx = t(lang).servicesCatalog;
+---
+
+<section class="svc-section svc-section--dark svc-cta" data-header-theme="dark" aria-labelledby="svc-cta-title">
+  <div class="svc-wrap">
+    <h2 class="svc-h2" id="svc-cta-title">{tx.ctaTitle}</h2>
+    <p class="svc-lead">{tx.ctaText}</p>
+    <div class="svc-cta-actions">
+      <a class="svc-pill svc-pill--accent" href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener">{tx.ctaWhatsapp}</a>
+      <a class="svc-pill svc-pill--ghost" href={localizePath("/branches/", lang)}>{tx.ctaBranches}</a>
+    </div>
+  </div>
+</section>

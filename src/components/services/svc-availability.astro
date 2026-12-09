@@ -1,0 +1,23 @@
+---
+// "Available at: …" — only for a verified entry that lists branches.
+// For anything else this renders nothing.
+import { getAvailability } from "../../data/services-catalog.js";
+import { t, pick } from "../../i18n/index.js";
+
+interface Props {
+  lang: "ar" | "en";
+  item: any;
+}
+
+const { lang, item } = Astro.props;
+const names = getAvailability(item);
+const tx = t(lang).servicesCatalog;
+---
+
+{
+  names.length > 0 && (
+    <p class="svc-available">
+      <span>{tx.availableIn}</span> {names.map((n) => pick(n, lang)).join(lang === "ar" ? "، " : ", ")}
+    </p>
+  )
+}

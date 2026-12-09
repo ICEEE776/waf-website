@@ -1,0 +1,34 @@
+---
+// One icon set for the whole site: Tabler Icons (MIT, src/assets/icons/LICENSE-tabler.txt).
+// Only the SVG files the site uses live in src/assets/icons/. Colour is currentColor,
+// size comes from the `size` prop, stroke is 1.75 everywhere.
+interface Props {
+  name: string;
+  size?: number;
+  class?: string;
+}
+
+const { name, size = 24, class: className } = Astro.props;
+
+const files = import.meta.glob<string>("/src/assets/icons/*.svg", { query: "?raw", import: "default", eager: true });
+const raw = files[`/src/assets/icons/${name}.svg`];
+if (!raw) throw new Error(`Icon "${name}" is not in src/assets/icons/`);
+
+// Keep only the drawing inside <svg>…</svg>
+const inner = raw.replace(/^[\s\S]*?<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "");
+---
+
+<svg
+  class:list={["icon", className]}
+  xmlns="http://www.w3.org/2000/svg"
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  set:html={inner}
+/>

@@ -1,0 +1,25 @@
+---
+// Quiet note box for the regulatory notes listed in the catalog.
+import { t, pick } from "../../i18n/index.js";
+
+interface Props {
+  lang: "ar" | "en";
+  notes: { ar: string; en: string }[];
+}
+
+const { lang, notes } = Astro.props;
+const tx = t(lang).servicesCatalog;
+---
+
+{
+  notes.length > 0 && (
+    <aside class="svc-note" aria-label={tx.legalTitle}>
+      <p class="svc-note-title">{tx.legalTitle}</p>
+      <ul>
+        {notes.map((note) => (
+          <li>{pick(note, lang)}</li>
+        ))}
+      </ul>
+    </aside>
+  )
+}

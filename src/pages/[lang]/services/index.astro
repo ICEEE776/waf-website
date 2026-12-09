@@ -1,0 +1,130 @@
+---
+// Services page — everything on one page: the seven service areas from
+// src/data/services-catalog.json, each with all of its services, its
+// regulatory notes and its FAQ (when there is any). Links at the top jump
+// to each area (#tires, #oils, …); every service has its own #anchor too.
+import BaseLayout from "../../../layouts/base-layout.astro";
+import SiteHeader from "../../../components/site-header.astro";
+import SiteFooter from "../../../components/site-footer.astro";
+import SvcPageHeader from "../../../components/services/svc-page-header.astro";
+import Icon from "../../../components/Icon.astro";
+import SvcAvailability from "../../../components/services/svc-availability.astro";
+import SvcLegalNotes from "../../../components/services/svc-legal-notes.astro";
+import SvcCta from "../../../components/services/svc-cta.astro";
+import { getDomains, collectLegalNotes } from "../../../data/services-catalog.js";
+import { t, pick, localizePath, getLangStaticPaths } from "../../../i18n/index.js";
+import "../../../css/components/services-catalog.css";
+
+export const getStaticPaths = getLangStaticPaths;
+
+const lang = Astro.params.lang as "ar" | "en";
+const tx = t(lang).servicesCatalog;
+const domains = getDomains();
+
+const count = (n: number) =>
+  n === 1 ? tx.servicesCountOne : (n > 10 ? tx.servicesCountMany : tx.servicesCount).replace("{n}", String(n));
+const lines = (field: any) => pick(field, lang).split("\n");
+---
+
+<BaseLayout lang={lang} title={tx.title} description={tx.description}>
+  <SiteHeader lang={lang} />
+
+  <main class="svc-page">
+    <SvcPageHeader
+      lang={lang}
+      crumbs={[{ label: tx.home, href: localizePath("/", lang) }, { label: tx.services }]}
+      title={tx.heading}
+      intro={tx.intro}
+    >
+      <nav class="svc-jump" aria-label={tx.jumpLabel}>
+        <ul role="list">
+          {
+            domains.map((domain) => (
+              <li>
+                <a href={`#${domain.slug}`}>
+                  <Icon name={domain.icon} size={20} class="svc-icon" />
+                  {pick(domain.name, lang)}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <p class="svc-branch-note">{tx.branchNote}</p>
+    </SvcPageHeader>
+
+    {
+      domains.map((domain, i) => {
+        const tone = i % 2 === 0 ? "light" : "dark";
+        const [s1, s2] = lines(domain.summary);
+        return (
+          <section
+            class:list={["svc-section", `svc-section--${tone}`, "svc-domain"]}
+            id={domain.slug}
+            data-header-theme={tone}
+            aria-labelledby={`${domain.slug}-title`}
+          >
+            <div class="svc-wrap">
+              <header class="svc-domain-head">
+                <Icon name={domain.icon} size={64} class="svc-icon" />
+                <span class="svc-tag">{count(domain.subServices.length)}</span>
+                <h2 class="svc-h2" id={`${domain.slug}-title`}>{pick(domain.name, lang)}</h2>
+                <p class="svc-lead">
+                  {s1}
+                  {s2 && <><br />{s2}</>}
+                </p>
+                <p class="svc-body">{pick(domain.intro, lang)}</p>
+                <SvcAvailability lang={lang} item={domain} />
+              </header>
+
+              <div class="svc-sub-grid">
+                {domain.subServices.map((sub: any) => {
+                  const [l1, l2] = lines(sub.summary);
+                  return (
+                    <article class="svc-sub" id={sub.slug} aria-labelledby={`${sub.slug}-title`}>
+                      <h3 id={`${sub.slug}-title`}>{pick(sub.name, lang)}</h3>
+                      <p class="svc-sub-summary">
+                        {l1}
+                        {l2 && <><br />{l2}</>}
+                      </p>
+                      {sub.description && <p class="svc-sub-text">{pick(sub.description, lang)}</p>}
+                      {sub.options.length > 0 && (
+                        <>
+                          <p class="svc-sub-label">{tx.optionsHeading}</p>
+                          <ul class="svc-options" role="list">
+                            {sub.options.map((o: any) => (
+                              <li>{pick(o, lang)}</li>
+                            ))}
+                          </ul>
+                        </>
+                      )}
+                      <SvcAvailability lang={lang} item={sub} />
+                    </article>
+                  );
+                })}
+              </div>
+
+              <SvcLegalNotes lang={lang} notes={collectLegalNotes(domain, ...domain.subServices)} />
+
+              {domain.faq.length > 0 && (
+                <div class="svc-faq">
+                  <h3 class="svc-faq-title">{tx.faqHeading}</h3>
+                  {domain.faq.map((item: any) => (
+                    <details class="svc-faq-item">
+                      <summary>{pick(item.q, lang)}</summary>
+                      <p>{pick(item.a, lang)}</p>
+                    </details>
+                  ))}
+                </div>
+              )}
+            </div>
+          </section>
+        );
+      })
+    }
+
+    <SvcCta lang={lang} />
+  </main>
+
+  <SiteFooter lang={lang} />
+</BaseLayout>

@@ -1,0 +1,530 @@
+/* ========================================
+   WAF — Services pages (/services, /services/[area], /services/[area]/[service])
+   Same visual language as the unified site design: dark #181818 headers,
+   #f5f5f7 light sections, 28px radii that overlap the section before,
+   one accent (#FFAD36), no shadows, no glass.
+   Values come from the design tokens in src/css/variables.css.
+   Everything is scoped under .svc-page so the home page is untouched.
+   ======================================== */
+
+.svc-page {
+  --svc-dark: var(--color-bg-dark);
+  --svc-light: var(--color-bg-light);
+  --svc-ink: var(--color-ink);
+  --svc-muted-dark: var(--color-muted-on-dark);
+  --svc-muted-light: var(--color-muted-on-light);
+  --svc-line-dark: var(--color-border-dark);
+  --svc-line-light: var(--color-border-light);
+  --svc-accent: var(--color-accent);
+  --svc-accent-on-light: var(--color-accent-on-light);
+  --svc-radius: var(--radius-card);
+  --svc-pad: var(--page-pad);
+  --svc-section-pad: var(--section-pad);
+
+  display: block;
+  background: var(--svc-dark);
+  color: var(--color-text-on-dark);
+  letter-spacing: 0;
+}
+
+html[lang="ar"] .svc-page {
+  font-family: var(--font-ar);
+  line-height: var(--line-body);
+}
+
+html[lang="en"] .svc-page {
+  font-family: var(--font-en);
+  line-height: var(--line-body);
+}
+
+.svc-page h1,
+.svc-page h2,
+.svc-page h3 {
+  text-transform: none;
+  letter-spacing: 0;
+  line-height: var(--line-heading);
+}
+
+html[lang="ar"] .svc-page h1,
+html[lang="ar"] .svc-page h2,
+html[lang="ar"] .svc-page h3 {
+  line-height: 1.4;
+}
+
+.svc-wrap {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: var(--svc-pad);
+  box-sizing: border-box;
+}
+
+/* ---------- Sections: each one climbs 28px over the one before ---------- */
+
+.svc-section {
+  position: relative;
+  margin-block-start: calc(var(--svc-radius) * -1);
+  padding-block: var(--svc-section-pad);
+  border-radius: var(--svc-radius) var(--svc-radius) 0 0;
+}
+
+.svc-section--light {
+  background: var(--svc-light);
+  color: var(--svc-ink);
+}
+
+.svc-section--dark {
+  background: var(--svc-dark);
+  color: var(--color-text-on-dark);
+}
+
+/* The section before the footer keeps its bottom edge square */
+.svc-page > .svc-section:last-child {
+  padding-block-end: calc(var(--svc-section-pad) + 8px);
+}
+
+/* ---------- Page header ---------- */
+
+.svc-head {
+  position: relative;
+  background: var(--svc-dark);
+  padding-block: calc(var(--header-height) + 56px) calc(72px + var(--svc-radius));
+}
+
+.svc-title {
+  margin: 0 0 16px;
+  font-size: clamp(36px, 5.2vw, 64px);
+  font-weight: 700;
+  color: var(--color-text-on-dark);
+}
+
+.svc-lead {
+  margin: 0;
+  max-width: 680px;
+  font-size: 18px;
+  color: var(--svc-muted-dark);
+}
+
+.svc-section--light .svc-lead {
+  color: var(--svc-muted-light);
+}
+
+.svc-h2 {
+  margin: 0 0 32px;
+  font-size: clamp(28px, 3.2vw, var(--fs-section-title));
+  font-weight: 700;
+}
+
+.svc-body {
+  margin: 0;
+  max-width: 760px;
+  font-size: 17px;
+  color: #3a3a3c;
+}
+
+/* ---------- Breadcrumb ---------- */
+
+.svc-crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  color: var(--svc-muted-dark);
+}
+
+.svc-crumbs li:not(:last-child)::after {
+  content: "/";
+  margin-inline-start: 6px;
+  color: #5c5c5c;
+}
+
+.svc-crumbs a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.svc-crumbs a:hover,
+.svc-crumbs a:focus-visible {
+  color: var(--color-text-on-dark);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.svc-crumbs [aria-current="page"] {
+  color: var(--color-text-on-dark);
+}
+
+/* ---------- Accent tag ---------- */
+
+.svc-tag {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--svc-accent);
+  color: var(--color-ink);
+  font-size: var(--fs-label);
+  font-weight: 600;
+}
+
+/* ---------- Jump links (top of page) ---------- */
+
+.svc-jump ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.svc-jump a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--tap-size);
+  padding-inline: 18px;
+  border-radius: var(--radius-pill);
+  border: 1px solid #3a3a3a;
+  color: var(--color-text-on-dark);
+  font-size: 15px;
+  text-decoration: none;
+  transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
+}
+
+.svc-jump a .svc-icon {
+  color: var(--svc-accent);
+}
+
+.svc-jump a:hover,
+.svc-jump a:focus-visible {
+  background: var(--svc-accent);
+  border-color: var(--svc-accent);
+  color: var(--color-ink);
+}
+
+.svc-jump a:hover .svc-icon,
+.svc-jump a:focus-visible .svc-icon {
+  color: var(--color-ink);
+}
+
+.svc-branch-note {
+  margin: 24px 0 0;
+  font-size: 14px;
+  color: var(--svc-muted-dark);
+}
+
+/* ---------- One area ---------- */
+
+.svc-domain {
+  scroll-margin-top: calc(var(--header-height) - var(--svc-radius));
+}
+
+.svc-domain-head {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-block-end: 48px;
+}
+
+.svc-domain-head .svc-h2 {
+  margin: 0;
+}
+
+.svc-domain-head .svc-icon {
+  color: var(--svc-accent);
+}
+
+.svc-section--light .svc-domain-head .svc-icon {
+  color: var(--svc-ink);
+}
+
+.svc-section--dark .svc-body {
+  color: #d2d2d7;
+}
+
+/* ---------- One service inside an area ---------- */
+
+.svc-sub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  align-items: start;
+  gap: 20px;
+}
+
+.svc-sub {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 28px;
+  border-radius: var(--svc-radius);
+  background: var(--color-card-light);
+  color: var(--svc-ink);
+  scroll-margin-top: calc(var(--header-height) + 16px);
+}
+
+.svc-section--dark .svc-sub {
+  background: #242424;
+  color: var(--color-text-on-dark);
+}
+
+.svc-sub h3 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.svc-sub-summary {
+  margin: 0;
+  font-size: 15px;
+  color: var(--svc-muted-light);
+}
+
+.svc-section--dark .svc-sub-summary {
+  color: var(--svc-muted-dark);
+}
+
+.svc-sub-text {
+  margin: 0;
+  font-size: 15px;
+}
+
+.svc-sub-label {
+  margin: 8px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--svc-accent-on-light);
+}
+
+.svc-section--dark .svc-sub-label {
+  color: var(--svc-accent);
+}
+
+.svc-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.svc-options li {
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--svc-light);
+  font-size: 14px;
+}
+
+.svc-section--dark .svc-options li {
+  background: var(--color-border-dark);
+}
+
+/* ---------- Availability (verified + branches only) ---------- */
+
+.svc-available {
+  margin: 16px 0 0;
+  font-size: 14px;
+  color: var(--svc-muted-dark);
+}
+
+.svc-available span {
+  color: var(--svc-accent);
+  font-weight: 600;
+}
+
+.svc-section--light .svc-available {
+  color: var(--svc-muted-light);
+}
+
+.svc-section--light .svc-available span {
+  color: var(--svc-accent-on-light);
+}
+
+/* ---------- Regulatory note (quiet box) ---------- */
+
+.svc-note {
+  margin-block-start: 40px;
+  padding: 24px 28px;
+  border-radius: 20px;
+  border: 1px solid var(--svc-line-light);
+  background: var(--color-card-light);
+  color: #3a3a3c;
+}
+
+
+.svc-section--dark .svc-note {
+  background: #242424;
+  border-color: #3a3a3a;
+  color: #d2d2d7;
+}
+
+.svc-section--dark .svc-note-title {
+  color: var(--svc-accent);
+}
+
+.svc-note-title {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--svc-accent-on-light);
+}
+
+.svc-note ul {
+  margin: 0;
+  padding-inline-start: 18px;
+  font-size: 15px;
+}
+
+.svc-note li + li {
+  margin-block-start: 6px;
+}
+
+/* ---------- FAQ ---------- */
+
+.svc-faq {
+  margin-block-start: 48px;
+}
+
+.svc-faq-title {
+  margin: 0 0 8px;
+  font-size: 24px;
+}
+
+.svc-faq-item {
+  border-block-end: 1px solid var(--svc-line-light);
+}
+
+.svc-faq-item summary {
+  padding-block: 20px;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.svc-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.svc-faq-item summary::after {
+  content: "+";
+  float: inline-end;
+  font-weight: 400;
+}
+
+.svc-faq-item[open] summary::after {
+  content: "–";
+}
+
+.svc-faq-item p {
+  margin: 0 0 20px;
+  color: var(--svc-muted-light);
+}
+
+/* ---------- Contact block ---------- */
+
+.svc-cta .svc-wrap {
+  text-align: center;
+}
+
+.svc-cta .svc-lead {
+  margin-inline: auto;
+}
+
+.svc-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-block-start: 32px;
+}
+
+.svc-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap-size);
+  padding-inline: 28px;
+  border-radius: var(--radius-pill);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.svc-pill--accent {
+  background: var(--svc-accent);
+  color: var(--color-ink);
+}
+
+.svc-pill--accent:hover {
+  background: #ffbf61;
+}
+
+.svc-pill--ghost {
+  border: 1px solid #5c5c5c;
+  color: var(--color-text-on-dark);
+}
+
+.svc-pill--ghost:hover {
+  border-color: var(--color-text-on-dark);
+}
+
+/* ---------- Tablet / mobile: one column ---------- */
+
+@media (max-width: 1023px) {
+  .svc-page {
+    --svc-section-pad: 96px;
+  }
+}
+
+@media (max-width: 767px) {
+  .svc-page {
+    --svc-radius: var(--radius-card-mobile);
+    --svc-section-pad: var(--section-pad-mobile);
+  }
+
+  .svc-head {
+    padding-block: calc(var(--header-height-mobile) + 32px) calc(48px + var(--svc-radius));
+  }
+
+  .svc-lead {
+    font-size: 16px;
+  }
+
+  .svc-jump ul {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-inline: calc(var(--svc-pad) * -1);
+    padding-inline: var(--svc-pad);
+    padding-block-end: 4px;
+    scrollbar-width: none;
+  }
+
+  .svc-jump li {
+    flex-shrink: 0;
+  }
+
+  .svc-sub-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .svc-sub {
+    padding: 24px;
+  }
+
+  .svc-domain-head {
+    margin-block-end: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svc-jump a,
+  .svc-pill {
+    transition: none;
+  }
+}

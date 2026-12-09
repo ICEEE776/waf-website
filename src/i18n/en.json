@@ -92,7 +92,8 @@
     "titleStrong": "our services",
     "titleAfter": " now",
     "categoriesLabel": "Service categories",
-    "cardsLabel": "Service cards"
+    "cardsLabel": "Service cards",
+    "imagePending": "Service photo coming soon"
   },
   "roadside": {
     "eyebrow": "WAF ROADSIDE ASSISTANCE",
@@ -213,5 +214,28 @@
   },
   "strip": {
     "label": "WAF at a glance"
+  },
+  "servicesCatalog": {
+    "title": "Our Services | WAF Modern Company",
+    "description": "WAF services in tires and wheels, oils and filters, batteries, car accessories, window tinting and heat insulation, paint protection, and roadside assistance.",
+    "heading": "Our services",
+    "intro": "Seven areas of care for your car, from tires and oils to roadside assistance.",
+    "breadcrumbLabel": "Breadcrumb",
+    "home": "Home",
+    "services": "Services",
+    "servicesCount": "{n} services",
+    "servicesCountOne": "1 service",
+    "optionsHeading": "Types and options",
+    "faqHeading": "Frequently asked questions",
+    "legalTitle": "Regulatory note",
+    "availableIn": "Available at:",
+    "branchNote": "Services differ from branch to branch. Contact us to confirm a service is offered before you visit.",
+    "ctaTitle": "Need help choosing a service?",
+    "ctaText": "Message us and our team will help you find what your car needs.",
+    "ctaWhatsapp": "Message us on WhatsApp",
+    "ctaBranches": "Our branches",
+    "servicesCountMany": "{n} services",
+    "jumpLabel": "Jump to an area",
+    "sectionServices": "{name} services"
   }
 }

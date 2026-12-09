@@ -10,7 +10,24 @@
       "ar": "وصف تجريبي — يُستبدل بالوصف الحقيقي.",
       "en": "Placeholder description — replace with the real one."
     },
-    "placeholder": true
+    "placeholder": true,
+    "domain": "tires",
+    "order": 1
+  },
+  {
+    "id": "electronic-wheel-alignment",
+    "category": "tires",
+    "name": {
+      "ar": "الميزان الإلكتروني",
+      "en": "Electronic Wheel Alignment"
+    },
+    "description": {
+      "ar": "ضبط زوايا العجلات بدقة بجهاز إلكتروني.",
+      "en": "Precise wheel alignment with an electronic system."
+    },
+    "placeholder": false,
+    "domain": "tires",
+    "order": 2
   },
   {
     "id": "wheel-balancing",
@@ -23,7 +40,9 @@
       "ar": "وصف تجريبي — يُستبدل بالوصف الحقيقي.",
       "en": "Placeholder description — replace with the real one."
     },
-    "placeholder": true
+    "placeholder": true,
+    "domain": "tires",
+    "order": 3
   },
   {
     "id": "alloy-wheel-sales",
@@ -36,33 +55,9 @@
       "ar": "وصف تجريبي — يُستبدل بالوصف الحقيقي.",
       "en": "Placeholder description — replace with the real one."
     },
-    "placeholder": true
-  },
-  {
-    "id": "battery-replacement",
-    "category": "batteries",
-    "name": {
-      "ar": "تبديل البطارية",
-      "en": "Battery replacement"
-    },
-    "description": {
-      "ar": "وصف تجريبي — يُستبدل بالوصف الحقيقي.",
-      "en": "Placeholder description — replace with the real one."
-    },
-    "placeholder": true
-  },
-  {
-    "id": "battery-check",
-    "category": "batteries",
-    "name": {
-      "ar": "فحص البطارية",
-      "en": "Battery check"
-    },
-    "description": {
-      "ar": "وصف تجريبي — يُستبدل بالوصف الحقيقي.",
-      "en": "Placeholder description — replace with the real one."
-    },
-    "placeholder": true
+    "placeholder": true,
+    "domain": "tires",
+    "order": 4
   },
   {
     "id": "oil-change",
@@ -75,7 +70,39 @@
       "ar": "وصف تجريبي — يُستبدل بالوصف الحقيقي.",
       "en": "Placeholder description — replace with the real one."
     },
-    "placeholder": true
+    "placeholder": true,
+    "domain": "oils",
+    "order": 5
+  },
+  {
+    "id": "battery-check",
+    "category": "batteries",
+    "name": {
+      "ar": "فحص البطارية",
+      "en": "Battery check"
+    },
+    "description": {
+      "ar": "وصف تجريبي — يُستبدل بالوصف الحقيقي.",
+      "en": "Placeholder description — replace with the real one."
+    },
+    "placeholder": true,
+    "domain": "batteries",
+    "order": 6
+  },
+  {
+    "id": "battery-replacement",
+    "category": "batteries",
+    "name": {
+      "ar": "تبديل البطارية",
+      "en": "Battery replacement"
+    },
+    "description": {
+      "ar": "وصف تجريبي — يُستبدل بالوصف الحقيقي.",
+      "en": "Placeholder description — replace with the real one."
+    },
+    "placeholder": true,
+    "domain": "batteries",
+    "order": 7
   },
   {
     "id": "car-accessories-install",
@@ -88,7 +115,9 @@
       "ar": "وصف تجريبي — يُستبدل بالوصف الحقيقي.",
       "en": "Placeholder description — replace with the real one."
     },
-    "placeholder": true
+    "placeholder": true,
+    "domain": "accessories",
+    "order": 8
   },
   {
     "id": "roadside-tire-change",
@@ -101,7 +130,9 @@
       "ar": "وصف تجريبي — يُستبدل بالوصف الحقيقي.",
       "en": "Placeholder description — replace with the real one."
     },
-    "placeholder": true
+    "placeholder": true,
+    "domain": "roadside",
+    "order": 9
   },
   {
     "id": "roadside-battery-boost",
@@ -114,6 +145,8 @@
       "ar": "وصف تجريبي — يُستبدل بالوصف الحقيقي.",
       "en": "Placeholder description — replace with the real one."
     },
-    "placeholder": true
+    "placeholder": true,
+    "domain": "roadside",
+    "order": 10
   }
 ]

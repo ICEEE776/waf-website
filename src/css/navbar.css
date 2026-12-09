@@ -253,8 +253,9 @@
     inset-inline-start: 0;
     width: max(var(--menu-panel-width), 200px);
     display: flex;
-    align-items: center;
+    align-items: flex-start;   /* links start ~30–35% down the panel, still centred horizontally */
     justify-content: center;
+    padding-top: 28dvh;
     background: var(--color-desert-titanium);
     color: var(--color-ink);
     transform: translateX(-100%);
