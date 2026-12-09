@@ -77,7 +77,6 @@ export async function createMap(host, { lang, strings, branches, onPick, panelSi
     protocolAdded = true;
   }
 
-  const touch = matchMedia("(pointer: coarse)").matches;
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const url = new URL("/maps/riyadh.pmtiles", location.href).href;
 
@@ -98,7 +97,9 @@ export async function createMap(host, { lang, strings, branches, onPick, panelSi
     minZoom: 9,
     maxZoom: 16,
     attributionControl: false,
-    cooperativeGestures: touch,
+    // Every device: the wheel / one finger scrolls the page;
+    // Ctrl (⌘) + wheel or two fingers move the map
+    cooperativeGestures: true,
     dragRotate: false,
     pitchWithRotate: false,
     touchPitch: false,
@@ -136,6 +137,10 @@ export async function createMap(host, { lang, strings, branches, onPick, panelSi
   let visitor = null;
 
   await new Promise((resolve) => (map.loaded() ? resolve() : map.once("load", resolve)));
+  // Keep the canvas the size of its box (lazy load, window resize, box shown later)
+  map.resize();
+  if ("ResizeObserver" in window) new ResizeObserver(() => map.resize()).observe(host);
+
   // First view: every branch in sight, clear of the floating panel
   map.fitBounds(boundsOf(branches), { padding: padding(), maxZoom: 13, duration: 0 });
   host.closest(".bx")?.classList.add("bx--map-ready");

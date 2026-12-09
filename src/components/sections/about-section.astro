@@ -25,6 +25,7 @@ const counters = [
 const otherStats = tx.stats.slice(1);
 
 const brands = brandsData.brands;
+import { showPlaceholderBadges } from "../../data/flags.js";
 ---
 
 <section class="about-x" id="about" data-header-theme="light" aria-labelledby="about-title">
@@ -41,7 +42,7 @@ const brands = brandsData.brands;
             <div data-reveal>
               <dt>
                 {pick(item.title, lang)}
-                {about.placeholder && <span class="placeholder-badge">{common.placeholder}</span>}
+                {showPlaceholderBadges && about.placeholder && <span class="placeholder-badge">{common.placeholder}</span>}
               </dt>
               <dd>{pick(item.body, lang)}</dd>
             </div>

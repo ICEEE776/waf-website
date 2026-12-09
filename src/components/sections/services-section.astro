@@ -75,14 +75,14 @@ const strip = `${pick(site.foundedYear, lang)} · ${pick(site.branchCountLabel, 
                 src={photoFor(category.image)!}
                 alt={pick(category.imageAlt, lang)}
                 widths={[320, 480, 640, 916]}
-                sizes="(max-width: 767px) 272px, 400px"
+                sizes="(max-width: 767px) 272px, (max-width: 1023px) 340px, 400px"
                 loading={i === 0 ? "eager" : "lazy"}
                 decoding="async"
               />
             </div>
           ) : (
             <div class="card-media card-media--pending" role="img" aria-label={pick(category.imageAlt, lang)}>
-              <span>{tx.imagePending}</span>
+              <Icon name={category.icon} size={72} class="card-media-icon" />
             </div>
           )}
 

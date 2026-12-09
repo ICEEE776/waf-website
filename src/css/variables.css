@@ -108,7 +108,9 @@
 
     /* Services cards */
     --card-w: 400px;
-    --card-h: 500px;
+    --card-h: 580px;
+    --card-w-tablet: 340px;
+    --card-h-tablet: 520px;
     --card-w-mobile: 272px;
     --card-h-mobile: 400px;
     --card-gap: 20px;

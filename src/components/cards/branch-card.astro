@@ -28,6 +28,7 @@ const searchText = [
 ]
   .filter(Boolean)
   .join(" ");
+import { showPlaceholderBadges } from "../../data/flags.js";
 ---
 
 <article
@@ -39,7 +40,7 @@ const searchText = [
 >
   <div class="branch-card-head">
     <h3 class="branch-card-name">{name}</h3>
-    {branch.placeholder && <span class="placeholder-badge">{tx.placeholder}</span>}
+    {showPlaceholderBadges && branch.placeholder && <span class="placeholder-badge">{tx.placeholder}</span>}
   </div>
 
   {
@@ -57,20 +58,17 @@ const searchText = [
     )
   }
 
-  {
-    (directions || branch.phone) && (
-      <div class="branch-card-actions">
-        {directions && (
-          <a class="btn btn--primary btn--small" href={directions} target="_blank" rel="noopener">
-            {tx.directions}
-          </a>
-        )}
-        {branch.phone && (
-          <a class="btn btn--outline btn--small" href={`tel:${branch.phone}`}>
-            {tx.call}
-          </a>
-        )}
-      </div>
-    )
-  }
+  <!-- Always present (even empty) so every card in a row keeps the same height -->
+  <div class="branch-card-actions">
+    {directions && (
+      <a class="btn btn--primary btn--small" href={directions} target="_blank" rel="noopener">
+        {tx.directions}
+      </a>
+    )}
+    {branch.phone && (
+      <a class="btn btn--outline btn--small" href={`tel:${branch.phone}`}>
+        {tx.call}
+      </a>
+    )}
+  </div>
 </article>

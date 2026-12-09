@@ -9,14 +9,20 @@
   --bx-panel-bg: #1c1c1c;
   --bx-line: var(--color-border-dark);
   --bx-panel-float: 0;
+  position: relative;
+  z-index: 3;
+  /* Climbs over the bottom of the section above, like the other home sections */
+  margin-block-start: calc(var(--overlap) * -1);
+  border-start-start-radius: var(--radius-card);
+  border-start-end-radius: var(--radius-card);
   background: var(--color-bg-dark);
   color: var(--color-text-on-dark);
-  padding-block: var(--section-pad-mobile) var(--section-pad-mobile);
+  padding-block: 72px var(--section-pad-mobile);
 }
 
 .bx-head {
   padding-inline: var(--page-pad);
-  margin-block-end: 28px;
+  margin-block-end: 32px;
   max-width: var(--container-width);
   margin-inline: auto;
 }
@@ -51,15 +57,23 @@ html[lang="en"] .bx-eyebrow {
 
 /* ---------- Map ---------- */
 
+/* Page container (same width and side margin as the other sections) */
 .bx-stage {
+  max-width: var(--container-width);
+  margin-inline: auto;
+  padding-inline: var(--page-pad);
+}
+
+.bx-frame {
   position: relative;
 }
 
+/* The map is a card inside the container */
 .bx-map {
   position: relative;
+  width: 100%;
   height: 55dvh;
   min-height: 320px;
-  margin-inline: 12px;
   border-radius: var(--radius-card);
   overflow: hidden;
   background: #1f1f1f;
@@ -161,14 +175,12 @@ html[lang="en"] .bx-eyebrow {
   z-index: 3;
   margin-block-start: calc(-1 * var(--overlap));
   padding: 20px 16px 24px;
-  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  border-radius: var(--radius-card);
   background: var(--bx-panel-bg);
 }
 
 .bx--no-map .bx-panel {
   margin-block-start: 0;
-  margin-inline: 12px;
-  border-radius: var(--radius-card);
 }
 
 .bx-search {
@@ -420,11 +432,7 @@ html[lang="en"] .bx-eyebrow {
 @media (min-width: 1024px) {
   .bx {
     --bx-panel-float: 1;
-    padding-block: var(--section-pad);
-  }
-
-  .bx-head {
-    margin-block-end: 40px;
+    padding-block: 72px var(--section-pad);
   }
 
   .bx-title {
@@ -434,8 +442,6 @@ html[lang="en"] .bx-eyebrow {
   .bx-map {
     height: 80vh;
     min-height: 560px;
-    margin-inline: 0;
-    border-radius: 0;
   }
 
   .bx-attribution {
@@ -445,21 +451,15 @@ html[lang="en"] .bx-eyebrow {
   .bx-panel {
     position: absolute;
     inset-block-start: 28px;
-    inset-inline-start: max(28px, calc((100vw - var(--container-width)) / 2 + var(--page-pad)));
+    inset-inline-start: 28px;
     width: 380px;
     max-height: calc(100% - 56px);
     margin: 0;
-    overflow-y: auto;
-    overscroll-behavior: contain;
+    overflow-y: auto; /* scrolls only when the list is taller than the map */
+    overscroll-behavior: auto; /* never traps the page scroll */
     padding: 24px 20px;
     border-radius: var(--radius-card);
     border: 1px solid #2a2a2a;
-  }
-
-  .bx--no-map .bx-stage {
-    max-width: var(--container-width);
-    margin-inline: auto;
-    padding-inline: var(--page-pad);
   }
 
   .bx--no-map .bx-panel {
