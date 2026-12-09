@@ -122,19 +122,29 @@
     "all": "All",
     "reset": "Reset search",
     "noResults": "No results match your search.",
-    "results": "Results"
+    "results": "Results",
+    "directions": "Directions"
   },
   "branchesSection": {
     "eyebrow": "OUR BRANCHES",
     "title": "Our branches in Riyadh",
     "description": "More than 30 branches across Riyadh's neighborhoods, close to you wherever you are.",
     "cta": "View all branches",
-    "searchPlaceholder": "Search by branch or district",
+    "searchPlaceholder": "Search by branch, district or landmark",
     "searchLabel": "Search branches",
     "listLabel": "Branch list",
     "mapLabel": "Map of WAF branches in Riyadh",
     "noResults": "No matching branch.",
-    "pinPlaceholder": "Temporary approximate location"
+    "pinPlaceholder": "Temporary approximate location",
+    "nearest": "Nearest branch",
+    "locating": "Finding your location…",
+    "nearestFailed": "Couldn't get your location. You can search by branch or district.",
+    "viewServices": "View services",
+    "directions": "Directions",
+    "call": "Call",
+    "servicesLabel": "Services at this branch",
+    "yourLocation": "Your location",
+    "approximate": "Approximate location"
   },
   "about": {
     "eyebrow": "ABOUT WAF",

@@ -1,0 +1,478 @@
+/* ========================================
+   WAF — Home branches: Riyadh map + list panel
+   Mobile: heading, map (~55dvh), then a panel that climbs 28px over the map.
+   Desktop: full-width map (~80vh) with a solid floating panel on the
+   start side (right in Arabic, left in English). No glass, no heavy shadows.
+   ======================================== */
+
+.bx {
+  --bx-panel-bg: #1c1c1c;
+  --bx-line: var(--color-border-dark);
+  --bx-panel-float: 0;
+  background: var(--color-bg-dark);
+  color: var(--color-text-on-dark);
+  padding-block: var(--section-pad-mobile) var(--section-pad-mobile);
+}
+
+.bx-head {
+  padding-inline: var(--page-pad);
+  margin-block-end: 28px;
+  max-width: var(--container-width);
+  margin-inline: auto;
+}
+
+.bx-eyebrow {
+  display: block;
+  margin-block-end: 10px;
+  font-family: var(--font-en);
+  font-size: var(--fs-label);
+  font-weight: var(--weight-semibold);
+  color: var(--color-accent);
+}
+
+html[lang="en"] .bx-eyebrow {
+  letter-spacing: 0.08em;
+}
+
+.bx-title {
+  margin: 0 0 10px;
+  font-size: var(--fs-card-title);
+  font-weight: var(--weight-bold);
+  line-height: var(--line-heading);
+}
+
+.bx-description {
+  max-width: 520px;
+  margin: 0;
+  font-size: var(--fs-body);
+  line-height: var(--line-body);
+  color: var(--color-muted-on-dark);
+}
+
+/* ---------- Map ---------- */
+
+.bx-stage {
+  position: relative;
+}
+
+.bx-map {
+  position: relative;
+  height: 55dvh;
+  min-height: 320px;
+  margin-inline: 12px;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background: #1f1f1f;
+}
+
+.bx-canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.bx-canvas .maplibregl-canvas {
+  outline: none;
+}
+
+.bx-attribution {
+  position: absolute;
+  inset-block-end: 36px; /* clear of the panel overlap on mobile */
+  inset-inline-end: 14px;
+  z-index: 2;
+  font-family: var(--font-en);
+  font-size: 10px;
+  color: rgba(245, 245, 247, 0.55);
+  pointer-events: none;
+  direction: ltr;
+}
+
+/* No WebGL (or the map failed): the list alone */
+.bx--no-map .bx-map {
+  display: none;
+}
+
+/* Cooperative gestures hint, in the site's fonts */
+.bx .maplibregl-cooperative-gesture-screen {
+  font-family: inherit;
+  font-size: var(--fs-body);
+  background: rgba(24, 24, 24, 0.72);
+  color: var(--color-text-on-dark);
+}
+
+/* ---------- Pins ---------- */
+
+.bx-pin {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 173, 54, 0.18); /* faint ring */
+  cursor: pointer;
+  transition: transform 200ms var(--ease), background-color 200ms var(--ease);
+}
+
+.bx-pin[hidden] {
+  display: none;
+}
+
+.bx-pin-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 0 0 2px #181818;
+}
+
+/* Temporary coordinates: same pin, hollow centre, so it doesn't read as exact */
+.bx-pin.is-approximate .bx-pin-dot {
+  background: #181818;
+  box-shadow: inset 0 0 0 3px var(--color-accent), 0 0 0 2px #181818;
+}
+
+.bx-pin:hover,
+.bx-pin:focus-visible {
+  background: rgba(255, 173, 54, 0.3);
+  outline: none;
+}
+
+.bx-pin.is-selected {
+  transform: scale(1.3);
+  background: rgba(255, 173, 54, 0.3);
+}
+
+/* Visitor: blue dot, white ring (blue is used for this only) */
+.bx-visitor {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #0a84ff;
+  border: 3px solid #ffffff;
+  box-shadow: 0 0 0 6px rgba(10, 132, 255, 0.2);
+}
+
+/* ---------- Panel ---------- */
+
+.bx-panel {
+  position: relative;
+  z-index: 3;
+  margin-block-start: calc(-1 * var(--overlap));
+  padding: 20px 16px 24px;
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  background: var(--bx-panel-bg);
+}
+
+.bx--no-map .bx-panel {
+  margin-block-start: 0;
+  margin-inline: 12px;
+  border-radius: var(--radius-card);
+}
+
+.bx-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: var(--tap-size);
+  padding-inline: 16px;
+  border-radius: var(--radius-pill);
+  background: #262626;
+  border: 1px solid transparent;
+  transition: border-color 200ms var(--ease);
+}
+
+.bx-search:focus-within {
+  border-color: #4a4a4a;
+}
+
+.bx-search svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--color-muted-on-dark);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+}
+
+.bx-search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: none;
+  color: var(--color-text-on-dark);
+  font: inherit;
+  font-size: 16px; /* no zoom-on-focus on iOS */
+  outline: none;
+}
+
+.bx-search input::placeholder {
+  color: #8a8a8a;
+}
+
+.bx-search input::-webkit-search-cancel-button {
+  filter: invert(0.6);
+}
+
+.bx-nearest {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  margin-block-start: 12px;
+  padding: 0 16px;
+  border: 1px solid var(--bx-line);
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--color-text-on-dark);
+  font: inherit;
+  font-size: var(--fs-body);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  transition: border-color 200ms var(--ease), background-color 200ms var(--ease);
+}
+
+.bx-nearest:hover {
+  background: #242424;
+  border-color: #474747;
+}
+
+.bx-nearest:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.bx-nearest svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+}
+
+.bx-status {
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--color-muted-on-dark);
+}
+
+.bx-status[hidden] {
+  display: none;
+}
+
+/* ---------- List (accordion: one open row) ---------- */
+
+.bx-list {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+}
+
+.bx-item {
+  border-block-start: 1px solid var(--bx-line);
+}
+
+.bx-item:first-child {
+  border-block-start: 0;
+}
+
+.bx-item[hidden] {
+  display: none;
+}
+
+.bx-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: var(--branch-row-h);
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--color-text-on-dark);
+  font: inherit;
+  font-size: 16px;
+  font-weight: var(--weight-medium);
+  text-align: start;
+  cursor: pointer;
+}
+
+.bx-row-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4a4a4a;
+  transition: background-color 200ms var(--ease);
+}
+
+.bx-row-name {
+  flex: 1;
+}
+
+.bx-row-chevron {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--color-muted-on-dark);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 250ms var(--ease);
+}
+
+.bx-row:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+  border-radius: 12px;
+}
+
+.bx-item.is-selected .bx-row-dot {
+  background: var(--color-accent);
+}
+
+.bx-item.is-selected .bx-row-chevron {
+  transform: rotate(180deg);
+}
+
+.bx-detail {
+  padding: 0 4px 18px;
+}
+
+.bx-detail[hidden] {
+  display: none;
+}
+
+.bx-services {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+}
+
+.bx-services li {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #262626;
+  color: var(--color-desert-titanium);
+}
+
+.bx-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.bx-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--bx-line);
+  color: var(--color-text-on-dark);
+  font-size: var(--fs-body);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+  transition: background-color 200ms var(--ease), border-color 200ms var(--ease);
+}
+
+.bx-btn:hover {
+  background: #242424;
+  border-color: #474747;
+}
+
+.bx-btn--primary {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-ink);
+}
+
+.bx-btn--primary:hover {
+  background: #ffbf61;
+  border-color: #ffbf61;
+}
+
+.bx-empty {
+  margin: 16px 4px 0;
+  font-size: var(--fs-body);
+  color: var(--color-muted-on-dark);
+}
+
+.bx-empty[hidden] {
+  display: none;
+}
+
+/* ---------- Desktop ---------- */
+
+@media (min-width: 1024px) {
+  .bx {
+    --bx-panel-float: 1;
+    padding-block: var(--section-pad);
+  }
+
+  .bx-head {
+    margin-block-end: 40px;
+  }
+
+  .bx-title {
+    font-size: var(--fs-section-title);
+  }
+
+  .bx-map {
+    height: 80vh;
+    min-height: 560px;
+    margin-inline: 0;
+    border-radius: 0;
+  }
+
+  .bx-attribution {
+    inset-block-end: 12px;
+  }
+
+  .bx-panel {
+    position: absolute;
+    inset-block-start: 28px;
+    inset-inline-start: max(28px, calc((100vw - var(--container-width)) / 2 + var(--page-pad)));
+    width: 380px;
+    max-height: calc(100% - 56px);
+    margin: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 24px 20px;
+    border-radius: var(--radius-card);
+    border: 1px solid #2a2a2a;
+  }
+
+  .bx--no-map .bx-stage {
+    max-width: var(--container-width);
+    margin-inline: auto;
+    padding-inline: var(--page-pad);
+  }
+
+  .bx--no-map .bx-panel {
+    position: static;
+    max-height: none;
+    margin: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bx-pin,
+  .bx-row-chevron,
+  .bx-row-dot {
+    transition: none;
+  }
+}

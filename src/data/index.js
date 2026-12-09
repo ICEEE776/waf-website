@@ -4,7 +4,9 @@
 import site from "./site.json";
 import categories from "./categories.json";
 import services from "./services.json";
-import branches from "./branches.json";
+import branchesFile from "./branches.json";
+
+const branches = branchesFile.branches;
 
 /* Build-time integrity check: fail fast on a broken reference. */
 const categoryIds = new Set(categories.map((c) => c.id));
@@ -19,7 +21,7 @@ for (const service of services) {
 for (const branch of branches) {
   for (const id of branch.services) {
     if (!serviceIds.has(id)) {
-      throw new Error(`branches.json: "${branch.id}" lists unknown service "${id}"`);
+      throw new Error(`branches.json: "${branch.slug}" lists unknown service "${id}"`);
     }
   }
 }

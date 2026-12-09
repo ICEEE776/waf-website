@@ -122,19 +122,29 @@
     "all": "الكل",
     "reset": "إعادة ضبط البحث",
     "noResults": "لا توجد نتائج مطابقة لبحثك.",
-    "results": "النتائج"
+    "results": "النتائج",
+    "directions": "الاتجاهات"
   },
   "branchesSection": {
     "eyebrow": "OUR BRANCHES",
     "title": "فروعنا في الرياض",
     "description": "أكثر من 30 فرعاً منتشرة في أحياء الرياض، قريبة منك أينما كنت.",
     "cta": "عرض كل الفروع",
-    "searchPlaceholder": "ابحث باسم الفرع أو الحي",
+    "searchPlaceholder": "ابحث باسم الفرع أو الحي أو المعلم",
     "searchLabel": "ابحث في الفروع",
     "listLabel": "قائمة الفروع",
     "mapLabel": "خريطة فروع واف في الرياض",
     "noResults": "لا يوجد فرع مطابق.",
-    "pinPlaceholder": "موقع تقريبي مؤقت"
+    "pinPlaceholder": "موقع تقريبي مؤقت",
+    "nearest": "أقرب فرع لي",
+    "locating": "جارٍ تحديد موقعك…",
+    "nearestFailed": "تعذّر تحديد موقعك. يمكنك البحث باسم الفرع أو الحي.",
+    "viewServices": "عرض الخدمات",
+    "directions": "الاتجاهات",
+    "call": "اتصال",
+    "servicesLabel": "الخدمات في هذا الفرع",
+    "yourLocation": "موقعك",
+    "approximate": "موقع تقريبي"
   },
   "about": {
     "eyebrow": "ABOUT WAF",

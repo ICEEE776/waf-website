@@ -1,12 +1,13 @@
 ---
-// Home: branches on a full-width dark map of Riyadh.
-// Roads: src/data/riyadh-map.json (drawn as a light inline SVG, no map library).
-// Pins: lat / lng of each branch in branches.json — `location` when it exists,
-// otherwise the temporary `mapPin` (flagged placeholder: true).
-// Projection: equirectangular on the map bounds.
-import { getBranches } from "../../data/index.js";
-import riyadh from "../../data/riyadh-map.json";
+// Home: branches on a self-hosted Riyadh map (MapLibre + Protomaps, public/maps/riyadh.pmtiles).
+// One model drives both the map and the list (src/js/branches-map.js):
+// search, select (pin or row), nearest branch. Without WebGL only the list shows.
+// Each row shows the branch's short name only; the landmark feeds the search, never the UI.
+import Icon from "../Icon.astro";
+import { getBranches, getServicesForBranch, getCategories } from "../../data/index.js";
 import { t, pick, localizePath } from "../../i18n/index.js";
+import { directionsUrl } from "../../js/branch-links.js";
+import "../../css/components/branches-map.css";
 
 interface Props {
   lang: "ar" | "en";
@@ -14,140 +15,122 @@ interface Props {
 
 const { lang } = Astro.props;
 const tx = t(lang).branchesSection;
-const common = t(lang).common;
-
-const { north, south, west, east } = riyadh.bounds;
-const k = Math.cos((((north + south) / 2) * Math.PI) / 180);
-const W = 1600;
-const H = Math.round((W * (north - south)) / ((east - west) * k));
-const project = (lat: number, lng: number) => [
-  ((lng - west) / (east - west)) * W,
-  ((north - lat) / (north - south)) * H,
-];
-
-const toPath = (points: number[][]) =>
-  points
-    .map(([lat, lng], i) => {
-      const [x, y] = project(lat, lng);
-      return `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`;
-    })
-    .join("");
-
-const rings = riyadh.roads.filter((r) => r.kind === "ring").map((r) => toPath(r.points)).join("");
-const majors = riyadh.roads.filter((r) => r.kind !== "ring").map((r) => toPath(r.points)).join("");
+const categories = getCategories();
 
 const branches = getBranches().map((branch: any) => {
-  const spot = branch.location ?? branch.mapPin ?? null;
-  const [x, y] = spot ? project(spot.lat, spot.lng) : [null, null];
+  // One small icon per kind of service (icon of the service's category), no repeats.
+  const icons = new Map<string, string>();
+  for (const service of getServicesForBranch(branch)) {
+    const icon = categories.find((c: any) => c.id === service?.category)?.icon;
+    if (icon && !icons.has(icon)) icons.set(icon, pick(service.name, lang));
+  }
   return {
-    id: branch.id,
-    name: pick(branch.name, lang),
-    district: pick(branch.district, lang),
-    mapsUrl: branch.mapsUrl,
-    search: [branch.name.ar, branch.name.en, branch.district.ar, branch.district.en].join(" ").toLowerCase(),
-    x,
-    y,
-    temporary: !branch.location && !!branch.mapPin?.placeholder,
+    slug: branch.slug,
+    name: pick(branch.shortName, lang),
+    search: [branch.shortName, branch.district, branch.landmark]
+      .flatMap((field) => [field?.ar, field?.en])
+      .filter(Boolean)
+      .join(" "),
+    lat: branch.lat,
+    lng: branch.lng,
+    approximate: !!branch.coordsPlaceholder,
+    icons: [...icons],
+    servicesUrl: localizePath(`/branches/#${branch.slug}`, lang),
+    directions: directionsUrl(branch),
+    phone: branch.phone,
   };
 });
 
-const external = '<path d="M14 5h5v5M19 5l-8 8M18 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4"/>';
-const searchIcon = '<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>';
+const strings = {
+  yourLocation: tx.yourLocation,
+  approximate: tx.approximate,
+  locating: tx.locating,
+  failed: tx.nearestFailed,
+  mapLabel: tx.mapLabel,
+};
 ---
 
-<section class="bmap" id="branches" aria-labelledby="branches-title">
-  <svg
-    class="bmap-map"
-    viewBox={`0 0 ${W} ${H}`}
-    preserveAspectRatio="xMidYMid slice"
-    role="img"
-    aria-label={tx.mapLabel}
-  >
-    <path class="bmap-major" d={majors} />
-    <path class="bmap-ring" d={rings} />
-    {
-      branches
-        .filter((b) => b.x !== null)
-        .map((b) => (
-          <g class:list={["bmap-pin", { "is-temporary": b.temporary }]} data-pin={b.id} transform={`translate(${b.x!.toFixed(1)} ${b.y!.toFixed(1)})`}>
-            <title>{b.temporary ? `${b.name} — ${tx.pinPlaceholder}` : b.name}</title>
-            <circle class="bmap-pulse" r="9" />
-            <circle class="bmap-dot" r="9" />
-          </g>
-        ))
-    }
-  </svg>
-  <div class="bmap-shade" aria-hidden="true"></div>
+<section
+  class="bx"
+  id="branches"
+  data-header-theme="dark"
+  data-edge-color="#181818"
+  aria-labelledby="branches-title"
+  data-lang={lang}
+  data-strings={JSON.stringify(strings)}
+>
+  <div class="bx-head">
+    <span class="bx-eyebrow">{tx.eyebrow}</span>
+    <h2 class="bx-title" id="branches-title">{tx.title}</h2>
+    <p class="bx-description">{tx.description}</p>
+  </div>
 
-  <div class="bmap-inner">
-    <div class="bmap-head">
-      <span class="bmap-eyebrow">{tx.eyebrow}</span>
-      <h2 class="bmap-title" id="branches-title">{tx.title}</h2>
-      <p class="bmap-description">{tx.description}</p>
+  <div class="bx-stage">
+    <div class="bx-map" role="region" aria-label={tx.mapLabel}>
+      <div class="bx-canvas" data-map></div>
+      <span class="bx-attribution">© OpenStreetMap · Protomaps</span>
     </div>
 
-    <div class="bmap-panel">
-      <label class="bmap-search">
+    <div class="bx-panel">
+      <label class="bx-search">
         <span class="visually-hidden">{tx.searchLabel}</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true" set:html={searchIcon} />
-        <input type="search" id="bmap-search" placeholder={tx.searchPlaceholder} autocomplete="off" />
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m20 20-4.2-4.2"></path></svg>
+        <input type="search" placeholder={tx.searchPlaceholder} autocomplete="off" data-search />
       </label>
 
-      <ul class="bmap-list" id="bmap-list" aria-label={tx.listLabel}>
+      <button type="button" class="bx-nearest" data-nearest>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"></path><circle cx="12" cy="12" r="5.5"></circle><circle cx="12" cy="12" r="1.6"></circle></svg>
+        <span>{tx.nearest}</span>
+      </button>
+      <p class="bx-status" role="status" aria-live="polite" data-status hidden></p>
+
+      <ul class="bx-list" aria-label={tx.listLabel} data-list>
         {
           branches.map((b) => (
-            <li data-branch={b.id} data-search={b.search}>
-              <button type="button" class="bmap-item" aria-pressed="false" data-target={b.id}>
-                <span class="bmap-item-name">{b.name}</span>
-                <span class="bmap-item-district">{b.district}</span>
+            <li
+              class="bx-item"
+              data-slug={b.slug}
+              data-search={b.search}
+              data-lat={b.lat ?? ""}
+              data-lng={b.lng ?? ""}
+              data-approximate={b.approximate ? "" : undefined}
+            >
+              <button type="button" class="bx-row" aria-expanded="false" aria-controls={`bx-detail-${b.slug}`}>
+                <span class="bx-row-dot" aria-hidden="true"></span>
+                <span class="bx-row-name">{b.name}</span>
+                <svg class="bx-row-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
               </button>
-              <a class="bmap-item-link" href={b.mapsUrl} target="_blank" rel="noopener" aria-label={`${common.viewOnMap} — ${b.name}`}>
-                <svg viewBox="0 0 24 24" aria-hidden="true" set:html={external} />
-              </a>
+              <div class="bx-detail" id={`bx-detail-${b.slug}`} hidden>
+                {b.icons.length > 0 && (
+                  <ul class="bx-services" aria-label={tx.servicesLabel}>
+                    {b.icons.map(([icon, label]) => (
+                      <li title={label}>
+                        <Icon name={icon} size={18} />
+                        <span class="visually-hidden">{label}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <div class="bx-actions">
+                  <a class="bx-btn bx-btn--primary" href={b.servicesUrl}>{tx.viewServices}</a>
+                  {b.directions && (
+                    <a class="bx-btn" href={b.directions} target="_blank" rel="noopener">{tx.directions}</a>
+                  )}
+                  {b.phone && (
+                    <a class="bx-btn" href={`tel:${b.phone}`}>{tx.call}</a>
+                  )}
+                </div>
+              </div>
             </li>
           ))
         }
       </ul>
-      <p class="bmap-empty" id="bmap-empty" hidden>{tx.noResults}</p>
-
-      <a class="bmap-cta" href={localizePath("/branches/", lang)}>{tx.cta}</a>
+      <p class="bx-empty" data-empty hidden>{tx.noResults}</p>
     </div>
   </div>
 </section>
 
 <script>
-  const root = document.querySelector(".bmap");
-  if (root) {
-    const input = root.querySelector<HTMLInputElement>("#bmap-search");
-    const rows = [...root.querySelectorAll<HTMLLIElement>("#bmap-list li")];
-    const empty = root.querySelector<HTMLElement>("#bmap-empty");
-    const pins = [...root.querySelectorAll<SVGGElement>(".bmap-pin")];
-
-    // Arabic: ignore hamza / taa marbuta / alef maqsura differences
-    const norm = (s: string) =>
-      s.toLowerCase().replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").trim();
-
-    input?.addEventListener("input", () => {
-      const q = norm(input.value);
-      let shown = 0;
-      rows.forEach((row) => {
-        const match = !q || norm(row.dataset.search || "").includes(q);
-        row.hidden = !match;
-        if (match) shown++;
-        const pin = pins.find((p) => p.dataset.pin === row.dataset.branch);
-        pin?.classList.toggle("is-filtered", !match);
-      });
-      if (empty) empty.hidden = shown > 0;
-    });
-
-    root.querySelectorAll<HTMLButtonElement>(".bmap-item").forEach((button) => {
-      button.addEventListener("click", () => {
-        const on = button.getAttribute("aria-pressed") !== "true";
-        root.querySelectorAll(".bmap-item").forEach((b) => b.setAttribute("aria-pressed", "false"));
-        button.setAttribute("aria-pressed", String(on));
-        root.classList.toggle("has-active", on);
-        pins.forEach((p) => p.classList.toggle("is-active", on && p.dataset.pin === button.dataset.target));
-      });
-    });
-  }
+  import { initBranches } from "../../js/branches-map.js";
+  document.querySelectorAll<HTMLElement>(".bx").forEach(initBranches);
 </script>
