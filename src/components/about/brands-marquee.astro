@@ -1,8 +1,8 @@
 ---
 // Endless brands strip (home About section + About page).
-// Logos: monochrome SVGs in src/assets/brands/ (Simple Icons, CC0), drawn in
-// the site's neutral grey; a brand without a logo file shows its name as text.
-// Stops moving with prefers-reduced-motion (home-apple.css).
+// Logos: original-colour SVGs in src/assets/brands/ (Wikimedia Commons,
+// sources in SOURCES.md), one height, brand name above. A brand without a
+// logo file shows its name as text. Stops moving with prefers-reduced-motion (home-apple.css).
 import brandsData from "../../data/brands.json";
 import { t } from "../../i18n/index.js";
 
@@ -13,17 +13,11 @@ interface Props {
 const { lang } = Astro.props;
 const tx = t(lang).about;
 
-const files = import.meta.glob<string>("/src/assets/brands/*.svg", { query: "?raw", import: "default", eager: true });
-const logoOf = (file: string | null) => {
-  const raw = file ? files[`/src/assets/brands/${file}`] : undefined;
-  if (!raw) return null;
-  // Keep only the drawing; colour comes from CSS (currentColor)
-  const inner = raw.replace(/^[\s\S]*?<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "").replace(/<title>[\s\S]*?<\/title>/, "");
-  const viewBox = raw.match(/viewBox="([^"]+)"/)?.[1] ?? "0 0 24 24";
-  return { inner, viewBox };
-};
-
-const brands = brandsData.brands.map((brand) => ({ name: brand.name, logo: logoOf(brand.logo) }));
+const urls = import.meta.glob<string>("/src/assets/brands/*.svg", { query: "?url", import: "default", eager: true });
+const brands = brandsData.brands.map((brand) => ({
+  name: brand.name,
+  logo: brand.logo ? urls[`/src/assets/brands/${brand.logo}`] ?? null : null,
+}));
 ---
 
 <div class="marquee-wrap">
@@ -35,16 +29,12 @@ const brands = brandsData.brands.map((brand) => ({ name: brand.name, logo: logoO
             {brands.map((brand) => (
               <li>
                 {brand.logo ? (
-                  <svg
-                    class="marquee-logo"
-                    viewBox={brand.logo.viewBox}
-                    fill="currentColor"
-                    role={copy === 1 ? undefined : "img"}
-                    aria-label={copy === 1 ? undefined : brand.name}
-                    set:html={brand.logo.inner}
-                  />
+                  <span class="marquee-brand" role={copy === 1 ? undefined : "img"} aria-label={copy === 1 ? undefined : brand.name}>
+                    <span class="marquee-name" aria-hidden="true">{brand.name}</span>
+                    <img class="marquee-logo" src={brand.logo} alt="" decoding="async" />
+                  </span>
                 ) : (
-                  <span>{brand.name}</span>
+                  <span class="marquee-text">{brand.name}</span>
                 )}
               </li>
             ))}

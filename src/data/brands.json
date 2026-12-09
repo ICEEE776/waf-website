@@ -1,28 +1,28 @@
 {
-  "_note": "Brands in the marquee (home About section and the About page). `logo` is a file in src/assets/brands/ (monochrome SVG from Simple Icons, CC0), or null to show the name as text. `confirmed` turns true once WAF confirms it sells the brand. All trademarks belong to their respective owners.",
+  "_note": "Brands in the marquee (home About section and the About page). `logo` is a file in src/assets/brands/ (original-colour SVG from Wikimedia Commons, see SOURCES.md), or null to show the name as text. `confirmed` turns true once WAF confirms it sells the brand. All trademarks belong to their respective owners.",
   "brands": [
     {
       "name": "Michelin",
       "type": "tires",
-      "logo": null,
+      "logo": "michelin.svg",
       "confirmed": false
     },
     {
       "name": "Bridgestone",
       "type": "tires",
-      "logo": null,
+      "logo": "bridgestone.svg",
       "confirmed": false
     },
     {
       "name": "Pirelli",
       "type": "tires",
-      "logo": null,
+      "logo": "pirelli.svg",
       "confirmed": false
     },
     {
       "name": "Continental",
       "type": "tires",
-      "logo": null,
+      "logo": "continental.svg",
       "confirmed": false
     },
     {
@@ -34,19 +34,19 @@
     {
       "name": "Hankook",
       "type": "tires",
-      "logo": null,
+      "logo": "hankook.svg",
       "confirmed": false
     },
     {
       "name": "Yokohama",
       "type": "tires",
-      "logo": null,
+      "logo": "yokohama.svg",
       "confirmed": false
     },
     {
       "name": "Dunlop",
       "type": "tires",
-      "logo": null,
+      "logo": "dunlop.svg",
       "confirmed": false
     },
     {
@@ -64,13 +64,13 @@
     {
       "name": "ACDelco",
       "type": "batteries",
-      "logo": null,
+      "logo": "acdelco.svg",
       "confirmed": false
     },
     {
       "name": "Exide",
       "type": "batteries",
-      "logo": null,
+      "logo": "exide.svg",
       "confirmed": false
     }
   ]
