@@ -87,7 +87,6 @@
     --fs-footer-title: 32px;
     --fs-section-title: 40px;/* section titles */
     --fs-stat: 40px;         /* count-up numbers */
-    --fs-marquee: 20px;      /* text placeholders for brand logos */
 
     /* Radius */
     --radius-card: 28px;     /* cards + images, desktop */
@@ -126,6 +125,7 @@
     /* About + marquee */
     --marquee-speed: 40s;
     --marquee-gap: 64px;
+    --marquee-logo-h: 30px;  /* every logo and text name */
     --reveal-distance: 24px;
     --reveal-speed: 700ms;
 

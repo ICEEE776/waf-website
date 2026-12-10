@@ -150,26 +150,59 @@ html[dir="ltr"] .about-x-stats strong {
     transform: none;
 }
 
-/* ---------- Brands marquee ---------- */
+/* ---------- Brands marquee ----------
+   The logos are visible in every state: nothing here hides them.
+   Why they used to vanish: on Arabic pages the strip's box is right-to-left,
+   so the wide track (max-content) was pinned to the right edge and its left
+   end sat thousands of pixels off screen; the loop then slid it further left,
+   past its last logo, leaving only the empty strip. The strip box is now
+   left-to-right in both languages, so the track starts at the left edge. */
+
+.marquee-wrap {
+    --marquee-fade: var(--color-bg-light, #f5f5f7);
+}
 
 .marquee {
+    position: relative;
     margin-block-start: 96px;
     padding-block: 40px;
     border-block-start: 1px solid var(--color-border-light);
     overflow: hidden;
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
-    mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+    direction: ltr; /* the fix: same geometry in Arabic and English */
+}
+
+/* Soft edges in the background colour */
+.marquee::before,
+.marquee::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    z-index: 1;
+    width: min(12%, 120px);
+    pointer-events: none;
+}
+
+.marquee::before {
+    left: 0;
+    background: linear-gradient(to right, var(--marquee-fade), transparent);
+}
+
+.marquee::after {
+    right: 0;
+    background: linear-gradient(to left, var(--marquee-fade), transparent);
 }
 
 .marquee-track {
     display: flex;
     width: max-content;
-    direction: ltr; /* the loop runs the same way in both languages */
     animation: marquee var(--marquee-speed) linear infinite;
 }
 
-.marquee:hover .marquee-track {
-    animation-play-state: paused;
+/* Pause on hover: mouse/trackpad only (a tap on a phone does not stop it) */
+@media (hover: hover) and (pointer: fine) {
+    .marquee:hover .marquee-track {
+        animation-play-state: paused;
+    }
 }
 
 .marquee-list {
@@ -183,35 +216,30 @@ html[dir="ltr"] .about-x-stats strong {
     list-style: none;
 }
 
-.marquee-list .marquee-text {
-    font-family: var(--font-en);
-    font-size: var(--fs-marquee);
-    font-weight: var(--weight-semibold);
-    color: var(--color-muted-on-light);
-    white-space: nowrap;
-}
-
-/* Original-colour logos, one height, the brand name small above */
-.marquee-brand {
+.marquee-item {
     display: flex;
-    flex-direction: column;
     align-items: center;
-    gap: 8px;
+    height: var(--marquee-logo-h);
 }
 
-.marquee-list .marquee-name {
-    font-family: var(--font-en);
-    font-size: 11px;
-    font-weight: var(--weight-medium);
-    color: var(--color-muted-on-light);
-    white-space: nowrap;
-}
-
+/* One height, original colours, no shadow */
 .marquee-logo {
     display: block;
-    height: 32px;
+    height: var(--marquee-logo-h);
     width: auto;
     max-width: none;
+    user-select: none;
+}
+
+/* Brands without a logo file: the name, same height, in a calm grey */
+.marquee-text {
+    font-family: var(--font-en);
+    font-size: calc(var(--marquee-logo-h) * 0.72);
+    font-weight: var(--weight-bold);
+    line-height: var(--marquee-logo-h);
+    letter-spacing: -0.01em;
+    color: #6e6e73;
+    white-space: nowrap;
 }
 
 .marquee-note {
@@ -228,6 +256,19 @@ html[dir="ltr"] .about-x-stats strong {
 @keyframes marquee {
     from { transform: translateX(0); }
     to { transform: translateX(-50%); }
+}
+
+/* One-time entrance, added by the script when the strip first comes into
+   view. It only animates towards "shown" and is never removed. */
+.marquee-wrap.is-entering {
+    animation: marquee-in 0.8s var(--ease) both;
+}
+
+@keyframes marquee-in {
+    from {
+        opacity: 0;
+        translate: 0 16px;
+    }
 }
 
 /* ---------- Tablet / mobile ---------- */
@@ -264,15 +305,37 @@ html[dir="ltr"] .about-x-stats strong {
         margin-block-start: 56px;
         padding-block: 28px;
     }
+
+    .marquee-wrap {
+        --marquee-logo-h: 24px;
+        --marquee-gap: 44px;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
+    /* A still row that wraps: one copy, centred */
     .marquee-track {
         animation: none;
+        width: auto;
+        justify-content: center;
     }
 
-    .marquee {
-        overflow-x: auto;
+    .marquee-list {
+        flex: 1 1 auto;
+        flex-wrap: wrap;
+        justify-content: center;
+        row-gap: 24px;
+        padding-inline: var(--page-pad);
+    }
+
+    .marquee-list[data-copy="1"],
+    .marquee::before,
+    .marquee::after {
+        display: none;
+    }
+
+    .marquee-wrap.is-entering {
+        animation: none;
     }
 
     .about-x.is-js [data-reveal] {
