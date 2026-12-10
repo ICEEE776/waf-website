@@ -9,7 +9,7 @@
 @property --edge-top {
   syntax: "<color>";
   inherits: true;
-  initial-value: #1c1b1a;
+  initial-value: #181818;
 }
 
 @property --hero-color {
@@ -18,15 +18,20 @@
   initial-value: #1c1b1a;
 }
 
+/* html carries the page-edge colours (top = what is under the top bar,
+   bottom = footer) so overscroll and Safari's bars never show another
+   colour. body gets the same dark colour instead of the old brown. */
 html {
   --hero-color: #1c1b1a;
-  --edge-top: #1c1b1a;
-  background: linear-gradient(to bottom, var(--edge-top) 0 50%, #0e0c0b 50% 100%);
-  transition: --hero-color 0.5s ease, --edge-top 0.5s ease;
+  --edge-top: #181818;
+  background-color: #181818;
+  background-image: linear-gradient(to bottom, var(--edge-top) 0 50%, #0e0c0b 50% 100%);
+  transition: --hero-color 0.5s ease;
   overscroll-behavior-y: none;
 }
 
 body {
+  background-color: var(--color-bg-dark, #181818);
   overscroll-behavior-y: none;
 }
 
@@ -39,9 +44,9 @@ body {
 .site-header:not(.is-scrolled):not(.is-light-section):not(.menu-open) {
   background: linear-gradient(
     to bottom,
-    color-mix(in srgb, var(--hero-color) 92%, transparent) 0,
-    color-mix(in srgb, var(--hero-color) 55%, transparent) env(safe-area-inset-top, 0px),
-    color-mix(in srgb, var(--hero-color) 0%, transparent) 100%
+    color-mix(in srgb, var(--color-bg-dark) 92%, transparent) 0,
+    color-mix(in srgb, var(--color-bg-dark) 55%, transparent) env(safe-area-inset-top, 0px),
+    color-mix(in srgb, var(--color-bg-dark) 0%, transparent) 100%
   );
 }
 
