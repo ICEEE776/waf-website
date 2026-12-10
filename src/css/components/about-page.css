@@ -153,3 +153,7 @@
     border-radius: var(--radius-card-mobile);
   }
 }
+
+.ab-brands .marquee-wrap {
+  --marquee-fade: var(--svc-light);
+}

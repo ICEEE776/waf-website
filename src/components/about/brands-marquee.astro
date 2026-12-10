@@ -1,8 +1,13 @@
 ---
 // Endless brands strip (home About section + About page).
-// Logos: original-colour SVGs in src/assets/brands/ (Wikimedia Commons,
-// sources in SOURCES.md), one height, brand name above. A brand without a
-// logo file shows its name as text. Stops moving with prefers-reduced-motion (home-apple.css).
+// Logos: SVGs in src/assets/brands/ (Wikimedia Commons, sources in
+// SOURCES.md), one height, one calm grey. A brand without a logo file
+// shows its name as text at the same height.
+//
+// Visible by default: the CSS never hides the logos. Motion only adds:
+// the endless loop (CSS), a one-time soft entrance (script below), and
+// nothing at all with prefers-reduced-motion (a still, wrapped row).
+// Styles: src/css/components/home-apple.css ("Brands marquee").
 import brandsData from "../../data/brands.json";
 import { t } from "../../i18n/index.js";
 
@@ -24,15 +29,20 @@ const brands = brandsData.brands.map((brand) => ({
   <div class="marquee" aria-label={tx.brandsLabel} role="region">
     <div class="marquee-track">
       {
+        /* The list twice, back to back: moving by exactly one copy loops with no seam */
         [0, 1].map((copy) => (
-          <ul class="marquee-list" aria-hidden={copy === 1 ? "true" : undefined}>
+          <ul class="marquee-list" data-copy={copy} aria-hidden={copy === 1 ? "true" : undefined}>
             {brands.map((brand) => (
-              <li>
+              <li class="marquee-item">
                 {brand.logo ? (
-                  <span class="marquee-brand" role={copy === 1 ? undefined : "img"} aria-label={copy === 1 ? undefined : brand.name}>
-                    <span class="marquee-name" aria-hidden="true">{brand.name}</span>
-                    <img class="marquee-logo" src={brand.logo} alt="" decoding="async" />
-                  </span>
+                  <img
+                    class="marquee-logo"
+                    src={brand.logo}
+                    alt={copy === 1 ? "" : brand.name}
+                    height="32"
+                    decoding="async"
+                    draggable="false"
+                  />
                 ) : (
                   <span class="marquee-text">{brand.name}</span>
                 )}
@@ -45,3 +55,29 @@ const brands = brandsData.brands.map((brand) => ({
   </div>
   <p class="marquee-note">{tx.brandsNote}</p>
 </div>
+
+<script>
+  // One-time soft entrance. Nothing is hidden before this runs or if it
+  // never runs: the animation only plays from faded to shown, once, just
+  // before the strip scrolls into view, and is never undone.
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const strips = document.querySelectorAll<HTMLElement>(".marquee-wrap");
+
+  if (!reduce && "IntersectionObserver" in window) {
+    let firstCall = true;
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          io.unobserve(entry.target);
+          // Already on screen when the page opened: leave it as it is.
+          if (firstCall && entry.boundingClientRect.top < window.innerHeight) return;
+          entry.target.classList.add("is-entering");
+        });
+        firstCall = false;
+      },
+      { rootMargin: "0px 0px 60px 0px" }
+    );
+    strips.forEach((strip) => io.observe(strip));
+  }
+</script>
