@@ -222,18 +222,16 @@ html[dir="ltr"] .about-x-stats strong {
     height: var(--marquee-logo-h);
 }
 
-/* One height, one calm grey, no shadow */
+/* One height, original colours, no shadow */
 .marquee-logo {
     display: block;
     height: var(--marquee-logo-h);
     width: auto;
     max-width: none;
-    filter: grayscale(1) contrast(0.9);
-    opacity: 0.62;
     user-select: none;
 }
 
-/* Brands without a logo file: the name, same height and grey */
+/* Brands without a logo file: the name, same height, in a calm grey */
 .marquee-text {
     font-family: var(--font-en);
     font-size: calc(var(--marquee-logo-h) * 0.72);
