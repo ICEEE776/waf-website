@@ -73,6 +73,12 @@ if (menuToggle && mobileMenu && scrim && header) {
     });
 
     window.matchMedia("(max-width: 900px)").addEventListener("change", () => closeMenu());
+
+    /* Back/forward cache (e.g. after switching language and coming back):
+       never restore the page with the menu open. */
+    window.addEventListener("pageshow", (event) => {
+        if (event.persisted) closeMenu();
+    });
 }
 
 /* ========================================

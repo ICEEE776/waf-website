@@ -251,17 +251,28 @@
 
 .mobile-menu {
     inset-inline-start: 0;
-    width: max(var(--menu-panel-width), 200px);
+    /* wide enough for the longest label ("المساعدة على الطريق") */
+    width: min(max(var(--menu-panel-width), 264px), calc(100vw - 56px));
     display: flex;
-    align-items: flex-start;   /* links start ~30–35% down the panel, still centred horizontally */
-    justify-content: center;
-    padding-top: 28dvh;
+    flex-direction: column;
+    justify-content: flex-start; /* links start at the top, right under the header */
+    align-items: stretch;
+    padding: 24px 24px calc(24px + env(safe-area-inset-bottom));
     background: var(--color-desert-titanium);
     color: var(--color-ink);
     transform: translateX(-100%);
     transition: transform var(--menu-speed) var(--ease);
+    overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior: contain;
+}
+
+/* Closed: really gone, so no titanium element sits fixed at the bottom
+   edge for Safari to tint its bars with (display:flex above used to
+   override the hidden attribute). */
+.menu-scrim[hidden],
+.mobile-menu[hidden] {
+    display: none;
 }
 
 html[dir="rtl"] .mobile-menu {
@@ -275,10 +286,14 @@ html[dir="rtl"] .mobile-menu {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 6px;
+    gap: 12px;
     margin: 0;
-    padding: 24px 12px;
+    padding: 0;
     list-style: none;
+}
+
+.mobile-menu li {
+    max-width: 100%;
 }
 
 .mobile-menu a {
@@ -286,9 +301,11 @@ html[dir="rtl"] .mobile-menu {
     align-items: center;
     justify-content: center;
     min-height: var(--tap-size);
+    max-width: 100%;
     padding: 8px 18px;
     border-radius: var(--radius-pill);
     line-height: var(--line-heading);
+    overflow-wrap: anywhere;
     color: var(--color-ink);
     font-size: var(--fs-nav);
     font-weight: var(--weight-medium);

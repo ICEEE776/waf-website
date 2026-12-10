@@ -1,111 +1,109 @@
 /* ========================================
-   WAF — Status bar / top edge colour
-   theme-color and the top half of <html> follow what is really under
-   the top of the screen: the section there (hero, branches, footer...)
-   seen through the header when the header has its own tint.
-   The hero's colour comes from the current slide (--hero-color,
-   set by hero.js). Nothing is hard-coded to one colour.
+   WAF — Safari bars / page edges
+   Rule: theme-color = the colour painted right under the top bar.
+   - Menu (drawer) open  → the drawer colour (desert titanium).
+   - Light section under the header → #f5f5f7.
+   - Dark hero / dark sections / scrolled header → #181818.
+   - Footer at the top → the footer colour.
+   Updated on scroll between sections (IntersectionObserver on the strip
+   just under the header), on menu open/close (header class), on page
+   show (also after a language switch / back button), and on resize.
+   Changes are applied at once (no tween) so closing the menu restores
+   the section colour straight away.
    ======================================== */
 
 const root = document.documentElement;
-const meta = document.querySelector('meta[name="theme-color"]');
 const header = document.querySelector(".site-header");
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-const parse = (value) => {
-    if (!value) return null;
-    value = value.trim();
-    if (value.startsWith("#")) {
-        const h = value.length === 4 ? value.replace(/\w/g, (c) => c + c).slice(1) : value.slice(1);
-        return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)).concat(1);
+const css = (name, fallback) => getComputedStyle(root).getPropertyValue(name).trim() || fallback;
+const DARK = () => css("--color-bg-dark", "#181818");
+const LIGHT = () => css("--color-bg-light", "#f5f5f7");
+const DRAWER = () => css("--color-desert-titanium", "#C2AB95");
+const FOOTER = "#0e0c0b";
+
+/* Keep exactly one theme-color meta, without media queries */
+function themeMeta() {
+    const all = [...document.querySelectorAll('meta[name="theme-color"]')];
+    let meta = all.shift();
+    all.forEach((m) => m.remove());
+    if (!meta) {
+        meta = document.createElement("meta");
+        meta.name = "theme-color";
+        document.head.appendChild(meta);
     }
-    const m = value.match(/[\d.]+/g);
-    if (!m) return null;
-    const [r, g, b, a = 1] = m.map(Number);
-    return [r, g, b, a];
-};
-
-const toHex = (c) => "#" + c.slice(0, 3).map((v) => Math.round(v).toString(16).padStart(2, "0")).join("");
-
-const over = (top, base) => {
-    const a = top[3];
-    return [0, 1, 2].map((i) => top[i] * a + base[i] * (1 - a)).concat(1);
-};
-
-/* Which section is under the top edge (IntersectionObserver on a 1px strip) */
-
-const sections = [...document.querySelectorAll("main > section, main > div > section, .page-hero, .site-footer")];
-const atTop = new Set();
-let current = sections[0] || null;
-let heroColour = null;
-
-function sectionColour(el) {
-    if (!el) return parse(getComputedStyle(document.body).backgroundColor);
-    if (el.classList.contains("hero")) return heroColour || parse(root.style.getPropertyValue("--hero-color")) || parse(getComputedStyle(root).getPropertyValue("--hero-color"));
-    if (el.dataset.edgeColor) return parse(el.dataset.edgeColor);
-    for (let node = el; node && node !== document; node = node.parentElement) {
-        const c = parse(getComputedStyle(node).backgroundColor);
-        if (c && c[3] > 0) return c;
-    }
-    return [24, 24, 24, 1];
+    meta.removeAttribute("media");
+    return meta;
 }
 
-/* The header's own tint, using the target state (not mid-transition) */
-function headerTint() {
-    if (!header) return null;
-    /* apple-style header: flat colours (variables.css) */
-    if (header.classList.contains("is-light-section")) return [245, 245, 247, 1];
-    if (header.classList.contains("is-scrolled") || header.classList.contains("menu-open")) return [24, 24, 24, 1];
-    return null;
+const toHex = (value) => {
+    const m = value && value.match(/[\d.]+/g);
+    if (!m || (m[3] !== undefined && Number(m[3]) === 0)) return null;
+    return "#" + m.slice(0, 3).map((v) => Math.round(Number(v)).toString(16).padStart(2, "0")).join("");
+};
+
+/* Which section sits under the header (1px strip at the header's bottom edge) */
+const sections = [...document.querySelectorAll("main > section, main > div > section, .page-hero, .site-footer")];
+const under = new Set();
+let current = sections[0] || null;
+
+function sectionColour(el) {
+    if (!el) return DARK();
+    if (el.classList.contains("site-footer")) return FOOTER;
+    if (el.classList.contains("hero")) return DARK();
+    if (el.dataset.edgeColor) return el.dataset.edgeColor;
+    if (el.dataset.headerTheme === "light") return LIGHT();
+    if (el.dataset.headerTheme === "dark") return DARK();
+    for (let node = el; node && node !== document.documentElement; node = node.parentElement) {
+        const hex = toHex(getComputedStyle(node).backgroundColor);
+        if (hex) return hex;
+    }
+    return DARK();
+}
+
+function targetColour() {
+    if (header && header.classList.contains("menu-open")) return DRAWER();
+    if (current && current.classList.contains("site-footer")) return FOOTER;
+    if (header && header.classList.contains("is-light-section")) return LIGHT();
+    if (header && header.classList.contains("is-scrolled")) return DARK();
+    return sectionColour(current);
 }
 
 let shown = null;
-let frame = 0;
 
 function update() {
-    let colour = sectionColour(current);
-    if (!colour) return;
-    // At the footer, use its colour as is (#0e0c0b) so the bars disappear
-    const tint = current && current.classList.contains("site-footer") ? null : headerTint();
-    if (tint) colour = over(tint, colour);
-    const hex = toHex(colour);
-    if (hex === shown) return;
-    shown = hex;
-
+    const hex = targetColour().toLowerCase();
+    const meta = themeMeta();
     root.style.setProperty("--edge-top", hex);
-
-    if (!meta) return;
-    cancelAnimationFrame(frame);
-    const from = parse(meta.content) || colour;
-    const start = performance.now();
-    const duration = reduceMotion.matches ? 0 : 500;
-    const step = (now) => {
-        const p = duration ? Math.min(1, (now - start) / duration) : 1;
-        const e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
-        meta.content = toHex(from.map((v, i) => v + (colour[i] - v) * e));
-        if (p < 1) frame = requestAnimationFrame(step);
-    };
-    frame = requestAnimationFrame(step);
+    root.dataset.edge = hex; /* handy for checking the state in DevTools */
+    if (hex === shown && meta.content.toLowerCase() === hex) return;
+    shown = hex;
+    meta.setAttribute("content", hex);
 }
 
-if (sections.length && "IntersectionObserver" in window) {
-    const io = new IntersectionObserver((entries) => {
+let io = null;
+function observe() {
+    if (!sections.length || !("IntersectionObserver" in window)) return;
+    if (io) io.disconnect();
+    const h = header ? header.getBoundingClientRect().height : 0;
+    const vh = window.innerHeight;
+    // a 1px strip right under the header
+    const bottom = Math.max(0, vh - h - 1);
+    io = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
-            if (entry.isIntersecting) atTop.add(entry.target);
-            else atTop.delete(entry.target);
+            if (entry.isIntersecting) under.add(entry.target);
+            else under.delete(entry.target);
         });
-        // the last one in page order that touches the top strip
-        const hit = sections.filter((s) => atTop.has(s)).pop();
+        const hit = sections.filter((s) => under.has(s)).pop();
         if (hit) current = hit;
         update();
-    }, { rootMargin: "0px 0px -99% 0px", threshold: 0 });
+    }, { rootMargin: `-${Math.round(h)}px 0px -${Math.round(bottom)}px 0px`, threshold: 0 });
+    under.clear();
     sections.forEach((s) => io.observe(s));
 }
 
-/* Header state changes with scroll, the hero colour with the slider */
+observe();
 if (header) new MutationObserver(update).observe(header, { attributes: true, attributeFilter: ["class"] });
-window.addEventListener("waf:hero-color", (event) => {
-    heroColour = parse(event.detail);
-    update();
-});
+window.addEventListener("resize", () => { observe(); update(); });
+window.addEventListener("pageshow", update);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) update(); });
 update();
