@@ -1,0 +1,19 @@
+{
+  "name": "waf-whatsapp-bot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "WAF WhatsApp Cloud API bot (Vercel function). Answers from the site's data in ../src/data.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "chat": "node scripts/chat.mjs",
+    "simulate": "node scripts/simulate.mjs",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0",
+    "@supabase/supabase-js": "^2.120.1"
+  }
+}

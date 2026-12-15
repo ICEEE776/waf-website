@@ -1,0 +1,71 @@
+/* Vercel function: https://<project>.vercel.app/api/webhook
+   GET  = Meta's one-time verification when you save the webhook URL.
+   POST = every message / status / echo Meta sends. */
+
+import { config } from "../lib/config.js";
+import { handleIncoming, staffReplied } from "../lib/bot.js";
+import { claimMessage } from "../lib/store.js";
+import { isValidSignature, sendMessage, markRead } from "../lib/whatsapp.js";
+
+export async function GET(request) {
+  const url = new URL(request.url);
+  const mode = url.searchParams.get("hub.mode");
+  const token = url.searchParams.get("hub.verify_token");
+  const challenge = url.searchParams.get("hub.challenge");
+  if (mode === "subscribe" && config.verifyToken && token === config.verifyToken) {
+    return new Response(challenge ?? "", { status: 200 });
+  }
+  return new Response("Forbidden", { status: 403 });
+}
+
+export async function POST(request) {
+  const raw = await request.text();
+  if (!isValidSignature(raw, request.headers.get("x-hub-signature-256"))) {
+    console.warn("[webhook] rejected: bad or missing signature");
+    return new Response("Invalid signature", { status: 401 });
+  }
+
+  let body;
+  try {
+    body = JSON.parse(raw);
+  } catch {
+    return new Response("Bad JSON", { status: 400 });
+  }
+
+  try {
+    await processPayload(body);
+  } catch (err) {
+    /* Still answer 200: a non-200 makes Meta resend the same batch again and again. */
+    console.error("[webhook] processing error:", err);
+  }
+  return new Response("OK", { status: 200 });
+}
+
+export async function processPayload(body) {
+  if (body.object !== "whatsapp_business_account") return;
+  for (const entry of body.entry ?? []) {
+    for (const change of entry.changes ?? []) {
+      const value = change.value ?? {};
+      const ourNumber = value.metadata?.phone_number_id;
+      if (config.phoneNumberId && ourNumber && ourNumber !== config.phoneNumberId) continue;
+
+      /* Coexistence: a staff member answered from the WhatsApp Business app. */
+      if (change.field === "smb_message_echoes") {
+        for (const echo of value.message_echoes ?? []) {
+          if (echo.to) await staffReplied(echo.to);
+        }
+        continue;
+      }
+      if (change.field !== "messages") continue;
+
+      const names = Object.fromEntries((value.contacts ?? []).map((c) => [c.wa_id, c.profile?.name ?? null]));
+      for (const message of value.messages ?? []) {
+        if (!(await claimMessage(message.id))) continue; // duplicate delivery
+        markRead(message.id).catch(() => {});
+        const replies = await handleIncoming({ phone: message.from, profileName: names[message.from], message });
+        for (const reply of replies) await sendMessage(message.from, reply);
+      }
+      /* value.statuses (sent/delivered/read) are ignored on purpose. */
+    }
+  }
+}
