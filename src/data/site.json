@@ -27,7 +27,7 @@
   "legal": {
     "commercialRegistration": "1010000000",
     "vatNumber": "300000000000003",
-    "privacyUrl": "",
+    "privacyUrl": "/privacy-policy/",
     "termsUrl": ""
   },
   "_sample": "social + legal numbers are sample values; replace with the real ones",
