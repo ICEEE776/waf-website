@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://waf.sa/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://waf.sa/ar/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://waf.sa/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://waf.sa/ar/" />
+  </url>
+  <url>
+    <loc>https://waf.sa/en/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://waf.sa/ar/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://waf.sa/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://waf.sa/ar/" />
+  </url>
+  <url>
+    <loc>https://waf.sa/ar/about/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://waf.sa/ar/about/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://waf.sa/en/about/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://waf.sa/ar/about/" />
+  </url>
+  <url>
+    <loc>https://waf.sa/en/about/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://waf.sa/ar/about/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://waf.sa/en/about/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://waf.sa/ar/about/" />
+  </url>
+  <url>
+    <loc>https://waf.sa/ar/services/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://waf.sa/ar/services/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://waf.sa/en/services/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://waf.sa/ar/services/" />
+  </url>
+  <url>
+    <loc>https://waf.sa/en/services/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://waf.sa/ar/services/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://waf.sa/en/services/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://waf.sa/ar/services/" />
+  </url>
+  <url>
+    <loc>https://waf.sa/ar/branches/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://waf.sa/ar/branches/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://waf.sa/en/branches/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://waf.sa/ar/branches/" />
+  </url>
+  <url>
+    <loc>https://waf.sa/en/branches/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://waf.sa/ar/branches/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://waf.sa/en/branches/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://waf.sa/ar/branches/" />
+  </url>
+  <url>
+    <loc>https://waf.sa/ar/privacy-policy/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://waf.sa/ar/privacy-policy/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://waf.sa/en/privacy-policy/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://waf.sa/ar/privacy-policy/" />
+  </url>
+  <url>
+    <loc>https://waf.sa/en/privacy-policy/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://waf.sa/ar/privacy-policy/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://waf.sa/en/privacy-policy/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://waf.sa/ar/privacy-policy/" />
+  </url>
+</urlset>
