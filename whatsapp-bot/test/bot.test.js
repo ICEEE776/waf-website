@@ -1,0 +1,144 @@
+/* Run: npm test   (no network, no keys: uses keyword rules and in-memory state) */
+
+import { test, beforeEach } from "node:test";
+import assert from "node:assert/strict";
+import crypto from "node:crypto";
+
+delete process.env.ANTHROPIC_API_KEY;
+delete process.env.SUPABASE_URL;
+process.env.DRY_RUN = "1";
+
+const { findDistrict, findDistrictInText, nearestBranches } = await import("../lib/geo.js");
+const { branches, domains } = await import("../lib/catalog.js");
+const { isValidSignature } = await import("../lib/whatsapp.js");
+const { handleIncoming, staffReplied } = await import("../lib/bot.js");
+const { understandWithRules } = await import("../lib/nlu.js");
+const { _resetMemory } = await import("../lib/store.js");
+const { detectLang } = await import("../lib/text.js");
+
+beforeEach(() => _resetMemory());
+
+const say = (phone, body) => handleIncoming({ phone, message: { id: crypto.randomUUID(), type: "text", text: { body } } });
+const press = (phone, id) =>
+  handleIncoming({ phone, message: { id: crypto.randomUUID(), type: "interactive", interactive: { type: "button_reply", button_reply: { id, title: id } } } });
+const allText = (replies) => JSON.stringify(replies);
+
+test("district names: spelling, prefix, typos, English", () => {
+  for (const name of ["الملقا", "حي الملقا", "ملقا", "الملقى", "Al Malqa", "malqa"]) {
+    assert.equal(findDistrict(name)?.ar, "الملقا", name);
+  }
+  assert.equal(findDistrict("النرجس")?.ar, "النرجس");
+  assert.equal(findDistrict("narjis")?.ar, "النرجس");
+  assert.equal(findDistrict("زززز"), null);
+  assert.equal(findDistrictInText("ابي اغير بطاريه وانا في الملقا")?.ar, "الملقا");
+  assert.equal(findDistrictInText("ابي اغير بطاريه"), null);
+});
+
+test("nearest branch is the closest by coordinates", () => {
+  const [b] = nearestBranches({ lat: 24.8826, lng: 46.6331 }, branches);
+  const manual = branches
+    .map((x) => ({ x, d: (x.lat - 24.8826) ** 2 + (x.lng - 46.6331) ** 2 }))
+    .sort((p, q) => p.d - q.d)[0].x;
+  assert.equal(b.slug, manual.slug);
+});
+
+test("Meta signature check", () => {
+  const body = '{"a":1}';
+  const sig = "sha256=" + crypto.createHmac("sha256", "s3cret").update(body).digest("hex");
+  assert.equal(isValidSignature(body, sig, "s3cret"), true);
+  assert.equal(isValidSignature(body + " ", sig, "s3cret"), false);
+  assert.equal(isValidSignature(body, sig, "other"), false);
+  assert.equal(isValidSignature(body, undefined, "s3cret"), false);
+  assert.equal(isValidSignature(body, sig, ""), false);
+});
+
+test("first hello gets the welcome with the three buttons", async () => {
+  const r = await say("1", "السلام عليكم");
+  assert.equal(r.length, 1);
+  assert.match(r[0].interactive.body.text, /أهلًا بك في WAF، كيف أقدر أساعدك؟/);
+  assert.deepEqual(
+    r[0].interactive.action.buttons.map((b) => b.reply.title),
+    ["الخدمات", "أقرب فرع", "التحدث مع موظف"],
+  );
+});
+
+test("English customer gets English replies", async () => {
+  assert.equal(detectLang("hello"), "en");
+  const r = await say("2", "hello");
+  assert.match(r[0].interactive.body.text, /Welcome to WAF/);
+});
+
+test("service + district in one sentence → nearest branch card", async () => {
+  const r = await say("3", "ابي اغير بطارية وانا في الملقا");
+  const card = r.find((m) => m.interactive?.type === "cta_url");
+  assert.ok(card, "has a map button");
+  assert.match(card.interactive.body.text, /أقرب فرع لك/);
+  assert.match(card.interactive.body.text, /استبدال البطارية/);
+  assert.match(card.interactive.action.parameters.url, /^https:\/\/www\.google\.com\/maps/);
+});
+
+test("nearest-branch button, then a district name", async () => {
+  await say("4", "السلام عليكم");
+  const ask = await press("4", "menu_branch");
+  assert.match(allText(ask), /اسم الحي/);
+  const r = await say("4", "النرجس");
+  assert.ok(r.some((m) => m.interactive?.type === "cta_url"));
+});
+
+test("shared location → nearest branch", async () => {
+  await say("5", "هلا");
+  const r = await handleIncoming({ phone: "5", message: { id: "x5", type: "location", location: { latitude: 24.88, longitude: 46.63 } } });
+  assert.ok(r.some((m) => m.interactive?.type === "cta_url"));
+});
+
+test("unknown district → asks for location, no guess", async () => {
+  await say("6", "هلا");
+  await press("6", "menu_branch");
+  const r = await say("6", "زززز");
+  assert.match(allText(r), /ما قدرت أحدد الحي/);
+});
+
+test("prices are never invented: offer a person", async () => {
+  await say("7", "هلا");
+  const r = await say("7", "بكم تغيير الزيت؟");
+  assert.match(allText(r), /ما عندي معلومة مؤكدة/);
+  assert.doesNotMatch(allText(r), /ريال|SAR/);
+});
+
+test("services button lists every visible area from the site data", async () => {
+  await say("8", "هلا");
+  const r = await press("8", "menu_services");
+  const rows = r[0].interactive.action.sections[0].rows;
+  assert.equal(rows.length, Math.min(domains.length, 10));
+  for (const row of rows) assert.ok(row.title.length <= 24 && (row.description ?? "").length <= 72);
+});
+
+test("hand-off: bot goes quiet until the customer types القائمة", async () => {
+  await say("9", "هلا");
+  const h = await press("9", "menu_human");
+  assert.match(allText(h), /حوّلت محادثتك لموظف/);
+  assert.deepEqual(await say("9", "متى تفتحون؟"), []);
+  const back = await say("9", "القائمة");
+  assert.equal(back[0].interactive.type, "button");
+});
+
+test("staff reply from the Business app (echo) silences the bot", async () => {
+  await say("10", "هلا");
+  await staffReplied("10");
+  assert.deepEqual(await say("10", "ابي بطارية"), []);
+});
+
+test("rules understand dialect intents", () => {
+  assert.equal(understandWithRules("ابي اكلم موظف").intent, "human");
+  assert.equal(understandWithRules("وين اقرب فرع").intent, "find_branch");
+  assert.equal(understandWithRules("عندكم تظليل؟").domain, "window-tinting");
+});
+
+test("all button titles fit WhatsApp's 20-character limit", async () => {
+  const replies = [...(await say("11", "هلا")), ...(await say("12", "hello")), ...(await say("11", "ابي بطارية في النرجس"))];
+  for (const m of replies) {
+    for (const b of m.interactive?.action?.buttons ?? []) assert.ok(b.reply.title.length <= 20, b.reply.title);
+    const label = m.interactive?.action?.parameters?.display_text;
+    if (label) assert.ok(label.length <= 20, label);
+  }
+});
