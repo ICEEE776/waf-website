@@ -13,15 +13,19 @@ export async function GET(request) {
   const token = url.searchParams.get("hub.verify_token");
   const challenge = url.searchParams.get("hub.challenge");
   if (mode === "subscribe" && config.verifyToken && token === config.verifyToken) {
+    console.log("[webhook] GET verify: ok");
     return new Response(challenge ?? "", { status: 200 });
   }
+  console.warn(`[webhook] GET verify: rejected (mode=${mode}, token ${token ? "wrong" : "missing"})`);
   return new Response("Forbidden", { status: 403 });
 }
 
 export async function POST(request) {
   const raw = await request.text();
-  if (!isValidSignature(raw, request.headers.get("x-hub-signature-256"))) {
-    console.warn("[webhook] rejected: bad or missing signature");
+  const sig = request.headers.get("x-hub-signature-256");
+  console.log(`[webhook] POST ${raw.length} bytes, signature ${sig ? "present" : "missing"}, app secret ${config.appSecret ? "set" : "NOT SET"}`);
+  if (!isValidSignature(raw, sig)) {
+    console.warn("[webhook] rejected: bad or missing signature (check WHATSAPP_APP_SECRET)");
     return new Response("Invalid signature", { status: 401 });
   }
 
@@ -47,7 +51,11 @@ export async function processPayload(body) {
     for (const change of entry.changes ?? []) {
       const value = change.value ?? {};
       const ourNumber = value.metadata?.phone_number_id;
-      if (config.phoneNumberId && ourNumber && ourNumber !== config.phoneNumberId) continue;
+      console.log(`[webhook] field=${change.field} number=${ourNumber} messages=${value.messages?.length ?? 0} statuses=${value.statuses?.length ?? 0}`);
+      if (config.phoneNumberId && ourNumber && ourNumber !== config.phoneNumberId) {
+        console.warn(`[webhook] ignored: phone_number_id ${ourNumber} is not WHATSAPP_PHONE_NUMBER_ID`);
+        continue;
+      }
 
       /* Coexistence: a staff member answered from the WhatsApp Business app. */
       if (change.field === "smb_message_echoes") {
@@ -63,6 +71,7 @@ export async function processPayload(body) {
         if (!(await claimMessage(message.id))) continue; // duplicate delivery
         markRead(message.id).catch(() => {});
         const replies = await handleIncoming({ phone: message.from, profileName: names[message.from], message });
+        console.log(`[webhook] ${message.type} from ...${message.from.slice(-4)} -> ${replies.length} replies`);
         for (const reply of replies) await sendMessage(message.from, reply);
       }
       /* value.statuses (sent/delivered/read) are ignored on purpose. */
