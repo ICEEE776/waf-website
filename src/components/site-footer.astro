@@ -106,7 +106,7 @@ const arrow = '<path d="M5 12h14M13 6l6 6-6 6"/>';
         {
           legal.map((item) => (
             <li>
-              {item.url ? <a href={item.url}>{item.label}</a> : <span title={tx.soon}>{item.label}</span>}
+              {item.url ? <a href={item.url.startsWith("/") ? localizePath(item.url, lang) : item.url}>{item.label}</a> : <span title={tx.soon}>{item.label}</span>}
             </li>
           ))
         }

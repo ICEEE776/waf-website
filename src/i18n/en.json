@@ -267,5 +267,72 @@
     "ctaTitle": "Visit your nearest branch",
     "ctaBranches": "Visit your nearest branch",
     "ctaCall": "Call us"
+  },
+  "privacyPage": {
+    "title": "Privacy policy | WAF Modern Company",
+    "description": "How WAF Modern Company collects, uses and protects your personal data on our website and on WhatsApp.",
+    "home": "Home",
+    "heading": "Privacy policy",
+    "intro": "We respect your privacy. This page explains what data we collect, why, and how we protect it.",
+    "updated": "Last updated: December 2026",
+    "sections": [
+      {
+        "title": "Who we are",
+        "body": [
+          "WAF Modern Company (WAF) provides tire, battery, oil and car accessory services through its branches in Riyadh. This policy covers our website and the company's official WhatsApp account."
+        ]
+      },
+      {
+        "title": "Data we collect",
+        "body": [
+          "When you message us on WhatsApp: your mobile number and WhatsApp profile name, the text of your messages, and the district or location you send us to find the nearest branch.",
+          "When you browse the website: we do not ask you to create an account and we do not collect personal data through forms. Hosting servers may log general technical data (such as browser type and visit time) for operation and security."
+        ]
+      },
+      {
+        "title": "How we use your data",
+        "body": [
+          "To answer your questions, find your nearest branch, and pass your chat to one of our staff when needed.",
+          "To improve our services by learning which services and districts are most requested.",
+          "We do not sell your data, and we do not send you marketing messages without your consent."
+        ]
+      },
+      {
+        "title": "The automated WhatsApp assistant",
+        "body": [
+          "WhatsApp messages are first answered by an automated assistant, which uses an artificial intelligence service to understand your request (such as the service you need and your district). Replies are built from our published services and branches data, and you can ask to talk to a staff member at any time."
+        ]
+      },
+      {
+        "title": "Who we share your data with",
+        "body": [
+          "We share data only with the technical service providers needed to run the service, and only as much as needed: Meta (the WhatsApp Business platform), the artificial intelligence provider that reads the message text, and our hosting and database providers. We do not disclose it to anyone else unless an official authority requires it by law."
+        ]
+      },
+      {
+        "title": "Storage and protection",
+        "body": [
+          "Chat and request records are kept in a protected database that only authorised staff can access. We keep them as long as needed to serve you and improve the service, then delete or anonymise them."
+        ]
+      },
+      {
+        "title": "Your rights",
+        "body": [
+          "Under the Personal Data Protection Law of the Kingdom of Saudi Arabia, you may ask to access, correct or delete your data, and withdraw your consent to its processing. Just message us on WhatsApp or call us."
+        ]
+      },
+      {
+        "title": "Contact us",
+        "body": [
+          "For any question about this policy or your data, contact us at {phone}."
+        ]
+      },
+      {
+        "title": "Changes to this policy",
+        "body": [
+          "We may update this policy when needed and will publish the latest version on this page with its last-updated date."
+        ]
+      }
+    ]
   }
 }

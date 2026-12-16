@@ -1,0 +1,81 @@
+---
+// Privacy policy (/ar/privacy-policy, /en/privacy-policy). Texts live in
+// src/i18n (privacyPage). Also the privacy URL Meta asks for (WhatsApp bot).
+import BaseLayout from "../../../layouts/base-layout.astro";
+import SiteHeader from "../../../components/site-header.astro";
+import SiteFooter from "../../../components/site-footer.astro";
+import SvcPageHeader from "../../../components/services/svc-page-header.astro";
+import { site } from "../../../data/index.js";
+import { t, localizePath, getLangStaticPaths } from "../../../i18n/index.js";
+import "../../../css/components/services-catalog.css";
+import "../../../css/components/about-page.css";
+
+export const getStaticPaths = getLangStaticPaths;
+
+const lang = Astro.params.lang as "ar" | "en";
+const tx = t(lang).privacyPage;
+const fill = (s: string) => s.replaceAll("{phone}", site.phone);
+---
+
+<BaseLayout lang={lang} title={tx.title} description={tx.description}>
+  <SiteHeader lang={lang} />
+
+  <main class="svc-page about-page">
+    <SvcPageHeader
+      lang={lang}
+      crumbs={[{ label: tx.home, href: localizePath("/", lang) }, { label: tx.heading }]}
+      title={tx.heading}
+      intro={tx.intro}
+    />
+
+    <section class="svc-section svc-section--light" data-header-theme="light">
+      <div class="svc-wrap pp">
+        <p class="pp-updated">{tx.updated}</p>
+        {
+          tx.sections.map((section: { title: string; body: string[] }) => (
+            <section class="pp-block">
+              <h2 class="svc-h2">{section.title}</h2>
+              {section.body.map((p) => (
+                <p class="ab-text pp-text">
+                  {p.includes("{phone}") ? (
+                    <>
+                      {fill(p).split(site.phone)[0]}
+                      <a href={`tel:${site.phone}`} dir="ltr">{site.phone}</a>
+                      {fill(p).split(site.phone)[1]}
+                    </>
+                  ) : (
+                    p
+                  )}
+                </p>
+              ))}
+            </section>
+          ))
+        }
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter lang={lang} />
+</BaseLayout>
+
+<style>
+  .pp > * {
+    max-width: 820px;
+  }
+  .pp-updated {
+    margin: 0 0 32px;
+    font-size: 15px;
+    color: var(--svc-muted-light);
+  }
+  .pp-block + .pp-block {
+    margin-top: 40px;
+  }
+  .pp-text {
+    max-width: none;
+    margin-top: 12px;
+  }
+  .pp-text a {
+    color: inherit;
+    text-decoration: underline;
+  }
+</style>
