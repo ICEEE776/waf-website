@@ -3,7 +3,7 @@
 بوت واتساب لشركة واف الحديث يعمل على **WhatsApp Cloud API** (ميتا) ويُستضاف كـ Vercel Function.
 
 - يرحّب بالعميل بأزرار: **الخدمات · أقرب فرع · التحدث مع موظف**.
-- يفهم الكتابة الحرة باللهجة وبالأخطاء الإملائية ("أبي أغير بطارية وأنا في الملقا") عن طريق Claude.
+- يفهم الكتابة الحرة باللهجة وبالأخطاء الإملائية ("أبي أغير بطارية وأنا في الملقا") عن طريق الذكاء الاصطناعي (OpenAI أو Claude).
 - يرد بالعربي، وبالإنجليزي إذا كتب العميل بالإنجليزي.
 - **يجاوب من بيانات الموقع فقط** (`src/data/services-catalog.json` و `branches.json` و `site.json`).
   Claude يقرأ الرسالة فقط ويحدد (الطلب، الخدمة، الحي)، ونص الرد يُبنى من بيانات الموقع،
@@ -75,11 +75,16 @@ npm run simulate -- "ابي اغير بطارية وانا في الملقا"   
 12. **تجربة**: أرسل "السلام عليكم" للرقم من جوال ثاني، لازم يوصلك الترحيب بالأزرار.
     إذا ما وصل: Vercel ← المشروع ← Logs.
 
-### مفتاح Claude
+### مفتاح الذكاء الاصطناعي (OpenAI أو Claude)
 
-console.anthropic.com ← API Keys ← Create Key ← `ANTHROPIC_API_KEY` في Vercel.
-الموديل الافتراضي `claude-opus-5-5` بجهد منخفض (`effort: low`)؛ تقدر تغيّره بـ `CLAUDE_MODEL`.
-إذا تعطل Claude أو ما فيه مفتاح، البوت يكمل بقواعد الكلمات.
+يكفي مفتاح واحد في Vercel:
+- **OpenAI**: platform.openai.com ← API Keys ← Create new secret key ← `OPENAI_API_KEY`.
+  الموديل الافتراضي `gpt-6-luna` (اقتصادي)، وتقدر تغيّره بـ `OPENAI_MODEL`.
+- **Claude**: console.anthropic.com ← API Keys ← Create Key ← `ANTHROPIC_API_KEY`.
+  الموديل الافتراضي `claude-opus-5-5` بجهد منخفض، وتقدر تغيّره بـ `CLAUDE_MODEL`.
+
+إذا المفتاحين موجودين يُستخدم OpenAI، و`AI_PROVIDER=anthropic` يفرض Claude.
+إذا تعطل الموديل أو ما فيه مفتاح، البوت يكمل بقواعد الكلمات.
 
 ## الملفات
 
@@ -87,7 +92,7 @@ console.anthropic.com ← API Keys ← Create Key ← `ANTHROPIC_API_KEY` في V
 |---|---|
 | `api/webhook.js` | الـ webhook: تحقق ميتا (GET)، التوقيع، استقبال الرسائل والإرسال (POST) |
 | `lib/bot.js` | منطق المحادثة |
-| `lib/nlu.js` | فهم الرسالة بـ Claude (مع بديل بالكلمات) |
+| `lib/nlu.js` | فهم الرسالة بـ OpenAI أو Claude (مع بديل بالكلمات) |
 | `lib/replies.js` | كل نصوص الردود بالعربي والإنجليزي |
 | `lib/catalog.js` | يقرأ الخدمات والفروع من `src/data` |
 | `lib/geo.js` | مطابقة أسماء الأحياء وحساب أقرب فرع |

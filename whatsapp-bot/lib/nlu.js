@@ -1,9 +1,10 @@
 /* Understanding a customer's message.
-   Claude only *reads* the message and fills a fixed JSON form (intent, service,
+   The AI model (OpenAI or Claude, whichever key is set) only *reads* the message and fills a fixed JSON form (intent, service,
    district). It never writes the reply: every answer the customer sees is built
    from the site's data in replies.js, so prices or facts cannot be made up. */
 
 import Anthropic from "@anthropic-ai/sdk";
+import OpenAI from "openai";
 import { config } from "./config.js";
 import { domains, services, guessService } from "./catalog.js";
 import { districts, findDistrict, findDistrictInText } from "./geo.js";
@@ -56,12 +57,36 @@ ${districts.map((d) => d.ar).join("، ")}`;
 
 let client = null;
 const getClient = () => (client ??= new Anthropic({ apiKey: config.anthropicKey, timeout: 15_000, maxRetries: 1 }));
+let openai = null;
+const getOpenAI = () => (openai ??= new OpenAI({ apiKey: config.openaiKey, timeout: 15_000, maxRetries: 1 }));
+
+/* Which AI reads the messages: AI_PROVIDER if set, otherwise whichever key exists (OpenAI first). */
+export function aiProvider() {
+  const wanted = config.aiProvider;
+  if (wanted === "openai" && config.openaiKey) return "openai";
+  if (wanted === "anthropic" && config.anthropicKey) return "anthropic";
+  if (config.openaiKey) return "openai";
+  if (config.anthropicKey) return "anthropic";
+  return null;
+}
+
+const contextNote = (context) =>
+  context?.pendingService || context?.stage ? `\n\n(Conversation state: ${JSON.stringify(context)})` : "";
+
+/* OpenAI reads the message; null if the answer is unusable (the caller then uses the rules). */
+async function askOpenAI(text, context) {
+  const res = await getOpenAI().responses.create({
+    model: config.openaiModel,
+    instructions: SYSTEM,
+    input: `Customer message:\n${text}${contextNote(context)}`,
+    text: { format: { type: "json_schema", name: "waf_message", schema: SCHEMA, strict: true } },
+  });
+  return res.output_text ? JSON.parse(res.output_text) : null;
+}
 
 /* Claude reads the message; null if the call fails (the caller then uses the rules below). */
 async function askClaude(text, context) {
-  const note = context?.pendingService || context?.stage
-    ? `\n\n(Conversation state: ${JSON.stringify(context)})`
-    : "";
+  const note = contextNote(context);
   const res = await getClient().beta.messages.create({
     model: config.claudeModel,
     max_tokens: 1024,
@@ -105,9 +130,10 @@ export function understandWithRules(text) {
 
 /* Main entry: { intent, language, domain, service, district, asks_unknown_fact, via }. */
 export async function understand(text, context = {}) {
-  if (config.anthropicKey) {
+  const provider = aiProvider();
+  if (provider) {
     try {
-      const r = await askClaude(text, context);
+      const r = provider === "openai" ? await askOpenAI(text, context) : await askClaude(text, context);
       if (r && INTENTS.includes(r.intent)) {
         const district = findDistrict(r.district_name) ?? findDistrictInText(text);
         return {
@@ -118,11 +144,11 @@ export async function understand(text, context = {}) {
           district,
           districtText: district ? null : r.district_name,
           asks_unknown_fact: r.asks_unknown_fact,
-          via: "claude",
+          via: provider === "openai" ? "openai" : "claude",
         };
       }
     } catch (err) {
-      console.error("[nlu] Claude call failed, using rules:", err?.status ?? "", err?.message ?? err);
+      console.error(`[nlu] ${provider} call failed, using rules:`, err?.status ?? "", err?.message ?? err);
     }
   }
   return understandWithRules(text);

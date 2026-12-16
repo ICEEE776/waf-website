@@ -13,6 +13,7 @@ import readline from "node:readline";
 
 const { handleIncoming } = await import("../lib/bot.js");
 const { config } = await import("../lib/config.js");
+const { aiProvider } = await import("../lib/nlu.js");
 
 let phone = "966500000001";
 let n = 0;
@@ -36,7 +37,8 @@ function toMessage(line) {
   return { id, type: "text", text: { body: line } };
 }
 
-console.log(`WAF bot — local test (${config.anthropicKey ? `Claude: ${config.claudeModel}` : "keyword rules, no API key"})`);
+const ai = aiProvider();
+console.log(`WAF bot — local test (${ai === "openai" ? `OpenAI: ${config.openaiModel}` : ai === "anthropic" ? `Claude: ${config.claudeModel}` : "keyword rules, no API key"})`);
 console.log("Write like a customer. /loc lat lng · /btn id · /new · /quit\n");
 
 const rl = readline.createInterface({ input: process.stdin, output: process.stdout, prompt: "\n👤 " });
