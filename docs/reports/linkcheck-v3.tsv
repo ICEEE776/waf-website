@@ -1,0 +1,102 @@
+1	OK	ace.aaa.com tire safety tips: confirms pressure sentence
+2	OK	ajel.sa (tint vehicles) - not used
+3	OK	capitalone bent wheels: press+heat straightening confirmed
+5	OK-PARTIAL	autel: brands where registration first appeared (not "most common") -> reworded
+7	OK-PARTIAL	lazada: custom-fit by make/model/year + side airbags; no headrest cutouts -> reworded
+9	OK	bestcaraudio films: ceramic 3-6x heat confirmed
+10	OK	capitalone alarms confirmed
+11	OK	autoguide cabin filter yearly confirmed
+12	PARTIAL	aaa club alliance CCA: 30s definition ok; "higher not always better" NOT stated -> clause dropped
+14	OK	continental sidewall confirmed
+16	FAIL	engineerfix: does not open (client error)
+13	PARTIAL	aaa club alliance jumper cables: says run at least 30 min (not 20-30) -> reworded
+15	OK	continental alignment (vibration often balance)
+17	OK	jalopnik vinyl lifespans confirmed
+18	OK	napa: other causes of vibration
+20	PARTIAL	logistimatics: 2 wires (power+ground), ignition optional; hidden -> reworded
+21	OK	aaa jump-start cable order confirmed
+23	OK	kia sidewall labeling
+24	OK	parkers: aid, not a substitute
+25	OK	ricks alternator symptoms
+26	OK	sabq tint 30% + medical exception
+28	OK	speakerdeck paint protection guide
+29	OK	theshopmag films dyed/carbon/ceramic
+30	OK	truecar alternator symptoms
+31	FAIL-CLAIM	varta batteryworld: opens, but does not say EFB=start-stop / AGM=high loads
+32	FAIL	webharvest NHTSA archive: rate-limit page, could not read
+33	OK	aaa engine oil (drain, new oil, filter; dark/low oil)
+34	OK	aa1car: fuel filters per OEM interval
+37	OK	aaa battery life hot ~3y vs 5+; type/size/terminals/CCA or Ah
+42	OK	aaa acg camber/caster/toe
+43	OK	airtasker ppf vs ceramic
+60	FAIL	consumerreports (hot weather battery, long URL): does not open (client error)
+45	OK	almuraba tint 30%
+46	FAIL-CLAIM	autocar: does not say suspension must be fixed before alignment -> FAQ dropped
+47	OK	autozone charging voltages + components
+48	OK	bestcaraudio parking safety systems
+49	PARTIAL	bmwblog: PPF urethane vs chips; no self-healing mention
+50	OK	brickhouse hardwired GPS alerts, subscription, remote cut-off
+53	OK	bridgestone repair conditions
+54	OK	carexpert ultrasonic 3-5 m
+55	OK	cars.com scuffed still-round wheel cosmetic
+58	PARTIAL	consumerreports hot weather: yearly load test after 2 years (for everyone, not hot areas only); no EFB -> reworded
+57	OK	chemicalguys ppf vs ceramic, can combine
+62	OK	continental repair: sidewall/shoulder/bulge/run-flat -> replace
+64	OK	crutchfield 5-step stereo
+65	FAIL-CLAIM	discounttire rim: no bead seat, no bolt pattern/offset fitment -> those lines dropped
+67	OK	dubizzle heat+sand
+69	OK	ebay transmission fluid & filter
+70	PARTIAL	edmunds wrap: hand wash + pro install; no weekly / no wax -> reworded
+72	PARTIAL	goodyear tpms direct/indirect + sensor damage; no aftermarket programming
+73	OK	hotcars PPF polyurethane, TPU self-heal
+4	PARTIAL	capitalone wrap vs paint: dents/peeling + no wax + at least weekly wash (no hand-wash / bird droppings) -> reworded
+74	OK	jalopnik bent rim: light bends straightened, cracks replace, vibration
+75	OK	jdpower dirt on sensors/lens
+76	OK	jegs check wiring/cables/belt first
+77	PARTIAL	kbb jump: drive at least 20 min; disconnect reverse order -> reworded "20 دقيقة على الأقل"
+80	OK	les schwab toe most important for tire life
+81	OK	mavis balancing vs alignment
+82	PARTIAL	michelin repairable: only Michelin's rules (demount and inspect) 
+85	OK	midtronics battery registration
+87	OK	overdrive corroded terminals
+83	PARTIAL	michelin rotation: 5,000-7,000 mi (≈8,000-11,000 km), not 8,000-13,000 km -> corrected; nitrogen slows pressure loss
+88	OK	pirelli alignment
+89	OK	slashgear paint lasts longer than wrap
+91	OK	startrescue full or high-risk coverage
+92	OK	sunjournal front/rear vibration
+93	OK	techradar head unit/speakers/pre-outs
+95	OK	thedrive tpms 25%, 5-10 y battery, non-OEM programming
+96	OK	tomsguide jump order
+98	OK	ustires repair basics
+99	OK	varta BEM: many brands self-learn new battery
+39	OK	aaa plug vs patch: plug temporary
+51	OK	brickhouse livewire volt
+56	OK	cars.com vinyl 3-7 years
+66	FAIL-CLAIM	discounttire alignment steps: no interval -> "once a year" dropped
+68	OK	dubizzle alarm types (audible, silent via app, immobiliser, GPS)
+71	OK	edmunds: dies again -> alternator or battery
+78	OK	kbb tire numbers
+85b	OK	midtronics: unregistered BMS keeps old charging profile, shortens life
+86	OK	okaz tint fine (not used)
+101	OK	yelp car alarms
+6	OK	lazada: snug wrinkle-free fit needs professional fitting
+19	OK	napa filters: engine air filter after 20,000 mi
+22	OK	aaa mwg alignment or balance
+36	OK	aaa ATF service: owner's manual
+59	OK	consumerreports synthetic oil (3,000 mi outdated, manual, heat/cold, low viscosity)
+63	OK	continental wheel alignment
+79	OK	kbb transmission fluid: fluid + filter, not pan drain only
+90	OK	slideshare tpms (weak source; not needed, Goodyear+The Drive cover it)
+97	OK	ustires puncture repair procedures PDF
+100	FAIL	vehicleservicepros: blocks automated reading (robots) - claim covered by Midtronics
+38	OK	aaa oil intervals (5,000-7,500; blend ~6,000; synthetic 10,000-15,000)
+40	OK	aaa balance vs alignment
+44	OK	almuraba tint specs (not used: conflicting text)
+27	OK	sabq tint fine 900 (not used)
+94	PARTIAL	techradar subs/amps: interior panels, power/ground, mount amp+sub (not "door panels") -> reworded
+52	OK	brickhouse livewire dash
+84	OK	michelin rotation guide
+61	FAIL	consumerreports synthetic oil (long URL): does not open; short URL 59 covers it
+35	OK	aaa when to replace battery (8 warning signs)
+8	NOT-CHECKED	lazada (3rd): web-fetch budget ran out; claim covered by 7
+41	NOT-CHECKED	aaa when-to-replace (lowercase duplicate of 35)

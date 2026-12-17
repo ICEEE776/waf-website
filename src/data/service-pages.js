@@ -8,12 +8,18 @@ import brandsFile from "./brands.json";
 const pages = [...file.pages].sort((a, b) => a.order - b.order);
 const slugs = new Set(pages.map((p) => p.slug));
 
-/* Services WAF does not offer. They must never appear on the site. */
+/* Services WAF does not offer (towing, fuel delivery, opening locked cars).
+   They must never appear on the site. Fuel filters are a normal oil-service topic,
+   so only fuel *delivery* wording is banned. */
 const BANNED = [
   /سحب\s*(ال)?(مركب|سيار)/, /تسحبون/, /ونش/, /سطح[هة]\b/,
-  /وقود/, /فتح\s*(ال)?(مركب|سيار|أبواب)/,
-  /\btow(ing|ed|s)?\b/i, /\bfuel\b/i, /\block[\s-]?out\b/i,
+  /(توصيل|إيصال|نوصل|نفاد|نفد)\s*(ال)?(وقود|بنزين|ديزل)/, /فتح\s*(ال)?(مركب|سيار|أبواب)/,
+  /\btow(ing|ed|s)?\b/i, /\bfuel\s+(delivery|deliveries|drop)\b/i, /\bout\s+of\s+(fuel|gas|petrol)\b/i, /\block[\s-]?out\b/i,
 ];
+
+/* Text written for the owner, or a gap, is never published (owner, 2026-12-17):
+   no [ ], no [يُستكمل] / [To be completed], no "according to the owner" notes. */
+const UNPUBLISHABLE = [/[\[\]]/, /يُ?ستكمل/, /to be completed/i, /صاحب الشركة/, /بحسب إفادة/, /مؤكد من الإدارة/];
 
 const fail = (msg) => {
   throw new Error(`service-pages.json: ${msg}`);
@@ -50,6 +56,9 @@ for (const page of pages) {
     if (Boolean(text.ar) !== Boolean(text.en)) fail(`${path} has only one language`);
     for (const re of BANNED) {
       if (re.test(text.ar) || re.test(text.en)) fail(`${path} mentions a service WAF does not offer (${re})`);
+    }
+    for (const re of UNPUBLISHABLE) {
+      if (re.test(text.ar) || re.test(text.en)) fail(`${path} has text that is not for publication (${re})`);
     }
   }
 }
