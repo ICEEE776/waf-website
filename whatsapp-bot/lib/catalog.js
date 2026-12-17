@@ -5,7 +5,8 @@ import site from "../../src/data/site.json" with { type: "json" };
 import servicePages from "../../src/data/service-pages.json" with { type: "json" };
 import branchesFile from "../../src/data/branches.json" with { type: "json" };
 import groupsFile from "../../src/data/service-groups.json" with { type: "json" };
-import { normalizeAr } from "./text.js";
+import brandsFile from "../../src/data/brands.json" with { type: "json" };
+import { normalizeAr, placeKey } from "./text.js";
 
 export { site };
 
@@ -58,6 +59,59 @@ export const isOpen24h = (b) =>
 
 export const branchName = (b, lang) => b.name?.[lang] ?? b.name?.ar ?? b.slug;
 
+/* Every branch open all day, every day: the welcome then says "24 hours". */
+export const allOpen24h = () => branches.length > 0 && branches.every(isOpen24h);
+
+/* The branch's service groups as labels ("إطارات، بطاريات"), from service-groups.json. */
+export const branchServiceLabels = (b, lang) =>
+  serviceGroups.filter((g) => (b.serviceGroups ?? []).includes(g.id)).map((g) => g.label[lang]);
+
+/* Does this branch offer the service? null when the service is not per branch (roadside, wheels). */
+export function branchOffers(b, serviceSlug, domainSlug = null) {
+  const page = serviceSlug ? getService(serviceSlug)?.domain : domainSlug;
+  if (!page) return null;
+  const groups = groupsForPage(page);
+  if (!groups.length) return null;
+  return (b.serviceGroups ?? []).some((id) => groups.includes(id));
+}
+
+/* Branches whose district has this name (branches.json district, matched by name only:
+   no district coordinates are used to place the customer). */
+export function branchesInDistrict(name) {
+  if (!name) return [];
+  const key = placeKey(name);
+  if (key.length < 2) return [];
+  return branches.filter((b) => placeKey(b.district?.ar ?? "") === key || placeKey(b.district?.en ?? "") === key);
+}
+
+/* A branch district named inside a free sentence ("ابي بطارية وانا في الدار البيضاء"). */
+export function branchDistrictInText(text) {
+  const words = String(text).split(/\s+/).filter(Boolean);
+  for (let size = 3; size >= 1; size--) {
+    for (let i = 0; i + size <= words.length; i++) {
+      const found = branchesInDistrict(words.slice(i, i + size).join(" "));
+      if (found.length) return found;
+    }
+  }
+  return [];
+}
+
+/* What the welcome lists: the branch service groups, then roadside assistance (not per branch). */
+export function servicesLine(lang) {
+  const names = serviceGroups.map((g) => g.label[lang]);
+  const roadside = getDomain("roadside-assistance");
+  if (roadside) names.push(roadside.name[lang]);
+  return names;
+}
+
+/* Confirmed brands only (brands.json), for "عندكم ميشلان؟". */
+export const brands = (brandsFile.brands ?? []).filter((b) => b.confirmed);
+
+export function brandInText(text) {
+  const t = ` ${normalizeAr(text)} `;
+  return brands.find((b) => [b.name, b.nameAr].filter(Boolean).some((n) => t.includes(` ${normalizeAr(n)} `))) ?? null;
+}
+
 export function mapsUrl(b) {
   if (b.mapsUrl) return b.mapsUrl;
   return `https://www.google.com/maps/search/?api=1&query=${b.lat},${b.lng}`;
@@ -66,14 +120,14 @@ export function mapsUrl(b) {
 /* Words customers use for each area, for the no-AI fallback only.
    Claude does the real understanding; this keeps the local test mode useful. */
 const DOMAIN_WORDS = {
-  tires: ["كفر", "كفرات", "تاير", "تواير", "اطار", "اطارات", "tire", "tires", "tyre", "tyres"],
+  tires: ["كفر", "كفرات", "كفراتي", "كفرين", "تاير", "تايرات", "تواير", "اطار", "اطارات", "tire", "tires", "tyre", "tyres"],
   "tire-repair": ["بنشر", "puncture"],
-  "wheel-balancing": ["ترصيص", "balancing"],
-  "wheel-alignment": ["ميزان", "alignment"],
-  wheels: ["جنط", "جنوط", "wheel", "wheels", "rim", "rims"],
-  oils: ["زيت", "زيوت", "فلتر", "فلاتر", "oil", "filter", "coolant"],
-  batteries: ["بطاريه", "بطاريات", "بطريه", "battery", "batteries"],
-  "car-accessories": ["شاشه", "كاميرا", "حساس", "حساسات", "سماعات", "اكسسوار", "اكسسوارات", "زينه", "تظليل", "عازل", "عوازل", "تنت", "حمايه", "نانو", "سيراميك", "فرش", "تغليف", "screen", "camera", "sensor", "accessories", "tint", "tinting", "ppf", "ceramic", "wrap"],
+  "wheel-balancing": ["ترصيص", "رصاص", "وزن الكفرات", "balancing"],
+  "wheel-alignment": ["ميزان", "ميزانيه", "alignment"],
+  wheels: ["جنط", "جنوط", "رنق", "رنقات", "wheel", "wheels", "rim", "rims"],
+  oils: ["زيت", "زيوت", "دهن", "غيار دهن", "فلتر", "فلاتر", "oil", "filter", "coolant"],
+  batteries: ["بطاريه", "بطاريات", "بطريه", "بطاري", "battery", "batteries"],
+  "car-accessories": ["عازل حراري", "افلام", "ستيكر", "شاشه", "كاميرا", "حساس", "حساسات", "سماعات", "اكسسوار", "اكسسوارات", "زينه", "تظليل", "عازل", "عوازل", "تنت", "حمايه", "نانو", "سيراميك", "فرش", "تغليف", "screen", "camera", "sensor", "accessories", "tint", "tinting", "ppf", "ceramic", "wrap"],
   "roadside-assistance": ["طريق", "متنقل", "علقت", "خربت", "roadside"],
 };
 

@@ -8,6 +8,8 @@ delete process.env.ANTHROPIC_API_KEY;
 delete process.env.OPENAI_API_KEY;
 delete process.env.SUPABASE_URL;
 process.env.DRY_RUN = "1";
+process.env.STAFF_ALERT_NUMBER = "966500000000"; // staff alerts go to the dry-run log
+console.log = () => {}; // keep the dry-run and request logs out of the test output
 
 const { findDistrict, findDistrictInText, nearestBranches } = await import("../lib/geo.js");
 const { branches, domains } = await import("../lib/catalog.js");
@@ -53,27 +55,28 @@ test("Meta signature check", () => {
   assert.equal(isValidSignature(body, sig, ""), false);
 });
 
-test("first hello gets the welcome with the three buttons", async () => {
+/* Changed with the approved reply style (2026-12-17): the welcome is plain text, no buttons. */
+test("first hello gets the welcome, as text with no buttons", async () => {
   const r = await say("1", "السلام عليكم");
   assert.equal(r.length, 1);
-  assert.match(r[0].interactive.body.text, /أهلًا بك في WAF، كيف أقدر أساعدك؟/);
-  assert.deepEqual(
-    r[0].interactive.action.buttons.map((b) => b.reply.title),
-    ["الخدمات", "أقرب فرع", "التحدث مع موظف"],
-  );
+  assert.equal(r[0].type, "text");
+  assert.match(r[0].text.body, /^وعليكم السلام ورحمة الله وبركاته، ارحب حياك، كيف ممكن أخدمك؟ أمر/);
+  assert.match(r[0].text.body, /24 ساعة/);
 });
 
 test("English customer gets English replies", async () => {
   assert.equal(detectLang("hello"), "en");
   const r = await say("2", "hello");
-  assert.match(r[0].interactive.body.text, /Welcome to WAF/);
+  assert.match(r[0].text.body, /welcome!.*How can I help you/i);
 });
 
-test("service + district in one sentence → nearest branch card", async () => {
-  const r = await say("3", "ابي اغير بطارية وانا في الملقا");
+/* Changed (2026-12-17): a district is matched by name with our branches only, so the example
+   uses a district that has a branch (Al-Malqa has none: the bot asks for the location 📍). */
+test("service + district in one sentence → branch card", async () => {
+  const r = await say("3", "ابي اغير بطارية وانا في القيروان");
   const card = r.find((m) => m.interactive?.type === "cta_url");
   assert.ok(card, "has a map button");
-  assert.match(card.interactive.body.text, /أقرب فرع لك/);
+  assert.match(card.interactive.body.text, /فرعنا في حيّك/);
   assert.match(card.interactive.body.text, /استبدال البطارية/);
   // The branch's own Google Maps link (mapsUrl) when it has one, else a search by coordinates.
   assert.match(card.interactive.action.parameters.url, /^https:\/\/(www\.google\.com\/maps|maps\.app\.goo\.gl)\//);
@@ -121,7 +124,7 @@ test("hand-off: bot goes quiet until the customer types القائمة", async (
   assert.match(allText(h), /حوّلت محادثتك لموظف/);
   assert.deepEqual(await say("9", "متى تفتحون؟"), []);
   const back = await say("9", "القائمة");
-  assert.equal(back[0].interactive.type, "button");
+  assert.equal(back[0].interactive.type, "list"); // changed (2026-12-17): the menu is a list now
 });
 
 test("staff reply from the Business app (echo) silences the bot", async () => {
