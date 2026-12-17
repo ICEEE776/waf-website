@@ -5,6 +5,7 @@
 // Mobile: menu button at the start, logo in the middle, AR | EN at the end.
 // The menu is a half-width panel that slides in from the button side.
 import { site } from "../data/index.js";
+import { telHref } from "../data/contact.js";
 import { t, localizePath, switchLangPath } from "../i18n/index.js";
 
 interface Props {
@@ -66,9 +67,9 @@ const langHref = switchLangPath(current, otherLang);
     </div>
 
     <div class="nav-end">
-      <a href={`tel:${site.phone}`} class="contact-btn">{tx.contact}</a>
+      <a href={telHref("customerService")} class="contact-btn">{tx.contact}</a>
 
-      <a class="lang-switch" href={langHref} hreflang={otherLang} aria-label={tx.switchLangLabel}>
+      <a class="lang-switch" href={langHref} hreflang={otherLang} aria-label={`AR EN – ${tx.switchLangLabel}`}>
         <span class:list={{ "is-current": lang === "ar" }} lang="ar">AR</span>
         <span class="lang-sep" aria-hidden="true">|</span>
         <span class:list={{ "is-current": lang === "en" }} lang="en">EN</span>

@@ -5,7 +5,7 @@ import BaseLayout from "../../../layouts/base-layout.astro";
 import SiteHeader from "../../../components/site-header.astro";
 import SiteFooter from "../../../components/site-footer.astro";
 import SvcPageHeader from "../../../components/services/svc-page-header.astro";
-import { site } from "../../../data/index.js";
+import { phoneOf, telHref } from "../../../data/contact.js";
 import { t, localizePath, getLangStaticPaths } from "../../../i18n/index.js";
 import "../../../css/components/services-catalog.css";
 import "../../../css/components/about-page.css";
@@ -14,7 +14,8 @@ export const getStaticPaths = getLangStaticPaths;
 
 const lang = Astro.params.lang as "ar" | "en";
 const tx = t(lang).privacyPage;
-const fill = (s: string) => s.replaceAll("{phone}", site.phone);
+const phone = phoneOf("customerService");
+const fill = (s: string) => s.replaceAll("{phone}", phone);
 ---
 
 <BaseLayout lang={lang} title={tx.title} description={tx.description}>
@@ -39,9 +40,9 @@ const fill = (s: string) => s.replaceAll("{phone}", site.phone);
                 <p class="ab-text pp-text">
                   {p.includes("{phone}") ? (
                     <>
-                      {fill(p).split(site.phone)[0]}
-                      <a href={`tel:${site.phone}`} dir="ltr">{site.phone}</a>
-                      {fill(p).split(site.phone)[1]}
+                      {fill(p).split(phone)[0]}
+                      <a href={telHref("customerService")} dir="ltr">{phone}</a>
+                      {fill(p).split(phone)[1]}
                     </>
                   ) : (
                     p

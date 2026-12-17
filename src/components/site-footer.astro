@@ -5,6 +5,7 @@
 // Mobile:  huge logo, tagline, social icons, copyright row only.
 // Data: src/data/site.json. Text: src/i18n. Earlier versions: _archive/legacy-components/
 import { site } from "../data/index.js";
+import { whatsappHref } from "../data/contact.js";
 import { t, pick, localizePath } from "../i18n/index.js";
 
 interface Props {
@@ -14,7 +15,7 @@ interface Props {
 const { lang } = Astro.props;
 const tx = t(lang).footer;
 
-const whatsapp = `https://wa.me/${site.whatsapp}`;
+const whatsapp = whatsappHref("customerService");
 
 const links = [
   { href: localizePath("/branches/", lang), label: tx.linkBranches },

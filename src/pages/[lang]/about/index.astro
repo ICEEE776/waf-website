@@ -10,6 +10,7 @@ import Icon from "../../../components/Icon.astro";
 import AboutStats from "../../../components/about/about-stats.astro";
 import BrandsMarquee from "../../../components/about/brands-marquee.astro";
 import { site } from "../../../data/index.js";
+import { telHref, whatsappHref, mailHref, email } from "../../../data/contact.js";
 import { getServicePages } from "../../../data/service-pages.js";
 import { t, pick, localizePath, getLangStaticPaths } from "../../../i18n/index.js";
 import "../../../css/components/services-catalog.css";
@@ -21,9 +22,22 @@ const lang = Astro.params.lang as "ar" | "en";
 const tx = t(lang).aboutPage;
 const about = t(lang).about;
 const domains = getServicePages();
+
+/* Organization: name, email and phone only (no address, no ratings). */
+const organization = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: pick(site.name, lang),
+  alternateName: pick(site.name, lang === "ar" ? "en" : "ar"),
+  url: new URL(localizePath("/", lang), site.url).href,
+  logo: new URL(site.logo, site.url).href,
+  email,
+  telephone: site.contact.customerService.intl,
+};
 ---
 
 <BaseLayout lang={lang} title={tx.title} description={tx.description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(organization)} />
   <SiteHeader lang={lang} />
 
   <main class="svc-page about-page">
@@ -70,6 +84,7 @@ const domains = getServicePages();
             ))
           }
         </ul>
+        <p class="ab-all"><a class="svc-pill svc-pill--ghost" href={localizePath("/services/", lang)}>{tx.allServices}</a></p>
       </div>
     </section>
 
@@ -113,7 +128,9 @@ const domains = getServicePages();
         <h2 class="svc-h2" id="cta-title">{tx.ctaTitle}</h2>
         <div class="svc-cta-actions">
           <a class="svc-pill svc-pill--accent" href={localizePath("/branches/", lang)}>{tx.ctaBranches}</a>
-          <a class="svc-pill svc-pill--ghost" href={`tel:${site.phone}`}>{tx.ctaCall}</a>
+          <a class="svc-pill svc-pill--ghost" href={telHref("customerService")}>{tx.ctaCall}</a>
+          <a class="svc-pill svc-pill--ghost" href={whatsappHref("customerService")} target="_blank" rel="noopener">{tx.ctaWhatsapp}</a>
+          <a class="svc-pill svc-pill--ghost" href={mailHref}>{tx.ctaEmail}</a>
         </div>
       </div>
     </section>

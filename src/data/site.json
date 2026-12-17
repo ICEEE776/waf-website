@@ -4,9 +4,21 @@
     "ar": "شركة واف الحديث",
     "en": "WAF Modern Company"
   },
-  "phone": "+966556240110",
+  "contact": {
+    "_note": "Single source for every phone, WhatsApp and email link on the site and in the bot. display = shown to visitors (local); intl = tel: links; whatsapp = wa.me links. Read through src/data/contact.js.",
+    "customerService": {
+      "display": "0548900905",
+      "intl": "+966548900905",
+      "whatsapp": "966548900905"
+    },
+    "roadside": {
+      "display": "0566240110",
+      "intl": "+966566240110",
+      "whatsapp": "966566240110"
+    },
+    "email": "support@waf.sa"
+  },
   "logo": "/images/brand/waf-logo.webp",
-  "whatsapp": "966556240110",
   "footerLogo": "/images/brand/waf-logo.webp",
   "foundedYear": {
     "value": 2010,

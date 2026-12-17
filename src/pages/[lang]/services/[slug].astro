@@ -51,7 +51,7 @@ const tx = t(lang).servicesCatalog;
 
     <SvcFaq lang={lang} items={page.faq} />
     <SvcRelated lang={lang} slugs={page.related} />
-    <SvcCta lang={lang} />
+    <SvcCta lang={lang} line={page.slug === "roadside-assistance" ? "roadside" : "customerService"} />
   </main>
 
   <SiteFooter lang={lang} />

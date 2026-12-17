@@ -235,11 +235,14 @@
     "jumpLabel": "Jump to an area",
     "sectionServices": "{name} services",
     "tbc": "[To be completed]",
-    "relatedHeading": "Related services"
+    "relatedHeading": "Related services",
+    "ctaRoadsideTitle": "Stuck on the road?",
+    "ctaRoadsideText": "Call our mobile service bus or message it on WhatsApp at {phone}.",
+    "ctaCallBus": "Call the mobile bus"
   },
   "aboutPage": {
     "title": "About us | WAF Modern Company",
-    "description": "WAF Modern has taken care of Riyadh's cars since 2010: tyres, batteries, oils and accessories across more than 30 branches and a mobile service.",
+    "description": "WAF Modern Company: tyres, batteries, oils, alignment and balancing, wheels, accessories and roadside assistance across 30+ branches in Riyadh since 2010.",
     "home": "Home",
     "heading": "About us",
     "intro": "Taking care of Riyadh's cars since 2010.",
@@ -261,14 +264,17 @@
       {
         "icon": "layout-grid",
         "title": "More than tyres",
-        "text": "Tyres, batteries, oils, accessories, window tint, paint protection and roadside assistance."
+        "text": "Tyres, batteries, oils, alignment and balancing, accessories, wheels and roadside assistance."
       }
     ],
     "numbersTitle": "WAF in numbers",
     "brandsTitle": "Brands",
     "ctaTitle": "Visit your nearest branch",
     "ctaBranches": "Visit your nearest branch",
-    "ctaCall": "Call us"
+    "ctaCall": "Call us",
+    "allServices": "All services",
+    "ctaWhatsapp": "Message us on WhatsApp",
+    "ctaEmail": "Email us"
   },
   "privacyPage": {
     "title": "Privacy policy | WAF Modern Company",
