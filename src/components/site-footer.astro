@@ -6,7 +6,7 @@
 // Data: src/data/site.json. Text: src/i18n. Earlier versions: _archive/legacy-components/
 import { site } from "../data/index.js";
 import { whatsappHref } from "../data/contact.js";
-import { t, pick, localizePath } from "../i18n/index.js";
+import { t, localizePath } from "../i18n/index.js";
 
 interface Props {
   lang: "ar" | "en";
@@ -110,7 +110,7 @@ const arrow = '<path d="M5 12h14M13 6l6 6-6 6"/>';
     </div>
 
     <div class="ft-bottom">
-      <p class="ft-rights">© {year} {pick(site.name, lang)}. {tx.rights}.</p>
+      <p class="ft-rights">© {year} <span class="legal-name" lang="ar" dir="rtl">{site.legalName}</span>. {tx.rights}.</p>
       <ul class="ft-legal">
         {
           legal.map((item) => (

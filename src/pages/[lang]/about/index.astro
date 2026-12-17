@@ -23,11 +23,13 @@ const tx = t(lang).aboutPage;
 const about = t(lang).about;
 const domains = getServicePages();
 
-/* Organization: name, email and phone only (no address, no ratings). */
+/* Organization: name, legal name, email and phone only (no address, no ratings,
+   no CR or VAT number). */
 const organization = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: pick(site.name, lang),
+  legalName: site.legalName,
   alternateName: pick(site.name, lang === "ar" ? "en" : "ar"),
   url: new URL(localizePath("/", lang), site.url).href,
   logo: new URL(site.logo, site.url).href,
@@ -54,6 +56,7 @@ const organization = {
         <div>
           <h2 class="svc-h2" id="story-title">{tx.storyTitle}</h2>
           <p class="ab-text">{tx.story}</p>
+          <p class="ab-text ab-legal">{tx.legalNameLabel} <span class="legal-name" lang="ar" dir="rtl">{site.legalName}</span>.</p>
         </div>
         <!-- TEMPORARY PHOTO (same as the home About section): replace with a real WAF branch photo. -->
         <img
