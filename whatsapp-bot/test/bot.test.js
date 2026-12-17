@@ -165,7 +165,7 @@ const numbers = (list) => list.map((b) => b.number).sort((a, b) => a - b);
 
 for (const [group, service, expected] of [
   ["tires", "tire-sales", [1, 2, 3, 4, 5, 6]],
-  ["tires (puncture repair)", "tire-repair", [1, 2, 3, 4, 5, 6]],
+  ["tires (puncture repair)", "plug-patch-repair", [1, 2, 3, 4, 5, 6]],
   ["batteries", "battery-replacement", [1, 2, 3, 4, 5, 6]],
   ["oils", "engine-oil", [1, 2, 4, 5, 6]],
   ["balance (balancing)", "wheel-balancing", [1, 2, 4, 5, 6]],

@@ -14,7 +14,7 @@ const stripDot = (text) => ({ ar: text.ar.replace(/[.。]\s*$/, ""), en: text.en
 
 /* One area per service page (same nine pages as the website, same order).
    Its services are the page's offer-list lines that carry an id; a page with
-   none (puncture repair) is one service named after the page. Summaries are
+   none is one service named after the page. Summaries are
    the page descriptions, so the bot says only what the site publishes. */
 export const domains = [...servicePages.pages].sort(byOrder).map((page) => {
   const items = page.sections
@@ -84,7 +84,7 @@ const SERVICE_WORDS = {
   "engine-oil": ["غيار زيت", "تغيير زيت", "تغيير الزيت", "oil change"],
   "electronic-wheel-alignment": ["ميزان", "alignment"],
   "wheel-balancing": ["ترصيص", "balancing"],
-  "tire-repair": ["بنشر", "puncture"],
+  "plug-patch-repair": ["بنشر", "puncture"],
   "window-tinting": ["تظليل", "tint"],
 };
 

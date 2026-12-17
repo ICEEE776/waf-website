@@ -31,17 +31,15 @@
     "en": "30+ branches in Riyadh"
   },
   "social": {
-    "instagram": "https://www.instagram.com/",
-    "x": "https://x.com/",
-    "tiktok": "https://www.tiktok.com/",
-    "snapchat": "https://www.snapchat.com/"
+    "instagram": "",
+    "x": "",
+    "tiktok": "",
+    "snapchat": ""
   },
   "legal": {
-    "commercialRegistration": "1010000000",
-    "vatNumber": "300000000000003",
     "privacyUrl": "/privacy-policy/",
     "termsUrl": ""
   },
-  "_sample": "social + legal numbers are sample values; replace with the real ones",
+  "_sample": "social: empty until the real WAF accounts are added (empty values are not shown). legal.termsUrl: empty until the terms page exists (not shown).",
   "mapAttribution": "© OpenStreetMap contributors"
 }

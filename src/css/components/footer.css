@@ -241,6 +241,10 @@ html[dir="rtl"] .ft-btn svg {
     .ft-social {
         justify-content: center;
     }
+
+    .ft-spacer {
+        display: none;
+    }
 }
 
 /* ---------- Mobile: logo, tagline, social, copyright only ---------- */

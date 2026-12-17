@@ -6,7 +6,7 @@
     "brands": "The brands block lists brands.json entries with confirmed: true. Names only: no links, no \"authorised dealer\" wording.",
     "sources": "Research links from the content document are kept here, per page, for review. They are not shown on the pages.",
     "media": "image = a photo in public/ (fixed width/height; srcset lists a smaller copy for small frames); illustration = a temporary SVG drawing in src/components/services/illustrations/, to be replaced by a real branch photo.",
-    "blocks": "Section blocks: p {text}, list {items[]: text, optional page}, table {head[], rows[][]}, link {page, text}, brands {brands: tires|batteries}"
+    "blocks": "Section blocks: p {text}, list {items[]: text, optional page}, table {head[], rows[][]}, link {page, text}, brands {brands: tires|batteries}, price {} (\"for the price, contact us\" with call and WhatsApp buttons from site.json; no prices are published)"
   },
   "pages": [
     {
@@ -26,8 +26,8 @@
         "en": "Tire Sales and Fitting"
       },
       "description": {
-        "ar": "إطارات سيارات بمقاسات وماركات متعددة، مع فك وتركيب وتدوير وتعبئة نيتروجين. أرسل لنا مقاس إطارك ونؤكد لك المتوفر.",
-        "en": "Car tires in many sizes and brands, with fitting, rotation and nitrogen inflation. Send us your tire size and we will confirm what is in stock."
+        "ar": "إطارات سيارات من ماركات متعددة، مع فك وتركيب وتدوير وتعبئة نيتروجين. أرسل لنا مقاس إطارك ونؤكد لك المتوفر.",
+        "en": "Car tires from several brands, with fitting, rotation and nitrogen inflation. Send us your tire size and we will confirm what is in stock."
       },
       "intro": {
         "ar": "اختيار الإطار يبدأ من مقاس سيارتك. أرسل لنا المقاس المكتوب على جدار الإطار أو في ملصق الباب، ونؤكد لك المتوفر وأقرب فرع.",
@@ -195,6 +195,9 @@
                   "id": "air"
                 }
               ]
+            },
+            {
+              "type": "price"
             }
           ]
         },
@@ -513,8 +516,16 @@
                   "ar": "ميزان بالكمبيوتر.",
                   "en": "Computerized wheel alignment.",
                   "id": "computer-alignment"
+                },
+                {
+                  "ar": "فحص قطع التعليق وتغيير ما يلزم منها.",
+                  "en": "Checking the suspension parts and replacing those that need it.",
+                  "id": "suspension-parts"
                 }
               ]
+            },
+            {
+              "type": "price"
             }
           ]
         }
@@ -721,6 +732,16 @@
                   "id": "laser-balancing"
                 }
               ]
+            },
+            {
+              "type": "p",
+              "text": {
+                "ar": "الترصيص خدمة مستقلة، ونقدمه أيضًا مع تركيب الإطارات الجديدة ومع إصلاح البنشر.",
+                "en": "Balancing is a service on its own, and we also do it when fitting new tires and with puncture repairs."
+              }
+            },
+            {
+              "type": "price"
             }
           ]
         }
@@ -925,6 +946,44 @@
               }
             }
           ]
+        },
+        {
+          "id": "offer",
+          "title": {
+            "ar": "ما الذي نقدمه عندنا؟",
+            "en": "What we offer"
+          },
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                {
+                  "ar": "فك الإطار عن الجنط وفحصه من الداخل.",
+                  "en": "Taking the tire off the wheel and checking it from the inside.",
+                  "id": "tire-inside-check"
+                },
+                {
+                  "ar": "إصلاح الثقب بسدادة ورقعة معًا.",
+                  "en": "Repairing the hole with a plug and a patch together.",
+                  "id": "plug-patch-repair"
+                },
+                {
+                  "ar": "ترصيص الإطار مع إصلاح البنشر.",
+                  "en": "Balancing the tire with the puncture repair."
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": {
+                "ar": "الترصيص خدمة مستقلة، ونقدمه أيضًا مع إصلاح البنشر ومع تركيب الإطارات الجديدة.",
+                "en": "Balancing is a service on its own, and we also do it with puncture repairs and when fitting new tires."
+              }
+            },
+            {
+              "type": "price"
+            }
+          ]
         }
       ],
       "faq": [
@@ -1008,8 +1067,8 @@
         "en": "Wheels: Sales, Checks and Repair"
       },
       "description": {
-        "ar": "بيع جنوط السيارات، وفحص اعوجاجها وإصلاح القابل منها للإصلاح. تواصل معنا بمقاس سيارتك.",
-        "en": "Car wheels for sale, plus bent-wheel checks and repair where it can be done. Contact us with your car's size."
+        "ar": "بيع جنوط السيارات، وفحص اعوجاجها وإصلاح القابل منها للإصلاح. تواصل معنا بنوع سيارتك.",
+        "en": "Car wheels for sale, plus bent-wheel checks and repair where it can be done. Contact us with your car model."
       },
       "intro": {
         "ar": "تبيع فروعنا جنوطًا معدنية وتصلح اعوجاجها. الجنط المتضرر من حفرة أو رصيف قد يسبب اهتزازًا أو تسريبًا للهواء. ينظر الفني أولًا هل الضرر في الشكل فقط أم في البنية، ثم يحدد الإصلاح أو الاستبدال.",
@@ -1053,8 +1112,12 @@
               "type": "list",
               "items": [
                 {
-                  "ar": "شروخ أو كسور في الجنط.",
-                  "en": "Cracks or breaks in the wheel."
+                  "ar": "الشروخ العميقة في الجنط.",
+                  "en": "Deep cracks in the wheel."
+                },
+                {
+                  "ar": "الكسور في الجنط.",
+                  "en": "Breaks in the wheel."
                 },
                 {
                   "ar": "تشوه شديد يؤثر على القيادة.",
@@ -1090,6 +1153,9 @@
                   "id": "wheel-repair"
                 }
               ]
+            },
+            {
+              "type": "price"
             }
           ]
         }
@@ -1111,8 +1177,8 @@
             "en": "Can every wheel be repaired?"
           },
           "a": {
-            "ar": "لا. الشروخ والتشوه الشديد تعني الاستبدال.",
-            "en": "No. Cracks and severe deformation mean replacement."
+            "ar": "لا. الشروخ العميقة والكسور والتشوه الشديد تعني الاستبدال.",
+            "en": "No. Deep cracks, breaks and severe deformation mean replacement."
           }
         }
       ],
@@ -1164,8 +1230,8 @@
         "en": "Car Batteries in Riyadh"
       },
       "description": {
-        "ar": "فحص البطارية واستبدالها بمقاس مناسب لسيارتك، بماركات Varta وBosch وACDelco وExide. أرسل لنا نوع سيارتك.",
-        "en": "Battery testing and replacement in the right size for your car, with Varta, Bosch, ACDelco and Exide. Send us your car model."
+        "ar": "فحص البطارية واستبدالها ببطارية مناسبة لسيارتك، بماركات Varta وBosch وACDelco وExide. أرسل لنا نوع سيارتك.",
+        "en": "Battery testing and replacement with the right battery for your car, with Varta, Bosch, ACDelco and Exide. Send us your car model."
       },
       "intro": {
         "ar": "نفحص بطارية سيارتك أولًا، ثم نشحنها أو نستبدلها بحسب النتيجة.",
@@ -1270,6 +1336,13 @@
             {
               "type": "p",
               "text": {
+                "ar": "نقدم برمجة البطارية الجديدة لكل السيارات.",
+                "en": "We register new batteries for all cars."
+              }
+            },
+            {
+              "type": "p",
+              "text": {
                 "ar": "في بعض السيارات الحديثة يراقب نظام إدارة البطارية (BMS) حالة البطارية ويضبط الشحن بحسبها، فيلزم إبلاغه بأن بطارية جديدة رُكّبت. يحتاج ذلك أداة فحص خاصة تدعم نظام السيارة، ولا يكفي جهاز اختبار البطارية العادي.",
                 "en": "In some modern cars a battery management system (BMS) tracks the battery and adjusts charging to it, so it must be told a new battery was fitted. This needs a scan tool that supports the car's system; a standard battery tester is not enough."
               }
@@ -1350,6 +1423,11 @@
                   "ar": "تشغيل السيارة عند نفاد البطارية.",
                   "en": "Starting your car when the battery is flat.",
                   "id": "jump-start"
+                },
+                {
+                  "ar": "برمجة البطارية الجديدة لكل السيارات.",
+                  "en": "Registering a new battery, for all cars.",
+                  "id": "battery-registration"
                 }
               ]
             }
@@ -1614,14 +1692,34 @@
           },
           "blocks": [
             {
+              "type": "p",
+              "text": {
+                "ar": "نقدم كل أنواع الزيوت: زيت المحرك، وزيت ناقل الحركة (القير) الأوتوماتيكي والعادي، وغيرها، مع الفلاتر.",
+                "en": "We handle every kind of oil: engine oil, automatic and manual transmission fluid, and more, along with the filters."
+              }
+            },
+            {
               "type": "list",
               "items": [
                 {
                   "ar": "تغيير زيت المحرك مع الفلتر.",
                   "en": "Engine oil change with a new filter.",
                   "id": "engine-oil"
+                },
+                {
+                  "ar": "تغيير زيت ناقل الحركة الأوتوماتيكي والعادي.",
+                  "en": "Automatic and manual transmission fluid changes.",
+                  "id": "transmission-oil"
+                },
+                {
+                  "ar": "تغيير الفلاتر.",
+                  "en": "Filter changes.",
+                  "id": "filters"
                 }
               ]
+            },
+            {
+              "type": "price"
             }
           ]
         }
@@ -1758,6 +1856,13 @@
             {
               "type": "p",
               "text": {
+                "ar": "نوفر كل أنواع أفلام التظليل، ومنها السيراميك. والضمان ومدته حسب المنتج والشركة المصنعة للفيلم الذي يختاره العميل.",
+                "en": "We offer every type of tint film, including ceramic. The warranty and its length depend on the product and the maker of the film the customer chooses."
+              }
+            },
+            {
+              "type": "p",
+              "text": {
                 "ar": "وفق ضوابط المرور المعلنة:",
                 "en": "Under the published traffic rules:"
               }
@@ -1834,6 +1939,13 @@
               "text": {
                 "ar": "الفرق ببساطة: الفيلم حماية مادية من الصدمات، والنانو حماية سطحية تسهّل التنظيف وتعطي لمعانًا، ويمكن الجمع بينهما. والتغطية بالفيلم قد تكون كاملة أو لمناطق الخطر فقط.",
                 "en": "Put simply: film is physical protection from impacts; a ceramic coating is surface protection that makes cleaning easier and adds gloss. The two can be combined, and film can cover the whole car or only the high-risk areas."
+              }
+            },
+            {
+              "type": "p",
+              "text": {
+                "ar": "نوفر الفيلم الشفاف (PPF) والنانو سيراميك، وضمانهما حسب الشركة المصنعة.",
+                "en": "We offer paint protection film (PPF) and ceramic coating, with the warranty set by the manufacturer."
               }
             }
           ]
@@ -1941,9 +2053,14 @@
                   "id": "seat-covers"
                 },
                 {
-                  "ar": "تظليل النوافذ.",
-                  "en": "Window tinting.",
+                  "ar": "تظليل النوافذ بكل الأنواع، ومنها السيراميك.",
+                  "en": "Window tinting of every type, including ceramic.",
                   "id": "window-tinting"
+                },
+                {
+                  "ar": "حماية الطلاء بالفيلم الشفاف (PPF) والنانو سيراميك.",
+                  "en": "Paint protection film (PPF) and ceramic coating.",
+                  "id": "paint-protection"
                 },
                 {
                   "ar": "تغليف وملصقات الفينيل.",
@@ -2104,6 +2221,46 @@
       },
       "sections": [
         {
+          "id": "coverage",
+          "title": {
+            "ar": "التغطية وطلب الخدمة",
+            "en": "Coverage and how to request"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "text": {
+                "ar": "تغطي الخدمة كل الرياض، على مدار 24 ساعة، 7 أيام في الأسبوع.",
+                "en": "The service covers all of Riyadh, 24 hours a day, 7 days a week."
+              }
+            },
+            {
+              "type": "p",
+              "text": {
+                "ar": "عند الطلب أخبرنا بنوع العطل وما تحتاجه، وتفاصيل سيارتك:",
+                "en": "When you call, tell us what has gone wrong and what you need, with your car's details:"
+              }
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "ar": "موقعك.",
+                  "en": "Your location."
+                },
+                {
+                  "ar": "نوع السيارة.",
+                  "en": "Your car's make and model."
+                },
+                {
+                  "ar": "مقاس الإطار.",
+                  "en": "Your tire size."
+                }
+              ]
+            }
+          ]
+        },
+        {
           "id": "includes",
           "title": {
             "ar": "ما تشمله الخدمة",
@@ -2204,6 +2361,16 @@
           "a": {
             "ar": "تغيير الإطار، إصلاح البنشر، تغيير البطارية، تشغيل السيارة عند نفاد البطارية، تعبئة الهواء، وما يتعلق بالإطارات والجنوط.",
             "en": "Tire changes, puncture repair, battery replacement, jump-starts, air top-ups, and anything to do with tires and wheels."
+          }
+        },
+        {
+          "q": {
+            "ar": "هل الخدمة متوفرة في كل الرياض وعلى مدار الساعة؟",
+            "en": "Is the service available across Riyadh, around the clock?"
+          },
+          "a": {
+            "ar": "نعم، تغطي الخدمة كل الرياض، 24 ساعة، 7 أيام في الأسبوع.",
+            "en": "Yes. It covers all of Riyadh, 24 hours a day, 7 days a week."
           }
         },
         {

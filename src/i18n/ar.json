@@ -262,7 +262,10 @@
     "ctaCallBus": "اتصل بالباص المتنقل",
     "branchesTitle": "الفروع التي تقدم هذه الخدمة",
     "branchesIntro": "كل الفروع تعمل 24 ساعة.",
-    "allBranches": "كل الفروع"
+    "allBranches": "كل الفروع",
+    "priceText": "للسعر تواصل معنا.",
+    "priceCall": "اتصل بنا",
+    "priceWhatsapp": "واتساب"
   },
   "aboutPage": {
     "title": "من نحن | شركة واف الحديث",

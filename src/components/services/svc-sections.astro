@@ -1,7 +1,9 @@
 ---
 // The content sections of one service page, from service-pages.json.
-// Block types: p, list, table, link, brands (see the file's _meta).
-import { pick, localizePath } from "../../i18n/index.js";
+// Block types: p, list, table, link, brands, price (see the file's _meta).
+// price: "for the price, contact us" + call / WhatsApp from site.json → contact.customerService. No prices are published.
+import { pick, localizePath, t } from "../../i18n/index.js";
+import { telHref, whatsappHref } from "../../data/contact.js";
 import { getServicePage } from "../../data/service-pages.js";
 import SvcText from "./svc-text.astro";
 import SvcBrands from "./svc-brands.astro";
@@ -13,6 +15,7 @@ interface Props {
 
 const { lang, sections } = Astro.props;
 const href = (slug: string) => localizePath(`/services/${slug}/`, lang);
+const tx = t(lang).servicesCatalog;
 const pageName = (slug: string) => pick(getServicePage(slug)?.name, lang);
 ---
 
@@ -62,6 +65,16 @@ const pageName = (slug: string) => pick(getServicePage(slug)?.name, lang);
             </p>
           );
         if (block.type === "brands") return <SvcBrands lang={lang} type={block.brands} />;
+        if (block.type === "price")
+          return (
+            <div class="sp-price">
+              <p class="sp-price-text">{tx.priceText}</p>
+              <div class="sp-price-actions">
+                <a class="sp-price-btn" href={telHref()}>{tx.priceCall}</a>
+                <a class="sp-price-btn sp-price-btn--ghost" href={whatsappHref()} target="_blank" rel="noopener">{tx.priceWhatsapp}</a>
+              </div>
+            </div>
+          );
         return null;
       })}
     </section>

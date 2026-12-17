@@ -262,7 +262,10 @@
     "ctaCallBus": "Call the mobile bus",
     "branchesTitle": "Branches that offer this service",
     "branchesIntro": "Every branch is open 24 hours.",
-    "allBranches": "All branches"
+    "allBranches": "All branches",
+    "priceText": "For the price, contact us.",
+    "priceCall": "Call us",
+    "priceWhatsapp": "WhatsApp"
   },
   "aboutPage": {
     "title": "About us | WAF Modern Company",
