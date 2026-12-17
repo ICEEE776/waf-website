@@ -39,7 +39,19 @@ function* texts(node, path) {
 if (pages.length !== 9) fail(`expected 9 pages, found ${pages.length}`);
 if (slugs.size !== pages.length) fail("duplicate slug");
 
+const itemIds = new Set();
 for (const page of pages) {
+  /* Offer-list ids name services for the WhatsApp bot: unique, kebab-case. */
+  for (const section of page.sections) {
+    for (const block of section.blocks) {
+      for (const it of block.items ?? []) {
+        if (!it.id) continue;
+        if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(it.id)) fail(`"${page.slug}" has a bad item id "${it.id}"`);
+        if (itemIds.has(it.id) || slugs.has(it.id) && it.id !== page.slug) fail(`item id "${it.id}" is used twice`);
+        itemIds.add(it.id);
+      }
+    }
+  }
   for (const key of ["name", "title", "h1", "description", "intro"]) {
     if (!page[key]?.ar || !page[key]?.en) fail(`"${page.slug}" is missing ${key}.ar or ${key}.en`);
   }

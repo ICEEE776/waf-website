@@ -132,7 +132,19 @@ test("staff reply from the Business app (echo) silences the bot", async () => {
 test("rules understand dialect intents", () => {
   assert.equal(understandWithRules("ابي اكلم موظف").intent, "human");
   assert.equal(understandWithRules("وين اقرب فرع").intent, "find_branch");
-  assert.equal(understandWithRules("عندكم تظليل؟").domain, "window-tinting");
+  // Tinting now lives on the car-accessories page (one page per service area).
+  assert.equal(understandWithRules("عندكم تظليل؟").domain, "car-accessories");
+  assert.equal(understandWithRules("عندكم تظليل؟").service, "window-tinting");
+});
+
+test("the bot knows only the site's nine pages, and nothing about towing, fuel delivery or unlocking", async () => {
+  const pages = (await import("../../src/data/service-pages.json", { with: { type: "json" } })).default.pages;
+  assert.deepEqual(domains.map((d) => d.slug).sort(), pages.map((p) => p.slug).sort());
+  const fs = await import("node:fs");
+  const words = fs.readFileSync(new URL("../lib/catalog.js", import.meta.url), "utf8") + JSON.stringify(domains);
+  for (const re of [/سطح[هة]/, /ونش/, /\btow/i, /سحب\s*(ال)?(مركب|سيار)/, /توصيل\s*(ال)?وقود/, /fuel\s+delivery/i, /lock[\s-]?out/i]) {
+    assert.doesNotMatch(words, re);
+  }
 });
 
 test("all button titles fit WhatsApp's 20-character limit", async () => {

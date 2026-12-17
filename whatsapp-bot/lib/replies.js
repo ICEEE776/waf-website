@@ -191,7 +191,7 @@ export function branchCard(branch, lang, { serviceSlug = null, serviceConfirmed 
   const name = branchName(branch, lang);
   const area = [branch.district?.[lang], lang === "ar" ? "الرياض" : "Riyadh"].filter(Boolean).join(lang === "ar" ? "، " : ", ");
   const km = branch.distanceKm != null ? branch.distanceKm.toFixed(1) : null;
-  const phone = branch.phone || site.phone;
+  const phone = branch.phone || site.contact.customerService.intl;
   const hours = branch.hours?.[lang] ?? (typeof branch.hours === "string" ? branch.hours : null);
   const s = serviceSlug ? getService(serviceSlug) : null;
 
