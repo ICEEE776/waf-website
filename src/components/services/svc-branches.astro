@@ -1,0 +1,41 @@
+---
+// "Branches that offer this service": built from branches.json + service-groups.json only.
+// Not shown for pages that are not offered per branch (roadside assistance, wheels):
+// for those getBranchesForService() returns nothing.
+import { t, pick, localizePath } from "../../i18n/index.js";
+import { getBranchesForService, getBranches, isOpen24h } from "../../data/index.js";
+import { directionsUrl } from "../../js/branch-links.js";
+
+interface Props {
+  lang: "ar" | "en";
+  slug: string;
+}
+
+const { lang, slug } = Astro.props;
+const tx = t(lang).servicesCatalog;
+const directionsLabel = t(lang).branchesPage.directions;
+const branches = getBranchesForService(slug);
+const all24h = getBranches().every(isOpen24h);
+---
+
+{
+  branches.length > 0 && (
+    <section class="svc-section svc-section--light sp-branches" data-header-theme="light" aria-labelledby="branches-title">
+      <div class="svc-wrap">
+        <h2 class="svc-h2" id="branches-title">{tx.branchesTitle}</h2>
+        {all24h && <p class="sp-branches-intro">{tx.branchesIntro}</p>}
+        <ul class="sp-branches-list" role="list">
+          {branches.map((b: any) => (
+            <li>
+              <a class="sp-branch-name" href={localizePath(`/branches/#${b.slug}`, lang)}>{pick(b.name, lang)}</a>
+              {directionsUrl(b) && (
+                <a class="sp-branch-dir" href={directionsUrl(b)} target="_blank" rel="noopener">{directionsLabel}</a>
+              )}
+            </li>
+          ))}
+        </ul>
+        <a class="sp-branches-all" href={localizePath("/branches/", lang)}>{tx.allBranches}</a>
+      </div>
+    </section>
+  )
+}

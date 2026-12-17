@@ -1,0 +1,11 @@
+{
+  "_comment": "Single source for what each branch service group means. branches.json lists groups per branch (serviceGroups); each group links to these service pages (slugs in service-pages.json). Roadside assistance and wheels are not offered per branch, so no group links to them. Order = order of the chips.",
+  "groups": [
+    { "id": "tires", "label": { "ar": "إطارات", "en": "Tires" }, "pages": ["tires", "tire-repair"] },
+    { "id": "batteries", "label": { "ar": "بطاريات", "en": "Batteries" }, "pages": ["batteries"] },
+    { "id": "oils", "label": { "ar": "زيوت", "en": "Oils" }, "pages": ["oils"] },
+    { "id": "balance", "label": { "ar": "ميزان وترصيص", "en": "Alignment & balancing" }, "pages": ["wheel-alignment", "wheel-balancing"] },
+    { "id": "accessories", "label": { "ar": "زينة السيارات", "en": "Car accessories" }, "pages": ["car-accessories"] }
+  ],
+  "notPerBranch": ["roadside-assistance", "wheels"]
+}

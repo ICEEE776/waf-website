@@ -156,3 +156,44 @@ test("all button titles fit WhatsApp's 20-character limit", async () => {
     if (label) assert.ok(label.length <= 20, label);
   }
 });
+
+/* "Which branch offers X?": one check per service group, from branches.json + service-groups.json.
+   The expected branch numbers are the owner's list, written here on purpose so a data
+   mistake shows up as a failing test. */
+const { branchesFor } = await import("../lib/catalog.js");
+const numbers = (list) => list.map((b) => b.number).sort((a, b) => a - b);
+
+for (const [group, service, expected] of [
+  ["tires", "tire-sales", [1, 2, 3, 4, 5, 6]],
+  ["tires (puncture repair)", "tire-repair", [1, 2, 3, 4, 5, 6]],
+  ["batteries", "battery-replacement", [1, 2, 3, 4, 5, 6]],
+  ["oils", "engine-oil", [1, 2, 4, 5, 6]],
+  ["balance (balancing)", "wheel-balancing", [1, 2, 4, 5, 6]],
+  ["balance (alignment)", "electronic-wheel-alignment", [1, 2, 4, 5, 6]],
+  ["accessories", "window-tinting", [2, 5]],
+]) {
+  test(`which branch offers ${group}?`, () => {
+    const { list, confirmed } = branchesFor(service);
+    assert.equal(confirmed, true);
+    assert.deepEqual(numbers(list), expected);
+  });
+}
+
+test("roadside assistance and wheels are not per branch: every branch, not confirmed", () => {
+  for (const service of ["roadside-tire-change", "wheel-sales"]) {
+    const { list, confirmed } = branchesFor(service);
+    assert.equal(confirmed, false);
+    assert.equal(list.length, branches.length);
+  }
+});
+
+test("tinting near Al-Narjis → a branch that offers accessories, marked available, open 24 hours", async () => {
+  const r = await say("21", "ابي تظليل وانا في النرجس");
+  const card = r.find((m) => m.interactive?.type === "cta_url");
+  assert.ok(card, "has a map button");
+  const body = card.interactive.body.text;
+  assert.match(body, /فرع (2|5) – حي (العارض|المهدية)/);
+  assert.match(body, /متوفرة في هذا الفرع/);
+  assert.match(body, /24 ساعة/);
+  assert.doesNotMatch(body, /تواصل مع الفرع للتأكد/);
+});

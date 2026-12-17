@@ -2,7 +2,7 @@
    Facts come only from the site's data (catalog.js); when a fact is missing
    (hours, a price, a confirmed service list) the reply says so and offers a person. */
 
-import { site, domains, getDomain, getService, branchName, mapsUrl } from "./catalog.js";
+import { site, domains, getDomain, getService, branchName, mapsUrl, isOpen24h } from "./catalog.js";
 
 /* WhatsApp limits: reply button 20 chars, list row title 24, row description 72. */
 const cut = (s, n) => {
@@ -39,6 +39,7 @@ const T = {
   distance: { ar: "يبعد تقريبًا {km} كم", en: "About {km} km away" },
   fromDistrict: { ar: "(من وسط حي {d})", en: "(from the centre of {d})" },
   hours: { ar: "أوقات العمل", en: "Working hours" },
+  open24h: { ar: "يعمل 24 ساعة، كل يوم", en: "Open 24 hours, every day" },
   hoursUnknown: { ar: "أوقات العمل: تواصل مع الفرع للتأكد", en: "Working hours: please call to confirm" },
   call: { ar: "للاتصال", en: "Call" },
   openMap: { ar: "افتح الموقع بالخريطة", en: "Open in Google Maps" },
@@ -192,7 +193,7 @@ export function branchCard(branch, lang, { serviceSlug = null, serviceConfirmed 
   const area = [branch.district?.[lang], lang === "ar" ? "الرياض" : "Riyadh"].filter(Boolean).join(lang === "ar" ? "، " : ", ");
   const km = branch.distanceKm != null ? branch.distanceKm.toFixed(1) : null;
   const phone = branch.phone || site.contact.customerService.intl;
-  const hours = branch.hours?.[lang] ?? (typeof branch.hours === "string" ? branch.hours : null);
+  const hours = isOpen24h(branch) ? t("open24h", lang) : null;
   const s = serviceSlug ? getService(serviceSlug) : null;
 
   const lines = [

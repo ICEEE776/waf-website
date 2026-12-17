@@ -20,9 +20,12 @@ const tx = t(lang).branchesSection;
 const branches = getBranches().map((branch: any) => ({
   slug: branch.slug,
   name: pick(branch.name, lang),
-  address: pick(branch.address, lang),
+  // The landmark (if any) comes first, as on the branches page
+  address: branch.landmark
+    ? `${pick(branch.landmark, lang)}${lang === "ar" ? "، " : ", "}${pick(branch.address, lang)}`
+    : pick(branch.address, lang),
   // Search matches name, district and address in both languages.
-  search: [branch.name, branch.district, branch.address]
+  search: [branch.name, branch.district, branch.address, branch.landmark]
     .flatMap((field) => [field?.ar, field?.en])
     .filter(Boolean)
     .join(" "),

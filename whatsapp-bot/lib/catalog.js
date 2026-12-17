@@ -4,6 +4,7 @@
 import site from "../../src/data/site.json" with { type: "json" };
 import servicePages from "../../src/data/service-pages.json" with { type: "json" };
 import branchesFile from "../../src/data/branches.json" with { type: "json" };
+import groupsFile from "../../src/data/service-groups.json" with { type: "json" };
 import { normalizeAr } from "./text.js";
 
 export { site };
@@ -34,16 +35,26 @@ export const getDomain = (slug) => domains.find((d) => d.slug === slug) ?? null;
 export const getService = (slug) => services.find((s) => s.slug === slug) ?? null;
 export const getBranch = (slug) => branches.find((b) => b.slug === slug) ?? null;
 
-/* Branches that offer a service. Same rule as the site (branches.json services[]
-   holds service page slugs): a branch list narrows the choice only when some
-   branch lists the service's page; otherwise we do not know, so every branch
-   stays in and the reply says to confirm by phone. */
+/* Branches that offer a service. Same rule as the site: each branch lists service
+   groups (branches.json serviceGroups) and each group links to service pages
+   (service-groups.json). A service belongs to its page, so the branches are those
+   whose groups link to that page. Pages not offered per branch (roadside assistance,
+   wheels) belong to no group: every branch stays in and the reply says to confirm. */
+export const serviceGroups = groupsFile.groups;
+
+export const groupsForPage = (pageSlug) => serviceGroups.filter((g) => g.pages.includes(pageSlug)).map((g) => g.id);
+
 export function branchesFor(serviceSlug) {
   const s = serviceSlug ? getService(serviceSlug) : null;
-  const listed = s ? branches.filter((b) => (b.services ?? []).includes(s.domain)) : [];
-  if (listed.length) return { list: listed, confirmed: true };
-  return { list: branches, confirmed: false };
+  const groups = s ? groupsForPage(s.domain) : [];
+  if (!groups.length) return { list: branches, confirmed: false };
+  const listed = branches.filter((b) => (b.serviceGroups ?? []).some((id) => groups.includes(id)));
+  return { list: listed, confirmed: true };
 }
+
+/* Open all day, every day (branches.json hours: "00:00"–"24:00" on all seven days). */
+export const isOpen24h = (b) =>
+  b.hours?.days?.length === 7 && b.hours.opens === "00:00" && b.hours.closes === "24:00";
 
 export const branchName = (b, lang) => b.name?.[lang] ?? b.name?.ar ?? b.slug;
 

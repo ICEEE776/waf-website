@@ -188,6 +188,11 @@
                   "ar": "تعبئة النيتروجين.",
                   "en": "Nitrogen inflation.",
                   "id": "nitrogen"
+                },
+                {
+                  "ar": "تعبئة الهواء.",
+                  "en": "Air inflation.",
+                  "id": "air"
                 }
               ]
             }
@@ -503,6 +508,11 @@
                 {
                   "ar": "ضبط الزوايا القابلة للتعديل حسب مواصفات الشركة المصنعة.",
                   "en": "Setting the adjustable angles to the carmaker's specification."
+                },
+                {
+                  "ar": "ميزان بالكمبيوتر.",
+                  "en": "Computerized wheel alignment.",
+                  "id": "computer-alignment"
                 }
               ]
             }
@@ -704,6 +714,11 @@
                   "ar": "ترصيص الإطارات الأربعة بجهاز موازنة.",
                   "en": "Balancing all four tires on a balancing machine.",
                   "id": "wheel-balancing"
+                },
+                {
+                  "ar": "ترصيص بالليزر.",
+                  "en": "Laser balancing.",
+                  "id": "laser-balancing"
                 }
               ]
             }

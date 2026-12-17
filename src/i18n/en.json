@@ -201,13 +201,34 @@
   },
   "branchesPage": {
     "title": "Our branches in Riyadh | WAF Modern Company",
-    "description": "WAF Modern Company branches in Riyadh, with the services at each branch and its location on Google Maps.",
-    "eyebrow": "OUR BRANCHES",
-    "heading": "Our branches in Riyadh",
-    "intro": "Search by branch or district name, or pick a service to see which branches offer it.",
-    "searchPlaceholder": "Search by branch or district…",
-    "serviceFilter": "Service",
-    "anyService": "All services"
+    "description": "WAF Modern Company branches in Riyadh: the services at each branch, open 24 hours, with directions on Google Maps.",
+    "eyebrow": "Our branches in Riyadh",
+    "heading": "Find your nearest branch",
+    "intro": "30+ branches across Riyadh, close to you wherever you are. See the services at each branch and get directions in one tap.",
+    "statsLabel": "WAF in numbers",
+    "statBranches": "branches in Riyadh",
+    "statHours": "every branch, open 24 hours",
+    "statFounded": "founded",
+    "searchPlaceholder": "Search by branch, district or address",
+    "searchLabel": "Search for a branch",
+    "nearest": "Nearest branch",
+    "locating": "Finding your location…",
+    "nearestFailed": "We couldn't find your location. Search by district instead.",
+    "nearestDone": "Branches sorted, nearest first.",
+    "filterLabel": "Filter by service",
+    "all": "All",
+    "listLabel": "Branch list",
+    "mapLabel": "Map of WAF branches in Riyadh",
+    "main": "Main branch",
+    "open24": "Open 24 hours",
+    "photo": "Branch photo",
+    "servicesLabel": "Services at this branch",
+    "directions": "Directions",
+    "noResults": "No branch matches your search.",
+    "reset": "Show all branches",
+    "yourLocation": "Your location",
+    "approximate": "Approximate location",
+    "branchNumber": "Branch {n}"
   },
   "strip": {
     "label": "WAF at a glance"
@@ -238,7 +259,10 @@
     "relatedHeading": "Related services",
     "ctaRoadsideTitle": "Stuck on the road?",
     "ctaRoadsideText": "Call our mobile service bus or message it on WhatsApp at {phone}.",
-    "ctaCallBus": "Call the mobile bus"
+    "ctaCallBus": "Call the mobile bus",
+    "branchesTitle": "Branches that offer this service",
+    "branchesIntro": "Every branch is open 24 hours.",
+    "allBranches": "All branches"
   },
   "aboutPage": {
     "title": "About us | WAF Modern Company",

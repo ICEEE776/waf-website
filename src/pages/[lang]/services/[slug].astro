@@ -8,6 +8,7 @@ import SvcPageHeader from "../../../components/services/svc-page-header.astro";
 import SvcSections from "../../../components/services/svc-sections.astro";
 import SvcFaq from "../../../components/services/svc-faq.astro";
 import SvcRelated from "../../../components/services/svc-related.astro";
+import SvcBranches from "../../../components/services/svc-branches.astro";
 import SvcCta from "../../../components/services/svc-cta.astro";
 import SvcMedia from "../../../components/services/svc-media.astro";
 import { getServicePages } from "../../../data/service-pages.js";
@@ -50,6 +51,7 @@ const tx = t(lang).servicesCatalog;
     </section>
 
     <SvcFaq lang={lang} items={page.faq} />
+    <SvcBranches lang={lang} slug={page.slug} />
     <SvcRelated lang={lang} slugs={page.related} />
     <SvcCta lang={lang} line={page.slug === "roadside-assistance" ? "roadside" : "customerService"} />
   </main>

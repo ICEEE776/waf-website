@@ -354,3 +354,72 @@
     border-radius: 20px;
   }
 }
+
+/* ---------- Branches that offer this service ---------- */
+
+.sp-branches-intro {
+  margin: -8px 0 24px;
+  color: var(--color-muted-on-light);
+}
+
+.sp-branches-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sp-branches-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px 14px 22px;
+  border-radius: 20px;
+  background: var(--color-card-light);
+}
+
+[dir="rtl"] .sp-branches-list li {
+  padding: 14px 22px 14px 16px;
+}
+
+.sp-branch-name {
+  color: var(--svc-ink);
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.sp-branch-name:hover,
+.sp-branch-name:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.sp-branch-dir {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 18px;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: #181818;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.sp-branch-dir:hover,
+.sp-branch-dir:focus-visible {
+  background: #ffbd5e;
+}
+
+.sp-branches-all {
+  display: inline-block;
+  margin-top: 20px;
+  color: var(--svc-accent-on-light);
+  font-weight: 600;
+}
