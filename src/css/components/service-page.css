@@ -200,10 +200,8 @@
 .hub-card {
   display: flex;
   flex-direction: column;
-  gap: 12px;
   height: 100%;
-  padding: 28px;
-  box-sizing: border-box;
+  overflow: hidden;
   border-radius: var(--svc-radius);
   background: var(--color-card-light);
   color: var(--svc-ink);
@@ -216,8 +214,34 @@
   background: #ececee;
 }
 
-.hub-card .svc-icon {
-  color: var(--svc-accent-on-light);
+/* Fixed frame: the picture never changes the card's height (no CLS) */
+.hub-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--color-bg-dark);
+}
+
+.hub-media .svc-media-img,
+.hub-media .svc-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Cut-out photo (transparent background): show it whole on the dark frame */
+.hub-media--cutout .svc-media-img {
+  object-fit: contain;
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+.hub-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px 28px 28px;
 }
 
 .hub-card-title {
@@ -232,12 +256,101 @@
   color: var(--svc-muted-light);
 }
 
+/* Phones: two-column photo tiles, gradient + title; roadside spans both */
 @media (max-width: 767px) {
   .hub-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .hub-grid li:has(.hub-card--wide) {
+    grid-column: 1 / -1;
   }
 
   .hub-card {
-    padding: 24px;
+    position: relative;
+    aspect-ratio: 3 / 4;
+    border-radius: 20px;
+    background: var(--color-bg-dark);
+  }
+
+  .hub-card--wide {
+    aspect-ratio: 16 / 9;
+  }
+
+  .hub-media {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+  }
+
+  .hub-card--wide .hub-media--cutout .svc-media-img {
+    padding: 8px 8px 40px;
+  }
+
+  .hub-body {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 48px 14px 14px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0));
+  }
+
+  .hub-card-title {
+    font-size: 17px;
+    color: var(--color-text-on-dark);
+  }
+
+  .hub-card-text {
+    display: none;
+  }
+}
+
+/* ---------- Picture in a service page's header ---------- */
+
+.sp-head-media {
+  margin: 0;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--svc-radius);
+  background: #242424;
+}
+
+.sp-head-media .svc-media-img,
+.sp-head-media .svc-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sp-head-media--cutout .svc-media-img {
+  object-fit: contain;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+@media (min-width: 1024px) {
+  .svc-head--media .svc-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+    column-gap: 56px;
+    align-items: center;
+  }
+
+  .svc-head--media .svc-wrap > :not(.sp-head-media) {
+    grid-column: 1;
+  }
+
+  .svc-head--media .sp-head-media {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+  }
+}
+
+@media (max-width: 1023px) {
+  .sp-head-media {
+    margin-block-start: 32px;
+    aspect-ratio: 16 / 10;
+    border-radius: 20px;
   }
 }

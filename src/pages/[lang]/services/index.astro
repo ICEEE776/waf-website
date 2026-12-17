@@ -1,12 +1,14 @@
 ---
 // Services hub (/ar/services/, /en/services/): one card per service page.
-// The nine pages and their text come from src/data/service-pages.json.
+// The nine pages, their text and pictures come from src/data/service-pages.json.
+// Desktop: picture on top of each card. Phones: two-column photo tiles with a
+// gradient and the title; roadside assistance spans both columns.
 import BaseLayout from "../../../layouts/base-layout.astro";
 import SiteHeader from "../../../components/site-header.astro";
 import SiteFooter from "../../../components/site-footer.astro";
 import SvcPageHeader from "../../../components/services/svc-page-header.astro";
 import SvcCta from "../../../components/services/svc-cta.astro";
-import Icon from "../../../components/Icon.astro";
+import SvcMedia from "../../../components/services/svc-media.astro";
 import { getServicePages } from "../../../data/service-pages.js";
 import { t, pick, localizePath, getLangStaticPaths } from "../../../i18n/index.js";
 import "../../../css/components/services-catalog.css";
@@ -36,12 +38,16 @@ const pages = getServicePages();
       <div class="svc-wrap">
         <ul class="hub-grid" role="list">
           {
-            pages.map((page: any) => (
+            pages.map((page: any, i: number) => (
               <li>
-                <a class="hub-card" href={localizePath(`/services/${page.slug}/`, lang)}>
-                  <Icon name={page.icon} size={36} class="svc-icon" />
-                  <h2 class="hub-card-title">{pick(page.name, lang)}</h2>
-                  <p class="hub-card-text">{pick(page.description, lang)}</p>
+                <a class:list={["hub-card", page.slug === "roadside-assistance" && "hub-card--wide"]} href={localizePath(`/services/${page.slug}/`, lang)}>
+                  <div class:list={["hub-media", page.image?.width > page.image?.height && "hub-media--cutout"]}>
+                    <SvcMedia lang={lang} page={page} eager={i === 0} sizes="(max-width: 767px) 50vw, (max-width: 1279px) 33vw, 400px" />
+                  </div>
+                  <div class="hub-body">
+                    <h2 class="hub-card-title">{pick(page.name, lang)}</h2>
+                    <p class="hub-card-text">{pick(page.description, lang)}</p>
+                  </div>
                 </a>
               </li>
             ))

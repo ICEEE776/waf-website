@@ -9,6 +9,7 @@ import SvcSections from "../../../components/services/svc-sections.astro";
 import SvcFaq from "../../../components/services/svc-faq.astro";
 import SvcRelated from "../../../components/services/svc-related.astro";
 import SvcCta from "../../../components/services/svc-cta.astro";
+import SvcMedia from "../../../components/services/svc-media.astro";
 import { getServicePages } from "../../../data/service-pages.js";
 import { t, pick, localizePath, langs } from "../../../i18n/index.js";
 import "../../../css/components/services-catalog.css";
@@ -37,6 +38,9 @@ const tx = t(lang).servicesCatalog;
       intro={pick(page.intro, lang)}
     >
       <p class="svc-branch-note">{tx.branchNote}</p>
+      <figure slot="media" class:list={["sp-head-media", page.image?.width > page.image?.height && "sp-head-media--cutout"]}>
+        <SvcMedia lang={lang} page={page} eager sizes="(max-width: 1023px) 100vw, 440px" />
+      </figure>
     </SvcPageHeader>
 
     <section class="svc-section svc-section--light sp-body" data-header-theme="light">

@@ -5,6 +5,7 @@
     "englishText": "English is a translation of the Arabic content.",
     "brands": "The brands block lists brands.json entries with confirmed: true. Names only: no links, no \"authorised dealer\" wording.",
     "sources": "Research links from the content document are kept here, per page, for review. They are not shown on the pages.",
+    "media": "image = a photo in public/ (fixed width/height; srcset lists a smaller copy for small frames); illustration = a temporary SVG drawing in src/components/services/illustrations/, to be replaced by a real branch photo.",
     "blocks": "Section blocks: p {text}, list {items[]: text, optional page}, table {head[], rows[][]}, link {page, text}, brands {brands: tires|batteries}"
   },
   "pages": [
@@ -333,7 +334,26 @@
         "https://ace.aaa.com/content/ace-www/en/publications/auto/safety-tips-from-discount-tire.html",
         "https://www.michelinman.com/auto/auto-tips-and-advice/tire-maintenance/tire-rotation",
         "https://www.michelinman.com/auto/tips-and-advice/advice-auto/tire-maintenance/tire-rotation-how-to-rotate-tires"
-      ]
+      ],
+      "image": {
+        "src": "/images/services/Tires-900.webp",
+        "width": 900,
+        "height": 1687,
+        "alt": {
+          "ar": "إطار سيارة بنقشة عميقة على أرضية مبللة في إضاءة خافتة",
+          "en": "A car tire with deep tread on a wet floor in low light"
+        },
+        "srcset": [
+          {
+            "src": "/images/services/Tires-480.webp",
+            "w": 480
+          },
+          {
+            "src": "/images/services/Tires-900.webp",
+            "w": 900
+          }
+        ]
+      }
     },
     {
       "slug": "wheel-alignment",
@@ -591,7 +611,15 @@
         "https://www.aaa.com/autorepair/articles/wheel-balance-vs-alignment-whats-the-difference-and-why-it-matters",
         "https://www.mavis.com/learning-center/tire-balancing-vs-wheel-alignment/",
         "https://www.autocar.co.uk/node/351330"
-      ]
+      ],
+      "illustration": {
+        "name": "wheel-alignment",
+        "alt": {
+          "ar": "رسم توضيحي لإطار سيارة مائل عن الخط العمودي مع قوس يبيّن زاوية الميل، وإطارين من الأعلى يبيّنان التوازي",
+          "en": "Drawing of a car tire leaning off the vertical with an arc showing the camber angle, and two tires seen from above showing toe"
+        },
+        "temporary": true
+      }
     },
     {
       "slug": "wheel-balancing",
@@ -798,7 +826,15 @@
         "https://www.sunjournal.com/?p=758350",
         "https://knowhow.napaonline.com/wheel-alignment-and-balancing-shake-rattle-and-roll/",
         "https://www.mavis.com/learning-center/tire-balancing-vs-wheel-alignment/"
-      ]
+      ],
+      "illustration": {
+        "name": "wheel-balancing",
+        "alt": {
+          "ar": "رسم توضيحي لعجلة سيارة عليها أوزان موازنة صغيرة مثبتة على حافة الجنط",
+          "en": "Drawing of a car wheel with small balancing weights clipped to the rim"
+        },
+        "temporary": true
+      }
     },
     {
       "slug": "tire-repair",
@@ -1029,7 +1065,15 @@
         "https://www.continental-tires.com/car/tire-knowledge/tire-damage-age-repair/tire-repair",
         "https://www.ustires.org/system/files/2026-06/Puncture%20Repair%20Procedures%20for%20Passenger%20and%20Light%20Truck%20Tires.pdf",
         "https://www.aaa.com/autorepair/articles/tire-plug-vs-patch-get-the-right-tire-repair"
-      ]
+      ],
+      "illustration": {
+        "name": "tire-repair",
+        "alt": {
+          "ar": "رسم توضيحي لإطار سيارة فيه مسمار، وبجانبه رقعة إصلاح دائرية",
+          "en": "Drawing of a car tire with a nail in the tread, next to a round repair patch"
+        },
+        "temporary": true
+      }
     },
     {
       "slug": "wheels",
@@ -1198,7 +1242,26 @@
         "https://ane-akamai.capitalone.com/cars/learn/finding-the-right-car/bent-wheels-how-to-fix-them/2141",
         "https://www.discounttire.com/blog/can-broken-rim-be-repaired",
         "https://engineerfix.com/can-you-repair-a-bent-rim-or-is-replacement-needed/"
-      ]
+      ],
+      "image": {
+        "src": "/images/services/Wheel-900.webp",
+        "width": 900,
+        "height": 1687,
+        "alt": {
+          "ar": "جنط سيارة أسود معروض على حامل أمام رفوف جنوط",
+          "en": "A black car wheel on a display stand in front of wheel racks"
+        },
+        "srcset": [
+          {
+            "src": "/images/services/Wheel-480.webp",
+            "w": 480
+          },
+          {
+            "src": "/images/services/Wheel-900.webp",
+            "w": 900
+          }
+        ]
+      }
     },
     {
       "slug": "batteries",
@@ -1488,7 +1551,26 @@
         "https://www.aaa.com/autorepair/articles/when-to-replace-your-cars-battery",
         "https://varta-automotive.com/en/knowledge/batteryworld-professional",
         "https://cluballiance.aaa.com/the-extra-mile/advice/car/how-to-choose-the-right-car-battery"
-      ]
+      ],
+      "image": {
+        "src": "/images/services/Batteries-900.webp",
+        "width": 900,
+        "height": 1687,
+        "alt": {
+          "ar": "بطاريات سيارات مرصوصة على أرضية ورشة",
+          "en": "Car batteries lined up on a workshop floor"
+        },
+        "srcset": [
+          {
+            "src": "/images/services/Batteries-480.webp",
+            "w": 480
+          },
+          {
+            "src": "/images/services/Batteries-900.webp",
+            "w": 900
+          }
+        ]
+      }
     },
     {
       "slug": "oils",
@@ -1808,7 +1890,26 @@
         "https://ww1.aaa.com/autorepair/articles/the-in-and-outs-of-engine-oil",
         "https://www.consumerreports.org/car-maintenance/should-you-use-synthetic-oil-in-your-car/",
         "https://www.aaa.com/autorepair/articles/how-often-should-you-change-engine-oil"
-      ]
+      ],
+      "image": {
+        "src": "/images/services/oils-900.webp",
+        "width": 900,
+        "height": 1687,
+        "alt": {
+          "ar": "عبوات زيت محرك وفلتر زيت وقمع على طاولة ورشة",
+          "en": "Engine oil bottles, an oil filter and a funnel on a workshop bench"
+        },
+        "srcset": [
+          {
+            "src": "/images/services/oils-480.webp",
+            "w": 480
+          },
+          {
+            "src": "/images/services/oils-900.webp",
+            "w": 900
+          }
+        ]
+      }
     },
     {
       "slug": "car-accessories",
@@ -2191,7 +2292,26 @@
         "https://parkers.co.uk/what-is/parking-sensors",
         "https://www.bestcaraudio.com/vehicle-parking-safety-systems/",
         "https://www.jdpower.com/cars/shopping-guides/reverse-parking-assist-system-what-you-need-to-know"
-      ]
+      ],
+      "image": {
+        "src": "/images/services/Accessories-900.webp",
+        "width": 900,
+        "height": 1687,
+        "alt": {
+          "ar": "مقعد سيارة جلدي ومقود وشاشة وسماعات وإضاءة من ملحقات زينة السيارات",
+          "en": "A leather car seat, steering wheel, screen, speakers and lighting from our car accessories"
+        },
+        "srcset": [
+          {
+            "src": "/images/services/Accessories-480.webp",
+            "w": 480
+          },
+          {
+            "src": "/images/services/Accessories-900.webp",
+            "w": 900
+          }
+        ]
+      }
     },
     {
       "slug": "roadside-assistance",
@@ -2364,7 +2484,26 @@
         "tires",
         "batteries"
       ],
-      "sources": []
+      "sources": [],
+      "image": {
+        "src": "/images/roadside/repair-mobile.webp",
+        "width": 1200,
+        "height": 630,
+        "alt": {
+          "ar": "فني من واف يبدّل إطار سيارة دفع رباعي في موقعها باستخدام رافعة",
+          "en": "A WAF technician changing an SUV's wheel on the spot with a jack"
+        },
+        "srcset": [
+          {
+            "src": "/images/roadside/repair-mobile-600.webp",
+            "w": 600
+          },
+          {
+            "src": "/images/roadside/repair-mobile.webp",
+            "w": 1200
+          }
+        ]
+      }
     }
   ]
 }
