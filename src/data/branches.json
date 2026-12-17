@@ -1,10 +1,11 @@
 {
-  "_comment": "Single source for branches (home map + list, branches page, WhatsApp bot). Order = number. lat/lng are read from each mapsUrl; null means not read yet: the branch shows in the list with a Directions link, without a map pin. Do not guess coordinates. No phone, hours or services per branch until real data arrives.",
+  "_comment": "Single source for branches (home map + list, branches page, WhatsApp bot). Order = number. lat/lng are read from each mapsUrl; null means not read yet: the branch shows in the list with a Directions link, without a map pin. Do not guess coordinates. isMain: true marks the main branch (data only: it does not change the order or how branches are shown). No phone, hours or services per branch until real data arrives.",
   "branches": [
     {
       "id": "branch-1",
       "slug": "al-qayrawan",
       "number": 1,
+      "isMain": true,
       "district": {
         "ar": "القيروان",
         "en": "Al-Qayrawan"
@@ -58,8 +59,8 @@
         "en": "Al-Narjis, Riyadh 13336"
       },
       "mapsUrl": "https://maps.app.goo.gl/B4shzv7JXhbLMPfM9",
-      "lat": null,
-      "lng": null
+      "lat": 24.8809983,
+      "lng": 46.6510006
     },
     {
       "id": "branch-4",

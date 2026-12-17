@@ -37,10 +37,13 @@ branches.forEach((branch, i) => {
     throw new Error(`${where} needs lat and lng as two numbers, or both null`);
   }
   if (hasLat && !inRiyadh(branch.lat, branch.lng)) throw new Error(`${where} coordinates are outside Riyadh`);
+  if (branch.isMain !== undefined && typeof branch.isMain !== "boolean") throw new Error(`${where} isMain must be true or false`);
   for (const slug of branch.services ?? []) {
     if (!getServicePage(slug)) throw new Error(`${where} lists unknown service page "${slug}"`);
   }
 });
+
+if (branches.filter((b) => b.isMain === true).length > 1) throw new Error("branches.json: only one branch can have isMain: true");
 
 export { site };
 
