@@ -45,10 +45,10 @@ export function branchesFor(serviceSlug) {
   return { list: branches, confirmed: false };
 }
 
-export const branchName = (b, lang) => b.shortName?.[lang] ?? b.shortName?.ar ?? b.slug;
+export const branchName = (b, lang) => b.name?.[lang] ?? b.name?.ar ?? b.slug;
 
 export function mapsUrl(b) {
-  if (b.googleMapsUrl) return b.googleMapsUrl;
+  if (b.mapsUrl) return b.mapsUrl;
   return `https://www.google.com/maps/search/?api=1&query=${b.lat},${b.lng}`;
 }
 

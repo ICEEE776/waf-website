@@ -1,13 +1,14 @@
 ---
-// Branches page — every branch on one page, with search by name/district
-// and a filter by service. Phase 1: each card opens Google Maps.
+// Branches page — every branch on one page, with search by name, district or address.
+// Each card opens the branch on Google Maps. (The filter by service returns when
+// branches.json has per-branch services.)
 import BaseLayout from "../../layouts/base-layout.astro";
 import SiteHeader from "../../components/site-header.astro";
 import SiteFooter from "../../components/site-footer.astro";
 import PageHero from "../../components/page-hero.astro";
 import BranchCard from "../../components/cards/branch-card.astro";
-import { getBranches, getServicePages } from "../../data/index.js";
-import { t, pick, getLangStaticPaths } from "../../i18n/index.js";
+import { getBranches } from "../../data/index.js";
+import { t, getLangStaticPaths } from "../../i18n/index.js";
 
 export const getStaticPaths = getLangStaticPaths;
 
@@ -16,8 +17,6 @@ const all = t(lang);
 const tx = all.branchesPage;
 const common = all.common;
 const branches = getBranches();
-
-const serviceOptions = getServicePages();
 ---
 
 <BaseLayout lang={lang} title={tx.title} description={tx.description}>
@@ -34,17 +33,6 @@ const serviceOptions = getServicePages();
             <input type="search" placeholder={tx.searchPlaceholder} data-filter-search autocomplete="off" />
           </label>
 
-          <label class="filter-select">
-            <span>{tx.serviceFilter}</span>
-            <select data-filter-select>
-              <option value="">{tx.anyService}</option>
-              {
-                serviceOptions.map((service: any) => (
-                  <option value={service.slug}>{pick(service.name, lang)}</option>
-                ))
-              }
-            </select>
-          </label>
         </div>
 
         <div class="listing-grid listing-grid--branches">

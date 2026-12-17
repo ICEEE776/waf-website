@@ -75,7 +75,8 @@ test("service + district in one sentence → nearest branch card", async () => {
   assert.ok(card, "has a map button");
   assert.match(card.interactive.body.text, /أقرب فرع لك/);
   assert.match(card.interactive.body.text, /استبدال البطارية/);
-  assert.match(card.interactive.action.parameters.url, /^https:\/\/www\.google\.com\/maps/);
+  // The branch's own Google Maps link (mapsUrl) when it has one, else a search by coordinates.
+  assert.match(card.interactive.action.parameters.url, /^https:\/\/(www\.google\.com\/maps|maps\.app\.goo\.gl)\//);
 });
 
 test("nearest-branch button, then a district name", async () => {

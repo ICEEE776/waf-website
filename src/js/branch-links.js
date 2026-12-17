@@ -1,11 +1,9 @@
 /* WAF — Links built from a branch record (shared by the home map and the branches page). */
 
-/* "Directions": the branch's own Google Maps link when it has one,
-   otherwise a Google Maps route to its coordinates; null hides the button.
-   Temporary coordinates (coordsPlaceholder) are never offered as a route. */
+/* "Directions": the branch's own Google Maps link (mapsUrl), opened in a new tab.
+   Without one, a route to its coordinates; null hides the button. */
 export const directionsUrl = (branch) => {
-  if (branch.googleMapsUrl) return branch.googleMapsUrl;
-  if (branch.coordsPlaceholder) return null;
+  if (branch.mapsUrl) return branch.mapsUrl;
   if (typeof branch.lat === "number" && typeof branch.lng === "number") {
     return `https://www.google.com/maps/dir/?api=1&destination=${branch.lat},${branch.lng}`;
   }
