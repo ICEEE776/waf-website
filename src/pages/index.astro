@@ -2,6 +2,7 @@
 // Root URL "/": send the visitor to /ar/ or /en/ straight away.
 // Order: the language they last viewed (saved by navbar.js) → browser
 // language → Arabic. Without JavaScript the meta refresh goes to /ar/.
+import { searchIndexingEnabled } from "../data/indexing.js";
 ---
 
 <!doctype html>
@@ -11,7 +12,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>شركة واف الحديث | WAF Modern Company</title>
     <meta name="facebook-domain-verification" content="l1qnw8mja2byhhc0ns18o4u1bfqk84" />
-    <meta name="robots" content="noindex" />
+    <meta name="robots" content={searchIndexingEnabled ? "noindex" : "noindex, nofollow"} />
     <link rel="canonical" href="https://waf.sa/ar/" />
     <link rel="alternate" hreflang="ar" href="https://waf.sa/ar/" />
     <link rel="alternate" hreflang="en" href="https://waf.sa/en/" />
