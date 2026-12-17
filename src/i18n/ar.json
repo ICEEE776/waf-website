@@ -233,7 +233,9 @@
     "ctaBranches": "فروعنا",
     "servicesCountMany": "{n} خدمة",
     "jumpLabel": "انتقل إلى مجال",
-    "sectionServices": "خدمات {name}"
+    "sectionServices": "خدمات {name}",
+    "tbc": "[يُستكمل]",
+    "relatedHeading": "خدمات ذات صلة"
   },
   "aboutPage": {
     "title": "من نحن | شركة واف الحديث",

@@ -1,0 +1,13 @@
+---
+// One line of service text. "[يُستكمل…]" / "[To be completed…]" markers are
+// wrapped so they stand out while the owner fills in the missing facts.
+import { splitTbc } from "../../data/service-pages.js";
+
+interface Props {
+  text: string;
+}
+
+const parts = splitTbc(Astro.props.text);
+---
+
+{parts.map((part) => (part.tbc ? <mark class="svc-tbc">{part.text}</mark> : part.text))}

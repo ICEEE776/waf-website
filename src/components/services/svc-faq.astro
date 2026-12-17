@@ -1,0 +1,29 @@
+---
+// FAQ section inside each service page. <details> needs no JavaScript.
+import { t, pick } from "../../i18n/index.js";
+import SvcText from "./svc-text.astro";
+
+interface Props {
+  lang: "ar" | "en";
+  items: { q: any; a: any }[];
+}
+
+const { lang, items } = Astro.props;
+const tx = t(lang).servicesCatalog;
+---
+
+{
+  items.length > 0 && (
+    <section class="svc-section svc-section--dark sp-faq" data-header-theme="dark" aria-labelledby="faq-title">
+      <div class="svc-wrap sp-wrap">
+        <h2 class="svc-h2" id="faq-title">{tx.faqHeading}</h2>
+        {items.map((item) => (
+          <details class="svc-faq-item">
+            <summary>{pick(item.q, lang)}</summary>
+            <p><SvcText text={pick(item.a, lang)} /></p>
+          </details>
+        ))}
+      </div>
+    </section>
+  )
+}

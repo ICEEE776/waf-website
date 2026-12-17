@@ -1,0 +1,35 @@
+---
+// "Related services": plain links to other service pages.
+import { t, pick, localizePath } from "../../i18n/index.js";
+import { getServicePage } from "../../data/service-pages.js";
+import Icon from "../Icon.astro";
+
+interface Props {
+  lang: "ar" | "en";
+  slugs: string[];
+}
+
+const { lang, slugs } = Astro.props;
+const tx = t(lang).servicesCatalog;
+const pages = slugs.map((s) => getServicePage(s)).filter(Boolean);
+---
+
+{
+  pages.length > 0 && (
+    <section class="svc-section svc-section--light sp-related" data-header-theme="light" aria-labelledby="related-title">
+      <div class="svc-wrap">
+        <h2 class="svc-h2" id="related-title">{tx.relatedHeading}</h2>
+        <ul class="sp-related-list" role="list">
+          {pages.map((p: any) => (
+            <li>
+              <a href={localizePath(`/services/${p.slug}/`, lang)}>
+                <Icon name={p.icon} size={28} class="svc-icon" />
+                <span>{pick(p.name, lang)}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}

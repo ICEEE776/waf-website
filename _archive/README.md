@@ -6,3 +6,4 @@ Nothing here is built or served. Delete once the new structure is approved.
 - `legacy-pages/` — the original Vite `index.html` (now split into Astro components), the three empty pages, and the old `vite.config.js`.
 - `vite-template/` — files left over from the default Vite starter (counter, logos, starter CSS, favicon, icons).
 - `empty-stubs/` — empty JS/CSS files that were never filled in.
+- `legacy-components/services-slider.js` and `legacy-components/service-card.astro` — the old services slider and card. No page imported them (moved 2026-12-17, services pages work).

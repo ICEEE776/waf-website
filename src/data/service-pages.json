@@ -1,0 +1,2355 @@
+{
+  "_meta": {
+    "source": "waf-services-content-v2.md (owner's content document, 2026-12-17). Owner decisions in that document win over its body text.",
+    "tbc": "[يُستكمل] / [To be completed] marks information the owner has not supplied yet. Never replace it with invented text.",
+    "englishText": "English is a translation of the Arabic content.",
+    "brands": "Brand names are not shown until brands.json marks them confirmed; the brands block reads brands.json.",
+    "sources": "Research links from the content document are kept here, per page, for review. They are not shown on the pages.",
+    "blocks": "Section blocks: p {text}, list {items[]: text, optional page}, table {head[], rows[][]}, link {page, text}, brands {brands: tires|batteries}"
+  },
+  "pages": [
+    {
+      "slug": "tires",
+      "order": 1,
+      "icon": "circle-dashed",
+      "name": {
+        "ar": "الإطارات",
+        "en": "Tires"
+      },
+      "title": {
+        "ar": "بيع وتركيب الإطارات في الرياض | واف",
+        "en": "Tire Sales and Fitting in Riyadh | WAF"
+      },
+      "h1": {
+        "ar": "بيع الإطارات وتركيبها",
+        "en": "Tire Sales and Fitting"
+      },
+      "description": {
+        "ar": "إطارات سيارات بمقاسات متعددة، مع فك وتركيب وتدوير وتعبئة نيتروجين. أرسل لنا مقاس إطارك ونؤكد لك المتوفر.",
+        "en": "Car tires in many sizes, with fitting, rotation and nitrogen inflation. Send us your tire size and we will confirm what is in stock."
+      },
+      "intro": {
+        "ar": "اختيار الإطار يبدأ من مقاس سيارتك. أرسل لنا المقاس المكتوب على جدار الإطار أو في ملصق الباب، ونؤكد لك المتوفر وأقرب فرع.",
+        "en": "Choosing a tire starts with your car's size. Send us the size printed on the tire sidewall or on the door sticker, and we will confirm what is in stock and the nearest branch."
+      },
+      "sections": [
+        {
+          "id": "tire-size",
+          "title": {
+            "ar": "كيف تقرأ مقاس الإطار؟",
+            "en": "How to read a tire size"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "text": {
+                "ar": "مثال: 215/65R15 95H",
+                "en": "Example: 215/65R15 95H"
+              }
+            },
+            {
+              "type": "table",
+              "head": [
+                {
+                  "ar": "الجزء",
+                  "en": "Part"
+                },
+                {
+                  "ar": "معناه",
+                  "en": "Meaning"
+                }
+              ],
+              "rows": [
+                [
+                  {
+                    "ar": "215",
+                    "en": "215"
+                  },
+                  {
+                    "ar": "عرض الإطار بالمليمتر",
+                    "en": "Tire width in millimetres"
+                  }
+                ],
+                [
+                  {
+                    "ar": "65",
+                    "en": "65"
+                  },
+                  {
+                    "ar": "ارتفاع الجدار الجانبي كنسبة من العرض",
+                    "en": "Sidewall height as a percentage of the width"
+                  }
+                ],
+                [
+                  {
+                    "ar": "R",
+                    "en": "R"
+                  },
+                  {
+                    "ar": "إطار شعاعي (Radial)",
+                    "en": "Radial tire"
+                  }
+                ],
+                [
+                  {
+                    "ar": "15",
+                    "en": "15"
+                  },
+                  {
+                    "ar": "قطر الجنط بالبوصة",
+                    "en": "Wheel diameter in inches"
+                  }
+                ],
+                [
+                  {
+                    "ar": "95",
+                    "en": "95"
+                  },
+                  {
+                    "ar": "مؤشر الحمولة، أي أقصى وزن يتحمله الإطار",
+                    "en": "Load index: the most weight the tire can carry"
+                  }
+                ],
+                [
+                  {
+                    "ar": "H",
+                    "en": "H"
+                  },
+                  {
+                    "ar": "رمز السرعة، أي أقصى سرعة مستمرة يتحملها",
+                    "en": "Speed rating: the highest sustained speed the tire can take"
+                  }
+                ]
+              ]
+            },
+            {
+              "type": "p",
+              "text": {
+                "ar": "لا تستخدم مقاسًا أو حمولة أو سرعة غير المحددة لسيارتك.",
+                "en": "Do not use a size, load index or speed rating other than the one specified for your car."
+              }
+            },
+            {
+              "type": "p",
+              "text": {
+                "ar": "تاريخ الصنع: يظهر بعد حروف DOT، وآخر أربعة أرقام منه تدل على أسبوع وسنة الصنع.",
+                "en": "Date of manufacture: it follows the letters DOT, and its last four digits give the week and year the tire was made."
+              }
+            }
+          ]
+        },
+        {
+          "id": "brands",
+          "title": {
+            "ar": "ماركات الإطارات المتوفرة",
+            "en": "Tire brands in stock"
+          },
+          "blocks": [
+            {
+              "type": "brands",
+              "brands": "tires"
+            },
+            {
+              "type": "p",
+              "text": {
+                "ar": "المقاسات المتوفرة وأنواع الاستخدام (سيارات صغيرة، دفع رباعي، وغيرها): [يُستكمل]",
+                "en": "Sizes in stock and types of use (small cars, 4x4 and others): [To be completed]"
+              }
+            }
+          ]
+        },
+        {
+          "id": "offer",
+          "title": {
+            "ar": "ما الذي نقدمه عندنا؟",
+            "en": "What we offer"
+          },
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                {
+                  "ar": "بيع الإطارات.",
+                  "en": "Tire sales."
+                },
+                {
+                  "ar": "فك الإطارات وتركيبها.",
+                  "en": "Tire mounting and demounting."
+                },
+                {
+                  "ar": "تدوير الإطارات بين المواضع الأربعة.",
+                  "en": "Tire rotation between the four positions."
+                },
+                {
+                  "ar": "تعبئة النيتروجين.",
+                  "en": "Nitrogen inflation."
+                },
+                {
+                  "ar": "الفروع والأسعار: [يُستكمل]",
+                  "en": "Branches and prices: [To be completed]"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tpms",
+          "title": {
+            "ar": "نظام مراقبة ضغط الإطارات (TPMS)",
+            "en": "Tire Pressure Monitoring System (TPMS)"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "text": {
+                "ar": "[يُستكمل]",
+                "en": "[To be completed]"
+              }
+            }
+          ]
+        },
+        {
+          "id": "tire-pressure",
+          "title": {
+            "ar": "فحص ضغط الإطارات وتعبئة الهواء",
+            "en": "Tire pressure check and inflation"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "text": {
+                "ar": "[يُستكمل]",
+                "en": "[To be completed]"
+              }
+            }
+          ]
+        },
+        {
+          "id": "tire-valves",
+          "title": {
+            "ar": "صيانة واستبدال بلف الإطار",
+            "en": "Tire valve service and replacement"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "text": {
+                "ar": "[يُستكمل]",
+                "en": "[To be completed]"
+              }
+            }
+          ]
+        },
+        {
+          "id": "care",
+          "title": {
+            "ar": "نصائح العناية",
+            "en": "Tire care tips"
+          },
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                {
+                  "ar": "الضغط: الضغط الموصى به في ملصق باب السائق أو دليل السيارة، وليس الرقم المطبوع على جدار الإطار فهو الحد الأقصى. افحصه والإطار بارد.",
+                  "en": "Pressure: the recommended pressure is on the driver's door sticker or in the owner's manual, not the number on the sidewall, which is the maximum. Check it when the tire is cold."
+                },
+                {
+                  "ar": "التسرب الطبيعي: يفقد الإطار عادة بين 1 و3 psi كل شهر، فالفحص الشهري مهم.",
+                  "en": "Natural loss: a tire usually loses 1 to 3 psi a month, so a monthly check matters."
+                },
+                {
+                  "ar": "التدوير: ينصح عادة كل 8,000 إلى 13,000 كم تقريبًا، أو حسب دليل السيارة.",
+                  "en": "Rotation: usually advised about every 8,000 to 13,000 km, or as your owner's manual says."
+                },
+                {
+                  "ar": "النيتروجين: يقلل فقدان الضغط مع الوقت، لكن يبقى الفحص الشهري مطلوبًا.",
+                  "en": "Nitrogen: it slows pressure loss over time, but a monthly check is still needed."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": {
+            "ar": "من أين أعرف مقاس إطار سيارتي؟",
+            "en": "Where do I find my car's tire size?"
+          },
+          "a": {
+            "ar": "من جدار الإطار نفسه، أو من ملصق في إطار باب السائق، أو من دليل السيارة.",
+            "en": "On the tire sidewall, on a sticker in the driver's door frame, or in the owner's manual."
+          }
+        },
+        {
+          "q": {
+            "ar": "هل يمكن تركيب مقاس مختلف؟",
+            "en": "Can I fit a different size?"
+          },
+          "a": {
+            "ar": "لا ننصح قبل التأكد من توافقه مع الجنط والحمولة والسرعة المطلوبة للسيارة.",
+            "en": "We do not advise it before checking that it suits the wheel and the load and speed your car needs."
+          }
+        },
+        {
+          "q": {
+            "ar": "متى أدوّر الإطارات؟",
+            "en": "When should I rotate my tires?"
+          },
+          "a": {
+            "ar": "عادة كل بضعة آلاف كيلومتر، وأسرع إن ظهر تآكل غير متساوٍ. يحدد دليل سيارتك النمط المناسب.",
+            "en": "Usually every few thousand kilometres, and sooner if wear is uneven. Your owner's manual gives the right pattern."
+          }
+        },
+        {
+          "q": {
+            "ar": "هل النيتروجين ضروري؟",
+            "en": "Is nitrogen necessary?"
+          },
+          "a": {
+            "ar": "ليس شرطًا. هو يبطئ فقدان الضغط، ويظل الفحص الدوري لازمًا.",
+            "en": "No. It slows pressure loss, and regular checks are still needed."
+          }
+        }
+      ],
+      "related": [
+        "wheel-balancing",
+        "wheel-alignment",
+        "tire-repair",
+        "wheels"
+      ],
+      "sources": [
+        "https://continentaltire.com/learn/how-read-your-tire-sidewall",
+        "https://www.kbb.com/car-advice/tire-numbers/",
+        "https://ownersmanual.kia.com/full_webhelp/MV1/2026/en_US/topics/chapter9_12_10.html",
+        "https://ace.aaa.com/content/ace-www/en/publications/auto/safety-tips-from-discount-tire.html",
+        "https://www.michelinman.com/auto/auto-tips-and-advice/tire-maintenance/tire-rotation",
+        "https://www.michelinman.com/auto/tips-and-advice/advice-auto/tire-maintenance/tire-rotation-how-to-rotate-tires"
+      ]
+    },
+    {
+      "slug": "wheel-alignment",
+      "order": 2,
+      "icon": "gradienter",
+      "name": {
+        "ar": "الميزان الإلكتروني",
+        "en": "Electronic Wheel Alignment"
+      },
+      "title": {
+        "ar": "ميزان إلكتروني وضبط زوايا العجلات في الرياض | واف",
+        "en": "Electronic Wheel Alignment in Riyadh | WAF"
+      },
+      "h1": {
+        "ar": "الميزان الإلكتروني وضبط زوايا العجلات",
+        "en": "Electronic Wheel Alignment"
+      },
+      "description": {
+        "ar": "سيارتك تسحب لجهة؟ نفحص زوايا العجلات ونضبطها لتثبيت القيادة وتقليل تآكل الإطارات. تواصل معنا.",
+        "en": "Car pulling to one side? We check and set your wheel angles for steadier driving and less tire wear. Get in touch."
+      },
+      "intro": {
+        "ar": "ضبط زوايا العجلات (الميزان) هو قياس وتعديل الزوايا التي تحدد كيف تلامس الإطارات الطريق، حتى تسير السيارة مستقيمة وتتآكل الإطارات بالتساوي. تُقاس ثلاث زوايا رئيسية معًا، لأن تعديل إحداها يؤثر في الباقي: الميل (Camber)، والميل الخلفي للمحور (Caster)، والتوازي (Toe).",
+        "en": "Wheel alignment measures and adjusts the angles that decide how the tires meet the road, so the car drives straight and the tires wear evenly. Three main angles are measured together, because changing one affects the others: camber, caster and toe."
+      },
+      "sections": [
+        {
+          "id": "angles",
+          "title": {
+            "ar": "ما الزوايا الثلاث؟",
+            "en": "The three angles"
+          },
+          "blocks": [
+            {
+              "type": "table",
+              "head": [
+                {
+                  "ar": "الزاوية",
+                  "en": "Angle"
+                },
+                {
+                  "ar": "ما هي",
+                  "en": "What it is"
+                },
+                {
+                  "ar": "أثرها",
+                  "en": "What it affects"
+                }
+              ],
+              "rows": [
+                [
+                  {
+                    "ar": "الميل (Camber)",
+                    "en": "Camber"
+                  },
+                  {
+                    "ar": "ميل أعلى الإطار للداخل أو الخارج عند النظر للسيارة من الأمام",
+                    "en": "How far the top of the tire leans in or out, seen from the front"
+                  },
+                  {
+                    "ar": "يؤثر في التماسك وتآكل الإطار",
+                    "en": "Grip and tire wear"
+                  }
+                ],
+                [
+                  {
+                    "ar": "الميل الخلفي (Caster)",
+                    "en": "Caster"
+                  },
+                  {
+                    "ar": "ميل محور التوجيه للأمام أو للخلف",
+                    "en": "The forward or backward tilt of the steering axis"
+                  },
+                  {
+                    "ar": "يؤثر في ثبات التوجيه واستقامة السيارة",
+                    "en": "Steering stability and straight-line driving"
+                  }
+                ],
+                [
+                  {
+                    "ar": "التوازي (Toe)",
+                    "en": "Toe"
+                  },
+                  {
+                    "ar": "اتجاه مقدمة الإطارين نحو بعضهما عند النظر من الأعلى",
+                    "en": "Whether the front of the two tires point toward or away from each other, seen from above"
+                  },
+                  {
+                    "ar": "أكثر زاوية تأثيرًا على عمر الإطار، وخطؤها يبلي الإطار بسرعة",
+                    "en": "The angle with the biggest effect on tire life; when it is off, the tire wears fast"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "when",
+          "title": {
+            "ar": "متى تحتاج الفحص؟",
+            "en": "When you need a check"
+          },
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                {
+                  "ar": "السيارة تسحب لليمين أو لليسار على طريق مستقيم.",
+                  "en": "The car pulls right or left on a straight road."
+                },
+                {
+                  "ar": "المقود غير مستقيم والسيارة تسير مستقيمة.",
+                  "en": "The steering wheel is off-centre while the car goes straight."
+                },
+                {
+                  "ar": "تآكل غير متساوٍ في الإطارات أو تآكل أسرع في طرف واحد.",
+                  "en": "Uneven tire wear, or faster wear on one edge."
+                },
+                {
+                  "ar": "المقود لا يرجع لوضعه بعد الدوران.",
+                  "en": "The steering wheel does not return after a turn."
+                },
+                {
+                  "ar": "بعد صدمة قوية بحفرة أو رصيف، أو بعد تغيير قطع في نظام التعليق.",
+                  "en": "After a hard hit on a pothole or kerb, or after suspension parts are changed."
+                },
+                {
+                  "ar": "عند تركيب إطارات جديدة. ينصح كثير من المختصين بفحص الزوايا مرة في السنة على الأقل وعند تركيب إطارات جديدة.",
+                  "en": "When new tires are fitted. Many specialists advise an alignment check at least once a year and with new tires."
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": {
+                "ar": "اهتزاز المقود وحده لا يعني بالضرورة خللًا في الزوايا، فقد يكون سببه عدم اتزان الإطارات. لذلك نفحص أولًا ثم نحدد الخدمة المناسبة.",
+                "en": "A shaking steering wheel alone does not always mean the angles are off; it can come from unbalanced tires. So we check first, then choose the right service."
+              }
+            }
+          ]
+        },
+        {
+          "id": "vs-balancing",
+          "title": {
+            "ar": "الفرق بينه وبين الترصيص",
+            "en": "Alignment or balancing?"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "text": {
+                "ar": "الميزان يضبط اتجاه العجلات. الترصيص يوازن وزن الإطار مع الجنط. أعراض الأول سحب وتآكل غير متساوٍ، وأعراض الثاني اهتزاز عند السرعة.",
+                "en": "Alignment sets the direction of the wheels. Balancing evens out the weight of the tire and wheel. Signs of the first are pulling and uneven wear; signs of the second are vibration at speed."
+              }
+            },
+            {
+              "type": "link",
+              "page": "wheel-balancing",
+              "text": {
+                "ar": "اقرأ عن ترصيص الإطارات",
+                "en": "Read about wheel balancing"
+              }
+            }
+          ]
+        },
+        {
+          "id": "offer",
+          "title": {
+            "ar": "ما الذي نقدمه عندنا؟",
+            "en": "What we offer"
+          },
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                {
+                  "ar": "فحص الزوايا الأمامية والخلفية بجهاز قياس إلكتروني: [يُستكمل: اسم الجهاز إن رغبتم]",
+                  "en": "Front and rear angle check with an electronic measuring system: [To be completed: equipment name, if wanted]"
+                },
+                {
+                  "ar": "ضبط الزوايا القابلة للتعديل حسب مواصفات الشركة المصنعة: [يُستكمل]",
+                  "en": "Setting the adjustable angles to the manufacturer's specification: [To be completed]"
+                },
+                {
+                  "ar": "إخبار العميل إن كان السبب قطعة تالفة في التعليق: [يُستكمل: هل تفحصون وتغيّرون القطع؟]",
+                  "en": "Telling the customer if a worn suspension part is the cause: [To be completed: do you check and replace parts?]"
+                },
+                {
+                  "ar": "مدة الخدمة والأسعار: [يُستكمل]",
+                  "en": "Service time and prices: [To be completed]"
+                },
+                {
+                  "ar": "الفروع التي تقدم الخدمة: [يُستكمل]",
+                  "en": "Branches that offer the service: [To be completed]"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": {
+            "ar": "كم مرة أضبط الزوايا؟",
+            "en": "How often should I get an alignment?"
+          },
+          "a": {
+            "ar": "مرة في السنة على الأقل، وعند تركيب إطارات جديدة، وبعد أي صدمة قوية.",
+            "en": "At least once a year, when new tires are fitted, and after any hard impact."
+          }
+        },
+        {
+          "q": {
+            "ar": "هل يعالج الميزان اهتزاز المقود؟",
+            "en": "Does alignment fix a shaking steering wheel?"
+          },
+          "a": {
+            "ar": "غالبًا الاهتزاز سببه اتزان الإطارات، وقد يلزم الاثنان. نفحص ونحدد.",
+            "en": "Shaking usually comes from tire balance, and sometimes both are needed. We check and decide."
+          }
+        },
+        {
+          "q": {
+            "ar": "هل يؤثر على عمر الإطارات؟",
+            "en": "Does it affect tire life?"
+          },
+          "a": {
+            "ar": "نعم، فخطأ التوازي يتلف الإطار بسرعة، والضبط يحافظ على تآكل متساوٍ.",
+            "en": "Yes. A wrong toe angle wears a tire out fast, and a correct alignment keeps wear even."
+          }
+        },
+        {
+          "q": {
+            "ar": "هل ينفع الضبط إن كانت قطع التعليق تالفة؟",
+            "en": "Does an alignment help if suspension parts are worn?"
+          },
+          "a": {
+            "ar": "لا. القطع التالفة تُصلح أولًا ثم تُضبط الزوايا.",
+            "en": "No. Worn parts are fixed first, then the angles are set."
+          }
+        }
+      ],
+      "related": [
+        "wheel-balancing",
+        "tires",
+        "tire-repair"
+      ],
+      "sources": [
+        "https://www.acg.aaa.com/connect/blogs/5c/auto/vehicle-wheel-alignment-and-suspension",
+        "https://www.pirelli.com/tires/en-us/car/driving-and-tire-tips/maintenance/wheel-alignment",
+        "https://www.continental-tires.com/tire-knowledge/wheel-alignment/",
+        "https://www.lesschwab.com/article/understanding-camber-caster-and-toe.html",
+        "https://www.discounttire.com/blog/wheel-alignment-steps",
+        "https://continentaltire.com/learn/tony-stewart-talks-proper-tire-alignment",
+        "https://www.aaa.com/autorepair/articles/wheel-balance-vs-alignment-whats-the-difference-and-why-it-matters",
+        "https://www.mavis.com/learning-center/tire-balancing-vs-wheel-alignment/",
+        "https://www.autocar.co.uk/node/351330"
+      ]
+    },
+    {
+      "slug": "wheel-balancing",
+      "order": 3,
+      "icon": "wheel",
+      "name": {
+        "ar": "الترصيص",
+        "en": "Wheel Balancing"
+      },
+      "title": {
+        "ar": "ترصيص الإطارات (موازنة العجلات) في الرياض | واف",
+        "en": "Wheel Balancing in Riyadh | WAF"
+      },
+      "h1": {
+        "ar": "ترصيص الإطارات وموازنة العجلات",
+        "en": "Tire and Wheel Balancing"
+      },
+      "description": {
+        "ar": "اهتزاز في المقود عند السرعة؟ نوازن الإطار مع الجنط لقيادة أهدأ وتآكل متساوٍ. تواصل معنا.",
+        "en": "Steering wheel shaking at speed? We balance the tire and wheel for a smoother drive and even wear. Get in touch."
+      },
+      "intro": {
+        "ar": "الترصيص (موازنة العجلات) يصحح توزيع الوزن غير المتساوي في مجموعة الإطار والجنط، حتى تدور بسلاسة. الإطار غير المتزن يسبب اهتزازًا وتآكلًا غير متساوٍ.",
+        "en": "Wheel balancing corrects uneven weight in the tire and wheel so they spin smoothly. An unbalanced tire causes vibration and uneven wear."
+      },
+      "sections": [
+        {
+          "id": "signs",
+          "title": {
+            "ar": "علامات الحاجة للترصيص",
+            "en": "Signs you need balancing"
+          },
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                {
+                  "ar": "اهتزاز في المقود أو المقعد أو أرضية السيارة، يزداد غالبًا مع السرعة.",
+                  "en": "Vibration in the steering wheel, seat or floor, often growing with speed."
+                },
+                {
+                  "ar": "إذا كان الاهتزاز في المقود فالمشكلة غالبًا في إطار أمامي، وإذا كان في المقعد فغالبًا في إطار خلفي.",
+                  "en": "Vibration in the steering wheel usually points to a front tire; in the seat, usually a rear tire."
+                },
+                {
+                  "ar": "تآكل إطارات على شكل تجاويف متعاقبة (Cupping) وضجيج.",
+                  "en": "Scalloped wear (cupping) on the tires, and noise."
+                },
+                {
+                  "ar": "ظهور اهتزاز جديد بعد يوم عادي، وقد يعني سقوط قطعة وزن من الجنط.",
+                  "en": "A new vibration after an ordinary day can mean a weight has fallen off the wheel."
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": {
+                "ar": "قد تكون هناك أسباب أخرى للاهتزاز، والترصيص يعالج ما يخص اتزان الإطار فقط.",
+                "en": "Vibration can have other causes; balancing fixes only what comes from tire balance."
+              }
+            }
+          ]
+        },
+        {
+          "id": "vs-alignment",
+          "title": {
+            "ar": "الفرق بينه وبين الميزان",
+            "en": "Balancing or alignment?"
+          },
+          "blocks": [
+            {
+              "type": "table",
+              "head": [
+                {
+                  "ar": "",
+                  "en": ""
+                },
+                {
+                  "ar": "الترصيص",
+                  "en": "Balancing"
+                },
+                {
+                  "ar": "الميزان (ضبط الزوايا)",
+                  "en": "Alignment"
+                }
+              ],
+              "rows": [
+                [
+                  {
+                    "ar": "يعالج",
+                    "en": "Fixes"
+                  },
+                  {
+                    "ar": "توزيع وزن الإطار مع الجنط",
+                    "en": "Weight spread of the tire and wheel"
+                  },
+                  {
+                    "ar": "اتجاه العجلات وزواياها",
+                    "en": "Direction and angles of the wheels"
+                  }
+                ],
+                [
+                  {
+                    "ar": "العرض الأبرز",
+                    "en": "Main sign"
+                  },
+                  {
+                    "ar": "اهتزاز عند السرعة",
+                    "en": "Vibration at speed"
+                  },
+                  {
+                    "ar": "سحب لجهة وتآكل غير متساوٍ",
+                    "en": "Pulling to one side and uneven wear"
+                  }
+                ]
+              ]
+            },
+            {
+              "type": "link",
+              "page": "wheel-alignment",
+              "text": {
+                "ar": "اقرأ عن الميزان الإلكتروني",
+                "en": "Read about electronic wheel alignment"
+              }
+            }
+          ]
+        },
+        {
+          "id": "offer",
+          "title": {
+            "ar": "ما الذي نقدمه عندنا؟",
+            "en": "What we offer"
+          },
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                {
+                  "ar": "ترصيص الإطارات الأربعة بجهاز موازنة: [يُستكمل: نوع الجهاز]",
+                  "en": "Balancing all four tires on a balancing machine: [To be completed: machine type]"
+                },
+                {
+                  "ar": "ترصيص عند تركيب إطارات جديدة أو بعد إصلاح الإطار: [يُستكمل: هل هو مشمول؟]",
+                  "en": "Balancing with new tires or after a tire repair: [To be completed: is it included?]"
+                },
+                {
+                  "ar": "الفروع والمدة والسعر: [يُستكمل]",
+                  "en": "Branches, time and price: [To be completed]"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": {
+            "ar": "ما الفرق بين الترصيص والميزان؟",
+            "en": "What is the difference between balancing and alignment?"
+          },
+          "a": {
+            "ar": "الترصيص للوزن والاهتزاز، والميزان للاتجاه والسحب.",
+            "en": "Balancing is about weight and vibration; alignment is about direction and pulling."
+          }
+        },
+        {
+          "q": {
+            "ar": "متى أرصّص الإطارات؟",
+            "en": "When should I balance my tires?"
+          },
+          "a": {
+            "ar": "عند ظهور اهتزاز، وعند تركيب إطارات جديدة، وبعد إصلاح الإطار أو فك الجنط.",
+            "en": "When vibration appears, when new tires are fitted, and after a tire repair or wheel removal."
+          }
+        },
+        {
+          "q": {
+            "ar": "لماذا اهتز المقود فجأة؟",
+            "en": "Why did my steering wheel start shaking suddenly?"
+          },
+          "a": {
+            "ar": "قد تكون سقطت قطعة وزن من الجنط. نفحصها ونعيد الموازنة.",
+            "en": "A wheel weight may have fallen off. We check it and rebalance."
+          }
+        },
+        {
+          "q": {
+            "ar": "هل يزيل الترصيص كل أنواع الاهتزاز؟",
+            "en": "Does balancing remove every kind of vibration?"
+          },
+          "a": {
+            "ar": "لا. إن بقي الاهتزاز نفحص الجنط والإطار والتعليق.",
+            "en": "No. If the vibration stays, we check the wheel, the tire and the suspension."
+          }
+        }
+      ],
+      "related": [
+        "wheel-alignment",
+        "tires",
+        "wheels"
+      ],
+      "sources": [
+        "https://mwg.aaa.com/via/car/wheel-alignment-or-balance",
+        "https://www.sunjournal.com/?p=758350",
+        "https://knowhow.napaonline.com/wheel-alignment-and-balancing-shake-rattle-and-roll/",
+        "https://www.mavis.com/learning-center/tire-balancing-vs-wheel-alignment/"
+      ]
+    },
+    {
+      "slug": "tire-repair",
+      "order": 4,
+      "icon": "circle-dashed",
+      "name": {
+        "ar": "البنشر",
+        "en": "Puncture Repair"
+      },
+      "title": {
+        "ar": "إصلاح البنشر وترقيع الإطارات في الرياض | واف",
+        "en": "Tire Puncture Repair in Riyadh | WAF"
+      },
+      "h1": {
+        "ar": "إصلاح البنشر والإطارات",
+        "en": "Puncture and Tire Repair"
+      },
+      "description": {
+        "ar": "إطارك فيه مسمار أو تسريب؟ نفحصه من الداخل ونصلح الثقوب القابلة للإصلاح. تواصل معنا.",
+        "en": "A nail or a slow leak in your tire? We check it from the inside and repair punctures that can be repaired. Get in touch."
+      },
+      "intro": {
+        "ar": "ليس كل إطار مثقوب يمكن إصلاحه. الإصلاح الصحيح يتم بعد فك الإطار عن الجنط وفحصه من الداخل، ثم سدّ الثقب بسدادة (Plug) وترقيع الطبقة الداخلية برقعة (Patch) معًا. السدادة وحدها أو الرقعة وحدها لا تُعد إصلاحًا مقبولًا.",
+        "en": "Not every punctured tire can be repaired. A proper repair is done after the tire is taken off the wheel and checked from the inside, then the hole is filled with a plug and the inner liner is sealed with a patch, together. A plug alone or a patch alone is not an acceptable repair."
+      },
+      "sections": [
+        {
+          "id": "repairable",
+          "title": {
+            "ar": "متى يُصلح الإطار؟",
+            "en": "When a tire can be repaired"
+          },
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                {
+                  "ar": "الثقب في منطقة المداس الوسطى، بعيدًا عن الكتف والجدار الجانبي.",
+                  "en": "The hole is in the central tread, away from the shoulder and sidewall."
+                },
+                {
+                  "ar": "قطر الثقب لا يتجاوز نحو 6 مم (ربع بوصة).",
+                  "en": "The hole is no wider than about 6 mm (a quarter inch)."
+                },
+                {
+                  "ar": "لم تُقد السيارة بالإطار وهو فارغ من الهواء.",
+                  "en": "The car was not driven on the tire while it was flat."
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": {
+                "ar": "تختلف شروط الإصلاح قليلًا بين الشركات المصنعة، ويُرجع لسياسة الشركة المصنعة للإطار.",
+                "en": "Repair limits differ a little between manufacturers; the tire maker's policy applies."
+              }
+            }
+          ]
+        },
+        {
+          "id": "replace",
+          "title": {
+            "ar": "متى يجب تغيير الإطار؟",
+            "en": "When the tire must be replaced"
+          },
+          "blocks": [
+            {
+              "type": "table",
+              "head": [
+                {
+                  "ar": "الحالة",
+                  "en": "Condition"
+                },
+                {
+                  "ar": "الحكم",
+                  "en": "Verdict"
+                }
+              ],
+              "rows": [
+                [
+                  {
+                    "ar": "ثقب في الجدار الجانبي أو الكتف",
+                    "en": "A hole in the sidewall or shoulder"
+                  },
+                  {
+                    "ar": "يُستبدل. هذه المنطقة تتحرك كثيرًا ولا يثبت فيها الإصلاح",
+                    "en": "Replace. This area flexes a lot and a repair will not hold"
+                  }
+                ],
+                [
+                  {
+                    "ar": "انتفاخ أو فقاعة في الجدار",
+                    "en": "A bulge or bubble in the sidewall"
+                  },
+                  {
+                    "ar": "يُستبدل فورًا. علامة على تلف داخلي",
+                    "en": "Replace at once. It is a sign of internal damage"
+                  }
+                ],
+                [
+                  {
+                    "ar": "إطار قيد وهو فارغ من الهواء",
+                    "en": "The tire was driven on while flat"
+                  },
+                  {
+                    "ar": "يُستبدل، فقد يكون تلف داخليًا",
+                    "en": "Replace; it may be damaged inside"
+                  }
+                ],
+                [
+                  {
+                    "ar": "مطاط متشقق أو متقادم",
+                    "en": "Cracked or aged rubber"
+                  },
+                  {
+                    "ar": "يُستبدل",
+                    "en": "Replace"
+                  }
+                ],
+                [
+                  {
+                    "ar": "إصلاح سابق غير صحيح",
+                    "en": "An earlier improper repair"
+                  },
+                  {
+                    "ar": "يُستبدل",
+                    "en": "Replace"
+                  }
+                ]
+              ]
+            },
+            {
+              "type": "p",
+              "text": {
+                "ar": "السدادة السريعة تصلح كحل مؤقت لرحلة قصيرة تنتهي عند محل إطارات، ولا تغني عن الفحص والإصلاح الكامل.",
+                "en": "A quick plug works as a temporary fix for a short trip to a tire shop; it does not replace a full check and repair."
+              }
+            }
+          ]
+        },
+        {
+          "id": "offer",
+          "title": {
+            "ar": "ما الذي نقدمه عندنا؟",
+            "en": "What we offer"
+          },
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                {
+                  "ar": "فحص الإطار من الداخل بعد فكه عن الجنط: [يُستكمل]",
+                  "en": "Checking the tire from the inside after taking it off the wheel: [To be completed]"
+                },
+                {
+                  "ar": "إصلاح بسدادة ورقعة معًا: [يُستكمل: تأكيد الطريقة المتبعة]",
+                  "en": "Repair with a plug and a patch together: [To be completed: confirm the method used]"
+                },
+                {
+                  "ar": "ترصيص الإطار بعد الإصلاح: [يُستكمل]",
+                  "en": "Balancing the tire after the repair: [To be completed]"
+                },
+                {
+                  "ar": "إن لم يكن قابلًا للإصلاح نعرض البدائل: [يُستكمل]",
+                  "en": "If it cannot be repaired, we show you the options: [To be completed]"
+                },
+                {
+                  "ar": "الفروع والمدة والسعر والخدمة المتنقلة لهذه الخدمة: [يُستكمل]",
+                  "en": "Branches, time, price and mobile service for this repair: [To be completed]"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": {
+            "ar": "هل يصلح كل ثقب؟",
+            "en": "Can every puncture be repaired?"
+          },
+          "a": {
+            "ar": "لا. يعتمد على مكان الثقب وحجمه وحالة الإطار.",
+            "en": "No. It depends on where the hole is, its size and the tire's condition."
+          }
+        },
+        {
+          "q": {
+            "ar": "لماذا يُفك الإطار للإصلاح؟",
+            "en": "Why is the tire taken off for a repair?"
+          },
+          "a": {
+            "ar": "لنفحص الداخل، فقد يكون تضرر دون أن يظهر من الخارج.",
+            "en": "To check the inside, which can be damaged without showing from the outside."
+          }
+        },
+        {
+          "q": {
+            "ar": "هل يكفي الربط بمعجون أو سدادة من الخارج؟",
+            "en": "Is a sealant or an outside plug enough?"
+          },
+          "a": {
+            "ar": "هو مؤقت. الإصلاح الدائم يكون من الداخل.",
+            "en": "It is temporary. A lasting repair is done from the inside."
+          }
+        },
+        {
+          "q": {
+            "ar": "قدت بإطار فارغ، هل يصلح؟",
+            "en": "I drove on a flat tire. Can it be repaired?"
+          },
+          "a": {
+            "ar": "غالبًا لا. يُفحص الإطار من الداخل، وغالبًا يلزم استبداله.",
+            "en": "Usually not. The tire is checked from the inside, and it usually needs replacing."
+          }
+        }
+      ],
+      "related": [
+        "tires",
+        "wheel-balancing",
+        "roadside-assistance"
+      ],
+      "sources": [
+        "https://webharvest.gov/peth04/20041101201330/https:/www.nhtsa.dot.gov/cars/testing/UTQG/pages/TireMaintRepair.htm",
+        "https://www.ustires.org/tire-care-safety/tire-repair-basics",
+        "https://www.michelinman.com/auto-tips-and-advice/tire-maintenance/can-my-tire-be-repaired",
+        "https://www.bridgestoneamericas.com/en/company/safety/maintaining-tires/tire-repair",
+        "https://www.continental-tires.com/car/tire-knowledge/tire-damage-age-repair/tire-repair",
+        "https://www.ustires.org/system/files/2026-06/Puncture%20Repair%20Procedures%20for%20Passenger%20and%20Light%20Truck%20Tires.pdf",
+        "https://www.aaa.com/autorepair/articles/tire-plug-vs-patch-get-the-right-tire-repair"
+      ]
+    },
+    {
+      "slug": "wheels",
+      "order": 5,
+      "icon": "wheel",
+      "name": {
+        "ar": "الجنوط",
+        "en": "Wheels"
+      },
+      "title": {
+        "ar": "بيع جنوط السيارات في الرياض | واف",
+        "en": "Car Wheels in Riyadh | WAF"
+      },
+      "h1": {
+        "ar": "جنوط السيارات",
+        "en": "Car Wheels"
+      },
+      "description": {
+        "ar": "بيع الجنوط المعدنية للسيارات، مع شرح متى يُصلح الجنط ومتى يُستبدل. تواصل معنا بمقاس سيارتك.",
+        "en": "Metal wheels for cars, and a guide to when a wheel can be repaired and when it must be replaced. Send us your car's size."
+      },
+      "intro": {
+        "ar": "نبيع الجنوط المعدنية في فروعنا. الجنط المتضرر من حفرة أو رصيف قد يسبب اهتزازًا أو تسريبًا للهواء. ينظر الفني أولًا هل الضرر في الشكل فقط أم في البنية، ثم يحدد الإصلاح أو الاستبدال.",
+        "en": "We sell metal wheels at our branches. A wheel damaged by a pothole or kerb can cause vibration or air leaks. The technician first checks whether the damage is cosmetic or structural, then decides on repair or replacement."
+      },
+      "sections": [
+        {
+          "id": "repairable",
+          "title": {
+            "ar": "متى يكون الإصلاح ممكنًا؟",
+            "en": "When a repair is possible"
+          },
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                {
+                  "ar": "خدش أو احتكاك سطحي والجنط ما زال دائريًا بلا انحناء أو قطع ناقصة: غالبًا ضرر شكلي.",
+                  "en": "A scratch or scuff while the wheel is still round, with no bend or missing pieces: usually cosmetic."
+                },
+                {
+                  "ar": "اعوجاج خفيف: يمكن للمختصين تعديله بماكينات تقويم وحرارة.",
+                  "en": "A slight bend: specialists can straighten it with straightening machines and heat."
+                },
+                {
+                  "ar": "القرار النهائي للفني بعد الفحص. وإذا تعذر إعادة الجنط للمواصفات يوصى باستبداله.",
+                  "en": "The technician decides after the check. If the wheel cannot be brought back to specification, replacement is advised."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "replace",
+          "title": {
+            "ar": "متى يجب الاستبدال؟",
+            "en": "When to replace"
+          },
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                {
+                  "ar": "شروخ أو كسور في الجنط.",
+                  "en": "Cracks or breaks in the wheel."
+                },
+                {
+                  "ar": "ضرر في مكان تثبيت حافة الإطار (Bead seat)، فهو مكان إحكام الهواء.",
+                  "en": "Damage at the bead seat, where the tire seals the air."
+                },
+                {
+                  "ar": "تشوه شديد يؤثر على القيادة.",
+                  "en": "Severe distortion that affects driving."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "choosing",
+          "title": {
+            "ar": "عند اختيار جنط جديد",
+            "en": "Choosing a new wheel"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "text": {
+                "ar": "لازم يطابق سيارتك في: نمط الفتحات (Bolt pattern)، وقطر فتحة المحور، والقطر والعرض، والإزاحة (Offset).",
+                "en": "It must match your car in bolt pattern, centre bore, diameter and width, and offset."
+              }
+            }
+          ]
+        },
+        {
+          "id": "offer",
+          "title": {
+            "ar": "ما الذي نقدمه عندنا؟",
+            "en": "What we offer"
+          },
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                {
+                  "ar": "بيع الجنوط: [يُستكمل: الأنواع والمقاسات]",
+                  "en": "Wheel sales: [To be completed: types and sizes]"
+                },
+                {
+                  "ar": "فحص اعوجاج الجنط: [يُستكمل]",
+                  "en": "Checking a wheel for bends: [To be completed]"
+                },
+                {
+                  "ar": "إصلاح الجنوط: [يُستكمل: ما يشمله وما لا يشمله]",
+                  "en": "Wheel repair: [To be completed: what it covers and what it does not]"
+                },
+                {
+                  "ar": "الفروع والأسعار: [يُستكمل]",
+                  "en": "Branches and prices: [To be completed]"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": {
+            "ar": "هل أستمر بالقيادة بجنط ملتوٍ؟",
+            "en": "Can I keep driving on a bent wheel?"
+          },
+          "a": {
+            "ar": "لا ننصح، فقد يسبب اهتزازًا وتلفًا في الإطار. يفحصه مختص.",
+            "en": "We do not advise it; it can cause vibration and damage the tire. Have a specialist check it."
+          }
+        },
+        {
+          "q": {
+            "ar": "هل كل جنط يصلح؟",
+            "en": "Can every wheel be repaired?"
+          },
+          "a": {
+            "ar": "لا. الشروخ وتلف مقعد الإطار تعني الاستبدال.",
+            "en": "No. Cracks or a damaged bead seat mean replacement."
+          }
+        },
+        {
+          "q": {
+            "ar": "ما الأهم عند شراء جنط؟",
+            "en": "What matters most when buying a wheel?"
+          },
+          "a": {
+            "ar": "مطابقة نمط الفتحات والمقاس والإزاحة لسيارتك.",
+            "en": "Matching the bolt pattern, size and offset to your car."
+          }
+        }
+      ],
+      "related": [
+        "tires",
+        "wheel-balancing",
+        "wheel-alignment"
+      ],
+      "sources": [
+        "https://www.cars.com/articles/do-i-need-to-replace-a-damaged-wheel-1420684865486",
+        "https://www.jalopnik.com/2158184/driving-with-bent-rim-bad-idea-repair-vs-replace/",
+        "https://ane-akamai.capitalone.com/cars/learn/finding-the-right-car/bent-wheels-how-to-fix-them/2141",
+        "https://www.discounttire.com/blog/can-broken-rim-be-repaired",
+        "https://engineerfix.com/can-you-repair-a-bent-rim-or-is-replacement-needed/"
+      ]
+    },
+    {
+      "slug": "batteries",
+      "order": 6,
+      "icon": "battery-automotive",
+      "name": {
+        "ar": "البطاريات",
+        "en": "Batteries"
+      },
+      "title": {
+        "ar": "بطاريات السيارات وفحصها واستبدالها في الرياض | واف",
+        "en": "Car Battery Testing and Replacement in Riyadh | WAF"
+      },
+      "h1": {
+        "ar": "بطاريات السيارات في الرياض",
+        "en": "Car Batteries in Riyadh"
+      },
+      "description": {
+        "ar": "فحص البطارية واستبدالها بمقاس مناسب لسيارتك. أرسل لنا نوع سيارتك.",
+        "en": "Battery testing and replacement with the right size for your car. Send us your car model."
+      },
+      "intro": {
+        "ar": "نفحص بطارية سيارتك أولًا، ثم نشحنها أو نستبدلها بحسب النتيجة.",
+        "en": "We test your car battery first, then charge or replace it depending on the result."
+      },
+      "sections": [
+        {
+          "id": "heat",
+          "title": {
+            "ar": "لماذا تتعب البطاريات أسرع في الأجواء الحارة؟",
+            "en": "Why batteries wear out faster in hot weather"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "text": {
+                "ar": "الحرارة من أهم أسباب تلف البطارية. وفي المناطق الحارة تعيش البطارية عادة نحو ثلاث سنوات تقريبًا، مقابل خمس سنوات أو أكثر في المناطق الباردة. وينصح الخبراء بفحص البطارية بجهاز اختبار كل سنة بعد أن يتجاوز عمرها سنتين في المناطق الحارة.",
+                "en": "Heat is one of the main causes of battery failure. In hot regions a battery usually lasts about three years, against five or more in cold regions. Experts advise a tester check every year once a battery is over two years old in hot regions."
+              }
+            },
+            {
+              "type": "p",
+              "text": {
+                "ar": "ترك البطارية تفرغ تمامًا يقصّر عمرها حتى لو أعيد شحنها.",
+                "en": "Letting a battery run completely flat shortens its life, even if it is recharged."
+              }
+            }
+          ]
+        },
+        {
+          "id": "signs",
+          "title": {
+            "ar": "علامات البطارية الضعيفة",
+            "en": "Signs of a weak battery"
+          },
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                {
+                  "ar": "إضاءة المصابيح ضعيفة، خاصة عند توقف السيارة.",
+                  "en": "Dim lights, especially when the car is stopped."
+                },
+                {
+                  "ar": "بطء في تدوير المحرك عند التشغيل.",
+                  "en": "The engine cranks slowly when starting."
+                },
+                {
+                  "ar": "عمر البطارية قارب الخمس سنوات.",
+                  "en": "The battery is close to five years old."
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": {
+                "ar": "بعض البطاريات تفشل دون إنذار واضح، لذلك الفحص أفضل من الانتظار.",
+                "en": "Some batteries fail without clear warning, so testing beats waiting."
+              }
+            }
+          ]
+        },
+        {
+          "id": "types",
+          "title": {
+            "ar": "أنواع البطاريات",
+            "en": "Battery types"
+          },
+          "blocks": [
+            {
+              "type": "table",
+              "head": [
+                {
+                  "ar": "النوع",
+                  "en": "Type"
+                },
+                {
+                  "ar": "ملاحظة",
+                  "en": "Note"
+                }
+              ],
+              "rows": [
+                [
+                  {
+                    "ar": "عادية (Flooded)",
+                    "en": "Flooded"
+                  },
+                  {
+                    "ar": "الخيار التقليدي",
+                    "en": "The traditional choice"
+                  }
+                ],
+                [
+                  {
+                    "ar": "EFB",
+                    "en": "EFB"
+                  },
+                  {
+                    "ar": "مطلوبة أو مفضلة غالبًا في سيارات الإيقاف والتشغيل التلقائي (Start-Stop)",
+                    "en": "Often required or preferred in start-stop cars"
+                  }
+                ],
+                [
+                  {
+                    "ar": "AGM",
+                    "en": "AGM"
+                  },
+                  {
+                    "ar": "أداؤها جيد في الحرارة في اختبارات المحبين، وتناسب السيارات ذات الأحمال الكهربائية العالية",
+                    "en": "Performs well in heat in enthusiast tests, and suits cars with high electrical loads"
+                  }
+                ]
+              ]
+            },
+            {
+              "type": "p",
+              "text": {
+                "ar": "التوصية تعتمد على سيارتك، فاعتمد مواصفة الشركة المصنعة.",
+                "en": "The right choice depends on your car, so follow the manufacturer's specification."
+              }
+            }
+          ]
+        },
+        {
+          "id": "choosing",
+          "title": {
+            "ar": "كيف نختار البطارية المناسبة؟",
+            "en": "How we choose the right battery"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "text": {
+                "ar": "نتحقق من النوع والمقاس وموضع الأقطاب وقدرة التشغيل: CCA أو Ah. الـCCA هو التيار الذي تقدمه البطارية لمدة 30 ثانية في البرودة، فأهميته أكبر في الأجواء الباردة، ولا يعني الرقم الأعلى دائمًا الأفضل.",
+                "en": "We check the type, size, terminal position and starting power: CCA or Ah. CCA is the current a battery delivers for 30 seconds in the cold, so it matters more in cold climates, and a higher number is not always better."
+              }
+            }
+          ]
+        },
+        {
+          "id": "brands",
+          "title": {
+            "ar": "ماركات البطاريات المتوفرة",
+            "en": "Battery brands in stock"
+          },
+          "blocks": [
+            {
+              "type": "brands",
+              "brands": "batteries"
+            },
+            {
+              "type": "p",
+              "text": {
+                "ar": "المقاسات والسعات المتوفرة: [يُستكمل]",
+                "en": "Sizes and capacities in stock: [To be completed]"
+              }
+            }
+          ]
+        },
+        {
+          "id": "offer",
+          "title": {
+            "ar": "ما الذي نقدمه عندنا؟",
+            "en": "What we offer"
+          },
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                {
+                  "ar": "فحص البطارية: [يُستكمل: ما الذي يُقاس]",
+                  "en": "Battery testing: [To be completed: what is measured]"
+                },
+                {
+                  "ar": "استبدال البطارية: [يُستكمل: تركيب في الفرع وفي موقع العميل]",
+                  "en": "Battery replacement: [To be completed: fitting at the branch and at the customer's location]"
+                },
+                {
+                  "ar": "تشغيل السيارة عند نفاد البطارية في الفرع: [يُستكمل: الفروع والتفاصيل]",
+                  "en": "Jump-starting a car with a flat battery at the branch: [To be completed: branches and details]"
+                },
+                {
+                  "ar": "برمجة البطارية الجديدة للسيارات التي تحتاجها: [يُستكمل: هل تقدمونها؟ ولأي سيارات؟]",
+                  "en": "Registering a new battery in cars that need it: [To be completed: do you offer it, and for which cars?]"
+                },
+                {
+                  "ar": "بيع البطاريات، شحن البطاريات، فحص نظام الشحن، تنظيف الأقطاب: [يُستكمل]",
+                  "en": "Battery sales, battery charging, charging-system testing, terminal cleaning: [To be completed]"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "battery-accessories",
+          "title": {
+            "ar": "البطاريات المساعدة والملحقات",
+            "en": "Auxiliary batteries and accessories"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "text": {
+                "ar": "[يُستكمل]",
+                "en": "[To be completed]"
+              }
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": {
+            "ar": "كيف أعرف أن بطاريتي تحتاج تغييرًا؟",
+            "en": "How do I know my battery needs replacing?"
+          },
+          "a": {
+            "ar": "ضعف الإضاءة وبطء التشغيل من العلامات، وأفضل طريقة الفحص بجهاز الاختبار، فالسبب قد يكون في الشحن أو التوصيلات.",
+            "en": "Dim lights and slow starts are signs; the best way is a tester check, because the cause may be the charging system or the connections."
+          }
+        },
+        {
+          "q": {
+            "ar": "كم تعيش البطارية عندنا؟",
+            "en": "How long does a battery last here?"
+          },
+          "a": {
+            "ar": "تقريبًا من ثلاث إلى خمس سنوات، وأقل في الحرارة الشديدة.",
+            "en": "Roughly three to five years, and less in extreme heat."
+          }
+        },
+        {
+          "q": {
+            "ar": "هل أرفع قدرة CCA؟",
+            "en": "Should I go for a higher CCA?"
+          },
+          "a": {
+            "ar": "ليس بالضرورة. اتبع مواصفة سيارتك.",
+            "en": "Not necessarily. Follow your car's specification."
+          }
+        },
+        {
+          "q": {
+            "ar": "هل الخدمة في كل الفروع؟",
+            "en": "Is the service at every branch?"
+          },
+          "a": {
+            "ar": "تختلف الخدمات من فرع لآخر، فتواصل معنا لتأكيد التوفر.",
+            "en": "Services differ from branch to branch, so contact us to confirm."
+          }
+        }
+      ],
+      "related": [
+        "roadside-assistance",
+        "oils"
+      ],
+      "sources": [
+        "https://www.aaa.com/autorepair/articles/how-long-do-car-batteries-last",
+        "https://www.consumerreports.org/car-batteries/how-hot-weather-affects-your-car-battery-what-to-do-about-it",
+        "https://www.aaa.com/autorepair/articles/when-to-replace-your-cars-battery",
+        "https://varta-automotive.com/en/knowledge/batteryworld-professional",
+        "https://cluballiance.aaa.com/the-extra-mile/advice/car/how-to-choose-the-right-car-battery"
+      ]
+    },
+    {
+      "slug": "oils",
+      "order": 7,
+      "icon": "droplet",
+      "name": {
+        "ar": "الزيوت",
+        "en": "Oils"
+      },
+      "title": {
+        "ar": "تغيير زيت المحرك والفلاتر في الرياض | واف",
+        "en": "Engine Oil and Filter Change in Riyadh | WAF"
+      },
+      "h1": {
+        "ar": "تغيير الزيت والفلاتر",
+        "en": "Oil and Filter Change"
+      },
+      "description": {
+        "ar": "تغيير زيت المحرك والفلتر وزيت ناقل الحركة، بدرجة اللزوجة المناسبة لسيارتك. تواصل معنا.",
+        "en": "Engine oil, filter and transmission fluid changes, with the right viscosity for your car. Get in touch."
+      },
+      "intro": {
+        "ar": "تغيير الزيت هو إفراغ الزيت القديم من المحرك وتعبئة زيت جديد، مع تغيير فلتر الزيت حتى يبقى الزيت نظيفًا.",
+        "en": "An oil change drains the old oil from the engine and fills it with new oil, along with a new oil filter to keep the oil clean."
+      },
+      "sections": [
+        {
+          "id": "interval",
+          "title": {
+            "ar": "كم مرة أغيّر الزيت؟",
+            "en": "How often should I change the oil?"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "text": {
+                "ar": "القاعدة القديمة «كل 3,000 ميل» لم تعد تنطبق على معظم المحركات الحديثة. المرجع الأهم هو دليل سيارتك، لأن المصنعين يحددون الفترة، وبعضهم يحدد فترات مختلفة للاستخدام العادي والشاق.",
+                "en": "The old \"every 3,000 miles\" rule no longer applies to most modern engines. Your owner's manual is the main reference, because manufacturers set the interval, and some set different intervals for normal and severe use."
+              }
+            },
+            {
+              "type": "table",
+              "head": [
+                {
+                  "ar": "نوع الزيت",
+                  "en": "Oil type"
+                },
+                {
+                  "ar": "الفترة التقريبية",
+                  "en": "Approximate interval"
+                }
+              ],
+              "rows": [
+                [
+                  {
+                    "ar": "معظم المحركات",
+                    "en": "Most engines"
+                  },
+                  {
+                    "ar": "من 5,000 إلى 7,500 ميل (نحو 8,000 إلى 12,000 كم)",
+                    "en": "5,000 to 7,500 miles (about 8,000 to 12,000 km)"
+                  }
+                ],
+                [
+                  {
+                    "ar": "نصف اصطناعي (Blend)",
+                    "en": "Synthetic blend"
+                  },
+                  {
+                    "ar": "نحو 6,000 ميل (نحو 10,000 كم)",
+                    "en": "About 6,000 miles (about 10,000 km)"
+                  }
+                ],
+                [
+                  {
+                    "ar": "اصطناعي كليًا",
+                    "en": "Full synthetic"
+                  },
+                  {
+                    "ar": "من 10,000 إلى 15,000 ميل (نحو 16,000 إلى 24,000 كم)",
+                    "en": "10,000 to 15,000 miles (about 16,000 to 24,000 km)"
+                  }
+                ]
+              ]
+            },
+            {
+              "type": "p",
+              "text": {
+                "ar": "الأرقام تقريبية، ودليل السيارة يقدم على أي رقم عام.",
+                "en": "These figures are approximate; your owner's manual comes before any general number."
+              }
+            }
+          ]
+        },
+        {
+          "id": "viscosity",
+          "title": {
+            "ar": "كيف تقرأ رمز الزيت مثل 5W-30؟",
+            "en": "How to read an oil code like 5W-30"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "text": {
+                "ar": "هذا رمز اللزوجة (مدى سماكة الزيت). اللزوجة الأقل تعني زيتًا أخف يسيل بسهولة، وهذا يناسب كثيرًا من المحركات الحديثة. اختر الموصى به في دليل سيارتك، ولا تبدله بما يخالفه.",
+                "en": "It is the viscosity grade (how thick the oil is). Lower viscosity means a thinner oil that flows easily, which suits many modern engines. Use the grade in your owner's manual and do not swap it for a different one."
+              }
+            }
+          ]
+        },
+        {
+          "id": "synthetic",
+          "title": {
+            "ar": "هل الزيت الاصطناعي أفضل في الحرارة؟",
+            "en": "Is synthetic oil better in the heat?"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "text": {
+                "ar": "الزيت الاصطناعي يتحمل الحرارة والبرودة الشديدة أفضل من العادي. لكن النوع الصحيح هو الذي يطلبه مصنع سيارتك.",
+                "en": "Synthetic oil handles extreme heat and cold better than conventional oil. But the right oil is the one your car's manufacturer calls for."
+              }
+            }
+          ]
+        },
+        {
+          "id": "signs",
+          "title": {
+            "ar": "علامات الحاجة",
+            "en": "Signs it is time"
+          },
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                {
+                  "ar": "لون الزيت غامق ومتسخ، أو مستواه ناقص عن العلامة على المسبار.",
+                  "en": "The oil is dark and dirty, or below the mark on the dipstick."
+                },
+                {
+                  "ar": "اقترب موعد التغيير حسب دليل السيارة أو نظام مراقبة عمر الزيت في السيارة.",
+                  "en": "The change is due by the owner's manual or the car's oil-life monitor."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "offer",
+          "title": {
+            "ar": "ما الذي نقدمه عندنا؟",
+            "en": "What we offer"
+          },
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                {
+                  "ar": "تغيير زيت المحرك مع الفلتر: [يُستكمل]",
+                  "en": "Engine oil change with filter: [To be completed]"
+                },
+                {
+                  "ar": "زيت ناقل الحركة: [يُستكمل: أنواعه وما تقدمونه]",
+                  "en": "Transmission fluid: [To be completed: types and what you offer]"
+                },
+                {
+                  "ar": "أنواع الفلاتر الأخرى: [يُستكمل]",
+                  "en": "Other filters: [To be completed]"
+                },
+                {
+                  "ar": "ماركات الزيوت ودرجات اللزوجة المتوفرة: [يُستكمل]",
+                  "en": "Oil brands and viscosity grades in stock: [To be completed]"
+                },
+                {
+                  "ar": "الفروع والمدة والسعر: [يُستكمل]",
+                  "en": "Branches, time and price: [To be completed]"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "air-filter",
+          "title": {
+            "ar": "فلاتر الهواء",
+            "en": "Air filters"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "text": {
+                "ar": "[يُستكمل]",
+                "en": "[To be completed]"
+              }
+            }
+          ]
+        },
+        {
+          "id": "cabin-filter",
+          "title": {
+            "ar": "فلاتر المكيف",
+            "en": "Cabin air filters"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "text": {
+                "ar": "[يُستكمل]",
+                "en": "[To be completed]"
+              }
+            }
+          ]
+        },
+        {
+          "id": "differential-oil",
+          "title": {
+            "ar": "زيوت الدفرنس ونظام الدفع",
+            "en": "Differential and drivetrain oils"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "text": {
+                "ar": "[يُستكمل]",
+                "en": "[To be completed]"
+              }
+            }
+          ]
+        },
+        {
+          "id": "brake-fluid",
+          "title": {
+            "ar": "سوائل الفرامل",
+            "en": "Brake fluid"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "text": {
+                "ar": "[يُستكمل]",
+                "en": "[To be completed]"
+              }
+            }
+          ]
+        },
+        {
+          "id": "coolant",
+          "title": {
+            "ar": "سائل التبريد",
+            "en": "Coolant"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "text": {
+                "ar": "[يُستكمل]",
+                "en": "[To be completed]"
+              }
+            }
+          ]
+        },
+        {
+          "id": "other-fluids",
+          "title": {
+            "ar": "سوائل أخرى للسيارة",
+            "en": "Other car fluids"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "text": {
+                "ar": "[يُستكمل]",
+                "en": "[To be completed]"
+              }
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": {
+            "ar": "هل أغيّر الزيت كل 3,000 كم؟",
+            "en": "Should I change the oil every 3,000 km?"
+          },
+          "a": {
+            "ar": "لا دائمًا. يعتمد على نوع الزيت ودليل سيارتك.",
+            "en": "Not always. It depends on the oil type and your owner's manual."
+          }
+        },
+        {
+          "q": {
+            "ar": "هل أختار زيتًا أثقل للحرارة؟",
+            "en": "Should I pick a thicker oil for the heat?"
+          },
+          "a": {
+            "ar": "لا تغيّر الدرجة من عندك. التزم بالموصى به في دليل السيارة.",
+            "en": "Do not change the grade on your own. Stick to the one in your owner's manual."
+          }
+        },
+        {
+          "q": {
+            "ar": "هل يتغير الفلتر مع الزيت؟",
+            "en": "Is the filter changed with the oil?"
+          },
+          "a": {
+            "ar": "نعم، عادة يُستبدل مع كل تغيير زيت.",
+            "en": "Yes, it is usually replaced at every oil change."
+          }
+        }
+      ],
+      "related": [
+        "batteries",
+        "tires"
+      ],
+      "sources": [
+        "https://ww1.aaa.com/autorepair/articles/the-in-and-outs-of-engine-oil",
+        "https://www.consumerreports.org/car-maintenance/should-you-use-synthetic-oil-in-your-car/",
+        "https://www.aaa.com/autorepair/articles/how-often-should-you-change-engine-oil"
+      ]
+    },
+    {
+      "slug": "car-accessories",
+      "order": 8,
+      "icon": "device-tv",
+      "name": {
+        "ar": "زينة السيارات",
+        "en": "Car Accessories"
+      },
+      "title": {
+        "ar": "تظليل وفرش مقاعد وشاشات وكاميرات للسيارات في الرياض | واف",
+        "en": "Window Tinting, Seat Covers, Screens and Cameras in Riyadh | WAF"
+      },
+      "h1": {
+        "ar": "زينة السيارات وملحقاتها",
+        "en": "Car Accessories"
+      },
+      "description": {
+        "ar": "تظليل نوافذ، تفصيل وتركيب فرش المقاعد، تغليف فينيل، وتركيب شاشات وكاميرات وإضاءة. تواصل معنا مع نوع سيارتك.",
+        "en": "Window tinting, made-to-fit seat covers, vinyl wraps, and fitting of screens, cameras and lighting. Send us your car model."
+      },
+      "intro": {
+        "ar": "ما تراه في فروع الزينة يُباع ويُركَّب ويُنفَّذ في الفرع نفسه: فرش المقاعد (تفصيل وتركيب)، تظليل النوافذ، تغليف وملصقات الفينيل، وتركيب الشاشات والكاميرات والإضاءة والسماعات. ما لم يُؤكَّد بعد موسوم بـ[يُستكمل].",
+        "en": "What you see at our accessories branches is sold, fitted and done at the branch: seat covers (made to fit and installed), window tinting, vinyl wraps and stickers, and fitting of screens, cameras, lighting and speakers. Anything not yet confirmed is marked [To be completed]."
+      },
+      "sections": [
+        {
+          "id": "seat-covers",
+          "title": {
+            "ar": "تفصيل وتركيب فرش المقاعد",
+            "en": "Made-to-fit seat covers"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "text": {
+                "ar": "تتوفر فرش مقاعد جاهزة (عامة المقاس) وفرش مفصّلة على مقاس السيارة. المفصّلة تُقصّ على موديل السيارة وسنتها لتأتي بفتحات مضبوطة لمساند الرأس وأحزمة الأمان وأزرار تعديل المقعد.",
+                "en": "We have ready-made (universal) seat covers and covers made to fit your car. Made-to-fit covers are cut for the car's model and year, with exact openings for headrests, seat belts and seat controls."
+              }
+            },
+            {
+              "type": "p",
+              "text": {
+                "ar": "الأمر الأهم هو توافق الفرش مع وسائد الهواء الجانبية في المقاعد الأمامية، فلا تُركَّب فرشة غير مصممة لذلك. التركيب الاحترافي يعطي مظهرًا مشدودًا بلا تجاعيد، خصوصًا في الجلد والفرش المفصّلة.",
+                "en": "Most important is that the covers work with the side airbags in the front seats; a cover not designed for them is never fitted. Professional fitting gives a tight look with no wrinkles, especially with leather and made-to-fit covers."
+              }
+            },
+            {
+              "type": "p",
+              "text": {
+                "ar": "[يُستكمل: الخامات المتوفرة (جلد، قماش، شبكي)، المدة، مدى تفصيلها على كل سيارة]",
+                "en": "[To be completed: materials available (leather, fabric, mesh), time, and how far they can be made to fit each car]"
+              }
+            }
+          ]
+        },
+        {
+          "id": "window-tinting",
+          "title": {
+            "ar": "تظليل النوافذ",
+            "en": "Window tinting"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "text": {
+                "ar": "أنواع الأفلام الشائعة: صبغي (أرخص وأقل عزلًا للحرارة)، كربوني (توازن جيد)، وسيراميك (أعلى عزلًا للأشعة تحت الحمراء). يذكر مصدر آخر أن معظم أفلام السيراميك تحجب من الحرارة ثلاثة إلى ستة أضعاف ما تحجبه أغمق الأفلام الصبغية.",
+                "en": "Common film types: dyed (cheapest, least heat rejection), carbon (a good balance) and ceramic (the highest infrared rejection). Another source says most ceramic films block three to six times the heat of the darkest dyed films."
+              }
+            },
+            {
+              "type": "p",
+              "text": {
+                "ar": "وفق ما نقلته صحيفة سبق عن المرور، يجب ألا تزيد نسبة تظليل الزجاج الجانبي عن 30% وأن يكون شفافًا لا يعكس كالمرآة ولا يحجب رؤية السائق، ويمكن تجاوز النسبة بتقرير طبي. [يُستكمل: التحقق من صياغة النظام الرسمي ومن غرامات المخالفة قبل نشر أي رقم]",
+                "en": "According to Traffic Department rules reported by Sabq, side-window tint must not exceed 30%, must be clear and not mirror-like, and must not block the driver's view; a medical report can allow more. [To be completed: check the official wording and penalties before publishing any figure]"
+              }
+            },
+            {
+              "type": "p",
+              "text": {
+                "ar": "[يُستكمل: أنواع الأفلام التي نوفرها، هل نوفّر السيراميك؟ مدة التركيب وضمان الفيلم]",
+                "en": "[To be completed: film types we offer, whether we offer ceramic, fitting time and film warranty]"
+              }
+            }
+          ]
+        },
+        {
+          "id": "vinyl-wrap",
+          "title": {
+            "ar": "تغليف وملصقات الفينيل",
+            "en": "Vinyl wraps and stickers"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "text": {
+                "ar": "[يُستكمل: ما الذي نغلّفه (سيارة كاملة، أجزاء، ملصقات)؟ الألوان المتوفرة، المدة]",
+                "en": "[To be completed: what we wrap (full car, parts, stickers), colours available, time]"
+              }
+            }
+          ]
+        },
+        {
+          "id": "screens-cameras-lighting",
+          "title": {
+            "ar": "الشاشات والكاميرات والإضاءة",
+            "en": "Screens, cameras and lighting"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "text": {
+                "ar": "المعروض في الفروع: شاشات أندرويد، كاميرات تسجيل 4K، كاميرا مرآة مع تسجيل، إضاءة LED للمصابيح، سماعات وهوائيات. [يُستكمل: المقاسات والمميزات، وأيها يُركَّب في الفرع]",
+                "en": "On display at the branches: Android screens, 4K dash cams, mirror cameras with recording, LED headlight bulbs, speakers and antennas. [To be completed: sizes and features, and which are fitted at the branch]"
+              }
+            },
+            {
+              "type": "p",
+              "text": {
+                "ar": "كاميرا الرجوع للخلف تعمل عند وضع قائم السرعة على الرجوع، إذ تتصل بإشارة ضوء الرجوع أو إشارة ناقل الحركة، وتظهر الصورة على الشاشة. وإن كانت سيارتك بشاشة من المصنع فقد تلزم وصلة تسمح بعرض صورة كاميرا مركّبة لاحقًا.",
+                "en": "A reversing camera switches on when you select reverse, through the reverse-light or gearbox signal, and shows the picture on the screen. If your car has a factory screen, an adapter may be needed to show an added camera."
+              }
+            },
+            {
+              "type": "p",
+              "text": {
+                "ar": "الغبار والقذارة على الحساسات أو عدسة الكاميرا تقلل كفاءتها، فيفيد تنظيفها بانتظام.",
+                "en": "Dust and dirt on the sensors or the camera lens reduce how well they work, so clean them regularly."
+              }
+            }
+          ]
+        },
+        {
+          "id": "parking-sensors",
+          "title": {
+            "ar": "حساسات الركن",
+            "en": "Parking sensors"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "text": {
+                "ar": "ترسل الحساسات الموجات فوق الصوتية ثم تقيس ارتدادها عن العائق لتنبّه السائق بصوت أو شاشة. مداها الفعال نحو 3 إلى 5 أمتار فقط، وهي مساعد لا يغني عن المرايا والانتباه.",
+                "en": "The sensors send out ultrasonic waves and measure the echo from an obstacle to warn the driver by sound or on screen. Their useful range is only about 3 to 5 metres, and they are an aid, not a replacement for mirrors and attention."
+              }
+            }
+          ]
+        },
+        {
+          "id": "paint-protection",
+          "title": {
+            "ar": "حماية الطلاء (PPF)",
+            "en": "Paint protection film (PPF)"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "text": {
+                "ar": "[يُستكمل]",
+                "en": "[To be completed]"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ceramic-coating",
+          "title": {
+            "ar": "النانو سيراميك",
+            "en": "Ceramic coating"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "text": {
+                "ar": "[يُستكمل]",
+                "en": "[To be completed]"
+              }
+            }
+          ]
+        },
+        {
+          "id": "car-audio",
+          "title": {
+            "ar": "أنظمة الصوت",
+            "en": "Car audio systems"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "text": {
+                "ar": "[يُستكمل]",
+                "en": "[To be completed]"
+              }
+            }
+          ]
+        },
+        {
+          "id": "gps-tracking",
+          "title": {
+            "ar": "أنظمة تتبع المركبات (GPS)",
+            "en": "Vehicle GPS tracking"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "text": {
+                "ar": "[يُستكمل]",
+                "en": "[To be completed]"
+              }
+            }
+          ]
+        },
+        {
+          "id": "car-chargers",
+          "title": {
+            "ar": "شواحن السيارات",
+            "en": "Car chargers"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "text": {
+                "ar": "[يُستكمل]",
+                "en": "[To be completed]"
+              }
+            }
+          ]
+        },
+        {
+          "id": "security-systems",
+          "title": {
+            "ar": "أنظمة الإنذار والحماية",
+            "en": "Car alarm and security systems"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "text": {
+                "ar": "[يُستكمل]",
+                "en": "[To be completed]"
+              }
+            }
+          ]
+        },
+        {
+          "id": "interior-exterior",
+          "title": {
+            "ar": "الإكسسوارات الداخلية والخارجية",
+            "en": "Interior and exterior accessories"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "text": {
+                "ar": "[يُستكمل]",
+                "en": "[To be completed]"
+              }
+            }
+          ]
+        },
+        {
+          "id": "offer",
+          "title": {
+            "ar": "ما الذي نقدمه عندنا؟",
+            "en": "What we offer"
+          },
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                {
+                  "ar": "فرش المقاعد: تفصيل وتركيب: [يُستكمل: الخامات والمدة]",
+                  "en": "Seat covers: made to fit and installed: [To be completed: materials and time]"
+                },
+                {
+                  "ar": "تظليل النوافذ: [يُستكمل: الأنواع]",
+                  "en": "Window tinting: [To be completed: types]"
+                },
+                {
+                  "ar": "تغليف وملصقات الفينيل: [يُستكمل]",
+                  "en": "Vinyl wraps and stickers: [To be completed]"
+                },
+                {
+                  "ar": "شاشات أندرويد: بيع وتركيب: [يُستكمل]",
+                  "en": "Android screens: sale and fitting: [To be completed]"
+                },
+                {
+                  "ar": "كاميرات تسجيل 4K وكاميرا مرآة: بيع وتركيب",
+                  "en": "4K dash cams and mirror cameras: sale and fitting"
+                },
+                {
+                  "ar": "إضاءة LED وسماعات وهوائيات: بيع وتركيب: [يُستكمل]",
+                  "en": "LED lighting, speakers and antennas: sale and fitting: [To be completed]"
+                },
+                {
+                  "ar": "كاميرا الرجوع وحساسات الركن: [يُستكمل]",
+                  "en": "Reversing cameras and parking sensors: [To be completed]"
+                },
+                {
+                  "ar": "الفروع التي تُنفَّذ فيها هذه الخدمات والمدة: [يُستكمل]",
+                  "en": "Branches that do this work, and time: [To be completed]"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": {
+            "ar": "هل يمكن تركيب كاميرا وحساسات في سيارة قديمة؟",
+            "en": "Can a camera and sensors be fitted to an older car?"
+          },
+          "a": {
+            "ar": "غالبًا نعم، ونحدد النظام المناسب بعد معرفة سيارتك.",
+            "en": "Usually yes; we choose the right system once we know your car."
+          }
+        },
+        {
+          "q": {
+            "ar": "هل الحساسات تغني عن المرآة؟",
+            "en": "Do sensors replace the mirrors?"
+          },
+          "a": {
+            "ar": "لا. هي مساعدة ودقتها تتأثر بالقذارة ومداها المحدود.",
+            "en": "No. They are an aid; dirt and their short range affect them."
+          }
+        },
+        {
+          "q": {
+            "ar": "هل الكاميرا تعمل مع شاشة سيارتي الحالية؟",
+            "en": "Will the camera work with my car's current screen?"
+          },
+          "a": {
+            "ar": "قد يلزم ملحق وصل خاص، ونؤكد ذلك بعد فحص سيارتك.",
+            "en": "A special adapter may be needed; we confirm after checking your car."
+          }
+        },
+        {
+          "q": {
+            "ar": "هل التظليل الغامق مسموح؟",
+            "en": "Is dark tint allowed?"
+          },
+          "a": {
+            "ar": "تضع الأنظمة حدًّا أقصى للزجاج الجانبي، ونوضّح لك الدرجة المناسبة قبل التركيب. [يُستكمل: التحقق من الرقم الرسمي قبل النشر]",
+            "en": "The rules set a maximum for side windows, and we explain the right shade before fitting. [To be completed: check the official figure before publishing]"
+          }
+        },
+        {
+          "q": {
+            "ar": "هل تركيب فرش المقاعد يؤثر على وسائد الهواء؟",
+            "en": "Do seat covers affect the airbags?"
+          },
+          "a": {
+            "ar": "يجب أن تكون الفرشة متوافقة مع وسائد الهواء الجانبية في المقاعد الأمامية، ونتحقق من ذلك عند اختيار الفرش لسيارتك.",
+            "en": "The cover must work with the side airbags in the front seats, and we check this when choosing covers for your car."
+          }
+        },
+        {
+          "q": {
+            "ar": "هل يمكن تركيب الشاشة والكاميرا في الفرع نفسه؟",
+            "en": "Can the screen and camera be fitted at the branch?"
+          },
+          "a": {
+            "ar": "[يُستكمل: تأكيد الفروع والمدة]",
+            "en": "[To be completed: confirm branches and time]"
+          }
+        }
+      ],
+      "related": [
+        "batteries",
+        "tires"
+      ],
+      "sources": [
+        "https://auto.lazada.sg/leather-vs-fabric-vs-breathable-mesh-car-seat-covers-how-to-choose-the-right-material-sg/",
+        "https://theshopmag.com/features/a-starters-guide-to-basic-automotive-window-film-selection/",
+        "https://bestcaraudio.com/not-all-window-films-are-the-same-so-whats-the-difference",
+        "https://sabq.org/article/FDQuft2",
+        "https://www.carexpert.com.au/car-reviews/how-do-parking-sensors-work-radar-and-remote-parking-technology-explained",
+        "https://parkers.co.uk/what-is/parking-sensors",
+        "https://www.bestcaraudio.com/vehicle-parking-safety-systems/",
+        "https://www.jdpower.com/cars/shopping-guides/reverse-parking-assist-system-what-you-need-to-know"
+      ]
+    },
+    {
+      "slug": "roadside-assistance",
+      "order": 9,
+      "icon": "car-crane",
+      "name": {
+        "ar": "المساعدة على الطريق",
+        "en": "Roadside Assistance"
+      },
+      "title": {
+        "ar": "المساعدة على الطريق: تبديل إطارات وبنشر وبطاريات في الرياض | واف",
+        "en": "Roadside Assistance: Tire Change, Puncture Repair and Batteries in Riyadh | WAF"
+      },
+      "h1": {
+        "ar": "المساعدة على الطريق: نصلك في موقعك",
+        "en": "Roadside Assistance: We Come to You"
+      },
+      "description": {
+        "ar": "إطارك أو بطاريتك تعطلت؟ نصل إليك لتبديل الإطارات وإصلاح البنشر واستبدال البطارية. اتصل بنا.",
+        "en": "Tire or battery trouble? We come to you to change tires, repair punctures and replace batteries. Call us."
+      },
+      "intro": {
+        "ar": "خدمة المساعدة على الطريق تصلك في المكان الذي توقفت فيه سيارتك، وتشمل فقط: تبديل الإطارات، وإصلاح البنشر، واستبدال البطارية، وما يتعلق بالإطارات والجنوط.",
+        "en": "Roadside assistance comes to where your car has stopped, and covers only: tire changes, puncture repair, battery replacement, and tire and wheel work."
+      },
+      "sections": [
+        {
+          "id": "services",
+          "title": {
+            "ar": "ما تشمله الخدمة",
+            "en": "What the service covers"
+          },
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                {
+                  "ar": "تبديل الإطارات في موقعك.",
+                  "en": "Tire change at your location."
+                },
+                {
+                  "ar": "إصلاح البنشر في موقعك.",
+                  "en": "Puncture repair at your location."
+                },
+                {
+                  "ar": "استبدال البطارية في موقعك.",
+                  "en": "Battery replacement at your location."
+                },
+                {
+                  "ar": "ما يتعلق بالإطارات والجنوط.",
+                  "en": "Tire and wheel work."
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "text": {
+                "ar": "تعبئة الهواء المتنقلة: [يُستكمل]",
+                "en": "Mobile tire inflation: [To be completed]"
+              }
+            }
+          ]
+        },
+        {
+          "id": "more",
+          "title": {
+            "ar": "اعرف أكثر",
+            "en": "Learn more"
+          },
+          "blocks": [
+            {
+              "type": "p",
+              "text": {
+                "ar": "المعلومات العامة توجد في صفحات الخدمات الأخرى:",
+                "en": "General information is on our other service pages:"
+              }
+            },
+            {
+              "type": "list",
+              "items": [
+                {
+                  "ar": "للإطارات ومقاساتها",
+                  "en": "Tires and tire sizes",
+                  "page": "tires"
+                },
+                {
+                  "ar": "لإصلاح الثقوب ومتى يصلح الإطار",
+                  "en": "Puncture repair and when a tire can be repaired",
+                  "page": "tire-repair"
+                },
+                {
+                  "ar": "لأنواع البطاريات ومتى تستبدل",
+                  "en": "Battery types and when to replace",
+                  "page": "batteries"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "details",
+          "title": {
+            "ar": "تفاصيل الخدمة",
+            "en": "Service details"
+          },
+          "blocks": [
+            {
+              "type": "list",
+              "items": [
+                {
+                  "ar": "نطاق الخدمة (أحياء أو مناطق الرياض المغطاة): [يُستكمل]",
+                  "en": "Coverage area (Riyadh districts covered): [To be completed]"
+                },
+                {
+                  "ar": "ساعات العمل وهل الخدمة على مدار الساعة: [يُستكمل]",
+                  "en": "Working hours, and whether the service runs 24 hours: [To be completed]"
+                },
+                {
+                  "ar": "رقم التواصل أو الواتساب لطلب الخدمة: [يُستكمل]",
+                  "en": "Phone or WhatsApp number to request the service: [To be completed]"
+                },
+                {
+                  "ar": "ما تحتاج أن تعطينا عند الطلب (الموقع، نوع السيارة، مقاس الإطار): [يُستكمل]",
+                  "en": "What to tell us when you ask (location, car model, tire size): [To be completed]"
+                },
+                {
+                  "ar": "المدة التقريبية للوصول والأسعار: [يُستكمل]",
+                  "en": "Approximate arrival time and prices: [To be completed]"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "q": {
+            "ar": "ما الخدمات التي تصلني في موقعي؟",
+            "en": "Which services come to my location?"
+          },
+          "a": {
+            "ar": "تبديل الإطارات، إصلاح البنشر، استبدال البطارية، وما يتعلق بالإطارات والجنوط.",
+            "en": "Tire changes, puncture repair, battery replacement, and tire and wheel work."
+          }
+        },
+        {
+          "q": {
+            "ar": "كيف أطلب الخدمة؟",
+            "en": "How do I request the service?"
+          },
+          "a": {
+            "ar": "عبر الاتصال أو الواتساب: [يُستكمل الرقم]",
+            "en": "By phone or WhatsApp: [To be completed: number]"
+          }
+        },
+        {
+          "q": {
+            "ar": "هل الإطار المثقوب يصلح دائمًا في موقعي؟",
+            "en": "Can a punctured tire always be repaired where I am?"
+          },
+          "a": {
+            "ar": "قد يكون مناسبًا حسب مكان الثقب وحجمه، وقد تحتاج إلى تبديل الإطار. التفاصيل في صفحة البنشر.",
+            "en": "It may be, depending on where the hole is and its size, or you may need a tire change. Details are on the puncture repair page."
+          }
+        }
+      ],
+      "related": [
+        "tire-repair",
+        "tires",
+        "batteries"
+      ],
+      "sources": []
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+/* ========================================
+   WAF — One service page (/services/<slug>/).
+   Builds on services-catalog.css (header, sections, FAQ, CTA).
+   Static layout only: no images above the fold, no animation, so
+   nothing shifts after load (CLS) and the H1 text is the LCP element.
+   ======================================== */
+
+.sp-wrap > * {
+  max-width: 880px;
+}
+
+.sp-block {
+  scroll-margin-top: calc(var(--header-height) + 16px);
+}
+
+.sp-block + .sp-block {
+  margin-block-start: 56px;
+  padding-block-start: 56px;
+  border-block-start: 1px solid var(--svc-line-light);
+}
+
+.sp-h2 {
+  margin: 0 0 20px;
+  font-size: clamp(24px, 2.6vw, 32px);
+  font-weight: 700;
+}
+
+.sp-p {
+  margin: 0 0 16px;
+  font-size: 17px;
+  color: #3a3a3c;
+}
+
+.sp-p:last-child {
+  margin-block-end: 0;
+}
+
+.sp-list {
+  list-style: disc;
+  margin: 0 0 16px;
+  padding-inline-start: 22px;
+  font-size: 17px;
+  color: #3a3a3c;
+}
+
+.sp-list li + li {
+  margin-block-start: 10px;
+}
+
+.sp-list a,
+.sp-link {
+  color: var(--svc-accent-on-light);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Tables scroll sideways on small screens instead of squeezing */
+.sp-table-wrap {
+  margin: 0 0 16px;
+  overflow-x: auto;
+  border: 1px solid var(--svc-line-light);
+  border-radius: 16px;
+  background: var(--color-card-light);
+}
+
+.sp-table {
+  width: 100%;
+  min-width: 480px;
+  border-collapse: collapse;
+  font-size: 15px;
+  text-align: start;
+}
+
+.sp-table th,
+.sp-table td {
+  padding: 14px 18px;
+  vertical-align: top;
+  text-align: start;
+  border-block-end: 1px solid var(--svc-line-light);
+}
+
+.sp-table tr:last-child th,
+.sp-table tr:last-child td {
+  border-block-end: 0;
+}
+
+.sp-table thead th {
+  background: var(--svc-light);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--svc-muted-light);
+}
+
+.sp-table tbody th {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Missing facts the owner still has to supply */
+.svc-tbc {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: #fff1dc;
+  color: #7a4100;
+  font-weight: 500;
+}
+
+.svc-section--dark .svc-tbc,
+.svc-head .svc-tbc {
+  background: #3a2a12;
+  color: #ffcf8a;
+}
+
+/* Confirmed brands: names only, no links */
+.sp-brands {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.sp-brands li {
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--color-card-light);
+  border: 1px solid var(--svc-line-light);
+  font-size: 15px;
+}
+
+/* FAQ on a dark section */
+.sp-faq .svc-faq-item {
+  border-block-end-color: var(--svc-line-dark);
+}
+
+.sp-faq .svc-faq-item p {
+  color: var(--svc-muted-dark);
+}
+
+/* Related services */
+.sp-related-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sp-related-list a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: var(--tap-size);
+  padding: 20px 22px;
+  border-radius: 20px;
+  background: var(--color-card-light);
+  color: var(--svc-ink);
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 200ms ease;
+}
+
+.sp-related-list a:hover,
+.sp-related-list a:focus-visible {
+  background: #ececee;
+}
+
+.sp-related-list .svc-icon {
+  flex-shrink: 0;
+  color: var(--svc-accent-on-light);
+}
+
+@media (max-width: 767px) {
+  .sp-block + .sp-block {
+    margin-block-start: 40px;
+    padding-block-start: 40px;
+  }
+
+  .sp-p,
+  .sp-list {
+    font-size: 16px;
+  }
+}

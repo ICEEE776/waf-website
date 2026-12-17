@@ -233,7 +233,9 @@
     "ctaBranches": "Our branches",
     "servicesCountMany": "{n} services",
     "jumpLabel": "Jump to an area",
-    "sectionServices": "{name} services"
+    "sectionServices": "{name} services",
+    "tbc": "[To be completed]",
+    "relatedHeading": "Related services"
   },
   "aboutPage": {
     "title": "About us | WAF Modern Company",
