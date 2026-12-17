@@ -29,6 +29,11 @@ html[lang="en"] {
     direction: ltr;
 }
 
+/* The legal company name is Arabic on both languages (no approved English name). */
+.legal-name {
+    font-family: var(--font-arabic);
+}
+
 body {
     font-family: inherit;
     font-weight: 400;

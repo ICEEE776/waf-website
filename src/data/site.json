@@ -4,6 +4,8 @@
     "ar": "شركة واف الحديث",
     "en": "WAF Modern Company"
   },
+  "legalName": "شركة واف الحديث للتجارة",
+  "_legalNameNote": "Registered legal name, word for word from the official documents. No approved English name yet: shown in Arabic on both languages. Footer, About page and Organization schema read it from here. Never add the CR or VAT number.",
   "contact": {
     "_note": "Single source for every phone, WhatsApp and email link on the site and in the bot. display = shown to visitors (local); intl = tel: links; whatsapp = wa.me links. Read through src/data/contact.js.",
     "customerService": {
