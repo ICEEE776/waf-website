@@ -16,14 +16,14 @@
       "ar": "إطارات السيارات",
       "en": "Car tires"
     },
-    "icon": "circle-dashed"
+    "icon": "circle-dashed",
+    "page": "tires"
   },
   {
     "id": "wheel-alignment",
     "order": 2,
     "image": null,
     "label": "WHEEL ALIGNMENT",
-    "link": "services/#electronic-wheel-alignment",
     "name": {
       "ar": "الميزان الإلكتروني",
       "en": "Electronic Wheel Alignment"
@@ -37,7 +37,8 @@
       "en": "Electronic wheel alignment"
     },
     "placeholder": false,
-    "icon": "gradienter"
+    "icon": "gradienter",
+    "page": "wheel-alignment"
   },
   {
     "id": "wheels",
@@ -56,7 +57,8 @@
       "ar": "جنوط السيارات",
       "en": "Car alloy wheels"
     },
-    "icon": "wheel"
+    "icon": "wheel",
+    "page": "wheels"
   },
   {
     "id": "batteries",
@@ -75,7 +77,8 @@
       "ar": "بطاريات السيارات",
       "en": "Car batteries"
     },
-    "icon": "battery-automotive"
+    "icon": "battery-automotive",
+    "page": "batteries"
   },
   {
     "id": "oils",
@@ -94,7 +97,8 @@
       "ar": "زيوت المحركات",
       "en": "Engine oils"
     },
-    "icon": "droplet"
+    "icon": "droplet",
+    "page": "oils"
   },
   {
     "id": "accessories",
@@ -113,7 +117,8 @@
       "ar": "زينة ومستلزمات السيارات",
       "en": "Car accessories"
     },
-    "icon": "device-tv"
+    "icon": "device-tv",
+    "page": "car-accessories"
   },
   {
     "id": "mobile-service",
@@ -132,7 +137,7 @@
       "ar": "خدمات واف المتنقلة والمساعدة على الطريق",
       "en": "WAF mobile service and roadside assistance"
     },
-    "link": "#roadside",
-    "icon": "car-crane"
+    "icon": "car-crane",
+    "page": "roadside-assistance"
   }
 ]

@@ -1,22 +1,22 @@
 # Site data (single source of truth)
 
-Every page reads services and branches from these files. Nothing is typed twice.
+Every page reads service pages and branches from these files. Nothing is typed twice.
 
 | File | What it holds |
 |---|---|
 | `site.json` | Company name, phone number, logo, site URL |
-| `categories.json` | Service categories (the 6 cards on the home page). Real content. |
-| `services.json` | Every service: `id`, `category`, `name`, `description` (ar + en) |
+| `service-pages.json` | The nine service pages (`/services/<slug>/`): title, H1, meta description, intro, sections, FAQ, related pages, research sources. Read through `service-pages.js`, which stops the build on a broken link, a one-language text, or any mention of towing, fuel delivery or lockout. |
+| `categories.json` | The service cards on the home page; `page` is the service page each card opens. |
 | `branches.json` | Every branch: `id`, `name`, `district`, `mapsUrl`, `location`, `phone`, `hours`, and `services` (list of service ids) |
 
 ## Rules
 
-- `id` is lowercase English with hyphens. It becomes the link, e.g. `/ar/services/#tire-replacement`.
-- Which services a branch offers is written **only** in `branches.json` (`services`).
+- `slug` is lowercase English with hyphens. It becomes the link, e.g. `/ar/services/tires/`.
+- Which service pages a branch offers is written **only** in `branches.json` (`services`, a list of service page slugs).
   The list of branches for a service is worked out from that automatically.
 - Every text field has both `ar` and `en`.
-- `src/data/index.js` checks the links when the site builds: an unknown category or
-  service id stops the build with a clear error.
+- `src/data/index.js` checks the links when the site builds: an unknown service page
+  slug in `categories.json` or `branches.json` stops the build with a clear error.
 
 ## Placeholder data
 
@@ -32,4 +32,8 @@ Replace them with the real list (50+ services, 30+ branches), then remove the fl
 | `branches.json` | `{ _comment, branches: [...] }`. Each branch: `slug`, `district{ar,en}`, `shortName{ar,en}` ("فرع + الحي", the only text shown), `landmark{ar,en}` (search only, never shown), `lat`, `lng`, `coordsPlaceholder`, `phone`, `googleMapsUrl`, `services[]`, `placeholder`. Anything flagged `placeholder` or `coordsPlaceholder` is replaced before going live |
 | `public/maps/riyadh.pmtiles` | Self-hosted Riyadh basemap (Protomaps build, bbox 46.35,24.35,47.10,25.05, maxzoom 14). Map data © OpenStreetMap contributors |
 | `about.json` | Placeholder About texts (`placeholder: true`) |
-| `brands.json` | Brands marquee. Text placeholder until `logo` is set to an image path |
+| `brands.json` | Brands marquee, and the brand lists on the tires and batteries pages (`confirmed: true` only, `nameAr` on Arabic pages). Text placeholder until `logo` is set to an image path |
+
+## Old services data
+
+`services-catalog.json` / `services-catalog.js` (the seven-area catalog) are no longer read by any page; `services.json` moved to `_archive/legacy-components/services-v1.json`.

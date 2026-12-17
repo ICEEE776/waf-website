@@ -10,7 +10,7 @@ import Icon from "../../../components/Icon.astro";
 import AboutStats from "../../../components/about/about-stats.astro";
 import BrandsMarquee from "../../../components/about/brands-marquee.astro";
 import { site } from "../../../data/index.js";
-import { getDomains } from "../../../data/services-catalog.js";
+import { getServicePages } from "../../../data/service-pages.js";
 import { t, pick, localizePath, getLangStaticPaths } from "../../../i18n/index.js";
 import "../../../css/components/services-catalog.css";
 import "../../../css/components/about-page.css";
@@ -20,7 +20,7 @@ export const getStaticPaths = getLangStaticPaths;
 const lang = Astro.params.lang as "ar" | "en";
 const tx = t(lang).aboutPage;
 const about = t(lang).about;
-const domains = getDomains();
+const domains = getServicePages();
 ---
 
 <BaseLayout lang={lang} title={tx.title} description={tx.description}>
@@ -54,7 +54,7 @@ const domains = getDomains();
       </div>
     </section>
 
-    <!-- 2. What we offer: the seven service areas -->
+    <!-- 2. What we offer: the nine service pages -->
     <section class="svc-section svc-section--dark" data-header-theme="dark" aria-labelledby="offer-title">
       <div class="svc-wrap">
         <h2 class="svc-h2" id="offer-title">{tx.offerTitle}</h2>
@@ -62,7 +62,7 @@ const domains = getDomains();
           {
             domains.map((domain) => (
               <li>
-                <a href={localizePath(`/services/#${domain.slug}`, lang)}>
+                <a href={localizePath(`/services/${domain.slug}/`, lang)}>
                   <Icon name={domain.icon} size={32} />
                   <span>{pick(domain.name, lang)}</span>
                 </a>

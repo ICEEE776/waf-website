@@ -4,7 +4,7 @@
 // search, select (pin or row), nearest branch. Without WebGL only the list shows.
 // Each row shows the branch's short name only; the landmark feeds the search, never the UI.
 import Icon from "../Icon.astro";
-import { getBranches, getServicesForBranch, getCategories } from "../../data/index.js";
+import { getBranches, getServicesForBranch } from "../../data/index.js";
 import { t, pick, localizePath } from "../../i18n/index.js";
 import { directionsUrl } from "../../js/branch-links.js";
 import "../../css/components/branches-map.css";
@@ -15,13 +15,12 @@ interface Props {
 
 const { lang } = Astro.props;
 const tx = t(lang).branchesSection;
-const categories = getCategories();
 
 const branches = getBranches().map((branch: any) => {
-  // One small icon per kind of service (icon of the service's category), no repeats.
+  // One small icon per service page offered, no repeats.
   const icons = new Map<string, string>();
   for (const service of getServicesForBranch(branch)) {
-    const icon = categories.find((c: any) => c.id === service?.category)?.icon;
+    const icon = service?.icon;
     if (icon && !icons.has(icon)) icons.set(icon, pick(service.name, lang));
   }
   return {

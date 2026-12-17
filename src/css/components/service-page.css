@@ -185,3 +185,59 @@
     font-size: 16px;
   }
 }
+
+/* ---------- Services hub: one card per service page ---------- */
+
+.hub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hub-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  padding: 28px;
+  box-sizing: border-box;
+  border-radius: var(--svc-radius);
+  background: var(--color-card-light);
+  color: var(--svc-ink);
+  text-decoration: none;
+  transition: background-color 200ms ease;
+}
+
+.hub-card:hover,
+.hub-card:focus-visible {
+  background: #ececee;
+}
+
+.hub-card .svc-icon {
+  color: var(--svc-accent-on-light);
+}
+
+.hub-card-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.hub-card-text {
+  margin: 0;
+  font-size: 15px;
+  color: var(--svc-muted-light);
+}
+
+@media (max-width: 767px) {
+  .hub-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hub-card {
+    padding: 24px;
+  }
+}

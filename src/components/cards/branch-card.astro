@@ -50,7 +50,7 @@ import { showPlaceholderBadges } from "../../data/flags.js";
         <ul>
           {services.map((service) => (
             <li>
-              <a href={localizePath(`/services/#${service.id}`, lang)}>{pick(service.name, lang)}</a>
+              <a href={localizePath(`/services/${service.slug}/`, lang)}>{pick(service.name, lang)}</a>
             </li>
           ))}
         </ul>

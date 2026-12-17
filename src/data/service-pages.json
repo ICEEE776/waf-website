@@ -3,7 +3,7 @@
     "source": "waf-services-content-v2.md (owner's content document, 2026-12-17). Owner decisions in that document win over its body text.",
     "tbc": "[يُستكمل] / [To be completed] marks information the owner has not supplied yet. Never replace it with invented text.",
     "englishText": "English is a translation of the Arabic content.",
-    "brands": "Brand names are not shown until brands.json marks them confirmed; the brands block reads brands.json.",
+    "brands": "The brands block lists brands.json entries with confirmed: true. Names only: no links, no \"authorised dealer\" wording.",
     "sources": "Research links from the content document are kept here, per page, for review. They are not shown on the pages.",
     "blocks": "Section blocks: p {text}, list {items[]: text, optional page}, table {head[], rows[][]}, link {page, text}, brands {brands: tires|batteries}"
   },
@@ -25,8 +25,8 @@
         "en": "Tire Sales and Fitting"
       },
       "description": {
-        "ar": "إطارات سيارات بمقاسات متعددة، مع فك وتركيب وتدوير وتعبئة نيتروجين. أرسل لنا مقاس إطارك ونؤكد لك المتوفر.",
-        "en": "Car tires in many sizes, with fitting, rotation and nitrogen inflation. Send us your tire size and we will confirm what is in stock."
+        "ar": "إطارات سيارات بمقاسات وماركات متعددة، مع فك وتركيب وتدوير وتعبئة نيتروجين. أرسل لنا مقاس إطارك ونؤكد لك المتوفر.",
+        "en": "Car tires in many sizes and brands, with fitting, rotation and nitrogen inflation. Send us your tire size and we will confirm what is in stock."
       },
       "intro": {
         "ar": "اختيار الإطار يبدأ من مقاس سيارتك. أرسل لنا المقاس المكتوب على جدار الإطار أو في ملصق الباب، ونؤكد لك المتوفر وأقرب فرع.",
@@ -148,6 +148,13 @@
             {
               "type": "brands",
               "brands": "tires"
+            },
+            {
+              "type": "p",
+              "text": {
+                "ar": "يؤكد الفرع المتوفر قبل زيارتك.",
+                "en": "The branch confirms what is in stock before your visit."
+              }
             },
             {
               "type": "p",
@@ -1033,20 +1040,20 @@
         "en": "Wheels"
       },
       "title": {
-        "ar": "بيع جنوط السيارات في الرياض | واف",
-        "en": "Car Wheels in Riyadh | WAF"
+        "ar": "جنوط سيارات وإصلاح اعوجاج الجنوط في الرياض | واف",
+        "en": "Car Wheels and Bent Wheel Repair in Riyadh | WAF"
       },
       "h1": {
-        "ar": "جنوط السيارات",
-        "en": "Car Wheels"
+        "ar": "الجنوط: بيع وفحص وإصلاح",
+        "en": "Wheels: Sales, Checks and Repair"
       },
       "description": {
-        "ar": "بيع الجنوط المعدنية للسيارات، مع شرح متى يُصلح الجنط ومتى يُستبدل. تواصل معنا بمقاس سيارتك.",
-        "en": "Metal wheels for cars, and a guide to when a wheel can be repaired and when it must be replaced. Send us your car's size."
+        "ar": "بيع جنوط السيارات، وفحص اعوجاجها وإصلاح القابل منها للإصلاح. تواصل معنا بمقاس سيارتك.",
+        "en": "Car wheels for sale, plus checks for bends and repair of wheels that can be repaired. Send us your car's size."
       },
       "intro": {
-        "ar": "نبيع الجنوط المعدنية في فروعنا. الجنط المتضرر من حفرة أو رصيف قد يسبب اهتزازًا أو تسريبًا للهواء. ينظر الفني أولًا هل الضرر في الشكل فقط أم في البنية، ثم يحدد الإصلاح أو الاستبدال.",
-        "en": "We sell metal wheels at our branches. A wheel damaged by a pothole or kerb can cause vibration or air leaks. The technician first checks whether the damage is cosmetic or structural, then decides on repair or replacement."
+        "ar": "نبيع الجنوط المعدنية ونصلح اعوجاج الجنوط في فروعنا. الجنط المتضرر من حفرة أو رصيف قد يسبب اهتزازًا أو تسريبًا للهواء. ينظر الفني أولًا هل الضرر في الشكل فقط أم في البنية، ثم يحدد الإصلاح أو الاستبدال.",
+        "en": "We sell metal wheels and repair bent wheels at our branches. A wheel damaged by a pothole or kerb can cause vibration or air leaks. The technician first checks whether the damage is cosmetic or structural, then decides on repair or replacement."
       },
       "sections": [
         {
@@ -1128,16 +1135,16 @@
               "type": "list",
               "items": [
                 {
-                  "ar": "بيع الجنوط: [يُستكمل: الأنواع والمقاسات]",
-                  "en": "Wheel sales: [To be completed: types and sizes]"
+                  "ar": "بيع الجنوط المعدنية.",
+                  "en": "Metal wheel sales."
                 },
                 {
-                  "ar": "فحص اعوجاج الجنط: [يُستكمل]",
-                  "en": "Checking a wheel for bends: [To be completed]"
+                  "ar": "فحص اعوجاج الجنوط وإصلاحه.",
+                  "en": "Checking and repairing bent wheels."
                 },
                 {
-                  "ar": "إصلاح الجنوط: [يُستكمل: ما يشمله وما لا يشمله]",
-                  "en": "Wheel repair: [To be completed: what it covers and what it does not]"
+                  "ar": "الأنواع والمقاسات المتوفرة: [يُستكمل]",
+                  "en": "Types and sizes in stock: [To be completed]"
                 },
                 {
                   "ar": "الفروع والأسعار: [يُستكمل]",
@@ -1210,8 +1217,8 @@
         "en": "Car Batteries in Riyadh"
       },
       "description": {
-        "ar": "فحص البطارية واستبدالها بمقاس مناسب لسيارتك. أرسل لنا نوع سيارتك.",
-        "en": "Battery testing and replacement with the right size for your car. Send us your car model."
+        "ar": "فحص البطارية واستبدالها بمقاس مناسب لسيارتك، بماركات Varta وBosch وACDelco وExide وغيرها. أرسل لنا نوع سيارتك.",
+        "en": "Battery testing and replacement with the right size for your car, with Varta, Bosch, ACDelco, Exide and more. Send us your car model."
       },
       "intro": {
         "ar": "نفحص بطارية سيارتك أولًا، ثم نشحنها أو نستبدلها بحسب النتيجة.",
@@ -1361,6 +1368,13 @@
             {
               "type": "brands",
               "brands": "batteries"
+            },
+            {
+              "type": "p",
+              "text": {
+                "ar": "يؤكد الفرع المتوفر قبل زيارتك.",
+                "en": "The branch confirms what is in stock before your visit."
+              }
             },
             {
               "type": "p",
@@ -2200,8 +2214,8 @@
         "en": "Tire or battery trouble? We come to you to change tires, repair punctures and replace batteries. Call us."
       },
       "intro": {
-        "ar": "خدمة المساعدة على الطريق تصلك في المكان الذي توقفت فيه سيارتك، وتشمل فقط: تبديل الإطارات، وإصلاح البنشر، واستبدال البطارية، وما يتعلق بالإطارات والجنوط.",
-        "en": "Roadside assistance comes to where your car has stopped, and covers only: tire changes, puncture repair, battery replacement, and tire and wheel work."
+        "ar": "خدمة المساعدة على الطريق تصلك في المكان الذي توقفت فيه سيارتك، وتشمل فقط: تبديل الإطارات، وإصلاح البنشر، وتعبئة الهواء، واستبدال البطارية، وتشغيل السيارة عند نفاد البطارية، وما يتعلق بالإطارات والجنوط.",
+        "en": "Roadside assistance comes to where your car has stopped, and covers only: tire changes, puncture repair, tire inflation, battery replacement, jump-starts for a flat battery, and tire and wheel work."
       },
       "sections": [
         {
@@ -2223,21 +2237,22 @@
                   "en": "Puncture repair at your location."
                 },
                 {
+                  "ar": "تعبئة الهواء في موقعك.",
+                  "en": "Tire inflation at your location."
+                },
+                {
                   "ar": "استبدال البطارية في موقعك.",
                   "en": "Battery replacement at your location."
+                },
+                {
+                  "ar": "تشغيل السيارة عند نفاد البطارية في موقعك.",
+                  "en": "Jump-starting a flat battery at your location."
                 },
                 {
                   "ar": "ما يتعلق بالإطارات والجنوط.",
                   "en": "Tire and wheel work."
                 }
               ]
-            },
-            {
-              "type": "p",
-              "text": {
-                "ar": "تعبئة الهواء المتنقلة: [يُستكمل]",
-                "en": "Mobile tire inflation: [To be completed]"
-              }
             }
           ]
         },
@@ -2319,8 +2334,8 @@
             "en": "Which services come to my location?"
           },
           "a": {
-            "ar": "تبديل الإطارات، إصلاح البنشر، استبدال البطارية، وما يتعلق بالإطارات والجنوط.",
-            "en": "Tire changes, puncture repair, battery replacement, and tire and wheel work."
+            "ar": "تبديل الإطارات، إصلاح البنشر، تعبئة الهواء، استبدال البطارية، تشغيل السيارة عند نفاد البطارية، وما يتعلق بالإطارات والجنوط.",
+            "en": "Tire changes, puncture repair, tire inflation, battery replacement, jump-starts, and tire and wheel work."
           }
         },
         {
