@@ -36,4 +36,4 @@ Replace them with the real list (50+ services, 30+ branches), then remove the fl
 
 ## Old services data
 
-`services-catalog.json` / `services-catalog.js` (the seven-area catalog) are no longer read by any page; `services.json` moved to `_archive/legacy-components/services-v1.json`.
+`services-catalog.json` (the seven-area catalog) is no longer read by any page, but stays here because `whatsapp-bot/lib/catalog.js` imports it. `services-catalog.js` is kept beside it. Its source, `services-catalog.md`, moved to `_archive/`; `services.json` moved to `_archive/legacy-components/services-v1.json`.
