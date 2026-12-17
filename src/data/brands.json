@@ -1,77 +1,140 @@
 {
-  "_note": "Brands in the marquee (home About section and the About page). `logo` is a file in src/assets/brands/ (original-colour SVG from Wikimedia Commons, see SOURCES.md), or null to show the name as text. `confirmed` turns true once WAF confirms it sells the brand. All trademarks belong to their respective owners.",
+  "_note": "Brands in the marquee (home About section and the About page). `logo` is a file in src/assets/brands/ (original-colour SVG from Wikimedia Commons, see SOURCES.md), or null to show the name as text. `confirmed` turns true once WAF confirms it sells the brand. All trademarks belong to their respective owners. `nameAr` is the Arabic spelling. Battery brands with a `source` were added 2026-12-17 from Saudi market listings at the owner's request.",
   "brands": [
     {
       "name": "Michelin",
+      "nameAr": "ميشلان",
       "type": "tires",
       "logo": "michelin.svg",
-      "confirmed": false
+      "confirmed": true
     },
     {
       "name": "Bridgestone",
+      "nameAr": "بريدجستون",
       "type": "tires",
       "logo": "bridgestone.svg",
-      "confirmed": false
+      "confirmed": true
     },
     {
       "name": "Pirelli",
+      "nameAr": "بيريلي",
       "type": "tires",
       "logo": "pirelli.svg",
-      "confirmed": false
+      "confirmed": true
     },
     {
       "name": "Continental",
+      "nameAr": "كونتيننتال",
       "type": "tires",
       "logo": "continental.svg",
-      "confirmed": false
+      "confirmed": true
     },
     {
       "name": "Goodyear",
+      "nameAr": "جوديير",
       "type": "tires",
       "logo": null,
-      "confirmed": false
+      "confirmed": true
     },
     {
       "name": "Hankook",
+      "nameAr": "هانكوك",
       "type": "tires",
       "logo": "hankook.svg",
-      "confirmed": false
+      "confirmed": true
     },
     {
       "name": "Yokohama",
+      "nameAr": "يوكوهاما",
       "type": "tires",
       "logo": "yokohama.svg",
-      "confirmed": false
+      "confirmed": true
     },
     {
       "name": "Dunlop",
+      "nameAr": "دنلوب",
       "type": "tires",
       "logo": "dunlop.svg",
-      "confirmed": false
+      "confirmed": true
     },
     {
       "name": "Varta",
+      "nameAr": "فارتا",
       "type": "batteries",
       "logo": null,
-      "confirmed": false
+      "confirmed": true
     },
     {
       "name": "Bosch",
+      "nameAr": "بوش",
       "type": "batteries",
       "logo": "bosch.svg",
-      "confirmed": false
+      "confirmed": true
     },
     {
       "name": "ACDelco",
+      "nameAr": "إيه سي ديلكو",
       "type": "batteries",
       "logo": "acdelco.svg",
-      "confirmed": false
+      "confirmed": true
     },
     {
       "name": "Exide",
+      "nameAr": "إكسايد",
       "type": "batteries",
       "logo": "exide.svg",
-      "confirmed": false
+      "confirmed": true
+    },
+    {
+      "name": "Amaron",
+      "nameAr": "أمارون",
+      "type": "batteries",
+      "logo": null,
+      "confirmed": true,
+      "source": [
+        "https://syarah.com/carsguide/best-10-cars-batteries-saudi-arabia/",
+        "https://pitstoparabia.com/en/battery"
+      ]
+    },
+    {
+      "name": "Solite",
+      "nameAr": "سوليت",
+      "type": "batteries",
+      "logo": null,
+      "confirmed": true,
+      "source": [
+        "https://pitstoparabia.com/en/battery"
+      ]
+    },
+    {
+      "name": "Mutlu",
+      "nameAr": "موتلو",
+      "type": "batteries",
+      "logo": null,
+      "confirmed": true,
+      "source": [
+        "https://syarah.com/carsguide/best-10-cars-batteries-saudi-arabia/"
+      ]
+    },
+    {
+      "name": "Optima",
+      "nameAr": "أوبتيما",
+      "type": "batteries",
+      "logo": null,
+      "confirmed": true,
+      "source": [
+        "https://syarah.com/carsguide/best-10-cars-batteries-saudi-arabia/"
+      ]
+    },
+    {
+      "name": "Chloride",
+      "nameAr": "كلورايد",
+      "type": "batteries",
+      "logo": null,
+      "confirmed": true,
+      "source": [
+        "https://syarah.com/carsguide/best-10-cars-batteries-saudi-arabia/"
+      ]
     }
   ]
 }

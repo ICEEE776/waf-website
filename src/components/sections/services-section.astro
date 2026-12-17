@@ -20,8 +20,7 @@ const tx = t(lang).services;
 const stripTx = t(lang).strip;
 const categories = getCategories();
 
-const linkFor = (category: { id: string; link?: string }) =>
-  localizePath(category.link ? `/${category.link}` : `/services/#${category.id}`, lang);
+const linkFor = (category: { page: string }) => localizePath(`/services/${category.page}/`, lang);
 
 const arrow = '<path d="M5 12h14M13 6l6 6-6 6"/>';
 const chevron = '<path d="m9 5 7 7-7 7"/>';

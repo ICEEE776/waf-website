@@ -1,0 +1,44 @@
+---
+// The picture for one service page: a photo (fixed width/height, so no layout
+// shift) or, while a page has no photo yet, its temporary SVG drawing.
+// The frame's shape comes from the parent's CSS (aspect-ratio + object-fit).
+import { pick } from "../../i18n/index.js";
+import WheelAlignment from "./illustrations/wheel-alignment.astro";
+import WheelBalancing from "./illustrations/wheel-balancing.astro";
+import TireRepair from "./illustrations/tire-repair.astro";
+
+interface Props {
+  lang: "ar" | "en";
+  page: any;
+  eager?: boolean;
+  sizes?: string;
+}
+
+const { lang, page, eager = false, sizes = "(max-width: 767px) 50vw, 400px" } = Astro.props;
+const drawings: Record<string, any> = {
+  "wheel-alignment": WheelAlignment,
+  "wheel-balancing": WheelBalancing,
+  "tire-repair": TireRepair,
+};
+const Drawing = page.illustration ? drawings[page.illustration.name] : null;
+if (page.illustration && !Drawing) throw new Error(`No drawing for "${page.illustration.name}"`);
+---
+
+{
+  page.image ? (
+    <img
+      class="svc-media-img"
+      src={page.image.src}
+      srcset={page.image.srcset?.map((v: any) => `${v.src} ${v.w}w`).join(", ")}
+      width={page.image.width}
+      height={page.image.height}
+      alt={pick(page.image.alt, lang)}
+      sizes={sizes}
+      loading={eager ? "eager" : "lazy"}
+      fetchpriority={eager ? "high" : undefined}
+      decoding="async"
+    />
+  ) : (
+    Drawing && <Drawing label={pick(page.illustration.alt, lang)} />
+  )
+}

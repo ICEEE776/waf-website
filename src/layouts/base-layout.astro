@@ -47,6 +47,7 @@ const xDefault = new URL(switchLangPath(path, defaultLang), Astro.site);
     <meta name="facebook-domain-verification" content="l1qnw8mja2byhhc0ns18o4u1bfqk84" />
     {!searchIndexingEnabled && <meta name="robots" content="noindex, nofollow" />}
     <meta name="theme-color" content="#181818" />
+    <slot name="head" />
   </head>
 
   <body>

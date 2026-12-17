@@ -157,3 +157,12 @@
 .ab-brands .marquee-wrap {
   --marquee-fade: var(--svc-light);
 }
+
+/* Contrast: the brands note on the light About page needs 4.5:1 (was 3.2:1 with the 0.8 opacity; #6e6e73 alone is 4.8:1). */
+.ab-brands .marquee-note {
+  opacity: 1;
+}
+
+.ab-all {
+  margin: 28px 0 0;
+}

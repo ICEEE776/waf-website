@@ -1,73 +1,175 @@
 ---
-// Branches page — every branch on one page, with search by name/district
-// and a filter by service. Phase 1: each card opens Google Maps.
+// Branches page (approved design): dark page, one card per branch with a photo slot,
+// number badge, main-branch badge, "open 24 hours", service chips (each a link to its
+// service page) and Directions. Search, "nearest branch", a filter by service group,
+// and the real map (MapLibre + local PMTiles, shared with the home section).
+// Everything comes from branches.json + service-groups.json: no lists written here.
 import BaseLayout from "../../layouts/base-layout.astro";
 import SiteHeader from "../../components/site-header.astro";
 import SiteFooter from "../../components/site-footer.astro";
-import PageHero from "../../components/page-hero.astro";
-import BranchCard from "../../components/cards/branch-card.astro";
-import { getBranches, getCategories, getServicesByCategory } from "../../data/index.js";
-import { t, pick, getLangStaticPaths } from "../../i18n/index.js";
+import { getBranches, getServiceGroups, getGroupsForBranch, isOpen24h, site } from "../../data/index.js";
+import { directionsUrl } from "../../js/branch-links.js";
+import { t, pick, localizePath, getLangStaticPaths } from "../../i18n/index.js";
+import "../../css/components/branches-map.css";
+import "../../css/components/branches-page.css";
 
 export const getStaticPaths = getLangStaticPaths;
 
 const lang = Astro.params.lang as "ar" | "en";
-const all = t(lang);
-const tx = all.branchesPage;
-const common = all.common;
-const branches = getBranches();
+const tx = t(lang).branchesPage;
+const groups = getServiceGroups();
+const all24h = getBranches().every(isOpen24h);
 
-const serviceOptions = getCategories()
-  .map((category) => ({ category, services: getServicesByCategory(category.id) }))
-  .filter((group) => group.services.length > 0);
+const branches = getBranches().map((branch: any) => {
+  const landmark = branch.landmark ? pick(branch.landmark, lang) : "";
+  const address = pick(branch.address, lang);
+  const chips = getGroupsForBranch(branch).map((group: any) => ({
+    id: group.id,
+    label: pick(group.label, lang),
+    // The chip opens the group's first page (e.g. tires → /services/tires/)
+    href: localizePath(`/services/${group.pages[0]}/`, lang),
+  }));
+  return {
+    slug: branch.slug,
+    number: branch.number,
+    name: pick(branch.name, lang),
+    // The landmark (if any) comes first: "محطة بترولي، طريق الملك فهد، …"
+    address: landmark ? `${landmark}${lang === "ar" ? "، " : ", "}${address}` : address,
+    isMain: branch.isMain === true,
+    open24: isOpen24h(branch),
+    image: branch.image,
+    chips,
+    groups: chips.map((c) => c.id).join(" "),
+    search: [branch.name, branch.district, branch.address, branch.landmark]
+      .flatMap((field) => [field?.ar, field?.en])
+      .filter(Boolean)
+      .join(" "),
+    lat: branch.lat,
+    lng: branch.lng,
+    directions: directionsUrl(branch),
+  };
+});
+
+const strings = {
+  yourLocation: tx.yourLocation,
+  approximate: tx.approximate,
+  locating: tx.locating,
+  failed: tx.nearestFailed,
+  done: tx.nearestDone,
+};
 ---
 
 <BaseLayout lang={lang} title={tx.title} description={tx.description}>
   <SiteHeader lang={lang} />
 
-  <main>
-    <PageHero eyebrow={tx.eyebrow} title={tx.heading} intro={tx.intro} />
+  <main class="bd" data-header-theme="dark" data-lang={lang} data-strings={JSON.stringify(strings)}>
+    <div class="bd-wrap">
+      <header class="bd-head">
+        <div class="bd-intro">
+          <p class="bd-eyebrow">{tx.eyebrow}</p>
+          <h1 class="bd-title">{tx.heading}</h1>
+          <p class="bd-lead">{tx.intro}</p>
+        </div>
+        <dl class="bd-stats" aria-label={tx.statsLabel}>
+          <div><dt>{tx.statBranches}</dt><dd>{site.branchCountLabel.value}+</dd></div>
+          {all24h && <div><dt>{tx.statHours}</dt><dd>24/7</dd></div>}
+          <div><dt>{tx.statFounded}</dt><dd>{site.foundedYear.value}</dd></div>
+        </dl>
+      </header>
 
-    <section class="section section--light listing listing--branches" data-header-theme="light" data-filter-root>
-      <div class="container">
-        <div class="filter-bar">
-          <label class="filter-search">
-            <span class="visually-hidden">{common.search}</span>
-            <input type="search" placeholder={tx.searchPlaceholder} data-filter-search autocomplete="off" />
-          </label>
+      <div class="bd-tools">
+        <label class="bd-search">
+          <span class="visually-hidden">{tx.searchLabel}</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+          <input type="search" placeholder={tx.searchPlaceholder} autocomplete="off" data-search />
+        </label>
+        <button type="button" class="bd-nearest" data-nearest>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path></svg>
+          <span>{tx.nearest}</span>
+        </button>
+      </div>
+      <p class="bd-status" role="status" aria-live="polite" data-status hidden></p>
 
-          <label class="filter-select">
-            <span>{tx.serviceFilter}</span>
-            <select data-filter-select>
-              <option value="">{tx.anyService}</option>
-              {
-                serviceOptions.map(({ category, services }) => (
-                  <optgroup label={pick(category.name, lang)}>
-                    {services.map((service) => (
-                      <option value={service.id}>{pick(service.name, lang)}</option>
-                    ))}
-                  </optgroup>
-                ))
-              }
-            </select>
-          </label>
+      <div class="bd-chips" role="group" aria-label={tx.filterLabel}>
+        <button type="button" class="bd-chip" aria-pressed="true" data-group="">{tx.all}</button>
+        {groups.map((group: any) => (
+          <button type="button" class="bd-chip" aria-pressed="false" data-group={group.id}>{pick(group.label, lang)}</button>
+        ))}
+      </div>
+
+      <div class="bd-body">
+        <ul class="bd-list" aria-label={tx.listLabel} data-list>
+          {branches.map((b) => (
+            <li
+              class="bd-card"
+              id={b.slug}
+              data-slug={b.slug}
+              data-search={b.search}
+              data-groups={b.groups}
+              data-lat={b.lat ?? ""}
+              data-lng={b.lng ?? ""}
+              data-name={b.name}
+            >
+              <div class="bd-photo">
+                {b.image ? (
+                  <img src={b.image} alt={b.name} width="640" height="480" loading="lazy" decoding="async" />
+                ) : (
+                  <span class="bd-photo-empty" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="11" r="2"></circle><path d="M21 16l-5-5-8 8"></path></svg>
+                    <span>{tx.photo}</span>
+                  </span>
+                )}
+                <span class="bd-num" aria-hidden="true">{b.number}</span>
+              </div>
+              <div class="bd-info">
+                <div class="bd-name-row">
+                  <h2 class="bd-name">
+                    <button type="button" class="bd-locate" data-locate>{b.name}</button>
+                  </h2>
+                  {b.isMain && <span class="bd-badge bd-badge--main">{tx.main}</span>}
+                </div>
+                <p class="bd-address">{b.address}</p>
+                <ul class="bd-tags" aria-label={tx.servicesLabel}>
+                  {b.open24 && (
+                    <li>
+                      <span class="bd-badge bd-badge--hours">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+                        {tx.open24}
+                      </span>
+                    </li>
+                  )}
+                  {b.chips.map((chip) => (
+                    <li><a class="bd-tag" href={chip.href}>{chip.label}</a></li>
+                  ))}
+                </ul>
+                {b.directions && (
+                  <a class="bd-directions" href={b.directions} target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8-8-2z"></path></svg>
+                    {tx.directions}
+                  </a>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        <div class="bd-empty" data-empty hidden>
+          <p>{tx.noResults}</p>
+          <button type="button" class="bd-reset" data-reset>{tx.reset}</button>
         </div>
 
-        <div class="listing-grid listing-grid--branches">
-          {branches.map((branch) => <BranchCard branch={branch} lang={lang} />)}
-        </div>
-
-        <div class="filter-empty" data-filter-empty hidden>
-          <p>{common.noResults}</p>
-          <button type="button" class="btn btn--primary" data-filter-reset>{common.reset}</button>
+        <div class="bd-map" role="region" aria-label={tx.mapLabel}>
+          <div class="bx-canvas" data-map></div>
+          <span class="bx-attribution">© OpenStreetMap · Protomaps</span>
         </div>
       </div>
-    </section>
+    </div>
   </main>
 
   <SiteFooter lang={lang} />
 </BaseLayout>
 
 <script>
-  import "../../js/list-filter.js";
+  import { initBranchesDirectory } from "../../js/branches-directory.js";
+  document.querySelectorAll<HTMLElement>(".bd").forEach(initBranchesDirectory);
 </script>

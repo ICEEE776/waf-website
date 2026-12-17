@@ -5,6 +5,7 @@
 // Mobile:  huge logo, tagline, social icons, copyright row only.
 // Data: src/data/site.json. Text: src/i18n. Earlier versions: _archive/legacy-components/
 import { site } from "../data/index.js";
+import { whatsappHref } from "../data/contact.js";
 import { t, pick, localizePath } from "../i18n/index.js";
 
 interface Props {
@@ -14,7 +15,7 @@ interface Props {
 const { lang } = Astro.props;
 const tx = t(lang).footer;
 
-const whatsapp = `https://wa.me/${site.whatsapp}`;
+const whatsapp = whatsappHref("customerService");
 
 const links = [
   { href: localizePath("/branches/", lang), label: tx.linkBranches },
@@ -28,17 +29,21 @@ const socialIcons: Record<string, string> = {
   snapchat: '<path d="M12 3.5c3 0 5 2.2 5 5.2v2.3l1.8.6c.4.1.4.6 0 .8l-1.9.9c.5 1.5 1.6 2.6 3.1 3.1-.4.8-1.7 1-2.9 1.1-.3.6-.3 1.2-.9 1.2-.9 0-1.7-.5-3.2.5-.5.3-1 .6-1.9.6s-1.4-.3-1.9-.6c-1.5-1-2.3-.5-3.2-.5-.6 0-.6-.6-.9-1.2-1.2-.1-2.5-.3-2.9-1.1 1.5-.5 2.6-1.6 3.1-3.1l-1.9-.9c-.4-.2-.4-.7 0-.8L7 11V8.7c0-3 2-5.2 5-5.2z"/>',
 };
 const socialNames: Record<string, string> = { instagram: "Instagram", x: "X", tiktok: "TikTok", snapchat: "Snapchat" };
-const social = Object.entries(site.social ?? {}).map(([key, url]) => ({
+/* Only real account links are shown: an empty value, or a bare site root such as
+   https://www.instagram.com/, hides the icon (owner, 2026-12-17: accounts come later). */
+const isAccountUrl = (url: unknown) => typeof url === "string" && /^https:\/\/[^/]+\/[^/?#]+/.test(url);
+const social = Object.entries(site.social ?? {}).filter(([, url]) => isAccountUrl(url)).map(([key, url]) => ({
   key,
   url: url as string,
   name: socialNames[key] ?? key,
   icon: socialIcons[key] ?? "",
 }));
 
+/* A legal link is shown only once its page exists (terms: added later). */
 const legal = [
   { url: site.legal?.privacyUrl, label: tx.privacy },
   { url: site.legal?.termsUrl, label: tx.terms },
-];
+].filter((item) => item.url);
 
 const year = new Date().getFullYear();
 const arrow = '<path d="M5 12h14M13 6l6 6-6 6"/>';
@@ -87,17 +92,21 @@ const arrow = '<path d="M5 12h14M13 6l6 6-6 6"/>';
         <span class="ft-line" aria-hidden="true"></span>
       </p>
 
-      <ul class="ft-social" aria-label={tx.follow}>
-        {
-          social.map((item) => (
-            <li>
-              <a href={item.url || "#"} target="_blank" rel="noopener" aria-label={item.name}>
-                <svg viewBox="0 0 24 24" aria-hidden="true" set:html={item.icon} />
-              </a>
-            </li>
-          ))
-        }
-      </ul>
+      {social.length > 0 ? (
+        <ul class="ft-social" aria-label={tx.follow}>
+          {
+            social.map((item) => (
+              <li>
+                <a href={item.url} target="_blank" rel="noopener" aria-label={item.name}>
+                  <svg viewBox="0 0 24 24" aria-hidden="true" set:html={item.icon} />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      ) : (
+        <span class="ft-spacer" aria-hidden="true"></span>
+      )}
     </div>
 
     <div class="ft-bottom">
@@ -106,7 +115,7 @@ const arrow = '<path d="M5 12h14M13 6l6 6-6 6"/>';
         {
           legal.map((item) => (
             <li>
-              {item.url ? <a href={item.url.startsWith("/") ? localizePath(item.url, lang) : item.url}>{item.label}</a> : <span title={tx.soon}>{item.label}</span>}
+              <a href={item.url.startsWith("/") ? localizePath(item.url, lang) : item.url}>{item.label}</a>
             </li>
           ))
         }

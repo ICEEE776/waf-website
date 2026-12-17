@@ -1,0 +1,40 @@
+---
+// One branch on the branches page: "فرع 3 – حي النرجس", its address, and Directions
+// (mapsUrl, new tab). Each card's id is the branch slug, so /ar/branches/#<slug> lands on it.
+// No per-branch phone, hours or services until real data exists.
+import { t, pick } from "../../i18n/index.js";
+import { directionsUrl } from "../../js/branch-links.js";
+
+interface Props {
+  branch: any;
+  lang: "ar" | "en";
+}
+
+const { branch, lang } = Astro.props;
+const tx = t(lang).common;
+const name = pick(branch.name, lang);
+const directions = directionsUrl(branch);
+
+// Text the search box matches against (both languages, so either works).
+const searchText = [branch.name, branch.district, branch.address]
+  .flatMap((field) => [field?.ar, field?.en])
+  .filter(Boolean)
+  .join(" ");
+---
+
+<article class="branch-card" id={branch.slug} data-filter-item="" data-search={searchText}>
+  <div class="branch-card-head">
+    <h3 class="branch-card-name">{name}</h3>
+  </div>
+
+  <p class="branch-card-address">{pick(branch.address, lang)}</p>
+
+  <!-- Always present (even empty) so every card in a row keeps the same height -->
+  <div class="branch-card-actions">
+    {directions && (
+      <a class="btn btn--primary btn--small" href={directions} target="_blank" rel="noopener">
+        {tx.directions}
+      </a>
+    )}
+  </div>
+</article>

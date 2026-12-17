@@ -1,0 +1,82 @@
+---
+// The content sections of one service page, from service-pages.json.
+// Block types: p, list, table, link, brands, price (see the file's _meta).
+// price: "for the price, contact us" + call / WhatsApp from site.json → contact.customerService. No prices are published.
+import { pick, localizePath, t } from "../../i18n/index.js";
+import { telHref, whatsappHref } from "../../data/contact.js";
+import { getServicePage } from "../../data/service-pages.js";
+import SvcText from "./svc-text.astro";
+import SvcBrands from "./svc-brands.astro";
+
+interface Props {
+  lang: "ar" | "en";
+  sections: any[];
+}
+
+const { lang, sections } = Astro.props;
+const href = (slug: string) => localizePath(`/services/${slug}/`, lang);
+const tx = t(lang).servicesCatalog;
+const pageName = (slug: string) => pick(getServicePage(slug)?.name, lang);
+---
+
+{
+  sections.map((section) => (
+    <section class="sp-block" id={section.id} aria-labelledby={`${section.id}-title`}>
+      <h2 class="sp-h2" id={`${section.id}-title`}>{pick(section.title, lang)}</h2>
+      {section.blocks.map((block: any) => {
+        if (block.type === "p") return <p class="sp-p"><SvcText text={pick(block.text, lang)} /></p>;
+        if (block.type === "list")
+          return (
+            <ul class="sp-list">
+              {block.items.map((item: any) => (
+                <li>
+                  {item.page ? (
+                    <a href={href(item.page)}>{pick(item, lang)}: {pageName(item.page)}</a>
+                  ) : (
+                    <SvcText text={pick(item, lang)} />
+                  )}
+                </li>
+              ))}
+            </ul>
+          );
+        if (block.type === "table")
+          return (
+            <div class="sp-table-wrap">
+              <table class="sp-table">
+                <thead>
+                  <tr>{block.head.map((h: any) => <th scope="col">{pick(h, lang)}</th>)}</tr>
+                </thead>
+                <tbody>
+                  {block.rows.map((row: any[]) => (
+                    <tr>
+                      {row.map((cell, i) =>
+                        i === 0 ? <th scope="row">{pick(cell, lang)}</th> : <td><SvcText text={pick(cell, lang)} /></td>
+                      )}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          );
+        if (block.type === "link")
+          return (
+            <p class="sp-p">
+              <a class="sp-link" href={href(block.page)}>{pick(block.text, lang)}</a>
+            </p>
+          );
+        if (block.type === "brands") return <SvcBrands lang={lang} type={block.brands} />;
+        if (block.type === "price")
+          return (
+            <div class="sp-price">
+              <p class="sp-price-text">{tx.priceText}</p>
+              <div class="sp-price-actions">
+                <a class="sp-price-btn" href={telHref()}>{tx.priceCall}</a>
+                <a class="sp-price-btn sp-price-btn--ghost" href={whatsappHref()} target="_blank" rel="noopener">{tx.priceWhatsapp}</a>
+              </div>
+            </div>
+          );
+        return null;
+      })}
+    </section>
+  ))
+}

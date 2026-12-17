@@ -361,6 +361,13 @@ html[lang="en"] .bx-eyebrow {
   display: none;
 }
 
+.bx-address {
+  margin: 0 0 14px;
+  color: var(--color-muted-on-dark);
+  font-size: var(--fs-body);
+  line-height: var(--line-body);
+}
+
 .bx-services {
   display: flex;
   flex-wrap: wrap;

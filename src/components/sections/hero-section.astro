@@ -1,7 +1,7 @@
 ---
 // Home hero slider (separate images for mobile / tablet / desktop).
 // Images and links live here; the text comes from src/i18n/{ar,en}.json.
-import { site } from "../../data/index.js";
+import { telHref } from "../../data/contact.js";
 import { t, localizePath } from "../../i18n/index.js";
 
 interface Props {
@@ -10,7 +10,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const tx = t(lang).hero;
-const call = `tel:${site.phone}`;
+const call = telHref("customerService");
 
 const slides = [
   {

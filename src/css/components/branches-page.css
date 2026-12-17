@@ -1,0 +1,625 @@
+/* ========================================
+   WAF — Branches page (approved design, 1440 / 390).
+   Dark page like the home page. Desktop: cards on one side, the real map
+   on the other (sticky). Mobile: the map on top, then one card per row
+   with the photo above. The photo slot has a fixed ratio (no layout shift).
+   ======================================== */
+
+.bd {
+  background: var(--color-bg-dark);
+  color: var(--color-text-on-dark);
+  padding-block: calc(var(--header-height) + 56px) 72px;
+}
+
+.bd-wrap {
+  max-width: 1344px;
+  margin-inline: auto;
+  padding-inline: 48px;
+}
+
+/* ---------- Head ---------- */
+
+.bd-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.bd-intro {
+  flex: 1 1 520px;
+}
+
+.bd-eyebrow {
+  margin: 0 0 12px;
+  color: var(--color-accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.bd-title {
+  margin: 0;
+  font-size: clamp(32px, 4vw, 52px);
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.bd-lead {
+  margin: 14px 0 0;
+  max-width: 620px;
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--color-muted-on-dark);
+}
+
+.bd-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+}
+
+.bd-stats > div {
+  display: flex;
+  flex-direction: column-reverse;
+  min-width: 130px;
+  padding: 16px 20px;
+  border: 1px solid var(--color-border-dark);
+  border-radius: 16px;
+  background: #1c1c1c;
+}
+
+.bd-stats dd {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--color-accent);
+  direction: ltr;
+  text-align: start;
+}
+
+[dir="rtl"] .bd-stats dd {
+  text-align: end;
+}
+
+.bd-stats dt {
+  margin-top: 2px;
+  font-size: 14px;
+  color: var(--color-muted-on-dark);
+}
+
+/* ---------- Search, nearest, chips ---------- */
+
+.bd-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 36px;
+}
+
+.bd-search {
+  flex: 1 1 320px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 52px;
+  padding-inline: 18px;
+  border: 1px solid #3a3a3a;
+  border-radius: 14px;
+  background: #1c1c1c;
+}
+
+.bd-search:focus-within {
+  border-color: var(--color-accent);
+}
+
+.bd-search svg,
+.bd-nearest svg,
+.bd-badge svg,
+.bd-directions svg,
+.bd-photo-empty svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bd-search svg {
+  color: var(--color-muted-on-dark);
+}
+
+.bd-search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  color: var(--color-text-on-dark);
+  font: inherit;
+  font-size: 16px;
+}
+
+.bd-search input::placeholder {
+  color: #8a8a8f;
+}
+
+.bd-nearest {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 52px;
+  padding-inline: 20px;
+  border: 1px solid #3a3a3a;
+  border-radius: 14px;
+  background: #1c1c1c;
+  color: var(--color-text-on-dark);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.bd-nearest svg {
+  width: 18px;
+  height: 18px;
+  color: var(--color-accent);
+}
+
+.bd-nearest:hover,
+.bd-nearest:focus-visible {
+  border-color: var(--color-accent);
+  outline: none;
+}
+
+.bd-nearest:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.bd-status {
+  margin: 12px 0 0;
+  font-size: 14px;
+  color: var(--color-muted-on-dark);
+}
+
+.bd-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.bd-chip {
+  min-height: 44px;
+  padding: 9px 18px;
+  border: 1px solid #3a3a3a;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: #d0d0d2;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.bd-chip:hover,
+.bd-chip:focus-visible {
+  border-color: var(--color-accent);
+  outline: none;
+}
+
+.bd-chip[aria-pressed="true"] {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #181818;
+  font-weight: 600;
+}
+
+/* ---------- Cards + map ---------- */
+
+.bd-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  grid-template-areas: "list map" "empty map";
+  grid-template-rows: auto 1fr;
+  gap: 24px;
+  align-items: start;
+  margin-top: 32px;
+}
+
+.bd-list {
+  grid-area: list;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bd-empty {
+  grid-area: empty;
+  padding: 32px;
+  border: 1px dashed #3a3a3a;
+  border-radius: 20px;
+  text-align: center;
+  color: var(--color-muted-on-dark);
+}
+
+.bd-empty p {
+  margin: 0 0 16px;
+}
+
+.bd-reset {
+  min-height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--color-accent);
+  color: #181818;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bd-map {
+  grid-area: map;
+  position: sticky;
+  top: calc(var(--header-height) + 24px);
+  height: min(760px, calc(100vh - var(--header-height) - 48px));
+  min-height: 420px;
+  overflow: hidden;
+  border: 1px solid var(--color-border-dark);
+  border-radius: 24px;
+  background: #141414;
+}
+
+.bd--no-map .bd-map {
+  display: none;
+}
+
+.bd--no-map .bd-body {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "list" "empty";
+}
+
+.bd-map .maplibregl-cooperative-gesture-screen {
+  font-family: inherit;
+  font-size: var(--fs-body);
+  background: rgba(24, 24, 24, 0.72);
+  color: var(--color-text-on-dark);
+}
+
+.bd-card {
+  display: flex;
+  gap: 20px;
+  padding: 16px;
+  border: 1px solid var(--color-border-dark);
+  border-radius: 20px;
+  background: #1c1c1c;
+  scroll-margin-top: calc(var(--header-height) + 16px);
+  transition: border-color 200ms var(--ease);
+}
+
+.bd-card[hidden] {
+  display: none;
+}
+
+.bd-card.is-selected {
+  border-color: var(--color-accent);
+}
+
+/* Photo slot: fixed 4:3, so a real photo later causes no layout shift */
+.bd-photo {
+  position: relative;
+  flex: none;
+  width: 190px;
+  aspect-ratio: 4 / 3.6;
+  align-self: flex-start;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #262626;
+}
+
+.bd-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.bd-photo-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px dashed #3a3a3a;
+  border-radius: inherit;
+  color: #8a8a8f;
+  font-size: 12px;
+}
+
+.bd-photo-empty svg {
+  width: 28px;
+  height: 28px;
+  stroke-width: 1.5;
+  color: #6e6e73;
+}
+
+.bd-num {
+  position: absolute;
+  top: 10px;
+  inset-inline-start: 10px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--color-accent);
+  color: #181818;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.bd-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.bd-name-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.bd-name {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.bd-locate {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.bd-locate:hover,
+.bd-locate:focus-visible {
+  color: var(--color-accent);
+  outline: none;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.bd--no-map .bd-locate {
+  pointer-events: none;
+}
+
+.bd-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: #3a2a10;
+  color: var(--color-accent);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.bd-badge svg {
+  width: 14px;
+  height: 14px;
+  stroke-width: 2;
+}
+
+.bd-address {
+  margin: 6px 0 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--color-muted-on-dark);
+}
+
+.bd-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bd-tags .bd-badge {
+  padding: 6px 14px;
+  font-size: 13px;
+}
+
+.bd-tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 4px 14px;
+  border: 1px solid #3a3a3a;
+  border-radius: var(--radius-pill);
+  background: #262626;
+  color: #e6e6e8;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.bd-tag:hover,
+.bd-tag:focus-visible {
+  border-color: var(--color-accent);
+  color: var(--color-text-on-dark);
+  outline: none;
+}
+
+.bd-directions {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  margin-top: 14px;
+  padding-inline: 20px;
+  border-radius: 12px;
+  background: var(--color-accent);
+  color: #181818;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.bd-directions svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2;
+}
+
+.bd-directions:hover,
+.bd-directions:focus-visible {
+  background: #ffbd5e;
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Tablet ---------- */
+
+@media (max-width: 1023px) {
+  .bd-wrap {
+    padding-inline: 24px;
+  }
+
+  .bd-body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "map" "list" "empty";
+    grid-template-rows: auto;
+  }
+
+  .bd-map {
+    position: relative;
+    top: auto;
+    height: 320px;
+    min-height: 0;
+  }
+}
+
+/* ---------- Mobile (390) ---------- */
+
+@media (max-width: 767px) {
+  .bd {
+    padding-block: calc(var(--header-height-mobile) + 32px) 48px;
+  }
+
+  .bd-wrap {
+    padding-inline: 16px;
+  }
+
+  .bd-eyebrow {
+    font-size: 13px;
+    margin-bottom: 8px;
+  }
+
+  .bd-lead {
+    font-size: 15px;
+  }
+
+  /* The design shows no stats on the phone */
+  .bd-stats {
+    display: none;
+  }
+
+  .bd-tools {
+    margin-top: 22px;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .bd-search {
+    flex: none;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .bd-nearest {
+    width: 100%;
+    height: 48px;
+  }
+
+  /* One row of chips that scrolls sideways */
+  .bd-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-inline: -16px;
+    padding-inline: 16px;
+    scrollbar-width: none;
+  }
+
+  .bd-chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  .bd-chip {
+    flex: none;
+  }
+
+  .bd-body {
+    margin-top: 22px;
+    gap: 22px;
+  }
+
+  .bd-map {
+    height: 240px;
+    border-radius: 20px;
+  }
+
+  .bd-list {
+    gap: 12px;
+  }
+
+  /* One card per row, photo on top */
+  .bd-card {
+    flex-direction: column;
+    gap: 14px;
+    padding: 12px;
+  }
+
+  .bd-photo {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+  }
+
+  .bd-name {
+    font-size: 18px;
+  }
+
+  .bd-directions {
+    align-self: stretch;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bd-card {
+    transition: none;
+  }
+}

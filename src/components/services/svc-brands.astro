@@ -1,0 +1,26 @@
+---
+// Brands on the tires and batteries pages: names only, no links, no logos to
+// shop pages. Arabic pages add the Arabic spelling. Only brands that brands.json marks `confirmed: true` appear;
+// until then the block shows the [يُستكمل] marker.
+import { getConfirmedBrands } from "../../data/service-pages.js";
+import { t } from "../../i18n/index.js";
+import SvcText from "./svc-text.astro";
+
+interface Props {
+  lang: "ar" | "en";
+  type: "tires" | "batteries";
+}
+
+const { lang, type } = Astro.props;
+const brands = getConfirmedBrands(type);
+---
+
+{
+  brands.length > 0 ? (
+    <ul class="sp-brands" role="list">
+      {brands.map((b) => <li>{lang === "ar" && b.nameAr ? `${b.name} (${b.nameAr})` : b.name}</li>)}
+    </ul>
+  ) : (
+    <p class="sp-p"><SvcText text={t(lang).servicesCatalog.tbc} /></p>
+  )
+}

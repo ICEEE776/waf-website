@@ -56,6 +56,12 @@
   line-height: 1.5;
 }
 
+.branch-card-address {
+  margin: 0;
+  color: var(--color-muted-on-light);
+  line-height: 1.6;
+}
+
 .branch-card-district {
   font-size: 14px;
   color: #8a7d6e;

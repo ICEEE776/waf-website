@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "source": "services-catalog.md",
+    "source": "_archive/services-catalog.md",
     "note": "Public content only. Equipment lists, PPF centre fit-out (6.8), equipment-level tiers (9), roadside request management (7.8), technician requirements (10), branch matrix (13) and any internal table or cost are intentionally excluded.",
     "status": [
       "needs-verification",
@@ -1886,8 +1886,8 @@
         "en": "Roadside Assistance"
       },
       "summary": {
-        "ar": "خدمات تصل إليك عند تعطل سيارتك.\nإطارات وبطاريات وسحب.",
-        "en": "Services that come to you when your car stops.\nTires, batteries and towing."
+        "ar": "خدمات تصل إليك عند تعطل سيارتك.\nإطارات وبطاريات.",
+        "en": "Services that come to you when your car stops.\nTires and batteries."
       },
       "placeholder": true,
       "intro": {
@@ -2012,97 +2012,6 @@
           "status": "needs-verification",
           "branches": [],
           "order": 4
-        },
-        {
-          "slug": "towing",
-          "catalogRef": "7.5",
-          "name": {
-            "ar": "خدمة سحب المركبات",
-            "en": "Vehicle Towing"
-          },
-          "summary": {
-            "ar": "نقل السيارة المتعطلة إلى الفرع أو وجهتك.\nبالتعاون مع مزود خدمة سحب.",
-            "en": "Moving a broken-down car to a branch or your destination.\nWith a towing service partner."
-          },
-          "placeholder": true,
-          "description": {
-            "ar": "نقل المركبات المتعطلة إلى الفرع أو الوجهة المطلوبة بالتعاون مع مزود خدمة سحب أو من خلال أسطول مجهز.",
-            "en": "Moving broken-down vehicles to the branch or the requested destination, with a towing provider or an equipped fleet."
-          },
-          "options": [
-            {
-              "ar": "Flatbed Towing",
-              "en": "Flatbed Towing"
-            },
-            {
-              "ar": "Wheel Lift Towing",
-              "en": "Wheel Lift Towing"
-            },
-            {
-              "ar": "Emergency Vehicle Recovery",
-              "en": "Emergency Vehicle Recovery"
-            }
-          ],
-          "image": null,
-          "status": "needs-verification",
-          "branches": [],
-          "order": 5
-        },
-        {
-          "slug": "fuel-delivery",
-          "catalogRef": "7.6",
-          "name": {
-            "ar": "توصيل الوقود",
-            "en": "Emergency Fuel Delivery"
-          },
-          "summary": {
-            "ar": "كمية مناسبة من الوقود عند نفاده.\nوفق المتطلبات النظامية.",
-            "en": "A suitable amount of fuel when you run out.\nIn line with regulatory requirements."
-          },
-          "placeholder": true,
-          "description": {
-            "ar": "توصيل كمية مناسبة من الوقود إلى العميل عند نفاد الوقود، إذا كانت الخدمة مسموحة ومجهزة وفق المتطلبات النظامية.",
-            "en": "Delivering a suitable amount of fuel to the customer who has run out, where the service is permitted and equipped in line with regulatory requirements."
-          },
-          "options": [],
-          "image": null,
-          "status": "needs-verification",
-          "branches": [],
-          "legalNotes": [
-            {
-              "ar": "توصيل الوقود يُقدَّم إذا كانت الخدمة مسموحة ومجهزة وفق المتطلبات النظامية.",
-              "en": "Fuel delivery is provided only where the service is permitted and equipped in line with regulatory requirements."
-            }
-          ],
-          "order": 6
-        },
-        {
-          "slug": "lockout-assistance",
-          "catalogRef": "7.7",
-          "name": {
-            "ar": "فتح المركبات",
-            "en": "Vehicle Lockout Assistance"
-          },
-          "summary": {
-            "ar": "مساعدتك في الوصول إلى سيارتك.\nعند فقدان المفتاح أو إغلاقها والمفتاح بداخلها.",
-            "en": "Helping you get back into your car.\nIf the key is lost or locked inside."
-          },
-          "placeholder": true,
-          "description": {
-            "ar": "مساعدة العميل في الوصول إلى مركبته عند فقدان المفتاح أو إغلاق السيارة مع وجود المفتاح بداخلها.",
-            "en": "Helping the customer get into their vehicle when the key is lost or locked inside."
-          },
-          "options": [],
-          "image": null,
-          "status": "needs-verification",
-          "branches": [],
-          "legalNotes": [
-            {
-              "ar": "تتطلب هذه الخدمة فنيين متخصصين والتحقق من ملكية المركبة أو صلاحية العميل لطلب الخدمة، والالتزام بالأنظمة.",
-              "en": "This service requires specialist technicians, verification of vehicle ownership or the customer's authority to request it, and compliance with regulations."
-            }
-          ],
-          "order": 7
         }
       ],
       "order": 7

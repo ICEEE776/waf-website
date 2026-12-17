@@ -1,181 +1,250 @@
 {
-  "_comment": "تنبيه: كل ما عليه placeholder:true (اسم أو ترجمة مؤقتة) أو coordsPlaceholder:true (إحداثيات تقريبية مؤقتة) يُستبدل بالقيم الحقيقية قبل النشر. landmark داخلي للبحث فقط ولا يُعرض في الواجهة. Anything flagged placeholder or coordsPlaceholder must be replaced with real values before going live.",
+  "_comment": "Single source for branches (home map + list, branches page, WhatsApp bot). Order = number. lat/lng are read from each mapsUrl; null means not read yet: the branch shows in the list with a Directions link, without a map pin. Do not guess coordinates. isMain: true marks the main branch (data only: it does not change the order or how branches are shown). serviceGroups name groups from service-groups.json (which pages each group links to). hours: every day, opens/closes in 24h time (\"24:00\" = open all day); data only, no Schema yet. landmark (optional) is shown before the address. image (optional) is a path under public/; null shows a neutral placeholder. No phone per branch.",
   "branches": [
     {
-      "slug": "district-tbd-1",
+      "id": "branch-1",
+      "slug": "al-qayrawan",
+      "number": 1,
+      "isMain": true,
       "district": {
-        "ar": null,
-        "en": null
+        "ar": "القيروان",
+        "en": "Al-Qayrawan"
       },
-      "shortName": {
-        "ar": "فرع (الحي يُحدد لاحقاً) 1",
-        "en": "Branch (district TBD) 1"
+      "name": {
+        "ar": "فرع 1 – حي القيروان",
+        "en": "Branch 1 – Al-Qayrawan"
       },
-      "landmark": {
-        "ar": "رمز الموقع VMJ2+9C",
-        "en": "Plus Code VMJ2+9C"
+      "address": {
+        "ar": "طريق الملك فهد، القيروان، الرياض 13531",
+        "en": "King Fahd Road, Al-Qayrawan, Riyadh 13531"
       },
-      "lat": 24.880938,
-      "lng": 46.651063,
-      "coordsPlaceholder": false,
-      "phone": null,
-      "googleMapsUrl": null,
-      "services": [],
-      "placeholder": true
+      "mapsUrl": "https://maps.app.goo.gl/P1EHdecM2S6Dhe2y8",
+      "lat": 24.8349213,
+      "lng": 46.6091426,
+      "serviceGroups": [
+        "tires",
+        "batteries",
+        "oils",
+        "balance"
+      ],
+      "hours": {
+        "days": [
+          "Mo",
+          "Tu",
+          "We",
+          "Th",
+          "Fr",
+          "Sa",
+          "Su"
+        ],
+        "opens": "00:00",
+        "closes": "24:00"
+      },
+      "image": null
     },
     {
-      "slug": "district-tbd-2",
-      "district": {
-        "ar": null,
-        "en": null
-      },
-      "shortName": {
-        "ar": "فرع (الحي يُحدد لاحقاً) 2",
-        "en": "Branch (district TBD) 2"
-      },
-      "landmark": {
-        "ar": "طريق الأمير سعود بن عبدالله بن جلوي · محطة الدريس · جوار عالم المركبات الجديدة",
-        "en": "Prince Saud bin Abdullah bin Jalawi Rd · Aldrees station · next to New Vehicles World"
-      },
-      "lat": 24.839,
-      "lng": 46.5966,
-      "coordsPlaceholder": true,
-      "phone": null,
-      "googleMapsUrl": null,
-      "services": [],
-      "placeholder": true
-    },
-    {
-      "slug": "al-arid-1",
+      "id": "branch-2",
+      "slug": "al-arid",
+      "number": 2,
       "district": {
         "ar": "العارض",
         "en": "Al-Arid"
       },
-      "shortName": {
-        "ar": "فرع العارض 1",
-        "en": "Al-Arid Branch 1"
+      "name": {
+        "ar": "فرع 2 – حي العارض",
+        "en": "Branch 2 – Al-Arid"
       },
       "landmark": {
-        "ar": "طريق الملك فهد · محطة بترولي",
-        "en": "King Fahd Rd · Petroly station"
+        "ar": "محطة بترولي",
+        "en": "Petroly station"
       },
-      "lat": 24.915,
-      "lng": 46.5692,
-      "coordsPlaceholder": true,
-      "phone": null,
-      "googleMapsUrl": null,
-      "services": [],
-      "placeholder": true
+      "address": {
+        "ar": "طريق الملك فهد، العارض، الرياض 13335",
+        "en": "King Fahd Road, Al-Arid, Riyadh 13335"
+      },
+      "mapsUrl": "https://maps.app.goo.gl/TCUmmXYUjjc13df66",
+      "lat": 24.8346984,
+      "lng": 46.6107359,
+      "serviceGroups": [
+        "tires",
+        "batteries",
+        "oils",
+        "balance",
+        "accessories"
+      ],
+      "hours": {
+        "days": [
+          "Mo",
+          "Tu",
+          "We",
+          "Th",
+          "Fr",
+          "Sa",
+          "Su"
+        ],
+        "opens": "00:00",
+        "closes": "24:00"
+      },
+      "image": null
     },
     {
-      "slug": "district-tbd-3",
-      "district": {
-        "ar": null,
-        "en": null
-      },
-      "shortName": {
-        "ar": "فرع (الحي يُحدد لاحقاً) 3",
-        "en": "Branch (district TBD) 3"
-      },
-      "landmark": {
-        "ar": "طريق الأمير سعود بن عبدالله بن جلوي · محطة الدريس · بجانب عنوان القهوة",
-        "en": "Prince Saud bin Abdullah bin Jalawi Rd · Aldrees station · next to Unwan Coffee"
-      },
-      "lat": 24.8575,
-      "lng": 46.6407,
-      "coordsPlaceholder": true,
-      "phone": null,
-      "googleMapsUrl": null,
-      "services": [],
-      "placeholder": true
-    },
-    {
+      "id": "branch-3",
       "slug": "al-narjis",
+      "number": 3,
       "district": {
         "ar": "النرجس",
         "en": "Al-Narjis"
       },
-      "shortName": {
-        "ar": "فرع النرجس",
-        "en": "Al-Narjis Branch"
+      "name": {
+        "ar": "فرع 3 – حي النرجس",
+        "en": "Branch 3 – Al-Narjis"
       },
-      "landmark": {
-        "ar": "شارع أبو بكر الصديق · محطة جي أويل",
-        "en": "Abu Bakr Al-Siddiq St · G Oil station"
+      "address": {
+        "ar": "النرجس، الرياض 13336",
+        "en": "Al-Narjis, Riyadh 13336"
       },
-      "lat": 24.8826,
-      "lng": 46.6331,
-      "coordsPlaceholder": true,
-      "phone": null,
-      "googleMapsUrl": null,
-      "services": [],
-      "placeholder": true
+      "mapsUrl": "https://maps.app.goo.gl/B4shzv7JXhbLMPfM9",
+      "lat": 24.8809983,
+      "lng": 46.6510006,
+      "serviceGroups": [
+        "tires",
+        "batteries"
+      ],
+      "hours": {
+        "days": [
+          "Mo",
+          "Tu",
+          "We",
+          "Th",
+          "Fr",
+          "Sa",
+          "Su"
+        ],
+        "opens": "00:00",
+        "closes": "24:00"
+      },
+      "image": null
     },
     {
-      "slug": "al-qirawan",
+      "id": "branch-4",
+      "slug": "al-dar-al-baida",
+      "number": 4,
       "district": {
-        "ar": "القيروان",
-        "en": "Al-Qirawan"
+        "ar": "الدار البيضاء",
+        "en": "Al-Dar Al-Baida"
       },
-      "shortName": {
-        "ar": "فرع القيروان",
-        "en": "Al-Qirawan Branch"
+      "name": {
+        "ar": "فرع 4 – حي الدار البيضاء",
+        "en": "Branch 4 – Al-Dar Al-Baida"
       },
-      "landmark": {
-        "ar": "طريق الأمير محمد بن سعيد بن عبدالعزيز · محطة ساسكو",
-        "en": "Prince Mohammed bin Saeed bin Abdulaziz Rd · SASCO station"
+      "address": {
+        "ar": "3987 محمد رشيد رضا، الرياض 14519",
+        "en": "3987 Muhammad Rashid Rida, Riyadh 14519"
       },
-      "lat": 24.8455,
-      "lng": 46.5827,
-      "coordsPlaceholder": true,
-      "phone": null,
-      "googleMapsUrl": null,
-      "services": [],
-      "placeholder": true
+      "mapsUrl": "https://maps.app.goo.gl/hrHXFtkzma31ta817",
+      "lat": 24.5566491,
+      "lng": 46.7776671,
+      "serviceGroups": [
+        "tires",
+        "batteries",
+        "oils",
+        "balance"
+      ],
+      "hours": {
+        "days": [
+          "Mo",
+          "Tu",
+          "We",
+          "Th",
+          "Fr",
+          "Sa",
+          "Su"
+        ],
+        "opens": "00:00",
+        "closes": "24:00"
+      },
+      "image": null
     },
     {
-      "slug": "district-tbd-4",
+      "id": "branch-5",
+      "slug": "al-mahdiyah",
+      "number": 5,
       "district": {
-        "ar": null,
-        "en": null
+        "ar": "المهدية",
+        "en": "Al-Mahdiyah"
       },
-      "shortName": {
-        "ar": "فرع (الحي يُحدد لاحقاً) 4",
-        "en": "Branch (district TBD) 4"
+      "name": {
+        "ar": "فرع 5 – حي المهدية",
+        "en": "Branch 5 – Al-Mahdiyah"
       },
-      "landmark": {
-        "ar": "طريق الدمام الفرعي",
-        "en": "Dammam Road service road"
+      "address": {
+        "ar": "شارع الدهناء، المهدية، الرياض 11241",
+        "en": "Al-Dahna Street, Al-Mahdiyah, Riyadh 11241"
       },
-      "lat": 24.8069,
-      "lng": 46.7571,
-      "coordsPlaceholder": true,
-      "phone": null,
-      "googleMapsUrl": null,
-      "services": [],
-      "placeholder": true
+      "mapsUrl": "https://maps.app.goo.gl/2USiN9x8UCQk66VN7",
+      "lat": 24.6613125,
+      "lng": 46.5209375,
+      "serviceGroups": [
+        "tires",
+        "batteries",
+        "oils",
+        "balance",
+        "accessories"
+      ],
+      "hours": {
+        "days": [
+          "Mo",
+          "Tu",
+          "We",
+          "Th",
+          "Fr",
+          "Sa",
+          "Su"
+        ],
+        "opens": "00:00",
+        "closes": "24:00"
+      },
+      "image": null
     },
     {
-      "slug": "al-arid-2",
+      "id": "branch-6",
+      "slug": "al-yarmouk",
+      "number": 6,
       "district": {
-        "ar": "العارض",
-        "en": "Al-Arid"
+        "ar": "اليرموك",
+        "en": "Al-Yarmouk"
       },
-      "shortName": {
-        "ar": "فرع العارض 2",
-        "en": "Al-Arid Branch 2"
+      "name": {
+        "ar": "فرع 6 – حي اليرموك",
+        "en": "Branch 6 – Al-Yarmouk"
       },
-      "landmark": {
-        "ar": "طريق الأمير خالد بن بندر بن عبدالعزيز · محطة الدريس",
-        "en": "Prince Khalid bin Bandar bin Abdulaziz Rd · Aldrees station"
+      "address": {
+        "ar": "طريق الدمام، اليرموك، الرياض 13243",
+        "en": "Dammam Road, Al-Yarmouk, Riyadh 13243"
       },
-      "lat": 24.8858,
-      "lng": 46.6598,
-      "coordsPlaceholder": true,
-      "phone": null,
-      "googleMapsUrl": null,
-      "services": [],
-      "placeholder": true
+      "mapsUrl": "https://maps.app.goo.gl/uG1haPzDVst4kxNS7",
+      "lat": 24.8138125,
+      "lng": 46.7745625,
+      "serviceGroups": [
+        "tires",
+        "batteries",
+        "oils",
+        "balance"
+      ],
+      "hours": {
+        "days": [
+          "Mo",
+          "Tu",
+          "We",
+          "Th",
+          "Fr",
+          "Sa",
+          "Su"
+        ],
+        "opens": "00:00",
+        "closes": "24:00"
+      },
+      "image": null
     }
   ]
 }

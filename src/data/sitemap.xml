@@ -37,6 +37,114 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://waf.sa/ar/services/" />
   </url>
   <url>
+    <loc>https://waf.sa/ar/services/tires/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://waf.sa/ar/services/tires/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://waf.sa/en/services/tires/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://waf.sa/ar/services/tires/" />
+  </url>
+  <url>
+    <loc>https://waf.sa/en/services/tires/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://waf.sa/ar/services/tires/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://waf.sa/en/services/tires/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://waf.sa/ar/services/tires/" />
+  </url>
+  <url>
+    <loc>https://waf.sa/ar/services/wheel-alignment/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://waf.sa/ar/services/wheel-alignment/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://waf.sa/en/services/wheel-alignment/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://waf.sa/ar/services/wheel-alignment/" />
+  </url>
+  <url>
+    <loc>https://waf.sa/en/services/wheel-alignment/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://waf.sa/ar/services/wheel-alignment/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://waf.sa/en/services/wheel-alignment/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://waf.sa/ar/services/wheel-alignment/" />
+  </url>
+  <url>
+    <loc>https://waf.sa/ar/services/wheel-balancing/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://waf.sa/ar/services/wheel-balancing/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://waf.sa/en/services/wheel-balancing/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://waf.sa/ar/services/wheel-balancing/" />
+  </url>
+  <url>
+    <loc>https://waf.sa/en/services/wheel-balancing/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://waf.sa/ar/services/wheel-balancing/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://waf.sa/en/services/wheel-balancing/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://waf.sa/ar/services/wheel-balancing/" />
+  </url>
+  <url>
+    <loc>https://waf.sa/ar/services/tire-repair/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://waf.sa/ar/services/tire-repair/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://waf.sa/en/services/tire-repair/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://waf.sa/ar/services/tire-repair/" />
+  </url>
+  <url>
+    <loc>https://waf.sa/en/services/tire-repair/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://waf.sa/ar/services/tire-repair/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://waf.sa/en/services/tire-repair/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://waf.sa/ar/services/tire-repair/" />
+  </url>
+  <url>
+    <loc>https://waf.sa/ar/services/wheels/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://waf.sa/ar/services/wheels/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://waf.sa/en/services/wheels/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://waf.sa/ar/services/wheels/" />
+  </url>
+  <url>
+    <loc>https://waf.sa/en/services/wheels/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://waf.sa/ar/services/wheels/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://waf.sa/en/services/wheels/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://waf.sa/ar/services/wheels/" />
+  </url>
+  <url>
+    <loc>https://waf.sa/ar/services/batteries/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://waf.sa/ar/services/batteries/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://waf.sa/en/services/batteries/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://waf.sa/ar/services/batteries/" />
+  </url>
+  <url>
+    <loc>https://waf.sa/en/services/batteries/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://waf.sa/ar/services/batteries/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://waf.sa/en/services/batteries/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://waf.sa/ar/services/batteries/" />
+  </url>
+  <url>
+    <loc>https://waf.sa/ar/services/oils/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://waf.sa/ar/services/oils/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://waf.sa/en/services/oils/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://waf.sa/ar/services/oils/" />
+  </url>
+  <url>
+    <loc>https://waf.sa/en/services/oils/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://waf.sa/ar/services/oils/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://waf.sa/en/services/oils/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://waf.sa/ar/services/oils/" />
+  </url>
+  <url>
+    <loc>https://waf.sa/ar/services/car-accessories/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://waf.sa/ar/services/car-accessories/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://waf.sa/en/services/car-accessories/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://waf.sa/ar/services/car-accessories/" />
+  </url>
+  <url>
+    <loc>https://waf.sa/en/services/car-accessories/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://waf.sa/ar/services/car-accessories/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://waf.sa/en/services/car-accessories/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://waf.sa/ar/services/car-accessories/" />
+  </url>
+  <url>
+    <loc>https://waf.sa/ar/services/roadside-assistance/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://waf.sa/ar/services/roadside-assistance/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://waf.sa/en/services/roadside-assistance/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://waf.sa/ar/services/roadside-assistance/" />
+  </url>
+  <url>
+    <loc>https://waf.sa/en/services/roadside-assistance/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://waf.sa/ar/services/roadside-assistance/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://waf.sa/en/services/roadside-assistance/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://waf.sa/ar/services/roadside-assistance/" />
+  </url>
+  <url>
     <loc>https://waf.sa/ar/branches/</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://waf.sa/ar/branches/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://waf.sa/en/branches/" />

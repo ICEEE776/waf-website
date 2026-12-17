@@ -39,7 +39,7 @@ intent:
 - menu: wants the main menu / start over
 - other: anything else
 
-domain / service: the catalogue slug that best fits what the customer needs, or null. Pick a service only when the message clearly points to one; otherwise only the domain. "بطارية خربانة/ميتة وأنا في الطريق" = roadside. "كفر بنشر" = tire-repair.
+domain / service: the catalogue slug that best fits what the customer needs, or null. Pick a service only when the message clearly points to one; otherwise only the domain. "بطارية خربانة/ميتة وأنا في الطريق" = roadside-assistance. "كفر بنشر" = tire-repair. WAF does not offer towing, fuel delivery or unlocking cars: for those, domain and service are null.
 
 district_name: the Riyadh district (حي) the customer says they are in or near, copied as the matching name from the district list below if you can tell which one it is (fix typos and dialect: "الملقى" -> "الملقا", "narjes" -> "النرجس"); otherwise copy what they wrote; null if they gave no place.
 

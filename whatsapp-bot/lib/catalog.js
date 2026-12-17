@@ -2,20 +2,30 @@
    when the site's services or branches change, the bot answers with the new data. */
 
 import site from "../../src/data/site.json" with { type: "json" };
-import catalog from "../../src/data/services-catalog.json" with { type: "json" };
+import servicePages from "../../src/data/service-pages.json" with { type: "json" };
 import branchesFile from "../../src/data/branches.json" with { type: "json" };
+import groupsFile from "../../src/data/service-groups.json" with { type: "json" };
 import { normalizeAr } from "./text.js";
 
 export { site };
 
-const isVisible = (item) => item.status !== "hidden";
 const byOrder = (a, b) => (a.order ?? 0) - (b.order ?? 0);
+const stripDot = (text) => ({ ar: text.ar.replace(/[.。]\s*$/, ""), en: text.en.replace(/\.\s*$/, "") });
 
-/* Same rule as the site (src/data/services-catalog.js): hidden entries never show. */
-export const domains = catalog.domains
-  .filter(isVisible)
-  .sort(byOrder)
-  .map((d) => ({ ...d, subServices: d.subServices.filter(isVisible).sort(byOrder) }));
+/* One area per service page (same nine pages as the website, same order).
+   Its services are the page's offer-list lines that carry an id; a page with
+   none is one service named after the page. Summaries are
+   the page descriptions, so the bot says only what the site publishes. */
+export const domains = [...servicePages.pages].sort(byOrder).map((page) => {
+  const items = page.sections
+    .flatMap((section) => section.blocks)
+    .flatMap((block) => block.items ?? [])
+    .filter((it) => it.id);
+  const subServices = items.length
+    ? items.map((it) => ({ slug: it.id, name: stripDot(it), description: page.description }))
+    : [{ slug: page.slug, name: page.name, description: page.description }];
+  return { slug: page.slug, order: page.order, name: page.name, summary: page.description, subServices };
+});
 
 export const services = domains.flatMap((d) => d.subServices.map((s) => ({ ...s, domain: d.slug })));
 
@@ -25,34 +35,46 @@ export const getDomain = (slug) => domains.find((d) => d.slug === slug) ?? null;
 export const getService = (slug) => services.find((s) => s.slug === slug) ?? null;
 export const getBranch = (slug) => branches.find((b) => b.slug === slug) ?? null;
 
-/* Branches that offer a service. Same availability rule as the site: only a
-   "verified" service with a branch list narrows the choice; otherwise we do not
-   know, so every branch stays in and the reply says to confirm by phone. */
+/* Branches that offer a service. Same rule as the site: each branch lists service
+   groups (branches.json serviceGroups) and each group links to service pages
+   (service-groups.json). A service belongs to its page, so the branches are those
+   whose groups link to that page. Pages not offered per branch (roadside assistance,
+   wheels) belong to no group: every branch stays in and the reply says to confirm. */
+export const serviceGroups = groupsFile.groups;
+
+export const groupsForPage = (pageSlug) => serviceGroups.filter((g) => g.pages.includes(pageSlug)).map((g) => g.id);
+
 export function branchesFor(serviceSlug) {
   const s = serviceSlug ? getService(serviceSlug) : null;
-  if (s?.status === "verified" && s.branches?.length) {
-    return { list: branches.filter((b) => s.branches.includes(b.slug)), confirmed: true };
-  }
-  return { list: branches, confirmed: false };
+  const groups = s ? groupsForPage(s.domain) : [];
+  if (!groups.length) return { list: branches, confirmed: false };
+  const listed = branches.filter((b) => (b.serviceGroups ?? []).some((id) => groups.includes(id)));
+  return { list: listed, confirmed: true };
 }
 
-export const branchName = (b, lang) => b.shortName?.[lang] ?? b.shortName?.ar ?? b.slug;
+/* Open all day, every day (branches.json hours: "00:00"–"24:00" on all seven days). */
+export const isOpen24h = (b) =>
+  b.hours?.days?.length === 7 && b.hours.opens === "00:00" && b.hours.closes === "24:00";
+
+export const branchName = (b, lang) => b.name?.[lang] ?? b.name?.ar ?? b.slug;
 
 export function mapsUrl(b) {
-  if (b.googleMapsUrl) return b.googleMapsUrl;
+  if (b.mapsUrl) return b.mapsUrl;
   return `https://www.google.com/maps/search/?api=1&query=${b.lat},${b.lng}`;
 }
 
 /* Words customers use for each area, for the no-AI fallback only.
    Claude does the real understanding; this keeps the local test mode useful. */
 const DOMAIN_WORDS = {
-  tires: ["كفر", "كفرات", "تاير", "تواير", "اطار", "اطارات", "بنشر", "ترصيص", "ميزان", "جنط", "جنوط", "tire", "tires", "tyre", "wheel", "alignment", "puncture"],
+  tires: ["كفر", "كفرات", "تاير", "تواير", "اطار", "اطارات", "tire", "tires", "tyre", "tyres"],
+  "tire-repair": ["بنشر", "puncture"],
+  "wheel-balancing": ["ترصيص", "balancing"],
+  "wheel-alignment": ["ميزان", "alignment"],
+  wheels: ["جنط", "جنوط", "wheel", "wheels", "rim", "rims"],
   oils: ["زيت", "زيوت", "فلتر", "فلاتر", "oil", "filter", "coolant"],
   batteries: ["بطاريه", "بطاريات", "بطريه", "battery", "batteries"],
-  accessories: ["شاشه", "كاميرا", "حساس", "حساسات", "سماعات", "اكسسوار", "اكسسوارات", "زينه", "screen", "camera", "sensor", "accessories"],
-  "window-tinting": ["تظليل", "عازل", "عوازل", "تنت", "tint", "tinting"],
-  "paint-protection": ["حمايه", "نانو", "سيراميك", "ppf", "ceramic"],
-  roadside: ["سطحه", "سحب", "ونش", "طريق", "متنقل", "علقت", "خربت", "towing", "tow", "roadside"],
+  "car-accessories": ["شاشه", "كاميرا", "حساس", "حساسات", "سماعات", "اكسسوار", "اكسسوارات", "زينه", "تظليل", "عازل", "عوازل", "تنت", "حمايه", "نانو", "سيراميك", "فرش", "تغليف", "screen", "camera", "sensor", "accessories", "tint", "tinting", "ppf", "ceramic", "wrap"],
+  "roadside-assistance": ["طريق", "متنقل", "علقت", "خربت", "roadside"],
 };
 
 const SERVICE_WORDS = {
@@ -62,10 +84,8 @@ const SERVICE_WORDS = {
   "engine-oil": ["غيار زيت", "تغيير زيت", "تغيير الزيت", "oil change"],
   "electronic-wheel-alignment": ["ميزان", "alignment"],
   "wheel-balancing": ["ترصيص", "balancing"],
-  "tire-repair": ["بنشر", "puncture"],
-  towing: ["سطحه", "ونش", "سحب", "towing", "tow truck"],
+  "plug-patch-repair": ["بنشر", "puncture"],
   "window-tinting": ["تظليل", "tint"],
-  "ceramic-coating": ["نانو", "سيراميك", "ceramic coating"],
 };
 
 export function guessService(text) {

@@ -1,0 +1,60 @@
+---
+// One service page (/ar/services/<slug>/, /en/services/<slug>/).
+// Nine pages × two languages, all from src/data/service-pages.json.
+import BaseLayout from "../../../layouts/base-layout.astro";
+import SiteHeader from "../../../components/site-header.astro";
+import SiteFooter from "../../../components/site-footer.astro";
+import SvcPageHeader from "../../../components/services/svc-page-header.astro";
+import SvcSections from "../../../components/services/svc-sections.astro";
+import SvcFaq from "../../../components/services/svc-faq.astro";
+import SvcRelated from "../../../components/services/svc-related.astro";
+import SvcBranches from "../../../components/services/svc-branches.astro";
+import SvcCta from "../../../components/services/svc-cta.astro";
+import SvcMedia from "../../../components/services/svc-media.astro";
+import { getServicePages } from "../../../data/service-pages.js";
+import { t, pick, localizePath, langs } from "../../../i18n/index.js";
+import "../../../css/components/services-catalog.css";
+import "../../../css/components/service-page.css";
+
+export const getStaticPaths = () =>
+  langs.flatMap((lang) => getServicePages().map((page) => ({ params: { lang, slug: page.slug }, props: { page } })));
+
+const lang = Astro.params.lang as "ar" | "en";
+const { page } = Astro.props as { page: any };
+const tx = t(lang).servicesCatalog;
+---
+
+<BaseLayout lang={lang} title={pick(page.title, lang)} description={pick(page.description, lang)}>
+  <SiteHeader lang={lang} />
+
+  <main class="svc-page sp-page">
+    <SvcPageHeader
+      lang={lang}
+      crumbs={[
+        { label: tx.home, href: localizePath("/", lang) },
+        { label: tx.services, href: localizePath("/services/", lang) },
+        { label: pick(page.name, lang) },
+      ]}
+      title={pick(page.h1, lang)}
+      intro={pick(page.intro, lang)}
+    >
+      <p class="svc-branch-note">{tx.branchNote}</p>
+      <figure slot="media" class:list={["sp-head-media", page.image?.width > page.image?.height && "sp-head-media--cutout"]}>
+        <SvcMedia lang={lang} page={page} eager sizes="(max-width: 1023px) 100vw, 440px" />
+      </figure>
+    </SvcPageHeader>
+
+    <section class="svc-section svc-section--light sp-body" data-header-theme="light">
+      <div class="svc-wrap sp-wrap">
+        <SvcSections lang={lang} sections={page.sections} />
+      </div>
+    </section>
+
+    <SvcFaq lang={lang} items={page.faq} />
+    <SvcBranches lang={lang} slug={page.slug} />
+    <SvcRelated lang={lang} slugs={page.related} />
+    <SvcCta lang={lang} line={page.slug === "roadside-assistance" ? "roadside" : "customerService"} />
+  </main>
+
+  <SiteFooter lang={lang} />
+</BaseLayout>
