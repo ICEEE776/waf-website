@@ -18,6 +18,7 @@ import "../css/components/store.css";
 import "../css/components/home-apple.css";
 
 import { langs, defaultLang, dirOf, switchLangPath } from "../i18n/index.js";
+import { searchIndexingEnabled } from "../data/indexing.js";
 
 interface Props {
   lang: "ar" | "en";
@@ -44,6 +45,7 @@ const xDefault = new URL(switchLangPath(path, defaultLang), Astro.site);
     {alternates.map((alt) => <link rel="alternate" hreflang={alt.lang} href={alt.href} />)}
     <link rel="alternate" hreflang="x-default" href={xDefault} />
     <meta name="facebook-domain-verification" content="l1qnw8mja2byhhc0ns18o4u1bfqk84" />
+    {!searchIndexingEnabled && <meta name="robots" content="noindex, nofollow" />}
     <meta name="theme-color" content="#181818" />
   </head>
 
