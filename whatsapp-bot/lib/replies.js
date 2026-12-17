@@ -1,10 +1,25 @@
-/* Every message the customer sees, in Arabic and English.
-   Facts come only from the site's data (catalog.js); when a fact is missing
-   (hours, a price, a confirmed service list) the reply says so and offers a person. */
+/* Every message the customer sees, in Arabic and English (English is a translation of the Arabic).
+   Style: simple, warm Saudi dialect, short sentences, few emoji, one question per reply.
+   Free text always works. Buttons only when needed: "talk to an agent" (prices, stock, sizes,
+   appointments, offers, or when the bot did not understand), a map link with each branch,
+   and a list (up to 10 rows) when there are more than 3 choices.
+   Facts come only from the site's data (catalog.js): no prices, sizes, hospitality or "authorised
+   dealer" claims. What the data does not say goes to a person. */
 
-import { site, domains, getDomain, getService, branchName, mapsUrl, isOpen24h } from "./catalog.js";
+import {
+  site,
+  domains,
+  getDomain,
+  getService,
+  branchName,
+  mapsUrl,
+  isOpen24h,
+  allOpen24h,
+  branchServiceLabels,
+  servicesLine,
+} from "./catalog.js";
 
-/* WhatsApp limits: reply button 20 chars, list row title 24, row description 72. */
+/* WhatsApp limits: reply button 20 chars, list row title 24, row description 72, list button 20, section title 24. */
 const cut = (s, n) => {
   s = String(s ?? "").trim();
   if (s.length <= n) return s;
@@ -14,71 +29,139 @@ const cut = (s, n) => {
 };
 
 const T = {
-  welcome: { ar: "أهلًا بك في WAF، كيف أقدر أساعدك؟", en: "Welcome to WAF, how can I help you?" },
-  welcomeHint: {
-    ar: "اختر من الأزرار، أو اكتب طلبك مباشرة (مثال: أبي أغير بطارية وأنا في الملقا).",
-    en: "Pick a button, or just type what you need (e.g. I need a new battery, I'm in Al Malqa).",
+  welcomeSalam: {
+    ar: "وعليكم السلام ورحمة الله وبركاته، ارحب حياك، كيف ممكن أخدمك؟ أمر",
+    en: "Wa alaikum assalam wa rahmatullah wa barakatuh, welcome! How can I help you? Go ahead.",
   },
-  btnServices: { ar: "الخدمات", en: "Services" },
-  btnBranch: { ar: "أقرب فرع", en: "Nearest branch" },
-  btnHuman: { ar: "التحدث مع موظف", en: "Talk to an agent" },
-  btnMenu: { ar: "القائمة", en: "Menu" },
-  btnOther: { ar: "خدمة أخرى", en: "Another service" },
-  servicesBody: { ar: "هذي أقسام خدماتنا، اختر القسم اللي يهمك:", en: "Here are our service areas, pick one:" },
-  servicesButton: { ar: "عرض الأقسام", en: "View areas" },
-  servicesSection: { ar: "خدمات WAF", en: "WAF services" },
+  welcomeHello: { ar: "هلا والله، ارحب حياك، كيف ممكن أخدمك؟ أمر", en: "Hello and welcome! How can I help you? Go ahead." },
+  salamPrefix: { ar: "وعليكم السلام ورحمة الله وبركاته، ارحب حياك.", en: "Wa alaikum assalam, welcome!" },
+  servicesLine: { ar: "عندنا {list}", en: "We do {list}" },
+  servicesLine24: { ar: "عندنا {list}، وفروعنا شغالة 24 ساعة.", en: "We do {list}, and our branches are open 24 hours." },
+
+  serviceYes: { ar: "أبشر، {name} عندنا 👍", en: "Sure, we do {name} 👍" },
+  ok: { ar: "تمام 👍", en: "Got it 👍" },
+  askCar: { ar: "وش نوع سيارتك وموديلها؟", en: "What's your car's make and model?" },
+  askNeed: { ar: "وش تحتاج بالضبط في {d}؟ اختر من القائمة أو اكتبه.", en: "What exactly do you need for {d}? Pick from the list or type it." },
+  needButton: { ar: "اختر الخدمة", en: "Choose" },
+  askDistrict: {
+    ar: "وش الحي اللي أنت فيه؟ أو أرسل موقعك 📍 وأدلك على أقرب فرع.",
+    en: "Which district are you in? Or share your location 📍 and I'll point you to the nearest branch.",
+  },
   askLocation: {
-    ar: "حيّاك 🙌 اكتب اسم الحي اللي أنت فيه، أو أرسل موقعك 📍 (من زر المرفقات ← الموقع) وأدلك على أقرب فرع.",
-    en: "Sure 🙌 Type your district name, or share your location 📍 (attach → Location) and I'll find the nearest branch.",
+    ar: "اكتب اسم الحي اللي أنت فيه، أو أرسل موقعك 📍 (من زر المرفقات ← الموقع) وأدلك على أقرب فرع.",
+    en: "Type the name of your district, or share your location 📍 (attach → Location) and I'll point you to the nearest branch.",
+  },
+  staffConfirms: { ar: "الموظف يأكد لك التوفر والتفاصيل.", en: "Our team will confirm availability and details." },
+
+  sizeFormat: {
+    ar: "مقاس الكفر مكتوب على جنبه بثلاث خانات: العرض/الارتفاع ثم القطر. والفرع يتأكد من المقاس قبل التركيب.",
+    en: "The tyre size is printed on its side in three parts: width/height, then rim diameter. The branch checks the size before fitting.",
+  },
+  sizeFull: {
+    ar: "سجلت المقاس اللي كتبته ({s}). الفرع يتأكد منه قبل التركيب، والتوفر يأكده لك الموظف.",
+    en: "Noted the size you wrote ({s}). The branch checks it before fitting, and our team will confirm availability.",
+  },
+  brand: {
+    ar: "{b} من الماركات اللي نتعامل معها 👍 والتوفر والمقاس يأكدها لك الموظف.",
+    en: "{b} is one of the brands we carry 👍 Our team will confirm availability and size.",
+  },
+
+  branchHere: { ar: "فرعنا في حيّك:", en: "Our branch in your district:" },
+  nearestTitle: { ar: "أقرب فرع لك:", en: "Your nearest branch:" },
+  secondTitle: { ar: "وفيه فرع قريب ثاني:", en: "Another branch nearby:" },
+  notHere: { ar: "{b} ما فيه خدمة «{s}».", en: "{b} doesn't offer “{s}”." },
+  open24h: { ar: "🕒 شغال 24 ساعة، كل يوم", en: "🕒 Open 24 hours, every day" },
+  hoursUnknown: { ar: "🕒 الدوام: اسأل الموظف للتأكد", en: "🕒 Hours: please ask our team" },
+  servicesAt: { ar: "🛠️ الخدمات: {list}", en: "🛠️ Services: {list}" },
+  serviceAvailable: { ar: "✅ خدمة «{s}» متوفرة في هذا الفرع.", en: "✅ “{s}” is available at this branch." },
+  mapLabel: { ar: "الموقع على الخريطة", en: "Open in Maps" },
+  afterBranchAskCar: {
+    ar: "عشان نجهز لك المناسب، وش نوع سيارتك وموديلها؟",
+    en: "So we can get the right one ready, what's your car's make and model?",
+  },
+  afterBranch: { ar: "تبي تتأكد من التوفر قبل تجي؟ الموظف يفيدك.", en: "Want to check availability before you come? Our team can help." },
+  noBranchInDistrict: {
+    ar: "ما عندنا فرع في حي {d} 🙏 أرسل موقعك 📍 (من زر المرفقات ← الموقع) وأدلك على أقرب فرع.",
+    en: "We don't have a branch in {d} 🙏 Share your location 📍 (attach → Location) and I'll point you to the nearest one.",
   },
   districtUnknown: {
-    ar: "ما قدرت أحدد الحي{name}. تقدر ترسل موقعك 📍 (زر المرفقات ← الموقع) وأحدد لك أقرب فرع بدقة.",
-    en: "I couldn't find that district{name}. You can share your location 📍 (attach → Location) and I'll find the nearest branch.",
+    ar: "ما قدرت أحدد الحي{name} 🙏 أرسل موقعك 📍 (من زر المرفقات ← الموقع) وأدلك على أقرب فرع.",
+    en: "I couldn't find that district{name} 🙏 Share your location 📍 (attach → Location) and I'll point you to the nearest branch.",
   },
-  nearestTitle: { ar: "أقرب فرع لك:", en: "Your nearest branch:" },
-  distance: { ar: "يبعد تقريبًا {km} كم", en: "About {km} km away" },
-  fromDistrict: { ar: "(من وسط حي {d})", en: "(from the centre of {d})" },
-  hours: { ar: "أوقات العمل", en: "Working hours" },
-  open24h: { ar: "يعمل 24 ساعة، كل يوم", en: "Open 24 hours, every day" },
-  hoursUnknown: { ar: "أوقات العمل: تواصل مع الفرع للتأكد", en: "Working hours: please call to confirm" },
-  call: { ar: "للاتصال", en: "Call" },
-  openMap: { ar: "افتح الموقع بالخريطة", en: "Open in Google Maps" },
-  confirmService: {
-    ar: "للتأكد من توفر خدمة «{s}» في هذا الفرع، اتصل على الرقم أعلاه أو اطلب موظف.",
-    en: "To confirm “{s}” is available at this branch, call the number above or ask for an agent.",
-  },
-  serviceAvailable: { ar: "✅ خدمة «{s}» متوفرة في هذا الفرع.", en: "✅ “{s}” is available at this branch." },
   noBranchForService: {
-    ar: "ما عندي فرع مؤكد يقدّم «{s}» حاليًا. أحولك لموظف يساعدك؟",
-    en: "I don't have a confirmed branch for “{s}” right now. Shall I pass you to an agent?",
+    ar: "ما عندي فرع مؤكد يقدّم «{s}» حاليًا 🙏 الموظف يفيدك.",
+    en: "I don't have a confirmed branch for “{s}” right now 🙏 Our team can help.",
   },
-  anythingElse: { ar: "تحتاج شي ثاني؟", en: "Anything else?" },
-  serviceAreaIntro: { ar: "خدماتنا في «{d}»:", en: "Our {d} services:" },
-  askWhere: {
-    ar: "وين موقعك؟ اكتب اسم الحي أو أرسل موقعك 📍 وأدلك على أقرب فرع.",
-    en: "Where are you? Type your district or share your location 📍 and I'll find the nearest branch.",
+  branchesTitle: { ar: "فروعنا في الرياض:", en: "Our branches in Riyadh:" },
+
+  hours24: { ar: "فروعنا شغالة 24 ساعة، كل يوم 🕒", en: "Our branches are open 24 hours, every day 🕒" },
+  hoursVary: { ar: "الدوام يختلف من فرع لفرع، والموظف يفيدك.", en: "Hours differ by branch; our team can help." },
+
+  roadside: {
+    ar: "سلامتك 🙏 فريق المساعدة على الطريق يجيك وين ما كنت: {list}.\nكلم الباص على {n} (اتصال وواتساب).",
+    en: "Sorry to hear that 🙏 Our roadside team comes to you: {list}.\nCall or WhatsApp the service van on {n}.",
   },
-  handoff: {
-    ar: "تم ✅ حوّلت محادثتك لموظف من فريق WAF، بيرد عليك هنا بأقرب وقت.\nللرجوع للقائمة الآلية اكتب: القائمة",
-    en: "Done ✅ An agent from the WAF team will reply here shortly.\nTo go back to the automatic menu, type: menu",
+  roadsideNotOffered: {
+    ar: "هذي الخدمة ما نقدمها للأسف 🙏 اللي نقدمه على الطريق: {list}.\nللمساعدة على الطريق كلم الباص على {n} (اتصال وواتساب).",
+    en: "Sorry, that's not a service we offer 🙏 On the road we do: {list}.\nFor roadside help, call or WhatsApp the service van on {n}.",
   },
+
   unknownFact: {
-    ar: "ما عندي معلومة مؤكدة عن هذا (مثل الأسعار والعروض والمواعيد)، وما أبي أعطيك معلومة غلط. أحولك لموظف يفيدك؟",
-    en: "I don't have confirmed information on that (like prices, offers or appointments), and I don't want to guess. Shall I pass you to an agent?",
+    ar: "ما عندي معلومة مؤكدة عن هذا (السعر أو التوفر أو المقاس أو المواعيد أو العروض)، والموظف يفيدك فيه.",
+    en: "I don't have confirmed information on that (price, availability, size, appointments or offers). Our team can help you.",
+  },
+  outOfScope: {
+    ar: "سؤال حلو 😄 بس ما عندي عنه معلومة مؤكدة، والموظف يفيدك أكثر.",
+    en: "Good question 😄 but I don't have confirmed information on that. Our team can help.",
   },
   notUnderstood: {
-    ar: "ما فهمت طلبك تمامًا 🙏 اختر من الأزرار أو اكتب الخدمة اللي تحتاجها واسم الحي.",
-    en: "Sorry, I didn't quite get that 🙏 Pick a button, or type the service you need and your district.",
+    ar: "ما فهمت عليك تمامًا 🙏 اكتب الخدمة اللي تحتاجها أو اسم الحي، أو كلم موظفنا.",
+    en: "Sorry, I didn't quite get that 🙏 Type the service you need or your district, or talk to our team.",
   },
-  unsupportedType: {
-    ar: "أقدر أقرأ الرسائل النصية والموقع 📍 فقط. اكتب طلبك أو اختر من الأزرار:",
-    en: "I can only read text messages and shared locations 📍. Type your request or pick a button:",
+
+  handoff: {
+    ar: "أبشر ✅ حوّلت محادثتك لموظف من فريق واف، بيرد عليك هنا بأقرب وقت.\nولو مستعجل كلم خدمة العملاء على {cs}.\nللرجوع للرد الآلي اكتب: القائمة",
+    en: "Sure ✅ I've passed your chat to a member of the WAF team, who will reply here shortly.\nIf it's urgent, call customer service on {cs}.\nTo go back to the automatic replies, type: menu",
   },
-  thanks: { ar: "العفو، في خدمتك دائمًا 🌟", en: "You're welcome, happy to help 🌟" },
+  handoffNoAlert: {
+    ar: "أبشر 🙏 عشان توصل لموظف بأسرع وقت، كلم خدمة العملاء على {cs} (اتصال وواتساب).",
+    en: "Sure 🙏 To reach a member of our team quickly, call or WhatsApp customer service on {cs}.",
+  },
+  mediaVoice: { ar: "وصلتنا رسالتك الصوتية 🙏 ما أقدر أسمعها،", en: "We got your voice message 🙏 I can't listen to it," },
+  mediaImage: { ar: "وصلتنا الصورة 🙏 ما أقدر أشوفها،", en: "We got your photo 🙏 I can't view it," },
+  mediaOther: { ar: "وصلتنا رسالتك 🙏 ما أقدر أفتحها،", en: "We got your message 🙏 I can't open it," },
+  mediaHandoff: {
+    ar: "فحوّلتك لموظف من فريق واف بيرد عليك هنا بأقرب وقت. ولو مستعجل كلم خدمة العملاء على {cs}.",
+    en: "so I've passed you to a member of the WAF team, who will reply here shortly. If it's urgent, call customer service on {cs}.",
+  },
+  mediaNoAlert: {
+    ar: "اكتب طلبك هنا، أو كلم خدمة العملاء على {cs} (اتصال وواتساب).",
+    en: "please type your request here, or call or WhatsApp customer service on {cs}.",
+  },
+
+  menuBody: {
+    ar: "هذي خدماتنا، اختر اللي يهمك 👇 أو اكتب اسم حيك وأدلك على أقرب فرع.",
+    en: "Here are our services, pick one 👇 or type your district and I'll point you to the nearest branch.",
+  },
+  menuButton: { ar: "عرض الخدمات", en: "View services" },
+  menuSection: { ar: "خدماتنا", en: "Our services" },
+  contactSection: { ar: "تواصل", en: "Contact" },
+  thanks: { ar: "العفو، حياك الله أي وقت 🌟", en: "You're welcome, anytime 🌟" },
+  btnHuman: { ar: "التحدث مع موظف", en: "Talk to an agent" },
 };
 
-const t = (key, lang, vars = {}) =>
+export const t = (key, lang, vars = {}) =>
   Object.entries(vars).reduce((s, [k, v]) => s.replaceAll(`{${k}}`, v), T[key][lang] ?? T[key].ar);
+
+/* "أ، ب، وج" / "a, b and c" */
+const joinList = (items, lang) => {
+  if (items.length <= 1) return items.join("");
+  const sep = lang === "ar" ? "، " : ", ";
+  return items.slice(0, -1).join(sep) + (lang === "ar" ? "، و" : " and ") + items.at(-1);
+};
+
+const cs = () => site.contact.customerService.display;
+const roadsideNumber = () => site.contact.roadside.display;
 
 /* ---------- WhatsApp message shapes ---------- */
 
@@ -93,6 +176,9 @@ export const buttons = (body, list) => ({
   },
 });
 
+/* A message with the single "talk to an agent" button. */
+export const withHuman = (body, lang) => buttons(body, [["menu_human", t("btnHuman", lang)]]);
+
 const cta = (body, label, url) => ({
   type: "interactive",
   interactive: {
@@ -102,132 +188,160 @@ const cta = (body, label, url) => ({
   },
 });
 
-/* ---------- Replies ---------- */
-
-const mainButtons = (lang) => [
-  ["menu_services", t("btnServices", lang)],
-  ["menu_branch", t("btnBranch", lang)],
-  ["menu_human", t("btnHuman", lang)],
-];
-
-export const welcome = (lang) => [buttons(`${t("welcome", lang)}\n\n${t("welcomeHint", lang)}`, mainButtons(lang))];
-
-export const menu = (lang, intro = "welcome") => [buttons(t(intro, lang), mainButtons(lang))];
-
-export const servicesList = (lang) => [
-  {
-    type: "interactive",
-    interactive: {
-      type: "list",
-      body: { text: t("servicesBody", lang) },
-      action: {
-        button: cut(t("servicesButton", lang), 20),
-        sections: [
-          {
-            title: cut(t("servicesSection", lang), 24),
-            rows: domains.slice(0, 10).map((d) => ({
-              id: `domain:${d.slug}`,
-              title: cut(d.name[lang], 24),
-              description: cut((d.summary?.[lang] ?? "").split("\n")[0], 72),
-            })),
-          },
-        ],
-      },
+const list = (body, button, sections) => ({
+  type: "interactive",
+  interactive: {
+    type: "list",
+    body: { text: cut(body, 1024) },
+    action: {
+      button: cut(button, 20),
+      sections: sections.map((s) => ({
+        title: cut(s.title, 24),
+        rows: s.rows.map((r) => ({ id: r.id, title: cut(r.title, 24), ...(r.description ? { description: cut(r.description, 72) } : {}) })),
+      })),
     },
   },
-];
+});
 
-/* One area: its services (names from the site), then "nearest branch / agent / menu". */
-export function domainInfo(slug, lang) {
-  const d = getDomain(slug);
-  if (!d) return servicesList(lang);
-  const lines = d.subServices.map((s) => `• ${s.name[lang]}`);
-  const summary = d.summary?.[lang] ? `${d.summary[lang]}\n\n` : "";
-  return [
-    text(`*${d.name[lang]}*\n${summary}${t("serviceAreaIntro", lang, { d: d.name[lang] })}\n${lines.join("\n")}`),
-    buttons(t("askWhere", lang), [
-      ["menu_branch", t("btnBranch", lang)],
-      ["menu_human", t("btnHuman", lang)],
-      ["menu_main", t("btnMenu", lang)],
-    ]),
-  ];
+/* Puts a line before the first reply's text (used for "وعليكم السلام" when the greeting came with a request). */
+export function prefixFirst(replies, line) {
+  const first = replies[0];
+  if (!first) return replies;
+  if (first.type === "text") first.text.body = `${line}\n${first.text.body}`;
+  else if (first.interactive?.body) first.interactive.body.text = cut(`${line}\n${first.interactive.body.text}`, 1024);
+  return replies;
 }
 
-/* A single service: its description from the site, then ask where the customer is. */
-export function serviceInfo(slug, lang) {
-  const s = getService(slug);
-  if (!s) return servicesList(lang);
-  const desc = s.description?.[lang] || s.summary?.[lang] || "";
-  return [
-    text(`*${s.name[lang]}*${desc ? `\n${desc}` : ""}`),
-    buttons(t("askWhere", lang), [
-      ["menu_branch", t("btnBranch", lang)],
-      ["menu_human", t("btnHuman", lang)],
-      ["menu_main", t("btnMenu", lang)],
-    ]),
-  ];
+/* ---------- Replies ---------- */
+
+const servicesSentence = (lang) => {
+  const names = servicesLine(lang).map((n) => (lang === "en" ? n.toLowerCase() : n));
+  return t(allOpen24h() ? "servicesLine24" : "servicesLine", lang, { list: joinList(names, lang) });
+};
+
+/* Welcome: plain text, no buttons. */
+export const welcome = (lang, { salam = false } = {}) => [text(`${t(salam ? "welcomeSalam" : "welcomeHello", lang)}\n${servicesSentence(lang)}`)];
+
+/* Typed "القائمة" / the old services button: a list (9 areas + talk to an agent = 10 rows). */
+export const menu = (lang) => [
+  list(t("menuBody", lang), t("menuButton", lang), [
+    {
+      title: t("menuSection", lang),
+      rows: domains.slice(0, 9).map((d) => ({
+        id: `domain:${d.slug}`,
+        title: d.name[lang],
+        description: (d.summary?.[lang] ?? "").split("\n")[0],
+      })),
+    },
+    { title: t("contactSection", lang), rows: [{ id: "menu_human", title: t("btnHuman", lang) }] },
+  ]),
+];
+export const servicesList = menu;
+
+/* "أبشر، الإطارات عندنا 👍" (said once per area) + the next question, if any. */
+export function serviceStep(lang, { domainSlug, serviceSlug, confirm, question }) {
+  const s = serviceSlug ? getService(serviceSlug) : null;
+  const d = getDomain(domainSlug ?? s?.domain);
+  const name = s?.name[lang] ?? d?.name[lang] ?? "";
+  const yes = confirm && name ? t("serviceYes", lang, { name: lang === "en" ? name.toLowerCase() : name }) : t("ok", lang);
+  return questionReply(lang, question, yes, { domainSlug: d?.slug });
+}
+
+/* Turns the next question into a message. lead = text said before it. */
+export function questionReply(lang, question, lead, { domainSlug = null } = {}) {
+  const join = (q) => (lead ? `${lead} ${q}` : q);
+  if (question === "car") return [text(join(t("askCar", lang)))];
+  if (question === "district") return [text(join(t("askDistrict", lang)))];
+  if (question === "need") {
+    const d = getDomain(domainSlug);
+    return [
+      list(join(t("askNeed", lang, { d: lang === "en" ? d.name.en.toLowerCase() : d.name.ar })), t("needButton", lang), [
+        { title: d.name[lang], rows: d.subServices.slice(0, 10).map((s) => ({ id: `svc:${s.slug}`, title: s.name[lang], description: s.name[lang].length > 24 ? s.name[lang] : "" })) },
+      ]),
+    ];
+  }
+  return [withHuman(join(t("staffConfirms", lang)), lang)];
 }
 
 export const askLocation = (lang) => [text(t("askLocation", lang))];
 
-export const districtUnknown = (lang, name) => [
-  buttons(t("districtUnknown", lang, { name: name ? ` «${name}»` : "" }), [
-    ["menu_human", t("btnHuman", lang)],
-    ["menu_main", t("btnMenu", lang)],
-  ]),
-];
-
-export function noBranchForService(lang, serviceSlug) {
-  const s = getService(serviceSlug);
-  return [
-    buttons(t("noBranchForService", lang, { s: s?.name[lang] ?? "" }), [
-      ["menu_human", t("btnHuman", lang)],
-      ["menu_main", t("btnMenu", lang)],
-    ]),
-  ];
+/* Tyre size: never guessed or completed. Explains the format (no example numbers), then the next question. */
+export function sizeReply(lang, size, question) {
+  const lead = size.complete ? t("sizeFull", lang, { s: size.text }) : t("sizeFormat", lang);
+  const q = question === "district" ? ` ${t("askDistrict", lang)}` : question === "car" ? ` ${t("askCar", lang)}` : "";
+  return [withHuman(`${lead}${q}`, lang)];
 }
 
-/* The nearest-branch card: name, area, distance, hours, phone, map button, then next steps. */
-export function branchCard(branch, lang, { serviceSlug = null, serviceConfirmed = false, fromDistrict = null } = {}) {
-  const name = branchName(branch, lang);
-  const area = [branch.district?.[lang], lang === "ar" ? "الرياض" : "Riyadh"].filter(Boolean).join(lang === "ar" ? "، " : ", ");
-  const km = branch.distanceKm != null ? branch.distanceKm.toFixed(1) : null;
-  const phone = branch.phone || site.contact.customerService.intl;
-  const hours = isOpen24h(branch) ? t("open24h", lang) : null;
-  const s = serviceSlug ? getService(serviceSlug) : null;
+export const brandReply = (lang, brand, question) => {
+  const name = lang === "ar" ? brand.nameAr ?? brand.name : brand.name;
+  const q = question === "district" ? ` ${t("askDistrict", lang)}` : question === "car" ? ` ${t("askCar", lang)}` : "";
+  return [withHuman(`${t("brand", lang, { b: name })}${q}`, lang)];
+};
 
+export const districtUnknown = (lang, name) => [withHuman(t("districtUnknown", lang, { name: name ? ` «${name}»` : "" }), lang)];
+
+export const noBranchInDistrict = (lang, name) => [withHuman(t("noBranchInDistrict", lang, { d: name }), lang)];
+
+export const noBranchForService = (lang, serviceName) => [withHuman(t("noBranchForService", lang, { s: serviceName ?? "" }), lang)];
+
+/* "فروعنا في الرياض: • فرع 1 – حي القيروان ..." then (once) where are you. */
+export function branchesOverview(lang, branchList, askWhere) {
+  const lines = branchList.map((b) => `• ${branchName(b, lang)}`);
+  return [text(`${t("branchesTitle", lang)}\n${lines.join("\n")}${askWhere ? `\n\n${t("askDistrict", lang)}` : ""}`)];
+}
+
+/* One branch: «فرع n – حي X», hours, its services (branches.json), and the map button.
+   No address, no description, no distance. */
+function branchCard(branch, lang, { title, intro = null }) {
+  const groups = branchServiceLabels(branch, lang);
   const lines = [
-    t("nearestTitle", lang),
-    `🏢 *${name}*`,
-    `📍 ${area}`,
-    km ? `🚗 ${t("distance", lang, { km })}${fromDistrict ? ` ${t("fromDistrict", lang, { d: fromDistrict[lang] })}` : ""}` : null,
-    hours ? `🕒 ${t("hours", lang)}: ${hours}` : `🕒 ${t("hoursUnknown", lang)}`,
-    `📞 ${t("call", lang)}: ${phone}`,
-    s ? "" : null,
-    s ? t(serviceConfirmed ? "serviceAvailable" : "confirmService", lang, { s: s.name[lang] }) : null,
-  ].filter((l) => l !== null);
-
-  return [
-    cta(lines.join("\n"), t("openMap", lang), mapsUrl(branch)),
-    buttons(t("anythingElse", lang), [
-      ["menu_services", t("btnOther", lang)],
-      ["menu_human", t("btnHuman", lang)],
-      ["menu_main", t("btnMenu", lang)],
-    ]),
-  ];
+    intro,
+    title,
+    `📍 *${branchName(branch, lang)}*`,
+    isOpen24h(branch) ? t("open24h", lang) : t("hoursUnknown", lang),
+    groups.length ? t("servicesAt", lang, { list: groups.join(lang === "ar" ? "، " : ", ") }) : null,
+  ].filter(Boolean);
+  return lines;
 }
 
-export const handoff = (lang) => [text(t("handoff", lang))];
+/* The branch reply: one message per branch (WhatsApp allows one link button per message,
+   and no reply button next to it), then the "talk to an agent" message.
+   branches = [{ branch, confirmed }], first one is the main answer. */
+export function branchReplies(lang, { branches: shown, kind, serviceName = null, intro = null, nextQuestion = null }) {
+  const out = shown.map(({ branch, confirmed }, i) => {
+    const title = i === 0 ? t(kind === "here" ? "branchHere" : "nearestTitle", lang) : t("secondTitle", lang);
+    const lines = branchCard(branch, lang, { title, intro: i === 0 ? intro : null });
+    if (serviceName && confirmed) lines.push(t("serviceAvailable", lang, { s: serviceName }));
+    return cta(lines.join("\n"), t("mapLabel", lang), mapsUrl(branch));
+  });
+  out.push(withHuman(nextQuestion === "car" ? t("afterBranchAskCar", lang) : t("afterBranch", lang), lang));
+  return out;
+}
 
-export const unknownFact = (lang) => [
-  buttons(t("unknownFact", lang), [
-    ["menu_human", t("btnHuman", lang)],
-    ["menu_main", t("btnMenu", lang)],
-  ]),
-];
+export const notHereLine = (lang, branch, serviceName) => t("notHere", lang, { b: branchName(branch, lang), s: serviceName });
 
-export const notUnderstood = (lang) => [buttons(t("notUnderstood", lang), mainButtons(lang))];
+export const hours = (lang) => (allOpen24h() ? [text(t("hours24", lang))] : [withHuman(t("hoursVary", lang), lang)]);
 
-export const unsupportedType = (lang) => [buttons(t("unsupportedType", lang), mainButtons(lang))];
+const roadsideList = (lang) => joinList((getDomain("roadside-assistance")?.subServices ?? []).map((s) => s.name[lang]), lang);
+
+export const roadside = (lang) => [text(t("roadside", lang, { list: roadsideList(lang), n: roadsideNumber() }))];
+
+export const roadsideNotOffered = (lang) => [text(t("roadsideNotOffered", lang, { list: roadsideList(lang), n: roadsideNumber() }))];
+
+export const unknownFact = (lang) => [withHuman(t("unknownFact", lang), lang)];
+
+export const outOfScope = (lang) => [withHuman(t("outOfScope", lang), lang)];
+
+export const notUnderstood = (lang) => [withHuman(t("notUnderstood", lang), lang)];
+
+export const unsupportedType = notUnderstood;
+
+/* alerted = the staff alert went out; otherwise the customer gets the customer-service number. */
+export const handoff = (lang, { alerted = true } = {}) => [text(t(alerted ? "handoff" : "handoffNoAlert", lang, { cs: cs() }))];
+
+export function mediaHandoff(lang, type, { alerted = true } = {}) {
+  const lead = type === "audio" || type === "voice" ? "mediaVoice" : type === "image" ? "mediaImage" : "mediaOther";
+  return [text(`${t(lead, lang)} ${t(alerted ? "mediaHandoff" : "mediaNoAlert", lang, { cs: cs() })}`)];
+}
 
 export const thanks = (lang) => [text(t("thanks", lang))];

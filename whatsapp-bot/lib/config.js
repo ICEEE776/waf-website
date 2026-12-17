@@ -26,6 +26,12 @@ export const config = {
   /* How long the bot stays quiet after a hand-off to staff (hours). */
   handoffHours: Number(env.HANDOFF_HOURS || 12),
 
+  /* Staff alert when a customer asks for a person (lib/staff.js). Without a number the bot
+     does not go quiet: it gives the customer the customer-service number instead. */
+  staffAlertNumber: env.STAFF_ALERT_NUMBER ?? "",
+  staffAlertTemplate: env.STAFF_ALERT_TEMPLATE ?? "",
+  staffAlertTemplateLang: env.STAFF_ALERT_TEMPLATE_LANG || "ar",
+
   /* DRY_RUN=1: print outgoing WhatsApp messages instead of sending them (local tests). */
   dryRun: env.DRY_RUN === "1",
 };
