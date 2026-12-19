@@ -207,3 +207,23 @@ test("rate limit: the 9th message in a minute from one number gets no reply; oth
   assert.deepEqual(results, [false, false, false, false, false, false, false, false, true, true]);
   assert.equal(await isOverLimit("966522222222"), false);
 });
+
+test("blue ticks: no read receipt while a person handles the chat, unless the bot answers", async () => {
+  const { processPayload } = await import("../api/webhook.js");
+  const sent = [];
+  const orig = console.log;
+  console.log = (...a) => sent.push(a.join(" "));
+  const payload = (id, body) => ({
+    object: "whatsapp_business_account",
+    entry: [{ changes: [{ field: "messages", value: { metadata: { phone_number_id: "" }, contacts: [], messages: [{ id, from: "966533333333", type: "text", text: { body } }] } }] }],
+  });
+  try {
+    await staffReplied("966533333333"); // a person took over
+    await processPayload(payload("wamid.quiet", "ابي كفرات"));
+    assert.ok(!sent.some((l) => l.includes('"status":"read"')), "no read receipt while quiet");
+    await processPayload(payload("wamid.menu", "القائمة")); // bot answers again
+    assert.ok(sent.some((l) => l.includes('"status":"read"')), "read receipt once the bot answers");
+  } finally {
+    console.log = orig;
+  }
+});
