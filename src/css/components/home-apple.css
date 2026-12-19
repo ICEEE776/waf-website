@@ -135,6 +135,14 @@ html[dir="ltr"] .about-x-stats strong {
     border-radius: var(--radius-card);
 }
 
+/* Logo instead of a photo: dark card, logo centred and never cropped */
+.about-x-media--logo img {
+    object-fit: contain;
+    object-position: center;
+    background: #0a0a0a;
+    padding: clamp(24px, 6%, 56px);
+}
+
 /* Reveal on scroll (only when JS is on and motion is allowed) */
 
 .about-x.is-js [data-reveal] {
