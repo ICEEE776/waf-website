@@ -1,16 +1,15 @@
 /* ==========================================
-   WAF ROADSIDE — MOBILE V9
+   WAF ROADSIDE — MOBILE V10
    Scroll-driven mobile scene (phones only, < 768px)
 
    One continuous shot, driven by the scroll position (forward and back),
-   see src/js/roadside.js for the timeline:
-   1. The van comes in from the left and slows to a stop (ease-out),
-      "نجيك…" comes in with it.
-   2. The van pulls away to the right, speeding up (ease-in), dust behind
-      it; "نجيك…" fades as it starts to move.
-   3. With a small overlap the camera pans right and the Lexus with the
-      technician comes in from the right, slowing to a soft stop.
-   4. As it stops: "وين ما كنت", then the button 150ms later.
+   see src/js/roadside.js for the timeline. The pinned stage fills the
+   screen: sky above the photo, sand below it, no empty bands.
+   1. The van comes in from the left and speeds up all the way across,
+      dust behind it, "نجيك…" with it, until it is gone on the right.
+   2. The camera pans right and the Lexus with the technician comes in
+      from the right, slowing to a soft stop.
+   3. "وين ما كنت" and the button arrive together with the car, as one group.
    Default (no JS, reduced motion): the final frame, nothing moves.
 ========================================== */
 
@@ -61,7 +60,7 @@
     position: relative;
     padding: 34px 20px 30px;
     text-align: center;
-    background: linear-gradient(to bottom, #f2ede5 0%, #e3e2df 55%, #c9d2de 100%);
+    background: linear-gradient(to bottom, #f2ede5 0%, #e3e2df 55%, #bdcee4 100%);
   }
 
   .roadside-mobile-label {
@@ -94,11 +93,20 @@
 
   /* ========================================
      03 — SCENE SETTINGS
-     The script writes four numbers on the stage while scrolling:
+     The script writes these numbers on the stage while scrolling:
      --cam (0 → 1 camera pan), --van-x (van offset, in cqw),
-     --rim (wheel angle), --say-a / --dust / --leave (0 → 1).
+     --rim (wheel angle), --say-a / --dust / --leave / --grp (0 → 1).
      Their defaults below are the final frame.
+     Colour grading is baked into the images, so nothing here is filtered.
   ======================================== */
+
+  /* Sizes shared by the track and the stage. The photo scene keeps its own
+     square-ish frame (all vehicle sizes and the ground line are tuned to it). */
+  .roadside-mobile-scene {
+    --frame-h: min(100vw, 460px);
+    --stage-h: var(--frame-h);
+    --bar: 0px;
+  }
 
   .roadside-stage {
     /* Ground line: every wheel stands on it, with sand below */
@@ -119,19 +127,14 @@
     --say-a: 0;
     --dust: 0;
     --leave: 0;
-
-    /* One colour grade for the desert... */
-    --desert-grade: saturate(.7) contrast(.86) brightness(1.04);
-    /* ...and a matching one for the vehicles */
-    --vehicle-grade: saturate(.9) sepia(.1) contrast(.95) brightness(1.02);
+    --grp: 1;
 
     position: relative;
     width: 100%;
-    height: min(100vw, 460px);
+    height: var(--stage-h);
     overflow: hidden;
     isolation: isolate;
-    container-type: size;
-    background: #e3d3bd;
+    background: #bdcee4;
   }
 
   .roadside-stage img {
@@ -141,15 +144,72 @@
     -webkit-user-drag: none;
   }
 
-  /* Scroll mode (added by the script): a tall track, the stage pinned
-     in the middle of the screen while the story plays. */
-  .roadside-mobile-scene.is-scroll .roadside-track {
-    height: calc(min(100vw, 460px) + 150svh);
+  .roadside-frame {
+    position: absolute;
+    inset-inline: 0;
+    bottom: var(--bar);
+    height: var(--frame-h);
+    overflow: hidden;
+    isolation: isolate;
+    container-type: size;
+  }
+
+  /* Scroll mode (added by the script): the stage fills the screen under the
+     header and stays pinned while the page scrolls through the track.
+     lvh = the tallest the viewport gets (Safari's bar hidden); --bar is the
+     part of it the bar can cover, so the scene stays above it. */
+  .roadside-mobile-scene.is-scroll {
+    --bar: 0px;
+    --stage-h: calc(100vh - var(--header-height-mobile));
+  }
+
+  @supports (height: 100lvh) {
+    .roadside-mobile-scene.is-scroll {
+      --bar: calc(100lvh - 100svh);
+      --stage-h: calc(100lvh - var(--header-height-mobile));
+    }
   }
 
   .roadside-mobile-scene.is-scroll .roadside-stage {
     position: sticky;
-    top: max(64px, calc(50svh - min(50vw, 230px) + 24px));
+    top: var(--header-height-mobile);
+  }
+
+  .roadside-mobile-scene.is-scroll .roadside-track {
+    height: calc(var(--stage-h) + 140svh);
+  }
+
+  /* Sky above the photo: its top rows, mirrored, so the seam is invisible */
+  .roadside-sky-ext {
+    position: absolute;
+    inset: 0 0 calc(var(--frame-h) + var(--bar));
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .roadside-sky-ext::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("/images/roadside/desert-strip.webp") 0 0 / auto 800% no-repeat;
+    transform: scaleY(-1);
+  }
+
+  /* same haze as the top of the photo */
+  .roadside-sky-ext::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(214, 221, 230, .55);
+  }
+
+  /* Sand under the photo (the strip Safari's bar can cover) */
+  .roadside-sand-ext {
+    position: absolute;
+    inset: auto 0 0;
+    height: calc(var(--bar) + 2px);
+    background: #b98f6f;
+    pointer-events: none;
   }
 
   /* ========================================
@@ -165,7 +225,6 @@
     inset-block: 0;
     left: 0;
     background: url("/images/roadside/desert-strip.webp") 0 0 / auto 100% repeat-x;
-    filter: var(--desert-grade);
     pointer-events: none;
   }
 
@@ -201,39 +260,26 @@
     mask-image: linear-gradient(to bottom, transparent 50%, #000 61%);
   }
 
-  /* Far-away haze: softens the horizon and sky */
+  /* Far-away haze: softens the horizon and sky (no vignette: it would show a seam where the sky continues above the photo) */
   .roadside-haze {
     position: absolute;
     inset: 0;
     z-index: 2;
     pointer-events: none;
-    background:
-      linear-gradient(
-        to bottom,
-        rgba(214, 221, 230, .55) 0%,
-        rgba(240, 232, 220, .22) 38%,
-        rgba(240, 232, 220, 0) 58%
-      ),
-      radial-gradient(ellipse at 50% 60%, transparent 55%, rgba(90, 70, 50, .14) 100%);
+    background: linear-gradient(
+      to bottom,
+      rgba(214, 221, 230, .55) 0%,
+      rgba(240, 232, 220, .22) 38%,
+      rgba(240, 232, 220, 0) 58%
+    );
   }
 
-  /* Very light film grain over everything, ties the layers together */
-  .roadside-grain {
-    position: absolute;
-    inset: 0;
-    z-index: 4;
-    pointer-events: none;
-    opacity: .07;
-    mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-
-  /* Blend the very bottom (below the ground line) into the dark section below */
+  /* Blend the very bottom into the dark section below */
   .roadside-fade-bottom {
     position: absolute;
     inset: auto 0 0;
     z-index: 7;
-    height: 5cqh;
+    height: calc(var(--bar) + 5cqw);
     pointer-events: none;
     background: linear-gradient(to bottom, rgba(27, 25, 22, 0), rgba(27, 25, 22, .7));
   }
@@ -278,7 +324,6 @@
     z-index: 1;
     width: 100%;
     height: auto;
-    filter: var(--vehicle-grade);
   }
 
   /* ========================================
@@ -308,7 +353,6 @@
     z-index: 1;
     width: 100%;
     height: auto;
-    filter: var(--vehicle-grade);
   }
 
   /* Rims drawn over the photo's rims so they can turn with the distance */
@@ -319,7 +363,6 @@
     height: auto;
     translate: -50% -50%;
     rotate: var(--rim);
-    filter: var(--vehicle-grade);
   }
 
   .roadside-rim--back {
@@ -375,6 +418,7 @@
 
   /* ========================================
      08 — TEXT
+     Dark on the pale sky, like the heading above. Sizes follow the width.
   ======================================== */
 
   .roadside-say {
@@ -383,52 +427,40 @@
     font-weight: 800;
     white-space: nowrap;
     direction: rtl;
+    color: #1f1a14;
   }
 
-  /* "نجيك…": plain black, no box, no blur. Hidden in the final frame. */
+  /* "نجيك…": hidden in the final frame */
   .roadside-say--a {
     position: absolute;
-    top: 9cqh;
-    right: 6cqw;
+    top: clamp(22px, 7svh, 64px);
+    right: 6vw;
     z-index: 5;
-    font-size: clamp(24px, 7.5cqw, 34px);
+    font-size: clamp(26px, 8.4vw, 40px);
     color: #000;
     opacity: var(--say-a);
     translate: 0 calc((1 - var(--say-a)) * 8px);
   }
 
-  /* Scrim on the right side only, for the final text */
-  .roadside-shade {
-    position: absolute;
-    inset: 0;
-    z-index: 5;
-    pointer-events: none;
-    background: linear-gradient(
-      to left,
-      rgba(52, 36, 22, .5) 0%,
-      rgba(52, 36, 22, .24) 42%,
-      rgba(52, 36, 22, 0) 76%
-    );
-  }
-
+  /* Text + button: one group, in the sky above the car, arriving with it */
   .roadside-final-content {
     position: absolute;
-    top: 30%;
-    right: 4cqw;
+    bottom: calc(var(--bar) + var(--frame-h) * .7);
+    right: 4vw;
     z-index: 6;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 12px;
-    width: 42cqw;
-    translate: 0 -50%;
+    width: 44vw;
+    opacity: var(--grp);
+    translate: calc((1 - var(--grp)) * 22vw) 0;
   }
 
   .roadside-say--b {
-    font-size: clamp(21px, 6.4cqw, 30px);
-    color: #fbf4ea;
+    font-size: clamp(21px, 6.6vw, 30px);
     text-align: center;
-    text-shadow: 0 2px 14px rgba(0, 0, 0, .35);
+    text-shadow: 0 1px 10px rgba(255, 255, 255, .45);
   }
 
   /* ========================================
@@ -475,55 +507,27 @@
   /* ========================================
      10 — SCROLL MODE STATES
      is-scroll: the script drives the scene.
-     is-final: the car has stopped → text, then the button 150ms later.
-     Leaving is-final (scrolling back) reverses at once, no delay.
+     is-final: the group is (nearly) in, so the button can be tapped / focused.
+     Nothing here is timed: everything follows the scroll.
   ======================================== */
 
   .roadside-mobile-scene.is-scroll .roadside-van {
     display: block;
   }
 
-  .roadside-mobile-scene.is-scroll .roadside-shade,
-  .roadside-mobile-scene.is-scroll .roadside-say--b,
-  .roadside-mobile-scene.is-scroll .roadside-call {
-    opacity: 0;
-    transition:
-      opacity .35s cubic-bezier(.33, 1, .68, 1),
-      translate .35s cubic-bezier(.33, 1, .68, 1);
+  .roadside-mobile-scene.is-scroll .roadside-final-content {
+    pointer-events: none;
   }
 
-  .roadside-mobile-scene.is-scroll .roadside-say--b,
-  .roadside-mobile-scene.is-scroll .roadside-call {
-    translate: 0 12px;
-  }
-
-  .roadside-mobile-scene.is-scroll .roadside-call {
-    visibility: hidden;
-    transition:
-      opacity .35s cubic-bezier(.33, 1, .68, 1),
-      translate .35s cubic-bezier(.33, 1, .68, 1),
-      visibility 0s linear .35s;
-  }
-
-  .roadside-mobile-scene.is-scroll.is-final .roadside-shade,
-  .roadside-mobile-scene.is-scroll.is-final .roadside-say--b,
-  .roadside-mobile-scene.is-scroll.is-final .roadside-call {
-    opacity: 1;
-    translate: 0 0;
-    transition-duration: .55s;
-  }
-
-  .roadside-mobile-scene.is-scroll.is-final .roadside-call {
-    visibility: visible;
-    transition:
-      opacity .55s cubic-bezier(.33, 1, .68, 1) .15s,
-      translate .55s cubic-bezier(.33, 1, .68, 1) .15s,
-      visibility 0s linear 0s;
+  .roadside-mobile-scene.is-scroll.is-final .roadside-final-content {
+    pointer-events: auto;
   }
 
   .roadside-mobile-scene.is-scroll .roadside-layer,
   .roadside-mobile-scene.is-scroll .roadside-world,
-  .roadside-mobile-scene.is-scroll .roadside-van {
+  .roadside-mobile-scene.is-scroll .roadside-van,
+  .roadside-mobile-scene.is-scroll .roadside-final-content,
+  .roadside-mobile-scene.is-scroll .roadside-say--a {
     will-change: translate;
   }
 
@@ -533,7 +537,7 @@
 
   @media (max-width: 380px) {
     .roadside-final-content {
-      width: 48cqw;
+      width: 48vw;
       gap: 9px;
     }
 
@@ -559,6 +563,7 @@
 
     .roadside-mobile-scene .roadside-stage {
       position: relative !important;
+      height: var(--frame-h) !important;
     }
   }
 }
