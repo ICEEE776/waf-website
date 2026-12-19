@@ -14,6 +14,7 @@ as $$
   delete from public.wa_messages  where created_at < now() - interval '90 days';
   delete from public.wa_sessions  where updated_at < now() - interval '90 days';
   delete from public.wa_requests  where created_at < now() - interval '12 months';
+  delete from public.wa_locks     where locked_until < now() - interval '1 day';
 $$;
 
 revoke all on function public.wa_cleanup() from public, anon, authenticated;

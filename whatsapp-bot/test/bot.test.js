@@ -227,3 +227,15 @@ test("blue ticks: no read receipt while a person handles the chat, unless the bo
     console.log = orig;
   }
 });
+
+test("two quick messages from one customer are handled one after the other, not at the same time", async () => {
+  const { withLock } = await import("../lib/store.js");
+  const order = [];
+  const job = (name, ms) => () => withLock("966544444444", async () => {
+    order.push(`${name}:start`);
+    await new Promise((r) => setTimeout(r, ms));
+    order.push(`${name}:end`);
+  });
+  await Promise.all([job("a", 30)(), job("b", 1)()]);
+  assert.deepEqual(order, ["a:start", "a:end", "b:start", "b:end"]);
+});

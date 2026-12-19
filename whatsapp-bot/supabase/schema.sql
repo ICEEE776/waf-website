@@ -45,6 +45,13 @@ create table if not exists public.wa_processed (
   created_at    timestamptz not null default now()
 );
 
+-- One message at a time per customer (a row lives only while a message is being handled).
+create table if not exists public.wa_locks (
+  phone        text primary key,
+  locked_until timestamptz not null
+);
+
+alter table public.wa_locks     enable row level security;
 alter table public.wa_sessions  enable row level security;
 alter table public.wa_messages  enable row level security;
 alter table public.wa_requests  enable row level security;
