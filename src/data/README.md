@@ -29,13 +29,13 @@ Replace them with the real list (50+ services, 30+ branches), then remove the fl
 |---|---|
 | `site.json` → `foundedYear`, `branchCountLabel` | `{ value, ar, en }` — the line under the hero and the About counters |
 | `site.json` → `mapAttribution` | Map credit shown in the footer |
-| `branches.json` | `{ _comment, branches: [...] }`. Each branch: `id` (`branch-N`), `slug`, `number` (1..n, the order shown), `district{ar,en}`, `name{ar,en}` ("فرع 3 – حي النرجس" / "Branch 3 – Al-Narjis"), `address{ar,en}`, `mapsUrl` (the Directions button, new tab), `lat`/`lng` (read from mapsUrl; both `null` when not read yet: no map pin, never guessed). The build checks all of this. The earlier test branches are in `_archive/data/branches-placeholder.json` |
+| `branches.json` | `{ _comment, branches: [...] }`. Each branch: `id` (`branch-N`), `slug`, `number` (1..n, the order shown), `district{ar,en}`, `name{ar,en}` ("فرع 3 – حي النرجس" / "Branch 3 – Al-Narjis"), `address{ar,en}`, `mapsUrl` (the Directions button, new tab), `lat`/`lng` (read from mapsUrl; both `null` when not read yet: no map pin, never guessed). The build checks all of this. The earlier test branches are in git history |
 | `public/maps/riyadh.pmtiles` | Self-hosted Riyadh basemap (Protomaps build, bbox 46.35,24.35,47.10,25.05, maxzoom 14). Map data © OpenStreetMap contributors |
 | `about.json` | Placeholder About texts (`placeholder: true`) |
 | `brands.json` | Brands marquee, and the brand lists on the tires and batteries pages (`confirmed: true` only, `nameAr` on Arabic pages). Text placeholder until `logo` is set to an image path |
 
 ## Old services data
 
-The old seven-area catalog (`services-catalog.json` and `services-catalog.js`) moved to `_archive/data/` on 2026-12-17, once the WhatsApp bot switched to `service-pages.json`. Its source, `services-catalog.md`, is in `_archive/`; `services.json` is `_archive/legacy-components/services-v1.json`.
+The old seven-area catalog (`services-catalog.json` and `services-catalog.js`) was removed on 2026-12-17, once the WhatsApp bot switched to `service-pages.json`. Old files are in git history (the `_archive/` folder was deleted).
 
 `site.json` → `contact` is the only place for phone numbers, WhatsApp and email (read through `contact.js`).
