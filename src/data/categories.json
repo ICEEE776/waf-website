@@ -3,7 +3,10 @@
     "id": "tires",
     "order": 1,
     "image": "/images/services/Tires.jpg",
-    "label": "TIRES",
+    "label": {
+      "ar": "الإطارات",
+      "en": "TIRES"
+    },
     "name": {
       "ar": "الإطارات",
       "en": "Tires"
@@ -23,7 +26,10 @@
     "id": "wheel-alignment",
     "order": 2,
     "image": null,
-    "label": "WHEEL ALIGNMENT",
+    "label": {
+      "ar": "ضبط الزوايا",
+      "en": "WHEEL ALIGNMENT"
+    },
     "name": {
       "ar": "الميزان الإلكتروني",
       "en": "Electronic Wheel Alignment"
@@ -44,7 +50,10 @@
     "id": "wheels",
     "order": 3,
     "image": "/images/services/Wheel.jpg",
-    "label": "ALLOY WHEELS",
+    "label": {
+      "ar": "الجنوط",
+      "en": "ALLOY WHEELS"
+    },
     "name": {
       "ar": "الجنوط",
       "en": "Alloy Wheels"
@@ -64,7 +73,10 @@
     "id": "batteries",
     "order": 4,
     "image": "/images/services/Batteries.jpg",
-    "label": "BATTERIES",
+    "label": {
+      "ar": "البطاريات",
+      "en": "BATTERIES"
+    },
     "name": {
       "ar": "البطاريات",
       "en": "Batteries"
@@ -84,7 +96,10 @@
     "id": "oils",
     "order": 5,
     "image": "/images/services/oils.jpg",
-    "label": "ENGINE OILS",
+    "label": {
+      "ar": "زيوت المحرك",
+      "en": "ENGINE OILS"
+    },
     "name": {
       "ar": "الزيوت",
       "en": "Engine Oils"
@@ -104,7 +119,10 @@
     "id": "accessories",
     "order": 6,
     "image": "/images/services/Accessories.jpg",
-    "label": "CAR ACCESSORIES",
+    "label": {
+      "ar": "زينة السيارات",
+      "en": "CAR ACCESSORIES"
+    },
     "name": {
       "ar": "زينة السيارات",
       "en": "Car Accessories"
@@ -124,7 +142,10 @@
     "id": "mobile-service",
     "order": 7,
     "image": "/images/services/servicess_in_home.jpg",
-    "label": "MOBILE SERVICE",
+    "label": {
+      "ar": "خدمة متنقلة",
+      "en": "MOBILE SERVICE"
+    },
     "name": {
       "ar": "الخدمات المتنقلة",
       "en": "Mobile Service"

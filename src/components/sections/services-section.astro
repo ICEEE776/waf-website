@@ -64,7 +64,7 @@ const strip = `${pick(site.foundedYear, lang)} · ${pick(site.branchCountLabel, 
           class:list={["service-card", i % 2 === 0 ? "service-card--dark" : "service-card--light"]}
           id={`card-${category.id}`}
         >
-          <span class="card-label">{category.label}</span>
+          <span class="card-label">{pick(category.label, lang)}</span>
           <h3 class="card-title">{pick(category.name, lang)}</h3>
           <p class="card-text">{pick(category.summary, lang)}</p>
 

@@ -71,6 +71,7 @@
     letter-spacing: 2.5px;
     color: #9a7442;
     direction: ltr;
+    unicode-bidi: plaintext;
   }
 
   .roadside-mobile-heading-title {

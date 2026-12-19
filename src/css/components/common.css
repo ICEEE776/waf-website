@@ -159,3 +159,11 @@
     font-size: 30px;
   }
 }
+
+/* Arabic eyebrows / small labels: letter-spacing breaks Arabic letter joining,
+   and the Latin display font has no Arabic glyphs */
+html[lang="ar"] :is(.section-eyebrow, .roadside-eyebrow, .roadside-mobile-label, .roadside-label, .store-eyebrow, .card-label, .bx-eyebrow, .bd-eyebrow, .about-x-eyebrow, .hero-eyebrow) {
+  letter-spacing: 0;
+  text-transform: none;
+  font-family: inherit;
+}
