@@ -20,7 +20,7 @@ const tx = t(lang).about;
 
 const urls = import.meta.glob<string>("/src/assets/brands/*.svg", { query: "?url", import: "default", eager: true });
 const brands = brandsData.brands.map((brand) => ({
-  name: brand.name,
+  name: lang === "ar" ? brand.nameAr ?? brand.name : brand.name,
   logo: brand.logo ? urls[`/src/assets/brands/${brand.logo}`] ?? null : null,
 }));
 ---
