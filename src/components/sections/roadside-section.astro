@@ -50,17 +50,12 @@ const call = telHref("customerService");
     </div>
 
     <!--
-      Scroll-driven scene (phones). The track is taller than the stage so
-      the stage stays pinned while the page scrolls past it; the scroll
-      position drives the story forward and back (src/js/roadside.js).
+      Autoplay scene (phones). It plays once, on its own clock, when it comes
+      into view (src/js/roadside.js), and rests on the final frame.
       Without JS, or with reduced motion, the final frame is shown.
     -->
     <div class="roadside-track">
       <div class="roadside-stage">
-        <!-- Sky and sand continue past the photo so the pinned scene fills the screen -->
-        <div class="roadside-sky-ext" aria-hidden="true"></div>
-        <div class="roadside-sand-ext" aria-hidden="true"></div>
-
         <!-- The photo scene: parallax layers (sky slowest, far dunes, ground + parked car) and the van -->
         <div class="roadside-frame">
           <div class="roadside-layer roadside-layer--sky" aria-hidden="true"></div>
