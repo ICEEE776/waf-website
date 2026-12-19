@@ -199,3 +199,11 @@ test("tinting near Al-Narjis → a branch that offers accessories, marked availa
   assert.match(body, /24 ساعة/);
   assert.doesNotMatch(body, /تواصل مع الفرع للتأكد/);
 });
+
+test("rate limit: the 9th message in a minute from one number gets no reply; other numbers are not affected", async () => {
+  const { isOverLimit } = await import("../lib/store.js");
+  const results = [];
+  for (let i = 0; i < 10; i++) results.push(await isOverLimit("966511111111"));
+  assert.deepEqual(results, [false, false, false, false, false, false, false, false, true, true]);
+  assert.equal(await isOverLimit("966522222222"), false);
+});

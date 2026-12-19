@@ -6,7 +6,7 @@
 import { createClient } from "@supabase/supabase-js";
 import { config } from "./config.js";
 
-const memory = { sessions: new Map(), seen: new Set() };
+const memory = { sessions: new Map(), seen: new Set(), hits: new Map() };
 
 let db = null;
 if (config.supabaseUrl && config.supabaseKey) {
@@ -97,8 +97,33 @@ export async function logRequest(req) {
   });
 }
 
+/* Rate limit: true when this phone already sent `max` messages in the last `windowMs`.
+   Counts the message being handled too. Supabase counts logged incoming messages (wa_messages);
+   without it the count is kept in memory. If the count fails, the message is allowed. */
+export async function isOverLimit(phone, max = 8, windowMs = 60_000) {
+  const since = Date.now() - windowMs;
+  if (!db) {
+    const hits = (memory.hits.get(phone) ?? []).filter((t) => t > since);
+    hits.push(Date.now());
+    memory.hits.set(phone, hits);
+    return hits.length > max;
+  }
+  const count = await safe("isOverLimit", async () => {
+    const { count, error } = await db
+      .from("wa_messages")
+      .select("id", { count: "exact", head: true })
+      .eq("phone", phone)
+      .eq("direction", "in")
+      .gte("created_at", new Date(since).toISOString());
+    if (error) throw error;
+    return count;
+  });
+  return (count ?? 0) >= max;
+}
+
 /* Tests only. */
 export function _resetMemory() {
   memory.sessions.clear();
   memory.seen.clear();
+  memory.hits.clear();
 }

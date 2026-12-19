@@ -4,7 +4,7 @@
 
 import { config } from "../lib/config.js";
 import { handleIncoming, staffReplied } from "../lib/bot.js";
-import { claimMessage } from "../lib/store.js";
+import { claimMessage, isOverLimit, logMessage } from "../lib/store.js";
 import { isValidSignature, sendMessage, markRead } from "../lib/whatsapp.js";
 
 export async function GET(request) {
@@ -69,6 +69,12 @@ export async function processPayload(body) {
       const names = Object.fromEntries((value.contacts ?? []).map((c) => [c.wa_id, c.profile?.name ?? null]));
       for (const message of value.messages ?? []) {
         if (!(await claimMessage(message.id))) continue; // duplicate delivery
+        /* Too many messages from one number in a minute: no reply, no AI call. */
+        if (await isOverLimit(message.from)) {
+          console.warn(`[webhook] rate limit: ...${message.from.slice(-4)}`);
+          await logMessage({ phone: message.from, direction: "in", waMessageId: message.id, type: message.type, body: "[rate-limited]" });
+          continue;
+        }
         markRead(message.id).catch(() => {});
         const replies = await handleIncoming({ phone: message.from, profileName: names[message.from], message });
         console.log(`[webhook] ${message.type} from ...${message.from.slice(-4)} -> ${replies.length} replies`);
