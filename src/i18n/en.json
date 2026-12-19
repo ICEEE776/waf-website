@@ -347,7 +347,7 @@
       {
         "title": "Storage and protection",
         "body": [
-          "Chat and request records are kept in a protected database that only authorised staff can access. We keep them as long as needed to serve you and improve the service, then delete or anonymise them."
+          "Chat and request records are kept in a protected database that only authorised staff can access. We keep chat messages for 90 days and request records (service, district, branch) for 12 months to improve the service, then delete them automatically."
         ]
       },
       {
