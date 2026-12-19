@@ -572,6 +572,12 @@
     margin-inline: -16px;
     padding-inline: 16px;
     scrollbar-width: none;
+    /* Soft fade on the far edge: hints that the row scrolls (16px = the side padding) */
+    mask-image: linear-gradient(to right, #000 calc(100% - 16px), transparent);
+  }
+
+  [dir="rtl"] .bd-chips {
+    mask-image: linear-gradient(to left, #000 calc(100% - 16px), transparent);
   }
 
   .bd-chips::-webkit-scrollbar {
