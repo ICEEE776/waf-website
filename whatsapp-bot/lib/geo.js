@@ -31,7 +31,7 @@ export function findDistrict(name, { fuzzy = true } = {}) {
 
 /* Looks for a district name inside a free sentence ("ابي بطارية وانا في الملقا").
    Exact names only (after normalising), so ordinary words never pass for a district.
-   This is the no-AI fallback; with Claude the name is extracted first, then fuzzy-matched. */
+   This is the no-AI fallback; with the AI the name is extracted first, then fuzzy-matched. */
 export function findDistrictInText(text) {
   const words = String(text).split(/\s+/).filter(Boolean);
   for (let size = 3; size >= 1; size--) {

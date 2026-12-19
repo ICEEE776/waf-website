@@ -4,7 +4,6 @@ import { test, beforeEach } from "node:test";
 import assert from "node:assert/strict";
 import crypto from "node:crypto";
 
-delete process.env.ANTHROPIC_API_KEY;
 delete process.env.OPENAI_API_KEY;
 delete process.env.SUPABASE_URL;
 process.env.DRY_RUN = "1";
@@ -199,4 +198,44 @@ test("tinting near Al-Narjis → a branch that offers accessories, marked availa
   assert.match(body, /متوفرة في هذا الفرع/);
   assert.match(body, /24 ساعة/);
   assert.doesNotMatch(body, /تواصل مع الفرع للتأكد/);
+});
+
+test("rate limit: the 9th message in a minute from one number gets no reply; other numbers are not affected", async () => {
+  const { isOverLimit } = await import("../lib/store.js");
+  const results = [];
+  for (let i = 0; i < 10; i++) results.push(await isOverLimit("966511111111"));
+  assert.deepEqual(results, [false, false, false, false, false, false, false, false, true, true]);
+  assert.equal(await isOverLimit("966522222222"), false);
+});
+
+test("blue ticks: no read receipt while a person handles the chat, unless the bot answers", async () => {
+  const { processPayload } = await import("../api/webhook.js");
+  const sent = [];
+  const orig = console.log;
+  console.log = (...a) => sent.push(a.join(" "));
+  const payload = (id, body) => ({
+    object: "whatsapp_business_account",
+    entry: [{ changes: [{ field: "messages", value: { metadata: { phone_number_id: "" }, contacts: [], messages: [{ id, from: "966533333333", type: "text", text: { body } }] } }] }],
+  });
+  try {
+    await staffReplied("966533333333"); // a person took over
+    await processPayload(payload("wamid.quiet", "ابي كفرات"));
+    assert.ok(!sent.some((l) => l.includes('"status":"read"')), "no read receipt while quiet");
+    await processPayload(payload("wamid.menu", "القائمة")); // bot answers again
+    assert.ok(sent.some((l) => l.includes('"status":"read"')), "read receipt once the bot answers");
+  } finally {
+    console.log = orig;
+  }
+});
+
+test("two quick messages from one customer are handled one after the other, not at the same time", async () => {
+  const { withLock } = await import("../lib/store.js");
+  const order = [];
+  const job = (name, ms) => () => withLock("966544444444", async () => {
+    order.push(`${name}:start`);
+    await new Promise((r) => setTimeout(r, ms));
+    order.push(`${name}:end`);
+  });
+  await Promise.all([job("a", 30)(), job("b", 1)()]);
+  assert.deepEqual(order, ["a:start", "a:end", "b:start", "b:end"]);
 });

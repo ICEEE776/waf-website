@@ -4,7 +4,7 @@
 
 import { config } from "../lib/config.js";
 import { handleIncoming, staffReplied } from "../lib/bot.js";
-import { claimMessage } from "../lib/store.js";
+import { claimMessage, getSession, isOverLimit, logMessage, withLock } from "../lib/store.js";
 import { isValidSignature, sendMessage, markRead } from "../lib/whatsapp.js";
 
 export async function GET(request) {
@@ -60,7 +60,7 @@ export async function processPayload(body) {
       /* Coexistence: a staff member answered from the WhatsApp Business app. */
       if (change.field === "smb_message_echoes") {
         for (const echo of value.message_echoes ?? []) {
-          if (echo.to) await staffReplied(echo.to);
+          if (echo.to) await withLock(echo.to, () => staffReplied(echo.to));
         }
         continue;
       }
@@ -69,10 +69,22 @@ export async function processPayload(body) {
       const names = Object.fromEntries((value.contacts ?? []).map((c) => [c.wa_id, c.profile?.name ?? null]));
       for (const message of value.messages ?? []) {
         if (!(await claimMessage(message.id))) continue; // duplicate delivery
-        markRead(message.id).catch(() => {});
-        const replies = await handleIncoming({ phone: message.from, profileName: names[message.from], message });
-        console.log(`[webhook] ${message.type} from ...${message.from.slice(-4)} -> ${replies.length} replies`);
-        for (const reply of replies) await sendMessage(message.from, reply);
+        /* Too many messages from one number in a minute: no reply, no AI call. */
+        if (await isOverLimit(message.from)) {
+          console.warn(`[webhook] rate limit: ...${message.from.slice(-4)}`);
+          await logMessage({ phone: message.from, direction: "in", waMessageId: message.id, type: message.type, body: "[rate-limited]" });
+          continue;
+        }
+        await withLock(message.from, async () => {
+          /* While a person handles this chat the bot stays quiet, and it must not show blue ticks
+             either (the customer would think someone read the message). Read only if the bot answers. */
+          const quiet = ((await getSession(message.from))?.handoffUntil ?? 0) > Date.now();
+          if (!quiet) markRead(message.id).catch(() => {});
+          const replies = await handleIncoming({ phone: message.from, profileName: names[message.from], message });
+          if (quiet && replies.length) markRead(message.id).catch(() => {});
+          console.log(`[webhook] ${message.type} from ...${message.from.slice(-4)} -> ${replies.length} replies`);
+          for (const reply of replies) await sendMessage(message.from, reply);
+        });
       }
       /* value.statuses (sent/delivered/read) are ignored on purpose. */
     }

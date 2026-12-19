@@ -98,12 +98,12 @@ const T = {
   hoursVary: { ar: "الدوام يختلف من فرع لفرع، والموظف يفيدك.", en: "Hours differ by branch; our team can help." },
 
   roadside: {
-    ar: "سلامتك 🙏 فريق المساعدة على الطريق يجيك وين ما كنت: {list}.\nكلم الباص على {n} (اتصال وواتساب).",
-    en: "Sorry to hear that 🙏 Our roadside team comes to you: {list}.\nCall or WhatsApp the service van on {n}.",
+    ar: "سلامتك 🙏 فريق المساعدة على الطريق يجيك وين ما كنت: {list}.\nباصنا المتنقل قريب منك، تواصل معه على {n} (اتصال وواتساب).",
+    en: "Sorry to hear that 🙏 Our roadside team comes to you: {list}.\nOur mobile service bus is close by. Call or WhatsApp it on {n}.",
   },
   roadsideNotOffered: {
-    ar: "هذي الخدمة ما نقدمها للأسف 🙏 اللي نقدمه على الطريق: {list}.\nللمساعدة على الطريق كلم الباص على {n} (اتصال وواتساب).",
-    en: "Sorry, that's not a service we offer 🙏 On the road we do: {list}.\nFor roadside help, call or WhatsApp the service van on {n}.",
+    ar: "هذي الخدمة ما نقدمها للأسف 🙏 اللي نقدمه على الطريق: {list}.\nللمساعدة على الطريق تواصل مع باصنا المتنقل على {n} (اتصال وواتساب).",
+    en: "Sorry, that's not a service we offer 🙏 On the road we do: {list}.\nFor roadside help, call or WhatsApp our mobile service bus on {n}.",
   },
 
   unknownFact: {
@@ -111,12 +111,12 @@ const T = {
     en: "I don't have confirmed information on that (price, availability, size, appointments or offers). Our team can help you.",
   },
   outOfScope: {
-    ar: "سؤال حلو 😄 بس ما عندي عنه معلومة مؤكدة، والموظف يفيدك أكثر.",
-    en: "Good question 😄 but I don't have confirmed information on that. Our team can help.",
+    ar: "هذا خارج اللي أقدر أساعدك فيه 🙏 بس إذا تحتاج شي لسيارتك أنا حاضر. {services} وش تحتاج؟",
+    en: "That's outside what I can help with 🙏 but if your car needs anything, I'm here. {services} What do you need?",
   },
   notUnderstood: {
-    ar: "ما فهمت عليك تمامًا 🙏 اكتب الخدمة اللي تحتاجها أو اسم الحي، أو كلم موظفنا.",
-    en: "Sorry, I didn't quite get that 🙏 Type the service you need or your district, or talk to our team.",
+    ar: "ما فهمت عليك تمامًا 🙏 {services} اكتب اللي تحتاجه أو اسم الحي، أو كلم موظفنا.",
+    en: "Sorry, I didn't quite get that 🙏 {services} Type what you need or your district, or talk to our team.",
   },
 
   handoff: {
@@ -330,9 +330,9 @@ export const roadsideNotOffered = (lang) => [text(t("roadsideNotOffered", lang, 
 
 export const unknownFact = (lang) => [withHuman(t("unknownFact", lang), lang)];
 
-export const outOfScope = (lang) => [withHuman(t("outOfScope", lang), lang)];
+export const outOfScope = (lang) => [withHuman(t("outOfScope", lang, { services: servicesSentence(lang) }), lang)];
 
-export const notUnderstood = (lang) => [withHuman(t("notUnderstood", lang), lang)];
+export const notUnderstood = (lang) => [withHuman(t("notUnderstood", lang, { services: servicesSentence(lang) }), lang)];
 
 export const unsupportedType = notUnderstood;
 

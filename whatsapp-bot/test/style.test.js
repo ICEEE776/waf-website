@@ -6,7 +6,6 @@ import { test, beforeEach } from "node:test";
 import assert from "node:assert/strict";
 import crypto from "node:crypto";
 
-delete process.env.ANTHROPIC_API_KEY;
 delete process.env.OPENAI_API_KEY;
 delete process.env.SUPABASE_URL;
 process.env.DRY_RUN = "1";
@@ -150,8 +149,18 @@ test("district without a branch: no guessed branch, asks for the location 📍",
 test("out of scope (tea, coffee): kind answer, no confirmed info, agent button", async () => {
   for (const msg of ["عندكم شاهي؟", "فيه قهوة بالفرع؟", "do you serve tea?"]) {
     const r = await say(phone(), msg);
-    assert.match(bodies(r), /ما عندي عنه معلومة مؤكدة|don't have confirmed information/, msg);
+    assert.match(bodies(r), /خارج اللي أقدر أساعدك فيه|outside what I can help with/, msg);
     assert.doesNotMatch(bodies(r), /ضيافة|نقدم (الشاي|القهوة)/, msg);
+    assert.ok(hasHuman(r), msg);
+  }
+});
+
+test("unclear or unrelated messages: services listed from the site data, no invented answer, agent button", async () => {
+  for (const msg of ["ؤؤ", "عندي مشكلة", "xyz"]) {
+    const r = await say(phone(), msg);
+    assert.match(bodies(r), /ما فهمت عليك|didn't quite get/, msg);
+    assert.match(bodies(r), /إطارات|tires/i, msg);
+    assert.doesNotMatch(bodies(r), /\.\./, msg);
     assert.ok(hasHuman(r), msg);
   }
 });

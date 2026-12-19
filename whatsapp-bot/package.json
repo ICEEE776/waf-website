@@ -13,7 +13,6 @@
     "test": "node --test test/*.test.js"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.21.0",
     "@supabase/supabase-js": "^2.120.1",
     "openai": "^7.75.0"
   }

@@ -6,7 +6,7 @@
 import { createClient } from "@supabase/supabase-js";
 import { config } from "./config.js";
 
-const memory = { sessions: new Map(), seen: new Set() };
+const memory = { sessions: new Map(), seen: new Set(), hits: new Map(), locks: new Map() };
 
 let db = null;
 if (config.supabaseUrl && config.supabaseKey) {
@@ -97,8 +97,68 @@ export async function logRequest(req) {
   });
 }
 
+/* Rate limit: true when this phone already sent `max` messages in the last `windowMs`.
+   Counts the message being handled too. Supabase counts logged incoming messages (wa_messages);
+   without it the count is kept in memory. If the count fails, the message is allowed. */
+export async function isOverLimit(phone, max = 8, windowMs = 60_000) {
+  const since = Date.now() - windowMs;
+  if (!db) {
+    const hits = (memory.hits.get(phone) ?? []).filter((t) => t > since);
+    hits.push(Date.now());
+    memory.hits.set(phone, hits);
+    return hits.length > max;
+  }
+  const count = await safe("isOverLimit", async () => {
+    const { count, error } = await db
+      .from("wa_messages")
+      .select("id", { count: "exact", head: true })
+      .eq("phone", phone)
+      .eq("direction", "in")
+      .gte("created_at", new Date(since).toISOString());
+    if (error) throw error;
+    return count;
+  });
+  return (count ?? 0) >= max;
+}
+
+/* One message at a time per customer: two quick messages would otherwise read the same session
+   and the second save would overwrite the first. Supabase: a row in wa_locks (expires after 25 s,
+   so a crashed call cannot block the customer). Memory: a queue per phone. If the lock cannot be
+   had within 10 s, or the lock table is missing, the message is handled anyway. */
+export async function withLock(phone, fn) {
+  if (!db) {
+    const prev = memory.locks.get(phone) ?? Promise.resolve();
+    const run = prev.then(fn, fn);
+    const tail = run.catch(() => {});
+    memory.locks.set(phone, tail);
+    tail.then(() => memory.locks.get(phone) === tail && memory.locks.delete(phone));
+    return run;
+  }
+  const deadline = Date.now() + 10_000;
+  let held = false;
+  while (!held) {
+    const { error } = await db.from("wa_locks").insert({ phone, locked_until: new Date(Date.now() + 25_000).toISOString() });
+    if (!error) held = true;
+    else if (error.code !== "23505") {
+      console.error("[store] lock:", error.message); // table missing or db down: go on without a lock
+      break;
+    } else {
+      await db.from("wa_locks").delete().eq("phone", phone).lt("locked_until", new Date().toISOString()); // expired lock
+      if (Date.now() > deadline) break;
+      await new Promise((r) => setTimeout(r, 250));
+    }
+  }
+  try {
+    return await fn();
+  } finally {
+    if (held) await db.from("wa_locks").delete().eq("phone", phone).then(() => {}, () => {});
+  }
+}
+
 /* Tests only. */
 export function _resetMemory() {
   memory.sessions.clear();
   memory.seen.clear();
+  memory.hits.clear();
+  memory.locks.clear();
 }
