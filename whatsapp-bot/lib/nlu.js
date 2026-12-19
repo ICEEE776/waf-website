@@ -104,7 +104,7 @@ Riyadh districts:
 ${districts.map((d) => d.ar).join("، ")}`;
 
 let openai = null;
-const getOpenAI = () => (openai ??= new OpenAI({ apiKey: config.openaiKey, timeout: 8_000, maxRetries: 0 }));
+const getOpenAI = () => (openai ??= new OpenAI({ apiKey: config.openaiKey, timeout: 15_000, maxRetries: 0 }));
 
 /* OpenAI reads the messages when OPENAI_API_KEY is set; otherwise the keyword rules do. */
 export const aiProvider = () => (config.openaiKey ? "openai" : null);
@@ -258,7 +258,9 @@ export async function understand(text, context = {}) {
   const provider = aiProvider();
   if (provider) {
     try {
+      const started = Date.now();
       const r = await askOpenAI(text, context);
+      console.log(`[nlu] openai ${config.openaiModel} answered in ${Date.now() - started} ms`);
       if (r && INTENTS.includes(r.intent)) {
         const district = findDistrict(r.district_name) ?? findDistrictInText(withoutSalam(text));
         const named = branchesInDistrict(r.district_name);
