@@ -15,3 +15,9 @@ All trademarks belong to their respective owners. Commons licence shown for each
 | bosch.svg | https://commons.wikimedia.org/wiki/File:Bosch-logo.svg | Public domain |
 | acdelco.svg | https://commons.wikimedia.org/wiki/File:ACDelco_logo.svg | Public domain |
 | exide.svg | https://commons.wikimedia.org/wiki/File:Exide_Logo.svg | Public domain |
+| goodyear.webp | https://seeklogo.com/vector-logo/305499/goodyear | seeklogo.com preview (PNG, cropped, WebP 96px high). Trademark of its owner, no free licence stated |
+| varta.webp | https://seeklogo.com/vector-logo/147616/varta | same as above |
+| amaron.webp | https://seeklogo.com/vector-logo/292269/amaron | same as above |
+| solite.webp | https://seeklogo.com/vector-logo/388663/solite | same as above |
+| mutlu.webp | https://seeklogo.com/vector-logo/194936/mutlu-aku | same as above |
+| optima.webp | https://seeklogo.com/vector-logo/103725/optima-batteries | same as above |

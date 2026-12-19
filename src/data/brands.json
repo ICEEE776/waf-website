@@ -1,5 +1,5 @@
 {
-  "_note": "Brands in the marquee (home About section and the About page). `logo` is a file in src/assets/brands/ (original-colour SVG from Wikimedia Commons, see SOURCES.md), or null to show the name as text. `confirmed` turns true once WAF confirms it sells the brand. All trademarks belong to their respective owners. `nameAr` is the Arabic spelling. Battery brands with a `source` were added 2026-12-17 from Saudi market listings at the owner's request.",
+  "_note": "Brands in the marquee (home About section and the About page). `logo` is a file in src/assets/brands/ (original-colour SVG from Wikimedia Commons, or a WebP from seeklogo.com, see SOURCES.md), or null to show the name as text. `confirmed` turns true once WAF confirms it sells the brand. All trademarks belong to their respective owners. `nameAr` is the Arabic spelling. Battery brands with a `source` were added 2026-12-17 from Saudi market listings at the owner's request.",
   "brands": [
     {
       "name": "Michelin",
@@ -33,7 +33,7 @@
       "name": "Goodyear",
       "nameAr": "جوديير",
       "type": "tires",
-      "logo": null,
+      "logo": "goodyear.webp",
       "confirmed": true
     },
     {
@@ -61,7 +61,7 @@
       "name": "Varta",
       "nameAr": "فارتا",
       "type": "batteries",
-      "logo": null,
+      "logo": "varta.webp",
       "confirmed": true
     },
     {
@@ -89,7 +89,7 @@
       "name": "Amaron",
       "nameAr": "أمارون",
       "type": "batteries",
-      "logo": null,
+      "logo": "amaron.webp",
       "confirmed": true,
       "source": [
         "https://syarah.com/carsguide/best-10-cars-batteries-saudi-arabia/",
@@ -100,7 +100,7 @@
       "name": "Solite",
       "nameAr": "سوليت",
       "type": "batteries",
-      "logo": null,
+      "logo": "solite.webp",
       "confirmed": true,
       "source": [
         "https://pitstoparabia.com/en/battery"
@@ -110,7 +110,7 @@
       "name": "Mutlu",
       "nameAr": "موتلو",
       "type": "batteries",
-      "logo": null,
+      "logo": "mutlu.webp",
       "confirmed": true,
       "source": [
         "https://syarah.com/carsguide/best-10-cars-batteries-saudi-arabia/"
@@ -120,7 +120,7 @@
       "name": "Optima",
       "nameAr": "أوبتيما",
       "type": "batteries",
-      "logo": null,
+      "logo": "optima.webp",
       "confirmed": true,
       "source": [
         "https://syarah.com/carsguide/best-10-cars-batteries-saudi-arabia/"
