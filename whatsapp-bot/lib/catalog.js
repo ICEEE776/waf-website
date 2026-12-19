@@ -118,7 +118,7 @@ export function mapsUrl(b) {
 }
 
 /* Words customers use for each area, for the no-AI fallback only.
-   Claude does the real understanding; this keeps the local test mode useful. */
+   The AI does the real understanding; this keeps the local test mode useful. */
 const DOMAIN_WORDS = {
   tires: ["كفر", "كفرات", "كفراتي", "كفرين", "تاير", "تايرات", "تواير", "اطار", "اطارات", "tire", "tires", "tyre", "tyres"],
   "tire-repair": ["بنشر", "puncture"],

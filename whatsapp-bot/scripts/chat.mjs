@@ -1,7 +1,7 @@
 /* Local test mode: chat with the bot in the terminal, no Meta account needed.
 
      npm run chat                      (keyword rules, no API key needed)
-     ANTHROPIC_API_KEY=... npm run chat  (real Claude understanding)
+     OPENAI_API_KEY=... npm run chat     (real AI understanding)
 
    Type a message like a customer. Special commands:
      /loc 24.80 46.60    share a location 📍
@@ -38,7 +38,7 @@ function toMessage(line) {
 }
 
 const ai = aiProvider();
-console.log(`WAF bot — local test (${ai === "openai" ? `OpenAI: ${config.openaiModel}` : ai === "anthropic" ? `Claude: ${config.claudeModel}` : "keyword rules, no API key"})`);
+console.log(`WAF bot — local test (${ai === "openai" ? `OpenAI: ${config.openaiModel}` : "keyword rules, no API key"})`);
 console.log("Write like a customer. /loc lat lng · /btn id · /new · /quit\n");
 
 const rl = readline.createInterface({ input: process.stdin, output: process.stdout, prompt: "\n👤 " });

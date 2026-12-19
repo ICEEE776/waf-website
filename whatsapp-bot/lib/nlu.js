@@ -1,9 +1,8 @@
 /* Understanding a customer's message.
-   The AI model (OpenAI or Claude, whichever key is set) only *reads* the message and fills a fixed JSON form (intent, service,
+   The AI model (OpenAI) only *reads* the message and fills a fixed JSON form (intent, service,
    district, car, tyre size). It never writes the reply: every answer the customer sees is built
    from the site's data in replies.js, so prices or facts cannot be made up. */
 
-import Anthropic from "@anthropic-ai/sdk";
 import OpenAI from "openai";
 import { config } from "./config.js";
 import { domains, services, guessService, brands, brandInText, branchesInDistrict, branchDistrictInText } from "./catalog.js";
@@ -104,20 +103,11 @@ ${domains
 Riyadh districts:
 ${districts.map((d) => d.ar).join("، ")}`;
 
-let client = null;
-const getClient = () => (client ??= new Anthropic({ apiKey: config.anthropicKey, timeout: 8_000, maxRetries: 0 }));
 let openai = null;
 const getOpenAI = () => (openai ??= new OpenAI({ apiKey: config.openaiKey, timeout: 8_000, maxRetries: 0 }));
 
-/* Which AI reads the messages: AI_PROVIDER if set, otherwise whichever key exists (OpenAI first). */
-export function aiProvider() {
-  const wanted = config.aiProvider;
-  if (wanted === "openai" && config.openaiKey) return "openai";
-  if (wanted === "anthropic" && config.anthropicKey) return "anthropic";
-  if (config.openaiKey) return "openai";
-  if (config.anthropicKey) return "anthropic";
-  return null;
-}
+/* OpenAI reads the messages when OPENAI_API_KEY is set; otherwise the keyword rules do. */
+export const aiProvider = () => (config.openaiKey ? "openai" : null);
 
 const contextNote = (context) =>
   context?.pendingService || context?.stage ? `\n\n(Conversation state: ${JSON.stringify(context)})` : "";
@@ -131,23 +121,6 @@ async function askOpenAI(text, context) {
     text: { format: { type: "json_schema", name: "waf_message", schema: SCHEMA, strict: true } },
   });
   return res.output_text ? JSON.parse(res.output_text) : null;
-}
-
-/* Claude reads the message; null if the call fails (the caller then uses the rules below). */
-async function askClaude(text, context) {
-  const note = contextNote(context);
-  const res = await getClient().beta.messages.create({
-    model: config.claudeModel,
-    max_tokens: 1024,
-    betas: ["server-side-fallback-2026-07-01"],
-    fallbacks: "default",
-    output_config: { effort: "low", format: { type: "json_schema", schema: SCHEMA } },
-    system: [{ type: "text", text: SYSTEM, cache_control: { type: "ephemeral" } }],
-    messages: [{ role: "user", content: `Customer message:\n${text}${note}` }],
-  });
-  if (res.stop_reason !== "end_turn") return null;
-  const block = res.content.findLast((b) => b.type === "text");
-  return block ? JSON.parse(block.text) : null;
 }
 
 /* ---------- Tyre size and car, read from the customer's own words ---------- */
@@ -285,7 +258,7 @@ export async function understand(text, context = {}) {
   const provider = aiProvider();
   if (provider) {
     try {
-      const r = provider === "openai" ? await askOpenAI(text, context) : await askClaude(text, context);
+      const r = await askOpenAI(text, context);
       if (r && INTENTS.includes(r.intent)) {
         const district = findDistrict(r.district_name) ?? findDistrictInText(withoutSalam(text));
         const named = branchesInDistrict(r.district_name);
@@ -303,7 +276,7 @@ export async function understand(text, context = {}) {
           size,
           brand,
           asks_unknown_fact: r.asks_unknown_fact,
-          via: provider === "openai" ? "openai" : "claude",
+          via: "openai",
         };
       }
     } catch (err) {

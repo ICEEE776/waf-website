@@ -33,7 +33,7 @@ create table if not exists public.wa_requests (
   lng         double precision,
   branch      text,                   -- branch slug (branches.json)
   distance_km numeric(6, 2),
-  source      text,                   -- claude, rules, location, button, bot
+  source      text,                   -- openai, rules, location, button, bot
   message     text,                   -- the customer's own words
   created_at  timestamptz not null default now()
 );

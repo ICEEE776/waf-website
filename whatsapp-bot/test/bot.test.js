@@ -4,7 +4,6 @@ import { test, beforeEach } from "node:test";
 import assert from "node:assert/strict";
 import crypto from "node:crypto";
 
-delete process.env.ANTHROPIC_API_KEY;
 delete process.env.OPENAI_API_KEY;
 delete process.env.SUPABASE_URL;
 process.env.DRY_RUN = "1";

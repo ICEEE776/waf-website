@@ -11,13 +11,9 @@ export const config = {
   phoneNumberId: env.WHATSAPP_PHONE_NUMBER_ID ?? "",
   graphVersion: env.WHATSAPP_GRAPH_VERSION || "v25.0",
 
-  /* AI that reads messages: OpenAI or Claude, whichever key is set (OpenAI first).
-     AI_PROVIDER=openai|anthropic forces one. Without any key: keyword rules. */
-  aiProvider: env.AI_PROVIDER ?? "",
+  /* AI that reads messages: OpenAI. Without a key: keyword rules. */
   openaiKey: env.OPENAI_API_KEY ?? "",
   openaiModel: env.OPENAI_MODEL || "gpt-6-luna",
-  anthropicKey: env.ANTHROPIC_API_KEY ?? "",
-  claudeModel: env.CLAUDE_MODEL || "claude-opus-5-5",
 
   /* Supabase logging. Optional: without it, logs go to the console only. */
   supabaseUrl: env.SUPABASE_URL ?? "",
