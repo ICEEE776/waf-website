@@ -32,6 +32,7 @@ const path = Astro.url.pathname;
 const canonical = new URL(path, Astro.site);
 const alternates = langs.map((l) => ({ lang: l, href: new URL(switchLangPath(path, l), Astro.site) }));
 const xDefault = new URL(switchLangPath(path, defaultLang), Astro.site);
+const ogImage = new URL("/images/og-image.png", Astro.site);
 ---
 
 <!doctype html>
@@ -44,6 +45,17 @@ const xDefault = new URL(switchLangPath(path, defaultLang), Astro.site);
     <link rel="canonical" href={canonical} />
     {alternates.map((alt) => <link rel="alternate" hreflang={alt.lang} href={alt.href} />)}
     <link rel="alternate" hreflang="x-default" href={xDefault} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={lang === "ar" ? "شركة واف الحديث" : "WAF Modern Company"} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={lang === "ar" ? "ar_SA" : "en_US"} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
     <meta name="facebook-domain-verification" content="l1qnw8mja2byhhc0ns18o4u1bfqk84" />
     {!searchIndexingEnabled && <meta name="robots" content="noindex, nofollow" />}
     <meta name="theme-color" content="#181818" />

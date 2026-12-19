@@ -1,0 +1,63 @@
+---
+// 404 page (served by Vercel for any unknown URL). Not language-routed, so it
+// shows Arabic and English together. Always noindex.
+import "../css/variables.css";
+---
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>الصفحة غير موجودة | Page not found — WAF</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#181818" />
+  </head>
+  <body>
+    <main class="nf">
+      <img class="nf-logo" src="/images/brand/waf-logo.webp" alt="شركة واف الحديث | WAF" width="120" height="68" />
+      <p class="nf-code">404</p>
+      <h1>الصفحة غير موجودة</h1>
+      <p>الرابط الذي فتحته غير صحيح أو تم نقله.</p>
+      <h2 lang="en" dir="ltr">Page not found</h2>
+      <p lang="en" dir="ltr">The link may be wrong or the page has moved.</p>
+      <div class="nf-links">
+        <a href="/ar/">الرئيسية</a>
+        <a href="/en/" lang="en" dir="ltr">Home</a>
+      </div>
+    </main>
+  </body>
+</html>
+
+<style is:global>
+  body {
+    margin: 0;
+    background: var(--color-bg-dark, #181818);
+    color: #f5f5f7;
+    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  }
+  .nf {
+    min-height: 100vh;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 8px;
+    padding: 24px;
+    text-align: center;
+  }
+  .nf-logo { height: auto; margin-bottom: 16px; }
+  .nf .nf-code { margin: 0; font-size: 64px; font-weight: 700; color: var(--color-accent, #FFAD36); line-height: 1; }
+  .nf h1 { margin: 8px 0 0; font-size: 28px; }
+  .nf h2 { margin: 16px 0 0; font-size: 20px; font-weight: 600; }
+  .nf p { margin: 0; color: #c7c7cc; }
+  .nf-links { display: flex; gap: 12px; margin-top: 24px; }
+  .nf-links a {
+    padding: 12px 28px;
+    border-radius: 999px;
+    background: var(--color-accent, #FFAD36);
+    color: #181818;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .nf-links a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+</style>

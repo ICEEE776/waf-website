@@ -250,7 +250,6 @@ html[dir="ltr"] .about-x-stats strong {
     font-size: 11px;
     line-height: var(--line-body);
     color: var(--color-muted-on-light);
-    opacity: 0.8;
 }
 
 @keyframes marquee {
