@@ -1,6 +1,6 @@
 ---
 // Endless brands strip (home About section + About page).
-// Logos: SVGs in src/assets/brands/ (Wikimedia Commons, sources in
+// Logos: SVG/WebP in src/assets/brands/ (Wikimedia Commons / seeklogo, sources in
 // SOURCES.md), one height, original colours. A brand without a logo file
 // shows its name as text at the same height.
 //
@@ -18,7 +18,7 @@ interface Props {
 const { lang } = Astro.props;
 const tx = t(lang).about;
 
-const urls = import.meta.glob<string>("/src/assets/brands/*.svg", { query: "?url", import: "default", eager: true });
+const urls = import.meta.glob<string>("/src/assets/brands/*.{svg,webp}", { query: "?url", import: "default", eager: true });
 const brands = brandsData.brands.map((brand) => ({
   name: lang === "ar" ? brand.nameAr ?? brand.name : brand.name,
   logo: brand.logo ? urls[`/src/assets/brands/${brand.logo}`] ?? null : null,
