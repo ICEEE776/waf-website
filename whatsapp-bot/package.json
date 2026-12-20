@@ -10,7 +10,8 @@
   "scripts": {
     "chat": "node scripts/chat.mjs",
     "simulate": "node scripts/simulate.mjs",
-    "test": "node --test test/*.test.js"
+    "test": "node --test test/*.test.js",
+    "check-data": "node scripts/check-data.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.1",

@@ -1,0 +1,5 @@
+{
+  "_comment": "Flags set by the owner. branches_complete: data/branches.json (or the site file) lists every real branch. hours_verified: the opening hours were checked by the owner. While false, the agent never claims a branch or district does not exist, and never states opening hours.",
+  "branches_complete": false,
+  "hours_verified": false
+}
