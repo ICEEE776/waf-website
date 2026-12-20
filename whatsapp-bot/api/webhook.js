@@ -6,6 +6,9 @@ import { config } from "../lib/config.js";
 import { handleIncoming, staffReplied } from "../lib/bot.js";
 import { claimMessage, getSession, isOverLimit, logMessage, withLock } from "../lib/store.js";
 import { isValidSignature, sendMessage, markRead } from "../lib/whatsapp.js";
+import { waitUntil } from "@vercel/functions";
+import { ingestCustomerMessage, ingestStaffEcho } from "../agent/ingest.js";
+import { isSilenced, runPhone } from "../agent/worker.js";
 
 export async function GET(request) {
   const url = new URL(request.url);
@@ -37,7 +40,10 @@ export async function POST(request) {
   }
 
   try {
-    await processPayload(body);
+    const phones = await processPayload(body);
+    /* Agent mode: the answer to Meta goes out now; the agent works after it (same invocation,
+       kept alive by waitUntil; agent_jobs + the cron are the safety net if it dies). */
+    if (phones?.length) waitUntil(Promise.all(phones.map((p) => runPhone(p).catch((e) => console.error("[agent] run failed:", e?.message ?? e)))));
   } catch (err) {
     /* Still answer 200: a non-200 makes Meta resend the same batch again and again. */
     console.error("[webhook] processing error:", err);
@@ -45,8 +51,11 @@ export async function POST(request) {
   return new Response("OK", { status: 200 });
 }
 
+/* Returns the phones that have agent jobs to run (agent mode only; undefined in "off" mode). */
 export async function processPayload(body) {
   if (body.object !== "whatsapp_business_account") return;
+  const agentMode = config.agentMode !== "off";
+  const phonesToRun = new Set();
   for (const entry of body.entry ?? []) {
     for (const change of entry.changes ?? []) {
       const value = change.value ?? {};
@@ -60,7 +69,9 @@ export async function processPayload(body) {
       /* Coexistence: a staff member answered from the WhatsApp Business app. */
       if (change.field === "smb_message_echoes") {
         for (const echo of value.message_echoes ?? []) {
-          if (echo.to) await withLock(echo.to, () => staffReplied(echo.to));
+          if (!echo.to) continue;
+          if (agentMode) await withLock(echo.to, () => ingestStaffEcho(echo));
+          else await withLock(echo.to, () => staffReplied(echo.to));
         }
         continue;
       }
@@ -73,6 +84,13 @@ export async function processPayload(body) {
         if (await isOverLimit(message.from)) {
           console.warn(`[webhook] rate limit: ...${message.from.slice(-4)}`);
           await logMessage({ phone: message.from, direction: "in", waMessageId: message.id, type: message.type, body: "[rate-limited]" });
+          continue;
+        }
+        if (agentMode) {
+          /* Save, queue, reply 200. The agent runs after the response. */
+          if (!(await isSilenced(message.from))) markRead(message.id).catch(() => {});
+          await ingestCustomerMessage({ message, profileName: names[message.from] });
+          phonesToRun.add(message.from);
           continue;
         }
         await withLock(message.from, async () => {
@@ -89,4 +107,5 @@ export async function processPayload(body) {
       /* value.statuses (sent/delivered/read) are ignored on purpose. */
     }
   }
+  return agentMode ? [...phonesToRun] : undefined;
 }

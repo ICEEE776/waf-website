@@ -28,6 +28,17 @@ export const config = {
   staffAlertTemplate: env.STAFF_ALERT_TEMPLATE ?? "",
   staffAlertTemplateLang: env.STAFF_ALERT_TEMPLATE_LANG || "ar",
 
+  /* ---- Agent mode (agent/): "off" = the old decision-tree bot answers exactly as before,
+     "live" = the agent answers, "shadow" = drafts only, nothing is sent to the customer.
+     Unset means "off" until the agent loop ships; .env.example sets live. ---- */
+  agentMode: ["live", "shadow"].includes(env.AGENT_MODE) ? env.AGENT_MODE : "off",
+  agentDebounceMs: Number(env.AGENT_DEBOUNCE_MS || 5000),
+  agentMaxAttempts: Number(env.AGENT_MAX_ATTEMPTS || 2),
+  agentMaxToolCalls: Number(env.AGENT_MAX_TOOL_CALLS || 6),
+  agentHistoryN: Number(env.AGENT_HISTORY_N || 30),
+  humanTakeoverSilenceH: Number(env.HUMAN_TAKEOVER_SILENCE_H || 8),
+  cronSecret: env.CRON_SECRET ?? "",
+
   /* DRY_RUN=1: print outgoing WhatsApp messages instead of sending them (local tests). */
   dryRun: env.DRY_RUN === "1",
 };

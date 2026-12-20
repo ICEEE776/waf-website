@@ -13,6 +13,9 @@ if (config.supabaseUrl && config.supabaseKey) {
   db = createClient(config.supabaseUrl, config.supabaseKey, { auth: { persistSession: false } });
 }
 
+/* The Supabase client (null in memory mode), for agent/ stores. */
+export const getDb = () => db;
+
 export const storeKind = () => (db ? "supabase" : "memory");
 
 async function safe(label, fn) {
@@ -60,7 +63,7 @@ export async function saveSession(phone, state, profileName) {
 }
 
 /* Every message in and out. */
-export async function logMessage({ phone, direction, waMessageId = null, type, body = null, payload = null }) {
+export async function logMessage({ phone, direction, waMessageId = null, type, body = null, payload = null, role = null }) {
   if (!db) return;
   await safe("logMessage", async () => {
     const { error } = await db.from("wa_messages").insert({
@@ -70,6 +73,7 @@ export async function logMessage({ phone, direction, waMessageId = null, type, b
       type,
       body,
       payload,
+      ...(role ? { role } : {}), // column added by supabase/agent-schema.sql; sent only when used
     });
     if (error) throw error;
   });
