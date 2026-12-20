@@ -75,3 +75,8 @@ test("contacts: roadside scope excludes towing; tool output is recorded for the 
   assert.match(r.roadside_scope, /No towing/);
   assert.equal(ctx.round.toolText.length, 1);
 });
+
+test("get_contacts exposes only the roadside number (customers are never sent to a staff line)", async () => {
+  const { contacts } = await import("../agent/data.js");
+  assert.deepEqual(Object.keys(contacts()), ["roadside"]);
+});

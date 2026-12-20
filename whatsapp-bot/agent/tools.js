@@ -121,9 +121,9 @@ export const TOOL_DEFS = [
   },
   {
     name: "get_contacts",
-    description: "WAF's unified customer-service number and the roadside-assistance number.",
+    description: "The roadside-assistance number (the only number you may give for roadside needs: flat tyre, puncture, air, battery, jump start, fitting a full tyre set at home or on the road). There is no other number to give the customer.",
     parameters: { type: "object", additionalProperties: false, properties: {} },
-    run: () => ({ ...contacts(), roadside_scope: "tyre/puncture, air, battery and jump start only. No towing, fuel or unlocking." }),
+    run: () => ({ ...contacts(), roadside_scope: "mobile tyre service (fitting a full set of tyres at the customer's home or on the road, mobile puncture repair), air, battery and jump start only. No towing, fuel or unlocking. Give the number ready to call." }),
   },
   {
     name: "suggest_size",

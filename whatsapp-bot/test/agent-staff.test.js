@@ -75,13 +75,13 @@ test("FULL SCENARIO: customer asks a size → staff alerted → button answer �
     (r) => {
       const b = JSON.parse(r.messages.at(-1).content).branches[0];
       assert.match(r.messages.find((m) => m.content?.includes("وصل رد الموظف"))?.content ?? "", /متوفر/);
-      return { text: `أبشر، الكفرات متوفرة. أقرب فرع لك ${b.name}، العنوان ${b.address}. الرقم ${b.phone} والخريطة ${b.maps_url}` };
+      return { text: `أبشر، الكفرات متوفرة. أقرب فرع لك ${b.name}، العنوان ${b.address}. والخريطة ${b.maps_url}` };
     },
   ]);
   assert.equal((await reqs.getRequest(req.code)).status, "answered");
   const last = customerMsgs.at(-1);
   assert.match(last, /النرجس/);
-  assert.match(last, /0548900905/);
+  assert.doesNotMatch(last, /0548900905/);
   assert.match(last, /maps\.app\.goo\.gl/);
   assert.ok(sent.some((s) => /سجلت رد الطلب/.test(s.body ?? "")), "staff got a confirmation");
 });

@@ -32,10 +32,11 @@ test("no staff number: a hand-off is only logged (wa_requests), the agent does N
   await say("خدمتكم زفت");
   const h = createAgentHandler({ llm: scriptedLlm([
     { toolCalls: [{ id: "h", name: "handoff_to_staff", args: { reason: "complaint", summary: { wants: "يشتكي", done: "", needed: "اتصال", urgency: "high" } } }] },
-    (r) => (assert.equal(JSON.parse(r.messages.at(-1).content).staff_notified, false), { text: "آسف على اللي صار، تقدر تكلم خدمة العملاء على 0548900905." }),
+    (r) => (assert.equal(JSON.parse(r.messages.at(-1).content).staff_notified, false), { text: "آسف على اللي صار، رفعت طلبك للموظف المختص وبيتواصل معك." }),
   ]) });
   const out = await h({ phone: P, jobs: [] });
-  assert.match(out[0].text.body, /0548900905/);
+  assert.doesNotMatch(out[0].text.body, /0548900905/);
+  assert.match(out[0].text.body, /بيتواصل معك/);
   assert.equal((await store.getSession(P))?.agentSilentUntil, undefined);
 });
 
