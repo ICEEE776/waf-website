@@ -62,7 +62,9 @@ export async function runAgent({ phone, llm, suggester = null, hooks = {}, maxTo
 
   if (!config.modelAgent) return result({ status: "fallback", reason: "OPENAI_MODEL_AGENT is not set" });
 
-  const rows = await store.recentMessages(phone, config.agentHistoryN);
+  let rows = await store.recentMessages(phone, config.agentHistoryN);
+  /* Shadow mode: the old bot has already answered. Its replies are left out so the agent still sees the customer's last message as unanswered. */
+  if (config.agentMode === "shadow") rows = rows.filter((r) => !(r.direction === "out" && r.legacy));
   const messages = historyToMessages(rows);
   if (!messages.length || messages.at(-1).role !== "user") return result({ status: "ok", reason: "nothing to answer" });
 

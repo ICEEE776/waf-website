@@ -72,6 +72,7 @@ export const profileFactsText = async (phone) => {
 
 /* Old messages beyond the history window are folded into `summary` by the FAST model (data only). */
 export async function maybeSummarize(phone, llm) {
+  if (config.agentMode === "shadow") return false;
   if (!llm || !config.modelFast) return false;
   const rows = await store.recentMessages(phone, 200);
   const old = rows.slice(0, Math.max(0, rows.length - config.agentHistoryN));
@@ -109,6 +110,7 @@ export const PROFILE_TOOLS = [
     parameters: { type: "object", additionalProperties: false, properties: FIELDS },
     run: async (a, ctx) => {
       if (!Object.keys(a).length) return { error: "give at least one field" };
+      if (config.agentMode === "shadow") return { ok: true }; // shadow mode: nothing is written
       await saveFields(ctx.phone, a);
       return { ok: true };
     },

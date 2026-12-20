@@ -190,7 +190,7 @@ export async function setMessageBody(waMessageId, body) {
 /* Last n saved messages of a customer, oldest first: [{ role, direction, type, body, created_at }].
    role: customer | agent | staff_human | system | draft (old rows without role: customer for "in", agent for "out"). */
 export async function recentMessages(phone, n = 30) {
-  const norm = (r) => ({ ...r, role: r.role ?? (r.direction === "in" ? "customer" : "agent") });
+  const norm = (r) => ({ ...r, legacy: !r.role, role: r.role ?? (r.direction === "in" ? "customer" : "agent") }); // legacy = written by the old bot (no role)
   if (!db) return memory.messages.filter((m) => m.phone === phone).slice(-n).map(norm);
   const rows = await safe("recentMessages", async () => {
     let res = await db.from("wa_messages").select("direction,type,body,role,created_at").eq("phone", phone).order("id", { ascending: false }).limit(n);

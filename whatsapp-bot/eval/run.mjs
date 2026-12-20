@@ -24,6 +24,7 @@ if (!config.openaiKey || !config.modelAgent) {
   console.error("eval needs OPENAI_API_KEY and OPENAI_MODEL_AGENT / OPENAI_MODEL_FAST (put the model ids in .env).");
   process.exit(2);
 }
+config.budgetDaily = config.budgetMonthly = config.budgetPerConversation = null; // limits are tested in unit tests, not here
 const store = await import("../lib/store.js");
 const jobs = await import("../agent/jobs.js");
 const reqs = await import("../agent/requests.js");
@@ -39,6 +40,7 @@ const { _setFlags } = await import("../agent/data.js");
 
 const realLog = console.log;
 console.log = (...a) => { if (!(typeof a[0] === "string" && a[0].startsWith("["))) realLog(...a); }; // hide dry-run send logs
+const usageTotal = { input: 0, output: 0, cached: 0, rounds: 0 };
 let phoneSeq = 0;
 let wam = 0;
 const staffNo = process.env.STAFF_PRIMARY_NUMBER;
@@ -136,6 +138,7 @@ async function runConversation(conv) {
     if (e.no_staff_message) check(`${lab} nothing sent to staff`, staffSent.length === sentBefore, "");
   }
 
+  for (const r of runs._runs()) { usageTotal.input += r.input_tokens; usageTotal.output += r.output_tokens; usageTotal.cached += r.cached_tokens; usageTotal.rounds++; }
   const rows = await reqs.listRequests({ phone });
   const f = conv.final ?? {};
   if (f.request_count !== undefined) check(`requests count = ${f.request_count}`, rows.length === f.request_count, String(rows.length));
@@ -199,5 +202,9 @@ const critFail = crit.filter((r) => !r.pass).length;
 const restRate = rest.length ? rest.filter((r) => r.pass).length / rest.length : 1;
 console.log(`\nحرجة: ${crit.length - critFail}/${crit.length}   عادية: ${rest.filter((r) => r.pass).length}/${rest.length} (${(restRate * 100).toFixed(0)}%)`);
 const ok = critFail === 0 && restRate > 0.9;
+{
+  const u = usageTotal; const cost = (u.input * 2 + u.output * 10) / 1e6; // conservative: every token at gpt-6.2-sol rates, cache discount ignored
+  console.log(`جولات الوكيل: ${u.rounds}، توكن دخل ${u.input} (منها مخزن ${u.cached})، خرج ${u.output}، متوسط الجولة ≈ $${(cost / Math.max(1, u.rounds)).toFixed(4)} (أعلى تقدير)`);
+}
 console.log(ok ? "✅ تحقق هدف القبول" : "❌ لم يتحقق هدف القبول");
 process.exit(ok ? 0 : 1);

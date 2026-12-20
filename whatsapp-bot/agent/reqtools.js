@@ -7,6 +7,7 @@ import { createRequest, listRequests, getRequest, updateRequest, setFlag } from 
 import { PROFILE_TOOLS, profileNote, profileFactsText } from "./profile.js";
 import { alertStaff, staffByRole, getChannel, categoryAr, customerServiceNumber } from "./staffchannel.js";
 
+const shadow = () => config.agentMode === "shadow"; // shadow: tools validate but change nothing and alert nobody
 const SIZE = /^\d{3}\/\d{2}R\d{2}$/;
 const latin = (s) => String(s ?? "").replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)));
 const sizeKey = (s) => sizesIn(s)[0] ?? null;
@@ -61,6 +62,7 @@ export const REQUEST_TOOLS = [
     async run(a, ctx) {
       const err = requiredFieldsError(a, ctx);
       if (err) return { error: err };
+      if (shadow()) return { code: "draft", status: "open", category_ar: categoryAr(a.category), staff_notified: true, note: "shadow mode: nothing was sent" };
       const open = await listRequests({ phone: ctx.phone, status: "open" });
       const clean = Object.fromEntries(Object.entries(a).filter(([k, v]) => k !== "category" && v !== undefined && v !== null && v !== ""));
       const same = open.find((r) => r.category === a.category && JSON.stringify(Object.entries(r.payload).filter(([k]) => !k.startsWith("_")).sort()) === JSON.stringify(Object.entries(clean).sort()));
@@ -96,6 +98,7 @@ export const REQUEST_TOOLS = [
     description: "Cancel an open request of this customer.",
     parameters: { type: "object", additionalProperties: false, required: ["code"], properties: { code: str(10, 1) } },
     async run({ code }, ctx) {
+      if (shadow()) return { ok: true, code };
       const r = await getRequest(code);
       if (!r || r.phone !== ctx.phone) return { error: "no such request for this customer" };
       if (r.status !== "open") return { error: `request is ${r.status}` };
@@ -123,6 +126,7 @@ export const REQUEST_TOOLS = [
       },
     },
     async run(a, ctx) {
+      if (shadow()) return { ok: true, staff_notified: true, note: "shadow mode: nothing was sent" };
       const out = await handoff({ phone: ctx.phone, reason: a.reason, summary: a.summary });
       return out.staff_notified
         ? { ok: true, staff_notified: true, note: "tell the customer a colleague will follow up, no time promise" }
