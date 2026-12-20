@@ -55,7 +55,7 @@ const PLACE_STOP = new Set(["قريب", "اقرب", "الاقرب", "واحد", 
 function placeMentions(reply) {
   const out = [];
   const W = "[\\u0621-\\u064A]+";
-  const re = new RegExp(`(?:^|[\\s(،,:])(?:حي|فرع(?:\\s*\\d+\\s*[–-]\\s*حي)?\\s+(?=ال))\\s*(${W})(?:\\s+(${W}))?`, "g");
+  const re = new RegExp(`(?:^|[\\s(،,:])(?:حي\\s+|فرع(?:\\s*\\d+\\s*[–-]\\s*حي)?\\s+(?=ال))(${W})(?:\\s+(${W}))?`, "g");
   for (const m of reply.matchAll(re)) out.push([m[1], m[2]].filter(Boolean));
   return out;
 }
@@ -154,7 +154,7 @@ export function checkReply(reply, facts = {}) {
     const known = KNOWN_PLACES.has(key);
     const inAllowed = key.length >= 2 && placeKey(allowedNorm).includes(key);
     if (known && !inAllowed) reasons.push(`place name not from tools/customer: ${shown}`);
-    if (!known && !inAllowed) reasons.push(`unknown place name: ${shown}`);
+    if (!known && !inAllowed && /^ال/.test(first)) reasons.push(`unknown place name: ${shown}`); // names without "ال" are only checked against the known list (avoids false alarms on ordinary words)
   }
 
   return { ok: reasons.length === 0, reasons: [...new Set(reasons)] };

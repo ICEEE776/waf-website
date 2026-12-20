@@ -85,3 +85,8 @@ test("structure: no prompt, tool names, JSON, empty or very long text", () => {
 test("a normal helpful reply passes", () => {
   ok("أبشر، أقرب فرع لك في حي النرجس. العنوان: النرجس، الرياض 13336. الرقم 0548900905 والخريطة https://maps.app.goo.gl/B4shzv7JXhbLMPfM9");
 });
+
+test("ordinary words after 'حي' are not mistaken for district names", () => {
+  ok("إذا حيّ يناسبك قلي، وأقرب فرع لك في حي النرجس");
+  ok("حيث إنك في النرجس أبشر");
+});
