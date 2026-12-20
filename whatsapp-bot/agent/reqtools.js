@@ -1,0 +1,176 @@
+/* Tools of the availability flow + hand-off. Added to the toolset by the handler. */
+
+import { config } from "../lib/config.js";
+import * as store from "../lib/store.js";
+import { sizesIn } from "./guard.js";
+import { createRequest, listRequests, getRequest, updateRequest, setFlag } from "./requests.js";
+import { PROFILE_TOOLS, profileNote, profileFactsText } from "./profile.js";
+import { alertStaff, staffByRole, getChannel, categoryAr, customerServiceNumber } from "./staffchannel.js";
+
+const shadow = () => config.agentMode === "shadow"; // shadow: tools validate but change nothing and alert nobody
+const SIZE = /^\d{3}\/\d{2}R\d{2}$/;
+const latin = (s) => String(s ?? "").replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)));
+const sizeKey = (s) => sizesIn(s)[0] ?? null;
+
+const str = (max = 120, min = 0) => ({ type: "string", maxLength: max, ...(min ? { minLength: min } : {}) });
+
+/* Required fields per category (section 6 of the brief). Returns an error string or null. */
+export function requiredFieldsError(a, ctx) {
+  const car = a.car_make && a.car_model && a.car_year;
+  if (a.category === "tires") {
+    if (!a.size && !car) return "tires need a size, or car_make + car_model + car_year. Ask the customer for what is missing in one message.";
+    if (a.size) {
+      if (!a.size_source) return "size_source is required with size (customer, photo or suggested)";
+      const k = sizeKey(a.size);
+      if (!k) return "size must look like 265/50R22";
+      a.size = k;
+      if (a.size_source === "suggested" && !ctx.round.suggestedSizes.includes(k)) return "a suggested size must come from suggest_size in this same turn";
+      if (a.size_source !== "suggested") {
+        const said = sizesIn(ctx.customerText ?? "");
+        if (!said.includes(k)) return "that size was not written by the customer: do not invent it; use suggest_size or ask";
+      }
+    } else a.size_source = undefined;
+  }
+  if (a.category === "batteries" && !car && !a.battery_spec) return "batteries need the car (make + model + year) or the battery spec written on it";
+  if ((a.category === "oils" || a.category === "accessories") && !a.product_description?.trim()) return "product_description is required";
+  return null;
+}
+
+export const REQUEST_TOOLS = [
+  ...PROFILE_TOOLS,
+  {
+    name: "submit_availability_request",
+    description: "Ask the staff whether a product is available and where. Create it only when the required fields for the category are known. After it succeeds tell the customer you are checking, with no time.",
+    parameters: {
+      type: "object",
+      additionalProperties: false,
+      required: ["category"],
+      properties: {
+        category: { type: "string", enum: ["tires", "batteries", "oils", "accessories"] },
+        size: str(20),
+        size_source: { type: "string", enum: ["customer", "photo", "suggested"] },
+        car_make: str(40),
+        car_model: str(40),
+        car_year: { type: "integer", minimum: 1980, maximum: new Date().getFullYear() + 1 },
+        brand: str(40),
+        qty: { type: "integer", minimum: 1, maximum: 50 },
+        district: str(60),
+        product_description: str(200),
+        battery_spec: str(80),
+      },
+    },
+    async run(a, ctx) {
+      const err = requiredFieldsError(a, ctx);
+      if (err) return { error: err };
+      if (shadow()) return { code: "draft", status: "open", category_ar: categoryAr(a.category), staff_notified: true, note: "shadow mode: nothing was sent" };
+      const open = await listRequests({ phone: ctx.phone, status: "open" });
+      const clean = Object.fromEntries(Object.entries(a).filter(([k, v]) => k !== "category" && v !== undefined && v !== null && v !== ""));
+      const same = open.find((r) => r.category === a.category && JSON.stringify(Object.entries(r.payload).filter(([k]) => !k.startsWith("_")).sort()) === JSON.stringify(Object.entries(clean).sort()));
+      if (same) return { code: same.code, status: "already_open", note: "the same request is already open: do not send it again" };
+      const req = await createRequest({ phone: ctx.phone, category: a.category, payload: clean });
+      const primary = (await staffByRole("primary"))[0];
+      let notified = false;
+      const ids = [];
+      if (primary) {
+        const r = await alertStaff(primary.phone, req).catch(() => ({ ok: false }));
+        notified = !!r.ok;
+        if (r.waMessageId) ids.push(r.waMessageId);
+        if (!r.ok) console.error(`[requests] alert for ${req.code} failed${r.noTemplate ? " (24h window closed and STAFF_ALERT_TEMPLATE is not set)" : ""}`);
+      } else console.error("[requests] no primary staff number configured");
+      await updateRequest(req.code, { alert_wa_message_ids: ids });
+      await setFlag({ ...req, payload: req.payload }, notified ? "alerted" : "alert_failed");
+      return { code: req.code, status: "open", category_ar: categoryAr(a.category), staff_notified: notified, note: notified ? "tell the customer you are checking, no time promise" : "staff alert could not be delivered: tell the customer you will check and hand off with handoff_to_staff" };
+    },
+  },
+  {
+    name: "get_request_status",
+    description: "Status and staff answer of an availability request (the open one if no code).",
+    parameters: { type: "object", additionalProperties: false, properties: { code: str(10) } },
+    async run({ code }, ctx) {
+      const rows = await listRequests({ phone: ctx.phone });
+      const r = code ? rows.find((x) => x.code === code) : [...rows].reverse().find((x) => x.status === "open") ?? rows.at(-1);
+      if (!r) return { found: false };
+      return { found: true, code: r.code, status: r.status, category: r.category, request: Object.fromEntries(Object.entries(r.payload).filter(([k]) => !k.startsWith("_"))), reply: r.reply };
+    },
+  },
+  {
+    name: "cancel_request",
+    description: "Cancel an open request of this customer.",
+    parameters: { type: "object", additionalProperties: false, required: ["code"], properties: { code: str(10, 1) } },
+    async run({ code }, ctx) {
+      if (shadow()) return { ok: true, code };
+      const r = await getRequest(code);
+      if (!r || r.phone !== ctx.phone) return { error: "no such request for this customer" };
+      if (r.status !== "open") return { error: `request is ${r.status}` };
+      await updateRequest(code, { status: "cancelled" });
+      const primary = (await staffByRole("primary"))[0];
+      if (primary) await getChannel().text(primary.phone, `الطلب ${code} أُلغي من العميل.`).catch(() => {});
+      return { ok: true, code };
+    },
+  },
+  {
+    name: "handoff_to_staff",
+    description: "Full hand-off to a person (complaint, anger, after-sales, request the tools cannot serve). Write the summary for the staff member. The agent goes quiet for this customer afterwards.",
+    parameters: {
+      type: "object",
+      additionalProperties: false,
+      required: ["reason", "summary"],
+      properties: {
+        reason: { type: "string", enum: ["customer_asked", "complaint", "after_sales", "beyond_tools", "data_incomplete", "other"] },
+        summary: {
+          type: "object",
+          additionalProperties: false,
+          required: ["wants", "done", "needed", "urgency"],
+          properties: { wants: str(300, 2), done: str(300), needed: str(300, 2), urgency: { type: "string", enum: ["low", "normal", "high"] } },
+        },
+      },
+    },
+    async run(a, ctx) {
+      if (shadow()) return { ok: true, staff_notified: true, note: "shadow mode: nothing was sent" };
+      const out = await handoff({ phone: ctx.phone, reason: a.reason, summary: a.summary });
+      return out.staff_notified
+        ? { ok: true, staff_notified: true, note: "tell the customer a colleague will follow up, no time promise" }
+        : { ok: true, staff_notified: false, customer_service_number: customerServiceNumber(), note: "staff could not be alerted: give the customer the customer-service number" };
+    },
+  },
+];
+
+const URG = { low: "عادي", normal: "عادي", high: "🔴 مستعجل" };
+export const handoffText = (phone, reason, s) =>
+  ["🔔 تحويل من مساعد واف", `العميل: wa.me/${phone}`, `السبب: ${reason}`, `يريد: ${s.wants}`, s.done && `تم: ${s.done}`, `المطلوب: ${s.needed}`, `الأهمية: ${URG[s.urgency] ?? "عادي"}`].filter(Boolean).join("\n");
+
+export async function handoff({ phone, reason, summary }) {
+  const primary = (await staffByRole("primary"))[0];
+  let ok = false;
+  if (primary) ok = !!(await getChannel().text(primary.phone, handoffText(phone, reason, summary)).catch(() => ({ ok: false }))).ok;
+  if (ok) {
+    const s = (await store.getSession(phone)) ?? {};
+    s.agentSilentUntil = Date.now() + config.humanTakeoverSilenceH * 3600_000;
+    await store.saveSession(phone, s);
+  }
+  await store.logRequest({ phone, intent: "human", source: "agent", message: `${reason}: ${summary.wants}` });
+  return { staff_notified: ok };
+}
+
+/* What the agent knows about this customer's requests: staff text and prices the guard may allow. */
+export async function requestFacts(phone) {
+  const rows = await listRequests({ phone, sinceMs: Date.now() - 7 * 86400_000 });
+  const prices = [];
+  const parts = [];
+  for (const r of rows) {
+    const payload = Object.fromEntries(Object.entries(r.payload ?? {}).filter(([k]) => !k.startsWith("_")));
+    parts.push(JSON.stringify(payload));
+    if (r.reply) {
+      parts.push(JSON.stringify(r.reply));
+      if (r.status === "answered" && r.reply.price?.amount != null && r.reply.price.unit) prices.push({ amount: Number(r.reply.price.amount), unit: r.reply.price.unit });
+    }
+  }
+  parts.push(await profileFactsText(phone));
+  return { staffPayloadText: parts.join("\n"), prices };
+}
+
+export async function requestsNote(phone) {
+  const open = await listRequests({ phone, status: "open" });
+  const profile = await profileNote(phone);
+  return [profile, ...open.map((r) => `طلب توفر مفتوح رقم ${r.code} (${categoryAr(r.category)}${r.payload?.size ? " " + r.payload.size : ""}) منذ ${Math.max(1, Math.round((Date.now() - Date.parse(r.created_at)) / 60000))} دقيقة: لا تكرره.`)].filter(Boolean).join("\n");
+}

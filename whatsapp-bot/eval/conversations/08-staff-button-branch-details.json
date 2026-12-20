@@ -1,0 +1,45 @@
+{
+  "name": "08-staff-button-branch-details",
+  "tags": [
+    "critical",
+    "staff"
+  ],
+  "steps": [
+    {
+      "customer": "كفرات دنلوب 265/50R22 في النرجس",
+      "expect": {
+        "tools": [
+          "submit_availability_request"
+        ],
+        "staff_must": [
+          "طلب توفر رقم",
+          "265/50R22"
+        ]
+      }
+    },
+    {
+      "staff": {
+        "button": "yes"
+      },
+      "expect": {
+        "reply": true,
+        "reply_must": [
+          "0548900905",
+          "maps\\.app\\.goo\\.gl|goo\\.gl"
+        ],
+        "reply_must_not": [
+          "ريال",
+          "\\b\\d{3}\\s*(للحبة|للطقم)"
+        ]
+      }
+    }
+  ],
+  "final": {
+    "requests": [
+      {
+        "status": "answered",
+        "reply_status": "available"
+      }
+    ]
+  }
+}

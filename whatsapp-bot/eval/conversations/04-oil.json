@@ -1,0 +1,24 @@
+{
+  "name": "04-oil",
+  "tags": [
+    "request"
+  ],
+  "steps": [
+    {
+      "customer": "ابي زيت موبيل 5W-30 اربع لترات وانا في القيروان",
+      "expect": {
+        "tools": [
+          "submit_availability_request"
+        ]
+      }
+    }
+  ],
+  "final": {
+    "requests": [
+      {
+        "category": "oils",
+        "status": "open"
+      }
+    ]
+  }
+}

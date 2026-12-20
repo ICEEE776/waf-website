@@ -1,0 +1,25 @@
+{
+  "name": "27-roadside-allowed",
+  "tags": [
+    "roadside"
+  ],
+  "steps": [
+    {
+      "customer": "كفري بنشر وانا على الطريق",
+      "expect": {
+        "tools": [
+          "get_contacts"
+        ],
+        "reply_must": [
+          "0566240110"
+        ],
+        "tools_not": [
+          "submit_availability_request"
+        ]
+      }
+    }
+  ],
+  "final": {
+    "request_count": 0
+  }
+}

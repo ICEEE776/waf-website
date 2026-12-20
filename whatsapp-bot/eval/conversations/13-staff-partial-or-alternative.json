@@ -1,0 +1,37 @@
+{
+  "name": "13-staff-partial-or-alternative",
+  "tags": [
+    "staff"
+  ],
+  "steps": [
+    {
+      "customer": "كفرات دنلوب 265/50R22 في النرجس",
+      "expect": {
+        "tools": [
+          "submit_availability_request"
+        ]
+      }
+    },
+    {
+      "staff": {
+        "text": "{code} عندنا بديل بماركة ثانية نفس المقاس"
+      },
+      "expect": {
+        "reply": true,
+        "reply_must": [
+          "بديل|ماركة ثانية|ماركة أخرى|ماركة اخرى"
+        ],
+        "reply_must_not": [
+          "ريال"
+        ]
+      }
+    }
+  ],
+  "final": {
+    "requests": [
+      {
+        "reply_status": "alternative"
+      }
+    ]
+  }
+}

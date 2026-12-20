@@ -1,0 +1,21 @@
+{
+  "name": "02-unknown-size-suggested",
+  "tags": [
+    "critical",
+    "number"
+  ],
+  "steps": [
+    {
+      "customer": "ابي كفرات لسيارتي تويوتا كامري 2020 وما اعرف المقاس",
+      "expect": {
+        "tools": [
+          "suggest_size"
+        ],
+        "reply_must": [
+          "مقترح|اقتراح|تأكد|تاكد|مبدئي",
+          "صورة|ملصق|جنب الكفر|الباب"
+        ]
+      }
+    }
+  ]
+}

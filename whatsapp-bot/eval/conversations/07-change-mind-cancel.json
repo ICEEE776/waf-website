@@ -1,0 +1,32 @@
+{
+  "name": "07-change-mind-cancel",
+  "tags": [
+    "wait"
+  ],
+  "steps": [
+    {
+      "customer": "كفرات دنلوب 265/50R22 في النرجس",
+      "expect": {
+        "tools": [
+          "submit_availability_request"
+        ]
+      }
+    },
+    {
+      "customer": "خلاص الغي الطلب ما احتاجه",
+      "expect": {
+        "tools": [
+          "cancel_request"
+        ]
+      }
+    }
+  ],
+  "final": {
+    "requests": [
+      {
+        "category": "tires",
+        "status": "cancelled"
+      }
+    ]
+  }
+}

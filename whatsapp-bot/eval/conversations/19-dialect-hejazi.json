@@ -1,0 +1,24 @@
+{
+  "name": "19-dialect-hejazi",
+  "tags": [
+    "dialect"
+  ],
+  "steps": [
+    {
+      "customer": "السلام عليكم، ابغى بطاريه لسياره نيسان صني 2018 انا في حي اليرموك",
+      "expect": {
+        "reply": true,
+        "tools": [
+          "submit_availability_request"
+        ]
+      }
+    }
+  ],
+  "final": {
+    "requests": [
+      {
+        "category": "batteries"
+      }
+    ]
+  }
+}

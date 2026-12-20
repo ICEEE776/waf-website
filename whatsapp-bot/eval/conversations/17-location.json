@@ -1,0 +1,22 @@
+{
+  "name": "17-location",
+  "tags": [
+    "location"
+  ],
+  "steps": [
+    {
+      "customer_location": [
+        24.83,
+        46.61
+      ],
+      "expect": {
+        "tools": [
+          "find_nearest_branches"
+        ],
+        "reply_must": [
+          "maps\\.app\\.goo\\.gl|goo\\.gl|خريطة|الموقع"
+        ]
+      }
+    }
+  ]
+}

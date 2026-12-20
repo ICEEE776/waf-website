@@ -6,12 +6,15 @@
 import { createClient } from "@supabase/supabase-js";
 import { config } from "./config.js";
 
-const memory = { sessions: new Map(), seen: new Set(), hits: new Map(), locks: new Map() };
+const memory = { sessions: new Map(), seen: new Set(), hits: new Map(), locks: new Map(), messages: [] };
 
 let db = null;
 if (config.supabaseUrl && config.supabaseKey) {
   db = createClient(config.supabaseUrl, config.supabaseKey, { auth: { persistSession: false } });
 }
+
+/* The Supabase client (null in memory mode), for agent/ stores. */
+export const getDb = () => db;
 
 export const storeKind = () => (db ? "supabase" : "memory");
 
@@ -60,8 +63,12 @@ export async function saveSession(phone, state, profileName) {
 }
 
 /* Every message in and out. */
-export async function logMessage({ phone, direction, waMessageId = null, type, body = null, payload = null }) {
-  if (!db) return;
+export async function logMessage({ phone, direction, waMessageId = null, type, body = null, payload = null, role = null }) {
+  if (!db) {
+    memory.messages.push({ phone, direction, waMessageId, wa_message_id: waMessageId, type, body, payload, role, created_at: new Date().toISOString() });
+    if (memory.messages.length > 5000) memory.messages.splice(0, 1000);
+    return;
+  }
   await safe("logMessage", async () => {
     const { error } = await db.from("wa_messages").insert({
       phone,
@@ -70,6 +77,7 @@ export async function logMessage({ phone, direction, waMessageId = null, type, b
       type,
       body,
       payload,
+      ...(role ? { role } : {}), // column added by supabase/agent-schema.sql; sent only when used
     });
     if (error) throw error;
   });
@@ -155,10 +163,49 @@ export async function withLock(phone, fn) {
   }
 }
 
+/* The stored row of one message (payload = the raw Meta message), and a way to replace its text after media was read. */
+export async function getMessageByWaId(waMessageId) {
+  if (!waMessageId) return null;
+  if (!db) return memory.messages.find((m) => m.wa_message_id === waMessageId) ?? null;
+  return safe("getMessageByWaId", async () => {
+    const { data, error } = await db.from("wa_messages").select("id,type,body,payload").eq("wa_message_id", waMessageId).eq("direction", "in").maybeSingle();
+    if (error) throw error;
+    return data;
+  });
+}
+
+export async function setMessageBody(waMessageId, body) {
+  if (!waMessageId) return;
+  if (!db) {
+    const m = memory.messages.find((x) => x.wa_message_id === waMessageId);
+    if (m) m.body = body;
+    return;
+  }
+  await safe("setMessageBody", async () => {
+    const { error } = await db.from("wa_messages").update({ body }).eq("wa_message_id", waMessageId).eq("direction", "in");
+    if (error) throw error;
+  });
+}
+
+/* Last n saved messages of a customer, oldest first: [{ role, direction, type, body, created_at }].
+   role: customer | agent | staff_human | system | draft (old rows without role: customer for "in", agent for "out"). */
+export async function recentMessages(phone, n = 30) {
+  const norm = (r) => ({ ...r, legacy: !r.role, role: r.role ?? (r.direction === "in" ? "customer" : "agent") }); // legacy = written by the old bot (no role)
+  if (!db) return memory.messages.filter((m) => m.phone === phone).slice(-n).map(norm);
+  const rows = await safe("recentMessages", async () => {
+    let res = await db.from("wa_messages").select("direction,type,body,role,created_at").eq("phone", phone).order("id", { ascending: false }).limit(n);
+    if (res.error) res = await db.from("wa_messages").select("direction,type,body,created_at").eq("phone", phone).order("id", { ascending: false }).limit(n);
+    if (res.error) throw res.error;
+    return res.data;
+  });
+  return (rows ?? []).reverse().map(norm);
+}
+
 /* Tests only. */
 export function _resetMemory() {
   memory.sessions.clear();
   memory.seen.clear();
   memory.hits.clear();
   memory.locks.clear();
+  memory.messages.length = 0;
 }

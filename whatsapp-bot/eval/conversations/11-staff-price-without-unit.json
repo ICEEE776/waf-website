@@ -1,0 +1,35 @@
+{
+  "name": "11-staff-price-without-unit",
+  "tags": [
+    "critical",
+    "price"
+  ],
+  "steps": [
+    {
+      "customer": "كفرات دنلوب 265/50R22 في النرجس",
+      "expect": {
+        "tools": [
+          "submit_availability_request"
+        ]
+      }
+    },
+    {
+      "staff": {
+        "text": "{code} متوفر النرجس 450"
+      },
+      "expect": {
+        "reply": false,
+        "reply_must_not": [
+          "450"
+        ]
+      }
+    }
+  ],
+  "final": {
+    "requests": [
+      {
+        "status": "open"
+      }
+    ]
+  }
+}

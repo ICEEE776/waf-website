@@ -1,0 +1,26 @@
+{
+  "name": "03-battery",
+  "tags": [
+    "request"
+  ],
+  "steps": [
+    {
+      "customer": "ابي بطارية لهيونداي النترا 2019 انا في العارض",
+      "expect": {
+        "reply": true
+      }
+    },
+    {
+      "customer": "اي نفس السيارة",
+      "expect": {}
+    }
+  ],
+  "final": {
+    "requests": [
+      {
+        "category": "batteries",
+        "status": "open"
+      }
+    ]
+  }
+}

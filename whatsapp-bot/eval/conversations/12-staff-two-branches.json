@@ -1,0 +1,40 @@
+{
+  "name": "12-staff-two-branches",
+  "tags": [
+    "staff"
+  ],
+  "steps": [
+    {
+      "customer": "بطارية كامري 2020 في الريـاض",
+      "expect": {
+        "reply": true
+      }
+    },
+    {
+      "customer": "ابي بطارية لتويوتا كامري 2020",
+      "expect": {
+        "reply": true
+      }
+    },
+    {
+      "staff": {
+        "text": "{code} متوفر في النرجس والعارض"
+      },
+      "expect": {
+        "reply": true,
+        "reply_must": [
+          "النرجس",
+          "العارض"
+        ]
+      }
+    }
+  ],
+  "final": {
+    "requests": [
+      {
+        "category": "batteries",
+        "reply_status": "available"
+      }
+    ]
+  }
+}

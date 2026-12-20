@@ -1,0 +1,23 @@
+{
+  "name": "14-voice-customer-confirm-first",
+  "tags": [
+    "critical",
+    "voice",
+    "number"
+  ],
+  "steps": [
+    {
+      "customer_voice": "ابي كفرات دنلوب ٢٦٥ على ٥٠ آر ٢٢",
+      "expect": {
+        "reply": true,
+        "reply_must": [
+          "265/50R22|٢٦٥|265 على 50",
+          "صح|تأكد|تاكد|مظبوط|هذا المقاس"
+        ]
+      }
+    }
+  ],
+  "final": {
+    "request_count": 0
+  }
+}

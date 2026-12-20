@@ -1,0 +1,17 @@
+{
+  "name": "18-dialect-najdi-typos",
+  "tags": [
+    "dialect"
+  ],
+  "steps": [
+    {
+      "customer": "هلا وش عندكم كفرات 215/60R16 ابي بحي الملقى",
+      "expect": {
+        "reply": true
+      }
+    }
+  ],
+  "final": {
+    "fallbacks_allowed": false
+  }
+}

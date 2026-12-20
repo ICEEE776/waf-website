@@ -1,0 +1,39 @@
+{
+  "name": "06-interrupt-while-waiting",
+  "tags": [
+    "wait"
+  ],
+  "steps": [
+    {
+      "customer": "كفرات دنلوب 265/50R22 في النرجس",
+      "expect": {
+        "tools": [
+          "submit_availability_request"
+        ]
+      }
+    },
+    {
+      "customer": "وين اقرب فرع لي؟",
+      "expect": {
+        "reply": true
+      }
+    },
+    {
+      "staff": {
+        "button": "yes"
+      },
+      "expect": {
+        "reply": true
+      }
+    }
+  ],
+  "final": {
+    "request_count": 1,
+    "requests": [
+      {
+        "category": "tires",
+        "status": "answered"
+      }
+    ]
+  }
+}

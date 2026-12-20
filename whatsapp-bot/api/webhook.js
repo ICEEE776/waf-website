@@ -6,6 +6,15 @@ import { config } from "../lib/config.js";
 import { handleIncoming, staffReplied } from "../lib/bot.js";
 import { claimMessage, getSession, isOverLimit, logMessage, withLock } from "../lib/store.js";
 import { isValidSignature, sendMessage, markRead } from "../lib/whatsapp.js";
+import { waitUntil } from "@vercel/functions";
+import { ingestCustomerMessage, ingestStaffEcho } from "../agent/ingest.js";
+import { enqueueJob } from "../agent/jobs.js";
+import { isSilenced, runPhone } from "../agent/worker.js";
+import { bootAgent } from "../agent/boot.js";
+import { isStaffPhone } from "../agent/staffchannel.js";
+import { handleStaffMessage } from "../agent/staffpath.js";
+import { defaultLlm } from "../agent/llm.js";
+import { transcribeMessage } from "../agent/media.js";
 
 export async function GET(request) {
   const url = new URL(request.url);
@@ -37,7 +46,18 @@ export async function POST(request) {
   }
 
   try {
-    await processPayload(body);
+    const out = await processPayload(body);
+    /* Agent mode: the answer to Meta goes out now; the agent works after it (same invocation,
+       kept alive by waitUntil; agent_jobs + the cron are the safety net if it dies). */
+    if (out?.phones.length || out?.staff.length) {
+      bootAgent();
+      waitUntil(
+        Promise.all([
+          ...out.phones.map((p) => runPhone(p).catch((e) => console.error("[agent] run failed:", e?.message ?? e))),
+          ...out.staff.map((m) => handleStaffMessage({ message: m, staffPhone: m.from, deps: { llm: defaultLlm, transcribe: transcribeMessage } }).catch((e) => console.error("[staff] failed:", e?.message ?? e))),
+        ]),
+      );
+    }
   } catch (err) {
     /* Still answer 200: a non-200 makes Meta resend the same batch again and again. */
     console.error("[webhook] processing error:", err);
@@ -45,8 +65,13 @@ export async function POST(request) {
   return new Response("OK", { status: 200 });
 }
 
+/* Agent mode: { phones: customers with jobs to run, staff: messages from staff phones }. "off" mode: undefined. */
 export async function processPayload(body) {
   if (body.object !== "whatsapp_business_account") return;
+  const agentMode = config.agentMode === "live";
+  const shadow = config.agentMode === "shadow";
+  const phonesToRun = new Set();
+  const staffMessages = [];
   for (const entry of body.entry ?? []) {
     for (const change of entry.changes ?? []) {
       const value = change.value ?? {};
@@ -60,7 +85,9 @@ export async function processPayload(body) {
       /* Coexistence: a staff member answered from the WhatsApp Business app. */
       if (change.field === "smb_message_echoes") {
         for (const echo of value.message_echoes ?? []) {
-          if (echo.to) await withLock(echo.to, () => staffReplied(echo.to));
+          if (!echo.to) continue;
+          if (agentMode) await withLock(echo.to, () => ingestStaffEcho(echo));
+          else await withLock(echo.to, () => staffReplied(echo.to));
         }
         continue;
       }
@@ -69,10 +96,21 @@ export async function processPayload(body) {
       const names = Object.fromEntries((value.contacts ?? []).map((c) => [c.wa_id, c.profile?.name ?? null]));
       for (const message of value.messages ?? []) {
         if (!(await claimMessage(message.id))) continue; // duplicate delivery
+        /* Staff phones: their messages are answers to requests, never customer chats. */
+        if (agentMode && (await isStaffPhone(message.from))) {
+          staffMessages.push(message);
+          continue;
+        }
         /* Too many messages from one number in a minute: no reply, no AI call. */
         if (await isOverLimit(message.from)) {
           console.warn(`[webhook] rate limit: ...${message.from.slice(-4)}`);
           await logMessage({ phone: message.from, direction: "in", waMessageId: message.id, type: message.type, body: "[rate-limited]" });
+          continue;
+        }
+        if (agentMode) {
+          /* Save, queue, reply 200. The agent runs after the response. */
+          if (!(await isSilenced(message.from))) markRead(message.id).catch(() => {});
+          if (await ingestCustomerMessage({ message, profileName: names[message.from] })) phonesToRun.add(message.from);
           continue;
         }
         await withLock(message.from, async () => {
@@ -85,8 +123,14 @@ export async function processPayload(body) {
           console.log(`[webhook] ${message.type} from ...${message.from.slice(-4)} -> ${replies.length} replies`);
           for (const reply of replies) await sendMessage(message.from, reply);
         });
+        /* Shadow mode: the old bot answered above; the agent only writes a draft (never sent) next to it. */
+        if (shadow) {
+          await enqueueJob({ phone: message.from, waMessageId: message.id, profileName: names[message.from] });
+          phonesToRun.add(message.from);
+        }
       }
       /* value.statuses (sent/delivered/read) are ignored on purpose. */
     }
   }
+  return agentMode || shadow ? { phones: [...phonesToRun], staff: staffMessages } : undefined;
 }
