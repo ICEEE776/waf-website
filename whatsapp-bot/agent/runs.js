@@ -13,7 +13,8 @@ let warnedNoPrice = false;
 export function costOf(usage) {
   if (config.priceInPerM == null || config.priceOutPerM == null) return null;
   const fresh = Math.max(0, (usage.input ?? 0) - (usage.cached ?? 0));
-  return ((fresh + (usage.cached ?? 0)) * config.priceInPerM + (usage.output ?? 0) * config.priceOutPerM) / 1e6;
+  const cachedRate = config.priceCachedInPerM ?? config.priceInPerM; // unset = the full input price (conservative)
+  return (fresh * config.priceInPerM + (usage.cached ?? 0) * cachedRate + (usage.output ?? 0) * config.priceOutPerM) / 1e6;
 }
 
 export async function recordRun({ phone, run, durationMs }) {

@@ -90,3 +90,8 @@ test("ordinary words after 'حي' are not mistaken for district names", () => {
   ok("إذا حيّ يناسبك قلي، وأقرب فرع لك في حي النرجس");
   ok("حيث إنك في النرجس أبشر");
 });
+
+test("apologies for towing, fuel and unlocking pass whatever the wording; offers still fail", () => {
+  for (const r of ["آسف، فتح السيارات ما تشمله خدماتنا", "المساعدة على الطريق ما تشمل توصيل البنزين", "فتح أبواب السيارة مو ضمن خدماتنا", "المعذرة، السحب خارج نطاق خدماتنا", "Sorry, we do not offer towing"]) ok(r);
+  for (const r of ["نسحب سيارتك الحين", "نوفر لك ونش سحب", "نجيب لك بنزين الى موقعك"]) bad(r);
+});

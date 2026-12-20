@@ -62,6 +62,7 @@ export const config = {
   budgetMonthly: env.AGENT_MONTHLY_BUDGET_USD ? Number(env.AGENT_MONTHLY_BUDGET_USD) : null,
   budgetPerConversation: env.AGENT_MAX_COST_PER_CONVERSATION_USD ? Number(env.AGENT_MAX_COST_PER_CONVERSATION_USD) : null,
   priceInPerM: env.AGENT_PRICE_IN_PER_1M_USD ? Number(env.AGENT_PRICE_IN_PER_1M_USD) : null,
+  priceCachedInPerM: env.AGENT_PRICE_CACHED_IN_PER_1M_USD ? Number(env.AGENT_PRICE_CACHED_IN_PER_1M_USD) : null,
   priceOutPerM: env.AGENT_PRICE_OUT_PER_1M_USD ? Number(env.AGENT_PRICE_OUT_PER_1M_USD) : null,
 
   /* DRY_RUN=1: print outgoing WhatsApp messages instead of sending them (local tests). */

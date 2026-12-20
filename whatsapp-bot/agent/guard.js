@@ -25,10 +25,11 @@ const BANNED = [
   [/(نحجز|حجزنا|حجزت|راح\s*احجز|بحجز|رح\s*احجز)\s*(لك|لكم|المقاس|الكفرات|الكفر)|(we|i)('ll|\s+will)?\s*(reserve|book)\s+(it|them|your)/i, "reservation promise"],
   [/(نسحب|سحب\s*السيارات|ونش|وايت|توصيل\s*(بنزين|وقود)|فتح\s*(السيارة|الباب|سيارتك))/, "towing/fuel/unlock offer"],
   [/(نقدر|نسوي|نوفر|عندنا|نسحب|اقدر)\s*[^.\n]{0,12}(سحب|ونش|وقود|بنزين|فتح\s*سيار)/, "towing/fuel/unlock offer"],
+  [/(نجيب|نجيبه|نوصل|نوصّل|نرسل|نجي|نجيك|نبعث|ابعث|ارسل|أرسل|اجيب|أجيب)\s*[^.\n]{0,20}(بنزين|وقود|ونش|سطحه|سطحة|ونيت)/, "towing/fuel/unlock offer"],
   [/(طلب\s*الشراء|ادفع|رابط\s*(الدفع|الشراء)|اشتر\s*الان|buy\s+now|checkout|add\s+to\s+cart)/i, "purchase/payment"],
 ];
 /* Rendered as an offer only when it is not an apology ("ما نقدم سحب"): handled by the negation check below. */
-const NEGATION = /(ما\s*(نقدم|نوفر|عندنا|نسوي|نسحب|نقدر)|لا\s*(نقدم|نوفر)|مو\s*متوفر|not\s+(offer|provide)|don'?t\s+(offer|provide)|can'?t|cannot|نعتذر|اعتذر|آسف|اسف|sorry)/i;
+const NEGATION = /(ما\s*(نقدم|نوفر|عندنا|نسوي|نسحب|نقدر|تشمل|تغطي|تتضمن|يشمل|نوصل|نفتح|نخدم|ندعم|هي\s*ضمن|هو\s*ضمن)|لا\s*(نقدم|نوفر|تشمل|نسوي)|مو\s*(متوفر|ضمن|من)|خارج\s*(نطاق|خدمات|الخدمات)|ليست\s*ضمن|ليس\s*ضمن|المعذرة|معذره|معذرة|عذراً|عذرا|not\s+(offer|provide|include|cover)|don'?t\s+(offer|provide)|do\s+not|can'?t|cannot|نعتذر|اعتذر|آسف|اسف|sorry|unfortunately)/i;
 
 const LEAKS = /(system\s*prompt|developer\s*message|برمبت|تعليماتي|تعليمات\s*النظام|submit_availability_request|find_nearest_branches|get_service_info|suggest_size|handoff_to_staff|get_contacts|get_branch|list_branches|save_customer_profile|get_customer_profile|get_request_status|cancel_request|tool_call|function_call)/i;
 

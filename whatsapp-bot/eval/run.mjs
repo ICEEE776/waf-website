@@ -203,8 +203,8 @@ const restRate = rest.length ? rest.filter((r) => r.pass).length / rest.length :
 console.log(`\nحرجة: ${crit.length - critFail}/${crit.length}   عادية: ${rest.filter((r) => r.pass).length}/${rest.length} (${(restRate * 100).toFixed(0)}%)`);
 const ok = critFail === 0 && restRate > 0.9;
 {
-  const u = usageTotal; const cost = (u.input * 2 + u.output * 10) / 1e6; // conservative: every token at gpt-6.2-sol rates, cache discount ignored
-  console.log(`جولات الوكيل: ${u.rounds}، توكن دخل ${u.input} (منها مخزن ${u.cached})، خرج ${u.output}، متوسط الجولة ≈ $${(cost / Math.max(1, u.rounds)).toFixed(4)} (أعلى تقدير)`);
+  const u = usageTotal; const cost = ((u.input - u.cached) * 2 + u.cached * 0.1 + u.output * 10) / 1e6; // every token at gpt-6.2-sol rates
+  console.log(`جولات الوكيل: ${u.rounds}، توكن دخل ${u.input} (منها مخزن ${u.cached})، خرج ${u.output}، متوسط الجولة ≈ $${(cost / Math.max(1, u.rounds)).toFixed(4)} (بأسعار Sol)`);
 }
 console.log(ok ? "✅ تحقق هدف القبول" : "❌ لم يتحقق هدف القبول");
 process.exit(ok ? 0 : 1);
