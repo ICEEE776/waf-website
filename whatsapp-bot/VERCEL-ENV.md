@@ -15,7 +15,7 @@ Root Directory للمشروع = `whatsapp-bot`. أضفها في Production (و P
 ## غير سرية (انسخ القيم كما هي)
 | المتغير | القيمة |
 |---|---|
-| `AGENT_MODE` | `shadow` |
+| `AGENT_MODE` | `live` (يوقف البوت القديم؛ للرجوع غيّرها إلى `off`) |
 | `OPENAI_MODEL_AGENT` | `gpt-6.2-sol` |
 | `OPENAI_MODEL_FAST` | `gpt-6-luna` |
 | `OPENAI_MODEL_VISION` | `gpt-6.1-terra` |
