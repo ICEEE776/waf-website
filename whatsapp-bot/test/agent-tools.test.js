@@ -63,10 +63,10 @@ test("suggest_size: marks suggestions, rejects malformed or low-confidence", asy
   assert.deepEqual([r.size, r.is_suggestion], ["205/55R16", true]);
   assert.deepEqual(good.ctx.round.suggestedSizes, ["205/55R16"]);
   const low = mk(async () => ({ size: "205/55R16", confidence: "low" }));
-  assert.equal((await low.t.call("suggest_size", { car_make: "X", car_model: "Y", car_year: 2020 })).size, null);
+  assert.equal((await low.t.call("suggest_size", { car_make: "Xx", car_model: "Y", car_year: 2020 })).size, null);
   const junk = mk(async () => ({ size: "big", confidence: "high" }));
-  assert.equal((await junk.t.call("suggest_size", { car_make: "X", car_model: "Y", car_year: 2020 })).size, null);
-  assert.match((await good.t.call("suggest_size", { car_make: "X", car_model: "Y", car_year: 1800 })).error, />=/);
+  assert.equal((await junk.t.call("suggest_size", { car_make: "Xx", car_model: "Y", car_year: 2020 })).size, null);
+  assert.match((await good.t.call("suggest_size", { car_make: "Xx", car_model: "Y", car_year: 1800 })).error, />=/);
 });
 
 test("contacts: roadside scope excludes towing; tool output is recorded for the guard", async () => {
