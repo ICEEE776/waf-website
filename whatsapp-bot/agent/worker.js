@@ -30,6 +30,15 @@ export async function isSilenced(phone, now = Date.now()) {
   return Math.max(s?.handoffUntil ?? 0, s?.agentSilentUntil ?? 0) > now;
 }
 
+/* What goes into the history the agent reads back: the text, plus the link behind a button. */
+const bodyOf = (m) => {
+  if (m.text) return m.text.body ?? null;
+  const i = m.interactive;
+  if (!i) return null;
+  const url = i.action?.parameters?.url;
+  return [i.body?.text, url].filter(Boolean).join("\n") || null;
+};
+
 async function deliver(phone, messages, keyBase) {
   for (let i = 0; i < messages.length; i++) {
     const key = `${keyBase}:${i}`;
@@ -48,7 +57,7 @@ async function deliver(phone, messages, keyBase) {
       phone,
       direction: "out",
       type: messages[i].type,
-      body: messages[i].text?.body ?? messages[i].interactive?.body?.text ?? null,
+      body: bodyOf(messages[i]),
       payload: messages[i],
       role: "agent",
     });
@@ -62,7 +71,7 @@ async function processJobs(phone, jobs) {
     if (await isSilenced(phone)) return void (await completeJobs(ids)); // messages are already saved; no reply
     const messages = await handler({ phone, jobs, profileName: jobs.at(-1)?.profile_name ?? null });
     if (config.agentMode === "shadow") {
-      for (const m of messages) await store.logMessage({ phone, direction: "out", type: m.type, body: m.text?.body ?? null, payload: m, role: "draft" });
+      for (const m of messages) await store.logMessage({ phone, direction: "out", type: m.type, body: bodyOf(m), payload: m, role: "draft" });
     } else {
       await deliver(phone, messages, keyBase);
     }
