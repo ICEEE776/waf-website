@@ -11,7 +11,9 @@
     "chat": "node --env-file-if-exists=.env scripts/chat.mjs",
     "simulate": "node scripts/simulate.mjs",
     "test": "node --test test/*.test.js",
-    "check-data": "node scripts/check-data.mjs"
+    "check-data": "node scripts/check-data.mjs",
+    "drafts": "node --env-file-if-exists=.env scripts/drafts.mjs",
+    "eval": "node --env-file-if-exists=.env eval/run.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.1",

@@ -8,6 +8,7 @@ import { claimMessage, getSession, isOverLimit, logMessage, withLock } from "../
 import { isValidSignature, sendMessage, markRead } from "../lib/whatsapp.js";
 import { waitUntil } from "@vercel/functions";
 import { ingestCustomerMessage, ingestStaffEcho } from "../agent/ingest.js";
+import { enqueueJob } from "../agent/jobs.js";
 import { isSilenced, runPhone } from "../agent/worker.js";
 import { bootAgent } from "../agent/boot.js";
 import { isStaffPhone } from "../agent/staffchannel.js";
@@ -67,7 +68,8 @@ export async function POST(request) {
 /* Agent mode: { phones: customers with jobs to run, staff: messages from staff phones }. "off" mode: undefined. */
 export async function processPayload(body) {
   if (body.object !== "whatsapp_business_account") return;
-  const agentMode = config.agentMode !== "off";
+  const agentMode = config.agentMode === "live";
+  const shadow = config.agentMode === "shadow";
   const phonesToRun = new Set();
   const staffMessages = [];
   for (const entry of body.entry ?? []) {
@@ -121,9 +123,14 @@ export async function processPayload(body) {
           console.log(`[webhook] ${message.type} from ...${message.from.slice(-4)} -> ${replies.length} replies`);
           for (const reply of replies) await sendMessage(message.from, reply);
         });
+        /* Shadow mode: the old bot answered above; the agent only writes a draft (never sent) next to it. */
+        if (shadow) {
+          await enqueueJob({ phone: message.from, waMessageId: message.id, profileName: names[message.from] });
+          phonesToRun.add(message.from);
+        }
       }
       /* value.statuses (sent/delivered/read) are ignored on purpose. */
     }
   }
-  return agentMode ? { phones: [...phonesToRun], staff: staffMessages } : undefined;
+  return agentMode || shadow ? { phones: [...phonesToRun], staff: staffMessages } : undefined;
 }
