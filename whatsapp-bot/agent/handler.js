@@ -3,6 +3,7 @@
 import { runAgent } from "./loop.js";
 import { setAgentHandler, SAFE_REPLY } from "./worker.js";
 import { defaultLlm } from "./llm.js";
+import { maybeSummarize } from "./profile.js";
 import { enrichJobs } from "./ingest.js";
 import { REQUEST_TOOLS, requestFacts, requestsNote } from "./reqtools.js";
 
@@ -26,6 +27,7 @@ export function createAgentHandler(deps = {}) {
       await deps.onFallback?.({ phone, reason: run.reason, run, profileName });
       return [text(SAFE_REPLY)];
     }
+    maybeSummarize(phone, llm).catch(() => {}); // fold old messages into the summary, off the reply path
     return run.texts.map(text);
   };
 }

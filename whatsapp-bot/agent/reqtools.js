@@ -4,6 +4,7 @@ import { config } from "../lib/config.js";
 import * as store from "../lib/store.js";
 import { sizesIn } from "./guard.js";
 import { createRequest, listRequests, getRequest, updateRequest, setFlag } from "./requests.js";
+import { PROFILE_TOOLS, profileNote, profileFactsText } from "./profile.js";
 import { alertStaff, staffByRole, getChannel, categoryAr, customerServiceNumber } from "./staffchannel.js";
 
 const SIZE = /^\d{3}\/\d{2}R\d{2}$/;
@@ -35,6 +36,7 @@ export function requiredFieldsError(a, ctx) {
 }
 
 export const REQUEST_TOOLS = [
+  ...PROFILE_TOOLS,
   {
     name: "submit_availability_request",
     description: "Ask the staff whether a product is available and where. Create it only when the required fields for the category are known. After it succeeds tell the customer you are checking, with no time.",
@@ -159,11 +161,12 @@ export async function requestFacts(phone) {
       if (r.status === "answered" && r.reply.price?.amount != null && r.reply.price.unit) prices.push({ amount: Number(r.reply.price.amount), unit: r.reply.price.unit });
     }
   }
+  parts.push(await profileFactsText(phone));
   return { staffPayloadText: parts.join("\n"), prices };
 }
 
 export async function requestsNote(phone) {
   const open = await listRequests({ phone, status: "open" });
-  if (!open.length) return "";
-  return open.map((r) => `طلب توفر مفتوح رقم ${r.code} (${categoryAr(r.category)}${r.payload?.size ? " " + r.payload.size : ""}) منذ ${Math.max(1, Math.round((Date.now() - Date.parse(r.created_at)) / 60000))} دقيقة: لا تكرره.`).join("\n");
+  const profile = await profileNote(phone);
+  return [profile, ...open.map((r) => `طلب توفر مفتوح رقم ${r.code} (${categoryAr(r.category)}${r.payload?.size ? " " + r.payload.size : ""}) منذ ${Math.max(1, Math.round((Date.now() - Date.parse(r.created_at)) / 60000))} دقيقة: لا تكرره.`)].filter(Boolean).join("\n");
 }
