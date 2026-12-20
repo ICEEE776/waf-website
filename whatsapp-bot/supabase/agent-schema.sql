@@ -28,3 +28,63 @@ create table if not exists public.wa_outbound_keys (
 
 alter table public.agent_jobs       enable row level security;
 alter table public.wa_outbound_keys enable row level security;
+
+-- ---------- Staff path (phase 4) ----------
+create table if not exists public.wa_staff (
+  phone  text primary key,
+  name   text,
+  role   text not null check (role in ('primary', 'backup')),
+  active boolean not null default true
+);
+
+create table if not exists public.wa_availability_requests (
+  id                  bigint generated always as identity primary key,
+  code                text unique,           -- short number staff reads and types (the row id)
+  phone               text not null,         -- the customer
+  category            text not null check (category in ('tires', 'batteries', 'oils', 'accessories')),
+  payload             jsonb not null default '{}'::jsonb,
+  status              text not null default 'open' check (status in ('open', 'answered', 'expired', 'cancelled')),
+  created_at          timestamptz not null default now(),
+  answered_at         timestamptz,
+  reply               jsonb,                 -- { status, branches:[{slug,note}], price:{amount,unit,qty}|null, note, source }
+  alert_wa_message_ids text[] not null default '{}',
+  expires_at          timestamptz
+);
+create index if not exists wa_requests_av_phone on public.wa_availability_requests (phone, status);
+create index if not exists wa_requests_av_status on public.wa_availability_requests (status, created_at);
+
+-- ---------- Customer memory (phase 6) ----------
+create table if not exists public.wa_customers (
+  phone       text primary key,
+  name        text,
+  car         text,
+  last_size   text,
+  last_branch text,
+  notes       jsonb not null default '{}'::jsonb,   -- fixed keys only, each value tagged as "said by the customer"
+  summary     text,
+  updated_at  timestamptz not null default now()
+);
+
+-- ---------- Run log (phase 7) ----------
+create table if not exists public.agent_runs (
+  id            bigint generated always as identity primary key,
+  phone         text not null,
+  model         text,
+  status        text not null,                 -- ok | fallback
+  reason        text,
+  tools         text[] not null default '{}',
+  guard         jsonb,                         -- rejections, if any
+  input_tokens  int not null default 0,
+  output_tokens int not null default 0,
+  cached_tokens int not null default 0,
+  cost_usd      numeric(10, 5),
+  duration_ms   int,
+  created_at    timestamptz not null default now()
+);
+create index if not exists agent_runs_time on public.agent_runs (created_at desc);
+create index if not exists agent_runs_phone on public.agent_runs (phone, created_at desc);
+
+alter table public.wa_staff                 enable row level security;
+alter table public.wa_availability_requests enable row level security;
+alter table public.wa_customers             enable row level security;
+alter table public.agent_runs               enable row level security;

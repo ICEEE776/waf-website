@@ -18,8 +18,8 @@ const echo = (to) => ({ object: "whatsapp_business_account", entry: [{ changes: 
 test.beforeEach(() => { jobs._resetJobs(); store._resetMemory(); worker.setAgentHandler(null); });
 
 test("webhook only enqueues: no reply is produced before the worker runs", async () => {
-  const phones = await processPayload(payload("m1", "كفرات"));
-  assert.deepEqual(phones, ["966500000001"]);
+  const out = await processPayload(payload("m1", "كفرات"));
+  assert.deepEqual(out.phones, ["966500000001"]);
   assert.equal(jobs._memJobs().length, 1);
   assert.equal(jobs._memJobs()[0].status, "pending");
 });

@@ -19,6 +19,9 @@ async function safeHandler() {
 let handler = safeHandler;
 export const setAgentHandler = (fn) => void (handler = fn ?? safeHandler);
 
+let windowHook = null;
+export const setWindowHook = (fn) => void (windowHook = fn);
+
 const nap = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /* The agent stays silent for a customer while a person handles the chat (hand-off or a reply from the Business app). */
@@ -32,6 +35,11 @@ async function deliver(phone, messages, keyBase) {
     const key = `${keyBase}:${i}`;
     if (!(await claimSend(key))) continue; // already sent by an earlier attempt
     const res = await sendMessage(phone, messages[i]);
+    if (res && res.ok === false && /131047|re-engagement/i.test(res.errorText ?? "")) {
+      /* The customer's 24h window is closed: retrying cannot help. Record it and tell the staff. */
+      await windowHook?.(phone, messages[i]);
+      return;
+    }
     if (res && res.ok === false) {
       await releaseSend(key);
       throw new Error(`send refused (${res.status ?? "?"})`);

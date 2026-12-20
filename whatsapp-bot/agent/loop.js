@@ -71,7 +71,7 @@ export async function runAgent({ phone, llm, suggester = null, hooks = {}, maxTo
   const turn = [{ role: "user", content: `[سياق المحادثة، للمساعد فقط]\n${note || "لا شيء إضافي."}` }, ...messages];
   tags.usage && addUsage(usage, tags.usage);
 
-  const ctx = { phone, round: newRound() };
+  const ctx = { phone, round: newRound(), customerText: rows.filter((r) => r.role === "customer").map((r) => r.body ?? "").join("\n") };
   const toolset = createToolset({ ctx, suggester: suggester ?? makeSuggester(llm, usage), extra: hooks.extraTools?.(ctx) ?? [] });
   const customerText = rows.filter((r) => r.role === "customer").map((r) => r.body ?? "").join("\n");
   let toolCount = 0;

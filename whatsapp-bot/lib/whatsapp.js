@@ -31,6 +31,7 @@ async function post(body) {
   if (!res.ok) {
     const err = await res.text();
     console.error(`[whatsapp] send failed ${res.status}:`, err.slice(0, 500));
+    res.errorText = err; // lets callers see Meta's error code (e.g. 131047: the 24h window is closed)
   } else if (body.to) {
     console.log(`[whatsapp] sent ${body.type} to ...${body.to.slice(-4)}`);
   }

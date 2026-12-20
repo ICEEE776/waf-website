@@ -40,6 +40,16 @@ export const config = {
   cronSecret: env.CRON_SECRET ?? "",
   agentTurnTimeoutMs: Number(env.AGENT_TURN_TIMEOUT_MS || 45000),
 
+  /* Staff who receive availability requests (also readable from the wa_staff table). */
+  staffPrimary: env.STAFF_PRIMARY_NUMBER ?? "",
+  staffBackup: env.STAFF_BACKUP_NUMBER ?? "",
+  staffReminderMin: Number(env.STAFF_REMINDER_MIN || 10),
+  customerHonestMsgMin: Number(env.CUSTOMER_HONEST_MSG_MIN || 30),
+  requestExpireMin: Number(env.REQUEST_EXPIRE_MIN || 240),
+  /* Owner alerts (cost limit hit, output guard failed twice...). Number of the owner, or an approved template. */
+  ownerAlertNumber: env.OWNER_ALERT_NUMBER ?? "",
+  ownerAlertTemplate: env.OWNER_ALERT_TEMPLATE ?? "",
+
   /* Model ids: always from the environment, never guessed in code. */
   modelAgent: env.OPENAI_MODEL_AGENT ?? "",
   modelFast: env.OPENAI_MODEL_FAST ?? "",

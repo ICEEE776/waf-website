@@ -3,6 +3,14 @@
 import { runAgent } from "./loop.js";
 import { setAgentHandler, SAFE_REPLY } from "./worker.js";
 import { defaultLlm } from "./llm.js";
+import { REQUEST_TOOLS, requestFacts, requestsNote } from "./reqtools.js";
+
+/* The hooks every run gets: request tools, what the staff said (for the guard), open requests (for the agent). */
+export const defaultHooks = {
+  extraTools: () => REQUEST_TOOLS,
+  requestFacts,
+  contextNote: requestsNote,
+};
 
 const text = (body) => ({ type: "text", text: { body, preview_url: false } });
 
@@ -10,7 +18,7 @@ const text = (body) => ({ type: "text", text: { body, preview_url: false } });
 export function createAgentHandler(deps = {}) {
   const llm = deps.llm ?? defaultLlm;
   return async function handle({ phone, jobs, profileName }) {
-    const run = await runAgent({ phone, llm, suggester: deps.suggester, hooks: deps.hooks });
+    const run = await runAgent({ phone, llm, suggester: deps.suggester, hooks: deps.hooks ?? defaultHooks });
     await deps.onRun?.({ phone, run, jobs });
     if (run.status === "fallback") {
       await deps.onFallback?.({ phone, reason: run.reason, run, profileName });
