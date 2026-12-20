@@ -4,5 +4,5 @@
     "api/webhook.js": { "maxDuration": 120 },
     "api/cron.js": { "maxDuration": 120 }
   },
-  "crons": [{ "path": "/api/cron", "schedule": "* * * * *" }]
+  "crons": [{ "path": "/api/cron", "schedule": "0 3 * * *" }]
 }
