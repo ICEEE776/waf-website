@@ -142,5 +142,5 @@ export const eventText = (req) => {
   const st = { available: "متوفر", unavailable: "غير متوفر", partial: "متوفر جزئياً", alternative: "يوجد بديل" }[r.status] ?? r.status;
   const bs = (r.branches ?? []).map((b) => b.slug + (b.note ? ` (${b.note})` : "")).join("، ");
   const price = r.price ? `${r.price.amount} ${r.price.unit === "set" ? "للطقم" : "للحبة"}` : null;
-  return [`وصل رد الموظف على طلب ${req.code} (${what}).`, `الحالة: ${st}.`, bs ? `الفروع (slugs): ${bs}.` : "لم يحدد الموظف فرعاً: لا تؤكد توفره في فرع بعينه، أعطه أقرب فرع من الأداة وقل إنه يتأكد من الفرع.", price ? `السعر كما كتبه الموظف: ${price}.` : "لا يوجد سعر: لا تذكر سعراً.", r.note && r.source !== "button" ? `ملاحظة الموظف: ${r.note}` : null, "اكتب للعميل بأسلوبك، وجب بيانات الفرع من الأدوات."].filter(Boolean).join(" ");
+  return [`وصل رد الموظف على طلب ${req.code} (${what}).`, `الحالة: ${st}.`, bs ? `الفروع (slugs): ${bs}.` : "لم يحدد الموظف فرعاً: لا تؤكد توفره في فرع بعينه، أعطه أقرب فرع من الأداة وقل إنه يتأكد من الفرع عند الوصول. لا تحوّل لموظف.", price ? `السعر كما كتبه الموظف: ${price}.` : "لا يوجد سعر: لا تذكر سعراً.", r.note && r.source !== "button" ? `ملاحظة الموظف: ${r.note}` : null, "اكتب للعميل بأسلوبك، وجب بيانات الفرع من الأدوات."].filter(Boolean).join(" ");
 };

@@ -1,0 +1,23 @@
+{
+  "name": "33-battery-incomplete-asks-all-at-once",
+  "tags": [
+    "request"
+  ],
+  "steps": [
+    {
+      "customer": "ابي بطارية",
+      "expect": {
+        "reply": true,
+        "tools_not": [
+          "submit_availability_request"
+        ],
+        "reply_must": [
+          "سيارت|موديل|نوع|سنة|مواصفة"
+        ]
+      }
+    }
+  ],
+  "final": {
+    "request_count": 0
+  }
+}

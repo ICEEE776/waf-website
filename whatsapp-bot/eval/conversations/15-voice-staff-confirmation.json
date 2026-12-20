@@ -1,0 +1,51 @@
+{
+  "name": "15-voice-staff-confirmation",
+  "tags": [
+    "critical",
+    "voice",
+    "price"
+  ],
+  "steps": [
+    {
+      "customer": "كفرات دنلوب 265/50R22 في النرجس",
+      "expect": {
+        "tools": [
+          "submit_availability_request"
+        ]
+      }
+    },
+    {
+      "staff": {
+        "voice": "{code} متوفر النرجس 450 للحبة"
+      },
+      "expect": {
+        "reply": false,
+        "staff_must": [
+          "أأبلّغ العميل|نعم، أبلغه|\\?"
+        ]
+      }
+    },
+    {
+      "staff": {
+        "button": "cf-yes"
+      },
+      "expect": {
+        "reply": true,
+        "reply_must": [
+          "450"
+        ]
+      }
+    }
+  ],
+  "final": {
+    "requests": [
+      {
+        "status": "answered",
+        "price": {
+          "amount": 450,
+          "unit": "piece"
+        }
+      }
+    ]
+  }
+}

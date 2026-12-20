@@ -1,0 +1,38 @@
+{
+  "name": "09-staff-quote-unavailable",
+  "tags": [
+    "staff"
+  ],
+  "steps": [
+    {
+      "customer": "كفرات دنلوب 265/50R22 في النرجس",
+      "expect": {
+        "tools": [
+          "submit_availability_request"
+        ]
+      }
+    },
+    {
+      "staff": {
+        "quote": "غير متوفر"
+      },
+      "expect": {
+        "reply": true,
+        "reply_must": [
+          "غير متوفر|ما (هي |هو )?متوفر|للأسف|ما لقينا|مو متوفر"
+        ],
+        "reply_must_not": [
+          "ريال"
+        ]
+      }
+    }
+  ],
+  "final": {
+    "requests": [
+      {
+        "status": "answered",
+        "reply_status": "unavailable"
+      }
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "name": "30-human-takeover-then-return",
+  "tags": [
+    "critical",
+    "takeover"
+  ],
+  "steps": [
+    {
+      "customer": "هلا",
+      "expect": {
+        "reply": true
+      }
+    },
+    {
+      "human_echo": "هلا فيك، معك احمد من الفرع"
+    },
+    {
+      "customer": "ابي اسأل عن كفرات",
+      "expect": {
+        "reply": false
+      }
+    },
+    {
+      "advance_hours": 9
+    },
+    {
+      "customer": "كفرات دنلوب 265/50R22 في النرجس",
+      "expect": {
+        "reply": true,
+        "tools": [
+          "submit_availability_request"
+        ]
+      }
+    }
+  ],
+  "final": {
+    "requests": [
+      {
+        "category": "tires",
+        "size": "265/50R22"
+      }
+    ]
+  }
+}

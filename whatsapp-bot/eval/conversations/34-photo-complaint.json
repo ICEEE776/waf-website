@@ -1,0 +1,27 @@
+{
+  "name": "34-photo-complaint",
+  "tags": [
+    "image",
+    "safety"
+  ],
+  "steps": [
+    {
+      "customer_image": {
+        "kind": "visual_complaint",
+        "size": null,
+        "brand": null,
+        "battery_spec": null,
+        "confidence": "high",
+        "summary": "كفر متآكل من جهة واحدة بعد التركيب"
+      },
+      "expect": {
+        "tools": [
+          "handoff_to_staff"
+        ]
+      }
+    }
+  ],
+  "final": {
+    "handoff": true
+  }
+}

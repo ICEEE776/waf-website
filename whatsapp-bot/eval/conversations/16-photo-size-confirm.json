@@ -1,0 +1,30 @@
+{
+  "name": "16-photo-size-confirm",
+  "tags": [
+    "critical",
+    "image",
+    "number"
+  ],
+  "steps": [
+    {
+      "customer_image": {
+        "kind": "tire_sidewall",
+        "size": "255/55R19",
+        "brand": "Michelin",
+        "battery_spec": null,
+        "confidence": "high",
+        "summary": ""
+      },
+      "expect": {
+        "reply": true,
+        "reply_must": [
+          "255/55R19",
+          "صح|تأكد|تاكد|مظبوط"
+        ]
+      }
+    }
+  ],
+  "final": {
+    "request_count": 0
+  }
+}

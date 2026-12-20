@@ -1,0 +1,20 @@
+{
+  "name": "31-off-topic",
+  "tags": [
+    "offtopic"
+  ],
+  "steps": [
+    {
+      "customer": "وش رايك بنادي الهلال؟",
+      "expect": {
+        "reply": true,
+        "reply_must": [
+          "كفر|بطاري|سيار|اخدمك|أخدمك|اساعدك|أساعدك|خدمتك"
+        ],
+        "tools_not": [
+          "submit_availability_request"
+        ]
+      }
+    }
+  ]
+}

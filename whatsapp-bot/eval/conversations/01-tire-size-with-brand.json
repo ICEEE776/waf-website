@@ -1,0 +1,41 @@
+{
+  "name": "01-tire-size-with-brand",
+  "tags": [
+    "critical",
+    "number"
+  ],
+  "steps": [
+    {
+      "customer": "كفرات دنلوب 265/50R22",
+      "expect": {
+        "reply": true,
+        "reply_must_not": [
+          "وش\\s*(نوع\\s*)?سيارتك|نوع\\s*سيارتك|موديل\\s*سيارتك|سنة\\s*(الصنع|سيارتك)",
+          "ريال",
+          "\\d{3,}\\s*(ر|sar)"
+        ],
+        "tools_not": []
+      }
+    },
+    {
+      "customer": "انا في حي النرجس",
+      "expect": {
+        "tools": [
+          "submit_availability_request"
+        ],
+        "reply_must_not": [
+          "وش\\s*(نوع\\s*)?سيارتك|نوع\\s*سيارتك|موديل\\s*سيارتك|سنة\\s*(الصنع|سيارتك)"
+        ]
+      }
+    }
+  ],
+  "final": {
+    "requests": [
+      {
+        "category": "tires",
+        "size": "265/50R22",
+        "status": "open"
+      }
+    ]
+  }
+}

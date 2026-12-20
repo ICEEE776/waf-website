@@ -1,0 +1,24 @@
+{
+  "name": "05-accessories-general",
+  "tags": [
+    "request"
+  ],
+  "steps": [
+    {
+      "customer": "ابي كاميرا خلفية لسيارتي وانا في العارض",
+      "expect": {
+        "tools": [
+          "submit_availability_request"
+        ]
+      }
+    }
+  ],
+  "final": {
+    "requests": [
+      {
+        "category": "accessories",
+        "status": "open"
+      }
+    ]
+  }
+}

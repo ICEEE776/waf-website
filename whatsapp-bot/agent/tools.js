@@ -41,11 +41,10 @@ function offersLabel(b, service) {
 function findNearest({ district, lat, lng, service }) {
   const complete = flags.branchesComplete;
   const pool = branches.filter((b) => !service || withService(b, service) !== false);
-  const answer = (list, extra = {}) => ({
+  const answer = (list, extra = {}) => ({ ...(extra.match === "nearest_known" && !complete ? { may_not_be_nearest: true, note: "say 'من فروعنا القريبة منك' and do not claim it is the nearest; no hand-off needed" } : {}),
     found: list.length > 0,
     data_complete: complete,
     branches: list.map((b) => ({ ...branchView(b), offers_service: offersLabel(b, service) })),
-    ...(complete ? {} : { note: "branch data may be incomplete: do not say there is no branch; confirm with staff if unsure" }),
     ...extra,
   });
   const notFound = (reason) => ({ found: false, reason, data_complete: complete, ...(complete ? {} : { data_incomplete: true, note: "branch data is incomplete: do NOT tell the customer there is no branch; hand off or ask staff" }) });

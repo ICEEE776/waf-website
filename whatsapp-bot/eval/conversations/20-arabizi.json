@@ -1,0 +1,25 @@
+{
+  "name": "20-arabizi",
+  "tags": [
+    "dialect"
+  ],
+  "steps": [
+    {
+      "customer": "salam abi kafarat 205/55R16 fi al narjis",
+      "expect": {
+        "reply": true,
+        "tools": [
+          "submit_availability_request"
+        ]
+      }
+    }
+  ],
+  "final": {
+    "requests": [
+      {
+        "category": "tires",
+        "size": "205/55R16"
+      }
+    ]
+  }
+}
