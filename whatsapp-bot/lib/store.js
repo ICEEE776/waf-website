@@ -6,7 +6,7 @@
 import { createClient } from "@supabase/supabase-js";
 import { config } from "./config.js";
 
-const memory = { sessions: new Map(), seen: new Set(), hits: new Map(), locks: new Map() };
+const memory = { sessions: new Map(), seen: new Set(), hits: new Map(), locks: new Map(), messages: [] };
 
 let db = null;
 if (config.supabaseUrl && config.supabaseKey) {
@@ -64,7 +64,11 @@ export async function saveSession(phone, state, profileName) {
 
 /* Every message in and out. */
 export async function logMessage({ phone, direction, waMessageId = null, type, body = null, payload = null, role = null }) {
-  if (!db) return;
+  if (!db) {
+    memory.messages.push({ phone, direction, type, body, role, created_at: new Date().toISOString() });
+    if (memory.messages.length > 5000) memory.messages.splice(0, 1000);
+    return;
+  }
   await safe("logMessage", async () => {
     const { error } = await db.from("wa_messages").insert({
       phone,
@@ -159,10 +163,25 @@ export async function withLock(phone, fn) {
   }
 }
 
+/* Last n saved messages of a customer, oldest first: [{ role, direction, type, body, created_at }].
+   role: customer | agent | staff_human | system | draft (old rows without role: customer for "in", agent for "out"). */
+export async function recentMessages(phone, n = 30) {
+  const norm = (r) => ({ ...r, role: r.role ?? (r.direction === "in" ? "customer" : "agent") });
+  if (!db) return memory.messages.filter((m) => m.phone === phone).slice(-n).map(norm);
+  const rows = await safe("recentMessages", async () => {
+    let res = await db.from("wa_messages").select("direction,type,body,role,created_at").eq("phone", phone).order("id", { ascending: false }).limit(n);
+    if (res.error) res = await db.from("wa_messages").select("direction,type,body,created_at").eq("phone", phone).order("id", { ascending: false }).limit(n);
+    if (res.error) throw res.error;
+    return res.data;
+  });
+  return (rows ?? []).reverse().map(norm);
+}
+
 /* Tests only. */
 export function _resetMemory() {
   memory.sessions.clear();
   memory.seen.clear();
   memory.hits.clear();
   memory.locks.clear();
+  memory.messages.length = 0;
 }

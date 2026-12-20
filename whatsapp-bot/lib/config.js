@@ -38,6 +38,21 @@ export const config = {
   agentHistoryN: Number(env.AGENT_HISTORY_N || 30),
   humanTakeoverSilenceH: Number(env.HUMAN_TAKEOVER_SILENCE_H || 8),
   cronSecret: env.CRON_SECRET ?? "",
+  agentTurnTimeoutMs: Number(env.AGENT_TURN_TIMEOUT_MS || 45000),
+
+  /* Model ids: always from the environment, never guessed in code. */
+  modelAgent: env.OPENAI_MODEL_AGENT ?? "",
+  modelFast: env.OPENAI_MODEL_FAST ?? "",
+  modelVision: env.OPENAI_MODEL_VISION ?? "",
+  modelTranscribe: env.OPENAI_MODEL_TRANSCRIBE ?? "",
+  voiceMaxSec: Number(env.VOICE_MAX_SEC || 120),
+
+  /* Cost limits (USD), set by the owner. Empty = no limit enforced. Prices per 1M tokens, also from the owner. */
+  budgetDaily: env.AGENT_DAILY_BUDGET_USD ? Number(env.AGENT_DAILY_BUDGET_USD) : null,
+  budgetMonthly: env.AGENT_MONTHLY_BUDGET_USD ? Number(env.AGENT_MONTHLY_BUDGET_USD) : null,
+  budgetPerConversation: env.AGENT_MAX_COST_PER_CONVERSATION_USD ? Number(env.AGENT_MAX_COST_PER_CONVERSATION_USD) : null,
+  priceInPerM: env.AGENT_PRICE_IN_PER_1M_USD ? Number(env.AGENT_PRICE_IN_PER_1M_USD) : null,
+  priceOutPerM: env.AGENT_PRICE_OUT_PER_1M_USD ? Number(env.AGENT_PRICE_OUT_PER_1M_USD) : null,
 
   /* DRY_RUN=1: print outgoing WhatsApp messages instead of sending them (local tests). */
   dryRun: env.DRY_RUN === "1",

@@ -1,6 +1,7 @@
 /* Local test mode: chat with the bot in the terminal, no Meta account needed.
 
-     npm run chat                      (keyword rules, no API key needed)
+     npm run chat                      (old bot: keyword rules, no API key needed)
+     npm run chat -- --agent           (the agent; needs OPENAI_API_KEY + OPENAI_MODEL_* in .env)
      OPENAI_API_KEY=... npm run chat     (real AI understanding)
 
    Type a message like a customer. Special commands:
@@ -12,6 +13,10 @@
 import readline from "node:readline";
 
 const { handleIncoming } = await import("../lib/bot.js");
+const store = await import("../lib/store.js");
+const { createAgentHandler } = await import("../agent/handler.js");
+const AGENT = process.argv.includes("--agent");
+const agentHandle = AGENT ? createAgentHandler({ onFallback: ({ reason }) => console.log(`   (fallback: ${reason})`) }) : null;
 const { config } = await import("../lib/config.js");
 const { aiProvider } = await import("../lib/nlu.js");
 
@@ -50,7 +55,13 @@ for await (const line of rl) {
     phone = `9665${Math.floor(10000000 + Math.random() * 89999999)}`;
     console.log("(new customer)");
   } else if (text) {
-    const replies = await handleIncoming({ phone, profileName: "Test", message: toMessage(text) });
+    let replies;
+    if (AGENT) {
+      const m = toMessage(text);
+      await store.logMessage({ phone, direction: "in", type: m.type, body: m.text?.body ?? text, role: "customer" });
+      replies = await agentHandle({ phone, jobs: [], profileName: "Test" });
+      for (const r of replies) await store.logMessage({ phone, direction: "out", type: r.type, body: r.text?.body ?? null, role: "agent" });
+    } else replies = await handleIncoming({ phone, profileName: "Test", message: toMessage(text) });
     if (!replies.length) console.log("\n🤖 (silent: chat is with staff — type القائمة to return)");
     replies.forEach(show);
   }

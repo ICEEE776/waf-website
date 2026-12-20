@@ -1,0 +1,23 @@
+/* Glue between the worker and the agent loop: turns a finished run into WhatsApp messages. */
+
+import { runAgent } from "./loop.js";
+import { setAgentHandler, SAFE_REPLY } from "./worker.js";
+import { defaultLlm } from "./llm.js";
+
+const text = (body) => ({ type: "text", text: { body, preview_url: false } });
+
+/* deps: { llm, hooks, suggester, onFallback({ phone, reason, run }) , onRun(run) } */
+export function createAgentHandler(deps = {}) {
+  const llm = deps.llm ?? defaultLlm;
+  return async function handle({ phone, jobs, profileName }) {
+    const run = await runAgent({ phone, llm, suggester: deps.suggester, hooks: deps.hooks });
+    await deps.onRun?.({ phone, run, jobs });
+    if (run.status === "fallback") {
+      await deps.onFallback?.({ phone, reason: run.reason, run, profileName });
+      return [text(SAFE_REPLY)];
+    }
+    return run.texts.map(text);
+  };
+}
+
+export const installAgent = (deps) => setAgentHandler(createAgentHandler(deps));
