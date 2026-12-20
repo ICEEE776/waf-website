@@ -17,7 +17,7 @@ export const defaultHooks = {
   contextNote: requestsNote,
 };
 
-const text = (body) => ({ type: "text", text: { body, preview_url: false } });
+const text = (body) => ({ type: "text", text: { body, preview_url: true } });
 
 /* deps: { llm, hooks, suggester, onRun(info), onFallback(info) } (all optional). */
 export function createAgentHandler(deps = {}) {
