@@ -80,7 +80,7 @@ export function alertText(req) {
     p.district && `الحي: ${p.district}`,
     `العميل: wa.me/${req.phone}`,
     "",
-    `رد بالأزرار، أو اكتب: ${req.code} متوفر النرجس 450 للحبة`,
+    `تواصل مع العميل مباشرة عبر الرابط أعلاه، أو رد بالأزرار، أو اكتب: ${req.code} متوفر النرجس 450 للحبة`,
   ].filter((x) => x !== null && x !== undefined && x !== false).join("\n");
 }
 

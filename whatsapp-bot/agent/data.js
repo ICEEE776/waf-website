@@ -28,10 +28,10 @@ export const flags = {
 /* Tests can flip the flags. */
 export const _setFlags = (f) => Object.assign(flags, f);
 
+/* The customer-service number is deliberately NOT exposed: customers are never sent to a staff line, staff contact them. */
 export const contacts = () => ({
-  customer_service: site.contact.customerService.display,
   roadside: site.contact.roadside.display,
 });
 
 /* Phones the agent may say: only these (plus numbers the customer wrote). */
-export const branchPhone = (b) => b.phone || site.contact.customerService.display;
+export const branchPhone = (b) => b.phone || undefined;
