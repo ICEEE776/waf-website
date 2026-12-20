@@ -2,12 +2,13 @@
 
 import { config } from "../lib/config.js";
 import * as store from "../lib/store.js";
+import { sizesIn } from "./guard.js";
 import { createRequest, listRequests, getRequest, updateRequest, setFlag } from "./requests.js";
 import { alertStaff, staffByRole, getChannel, categoryAr, customerServiceNumber } from "./staffchannel.js";
 
 const SIZE = /^\d{3}\/\d{2}R\d{2}$/;
 const latin = (s) => String(s ?? "").replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)));
-const sizeKey = (s) => { const m = latin(s).match(/(\d{3})\s*\/\s*(\d{2})\s*(?:Z?R|-)?\s*(\d{2})/i); return m ? `${m[1]}/${m[2]}R${m[3]}` : null; };
+const sizeKey = (s) => sizesIn(s)[0] ?? null;
 
 const str = (max = 120, min = 0) => ({ type: "string", maxLength: max, ...(min ? { minLength: min } : {}) });
 
@@ -23,7 +24,7 @@ export function requiredFieldsError(a, ctx) {
       a.size = k;
       if (a.size_source === "suggested" && !ctx.round.suggestedSizes.includes(k)) return "a suggested size must come from suggest_size in this same turn";
       if (a.size_source !== "suggested") {
-        const said = [...latin(ctx.customerText ?? "").matchAll(/\d{3}\s*\/\s*\d{2}\s*(?:Z?R|-)?\s*\d{2}/gi)].map((m) => sizeKey(m[0]));
+        const said = sizesIn(ctx.customerText ?? "");
         if (!said.includes(k)) return "that size was not written by the customer: do not invent it; use suggest_size or ask";
       }
     } else a.size_source = undefined;

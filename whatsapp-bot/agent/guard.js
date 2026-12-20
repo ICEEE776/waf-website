@@ -36,7 +36,10 @@ const SUGGESTION_MARK = /(مقترح|اقتراح|أقترح|اقترح|مبدئ
 
 /* ---- number patterns ---- */
 const SIZE_RE = /\b\d{3}\s*\/\s*\d{2}\s*(?:Z?R|-)?\s*\d{2}\b/gi;
-const sizeKey = (s) => { const m = latin(s).match(/(\d{3})\s*\/\s*(\d{2})\s*(?:Z?R|-)?\s*(\d{2})/i); return m ? `${m[1]}/${m[2]}R${m[3]}` : null; };
+/* Sizes as people write or say them: 265/50R22, 265/50 r22, "265 على 50 آر 22" (voice transcripts). */
+const LOOSE_SIZE = /(?<!\d)(\d{3})\s*(?:\/|على|علي)\s*(\d{2})\s*(?:Z?R|آر|ار|-)?\s*(\d{2})(?!\d)/gi;
+export const sizesIn = (text) => [...latin(text).matchAll(LOOSE_SIZE)].map((m) => `${m[1]}/${m[2]}R${m[3]}`);
+const sizeKey = (s) => sizesIn(s)[0] ?? null;
 const TIME_RE = /\b\d{1,2}\s*:\s*\d{2}\b|\b\d{1,2}\s*(?:am|pm|ص|م)\b|الساعة\s*\d{1,2}|\b\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4}\b/gi;
 const MONEY_RE = /(\d[\d,.]*)\s*(?:ريال|ر\.?\s?س|sar|sr|riyals?)|(?:ريال|sar|sr|سعر[^\d]{0,12})\s*(\d[\d,.]*)/gi;
 const PHONE_MIN_DIGITS = 7;
@@ -110,7 +113,7 @@ export function checkReply(reply, facts = {}) {
     rest = rest.replace(m[0], " ");
     const key = sizeKey(m[0]);
     const fromHumans = latin(`${customerText}\n${staffText}`);
-    const humanKeys = [...fromHumans.matchAll(SIZE_RE)].map((x) => sizeKey(x[0]));
+    const humanKeys = sizesIn(fromHumans);
     if (humanKeys.includes(key)) continue;
     if (suggested.includes(key)) {
       if (!SUGGESTION_MARK.test(text)) reasons.push(`suggested size ${key} without suggestion marker`);

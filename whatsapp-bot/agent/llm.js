@@ -16,7 +16,7 @@ import OpenAI from "openai";
 import { config } from "../lib/config.js";
 
 let client = null;
-const getClient = () => (client ??= new OpenAI({ apiKey: config.openaiKey, timeout: 40_000, maxRetries: 1 }));
+export const getClient = () => (client ??= new OpenAI({ apiKey: config.openaiKey, timeout: 40_000, maxRetries: 1 }));
 
 const toInput = (messages) =>
   messages.flatMap((m) => {

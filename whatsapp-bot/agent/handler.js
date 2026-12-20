@@ -3,6 +3,7 @@
 import { runAgent } from "./loop.js";
 import { setAgentHandler, SAFE_REPLY } from "./worker.js";
 import { defaultLlm } from "./llm.js";
+import { enrichJobs } from "./ingest.js";
 import { REQUEST_TOOLS, requestFacts, requestsNote } from "./reqtools.js";
 
 /* The hooks every run gets: request tools, what the staff said (for the guard), open requests (for the agent). */
@@ -18,6 +19,7 @@ const text = (body) => ({ type: "text", text: { body, preview_url: false } });
 export function createAgentHandler(deps = {}) {
   const llm = deps.llm ?? defaultLlm;
   return async function handle({ phone, jobs, profileName }) {
+    await enrichJobs(jobs ?? []); // voice notes and photos become text first
     const run = await runAgent({ phone, llm, suggester: deps.suggester, hooks: deps.hooks ?? defaultHooks });
     await deps.onRun?.({ phone, run, jobs });
     if (run.status === "fallback") {

@@ -65,7 +65,7 @@ export async function saveSession(phone, state, profileName) {
 /* Every message in and out. */
 export async function logMessage({ phone, direction, waMessageId = null, type, body = null, payload = null, role = null }) {
   if (!db) {
-    memory.messages.push({ phone, direction, type, body, role, created_at: new Date().toISOString() });
+    memory.messages.push({ phone, direction, waMessageId, wa_message_id: waMessageId, type, body, payload, role, created_at: new Date().toISOString() });
     if (memory.messages.length > 5000) memory.messages.splice(0, 1000);
     return;
   }
@@ -161,6 +161,30 @@ export async function withLock(phone, fn) {
   } finally {
     if (held) await db.from("wa_locks").delete().eq("phone", phone).then(() => {}, () => {});
   }
+}
+
+/* The stored row of one message (payload = the raw Meta message), and a way to replace its text after media was read. */
+export async function getMessageByWaId(waMessageId) {
+  if (!waMessageId) return null;
+  if (!db) return memory.messages.find((m) => m.wa_message_id === waMessageId) ?? null;
+  return safe("getMessageByWaId", async () => {
+    const { data, error } = await db.from("wa_messages").select("id,type,body,payload").eq("wa_message_id", waMessageId).eq("direction", "in").maybeSingle();
+    if (error) throw error;
+    return data;
+  });
+}
+
+export async function setMessageBody(waMessageId, body) {
+  if (!waMessageId) return;
+  if (!db) {
+    const m = memory.messages.find((x) => x.wa_message_id === waMessageId);
+    if (m) m.body = body;
+    return;
+  }
+  await safe("setMessageBody", async () => {
+    const { error } = await db.from("wa_messages").update({ body }).eq("wa_message_id", waMessageId).eq("direction", "in");
+    if (error) throw error;
+  });
 }
 
 /* Last n saved messages of a customer, oldest first: [{ role, direction, type, body, created_at }].

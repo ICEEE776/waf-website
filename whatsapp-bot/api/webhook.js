@@ -13,6 +13,7 @@ import { bootAgent } from "../agent/boot.js";
 import { isStaffPhone } from "../agent/staffchannel.js";
 import { handleStaffMessage } from "../agent/staffpath.js";
 import { defaultLlm } from "../agent/llm.js";
+import { transcribeMessage } from "../agent/media.js";
 
 export async function GET(request) {
   const url = new URL(request.url);
@@ -52,7 +53,7 @@ export async function POST(request) {
       waitUntil(
         Promise.all([
           ...out.phones.map((p) => runPhone(p).catch((e) => console.error("[agent] run failed:", e?.message ?? e))),
-          ...out.staff.map((m) => handleStaffMessage({ message: m, staffPhone: m.from, deps: { llm: defaultLlm } }).catch((e) => console.error("[staff] failed:", e?.message ?? e))),
+          ...out.staff.map((m) => handleStaffMessage({ message: m, staffPhone: m.from, deps: { llm: defaultLlm, transcribe: transcribeMessage } }).catch((e) => console.error("[staff] failed:", e?.message ?? e))),
         ]),
       );
     }
@@ -107,8 +108,7 @@ export async function processPayload(body) {
         if (agentMode) {
           /* Save, queue, reply 200. The agent runs after the response. */
           if (!(await isSilenced(message.from))) markRead(message.id).catch(() => {});
-          await ingestCustomerMessage({ message, profileName: names[message.from] });
-          phonesToRun.add(message.from);
+          if (await ingestCustomerMessage({ message, profileName: names[message.from] })) phonesToRun.add(message.from);
           continue;
         }
         await withLock(message.from, async () => {
