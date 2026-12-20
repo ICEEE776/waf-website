@@ -1,6 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
-    "api/webhook.js": { "maxDuration": 30 }
-  }
+    "api/webhook.js": { "maxDuration": 120 },
+    "api/cron.js": { "maxDuration": 120 }
+  },
+  "crons": [{ "path": "/api/cron", "schedule": "* * * * *" }]
 }
