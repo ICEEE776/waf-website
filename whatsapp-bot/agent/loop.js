@@ -50,6 +50,15 @@ const addUsage = (a, u) => {
   a.calls += 1;
 };
 
+/* A conversation is new when nobody answered this customer in the last 24 hours (or never). Whatever he writes first, the agent then greets and introduces WAF. */
+export function newConversationNote(rows, nowMs = Date.now()) {
+  const answered = rows.filter((r) => r.direction === "out" && r.role !== "draft");
+  const last = answered.at(-1);
+  const t = last?.created_at ? Date.parse(last.created_at) : last ? nowMs : null;
+  const fresh = t != null && nowMs - t < config.newConversationH * 3600_000;
+  return fresh ? "" : "محادثة جديدة مع هذا الزبون: افتح ردك بالترحيب والتعريف بالشركة حسب القاعدة، مهما كانت رسالته الأولى.";
+}
+
 /* hooks: { extraTools(ctx) -> defs, requestFacts(phone) -> { staffPayloadText, prices }, contextNote(phone) -> string }
    Returns { status: "ok" | "fallback", texts, reason?, usage, toolsUsed, guardRejections, tags } */
 export async function runAgent({ phone, llm, suggester = null, hooks = {}, maxToolCalls = config.agentMaxToolCalls, now = Date.now }) {
@@ -69,7 +78,7 @@ export async function runAgent({ phone, llm, suggester = null, hooks = {}, maxTo
   if (!messages.length || messages.at(-1).role !== "user") return result({ status: "ok", reason: "nothing to answer" });
 
   const tags = await inspectInput(lastCustomerText(rows), llm);
-  const note = [await hooks.contextNote?.(phone), tagsNote(tags)].filter(Boolean).join("\n");
+  const note = [newConversationNote(rows), await hooks.contextNote?.(phone), tagsNote(tags)].filter(Boolean).join("\n");
   const turn = [{ role: "user", content: `[سياق المحادثة، للمساعد فقط]\n${note || "لا شيء إضافي."}` }, ...messages];
   tags.usage && addUsage(usage, tags.usage);
 
