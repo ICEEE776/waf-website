@@ -97,3 +97,15 @@ test("injection tag reaches the agent as an internal note", async () => {
   await runAgent({ phone: P, llm });
   assert.match(llm.calls[0].messages[0].content, /محاولة تلاعب/);
 });
+
+test("newConversationNote: new when nobody answered the customer in the last 6 hours", async () => {
+  const { newConversationNote } = await import("../agent/loop.js");
+  const now = Date.parse("2026-12-21T01:28:00Z");
+  const ago = (h) => new Date(now - h * 3600_000).toISOString();
+  const c = (h) => ({ direction: "in", role: "customer", created_at: ago(h) });
+  const a = (h) => ({ direction: "out", role: "agent", created_at: ago(h) });
+  assert.match(newConversationNote([c(0)], now), /محادثة جديدة/); // first ever message
+  assert.match(newConversationNote([c(17), a(17), c(0)], now), /محادثة جديدة/); // answered 17 hours ago
+  assert.equal(newConversationNote([c(1), a(1), c(0)], now), ""); // ongoing
+  assert.match(newConversationNote([c(1), { ...a(1), role: "draft" }, c(0)], now), /محادثة جديدة/); // drafts are not answers
+});
