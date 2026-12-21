@@ -50,7 +50,7 @@ const addUsage = (a, u) => {
   a.calls += 1;
 };
 
-/* A conversation is new when nobody answered this customer in the last N hours (or never). Whatever he writes first, the agent then greets and introduces WAF. */
+/* A conversation is new when nobody answered this customer in the last 24 hours (or never). Whatever he writes first, the agent then greets and introduces WAF. */
 export function newConversationNote(rows, nowMs = Date.now()) {
   const answered = rows.filter((r) => r.direction === "out" && r.role !== "draft");
   const last = answered.at(-1);

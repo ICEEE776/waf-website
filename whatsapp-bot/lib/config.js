@@ -35,7 +35,7 @@ export const config = {
   agentDebounceMs: Number(env.AGENT_DEBOUNCE_MS || 5000),
   agentMaxAttempts: Number(env.AGENT_MAX_ATTEMPTS || 2),
   agentMaxToolCalls: Number(env.AGENT_MAX_TOOL_CALLS || 6),
-  newConversationH: Number(env.AGENT_NEW_CONVERSATION_H) || 6,
+  newConversationH: Number(env.AGENT_NEW_CONVERSATION_H) || 24,
   agentHistoryN: Number(env.AGENT_HISTORY_N || 30),
   humanTakeoverSilenceH: Number(env.HUMAN_TAKEOVER_SILENCE_H || 8),
   cronSecret: env.CRON_SECRET ?? "",
