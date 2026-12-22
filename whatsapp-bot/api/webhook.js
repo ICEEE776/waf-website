@@ -11,7 +11,7 @@ import { ingestCustomerMessage, ingestStaffEcho } from "../agent/ingest.js";
 import { enqueueJob } from "../agent/jobs.js";
 import { isSilenced, runPhone } from "../agent/worker.js";
 import { bootAgent } from "../agent/boot.js";
-import { isStaffPhone } from "../agent/staffchannel.js";
+import { isStaffPhone, retryFailedStatus } from "../agent/staffchannel.js";
 import { handleStaffMessage } from "../agent/staffpath.js";
 import { defaultLlm } from "../agent/llm.js";
 import { transcribeMessage } from "../agent/media.js";
@@ -129,7 +129,13 @@ export async function processPayload(body) {
           phonesToRun.add(message.from);
         }
       }
-      /* value.statuses (sent/delivered/read) are ignored on purpose. */
+      /* Statuses: sent/delivered/read are ignored. A failed staff alert (closed 24h window) is resent as a template. */
+      if (agentMode) {
+        for (const st of value.statuses ?? []) {
+          if (st.status !== "failed" || !(await claimMessage(`${st.id}:failed`))) continue;
+          await retryFailedStatus(st).catch((err) => console.error("[webhook] status retry failed:", err));
+        }
+      }
     }
   }
   return agentMode || shadow ? { phones: [...phonesToRun], staff: staffMessages } : undefined;
