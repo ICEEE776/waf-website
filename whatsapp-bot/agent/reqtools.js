@@ -15,7 +15,11 @@ const sizeKey = (s) => sizesIn(s)[0] ?? null;
 const str = (max = 120, min = 0) => ({ type: "string", maxLength: max, ...(min ? { minLength: min } : {}) });
 
 /* Required fields per category (section 6 of the brief). Returns an error string or null. */
+const westernDigits = (t) => String(t ?? "").replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d));
+
 export function requiredFieldsError(a, ctx) {
+  /* The model sometimes fills car_year with a number of its own. Keep it only with make + model, and only when the customer wrote that year. */
+  if (a.car_year && !(a.car_make && a.car_model && westernDigits(ctx.customerText).includes(String(a.car_year)))) a.car_year = undefined;
   const car = a.car_make && a.car_model && a.car_year;
   if (a.category === "tires") {
     if (!a.size && !car) return "tires need a size, or car_make + car_model + car_year. Ask the customer for what is missing in one message.";
