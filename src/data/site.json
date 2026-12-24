@@ -18,7 +18,7 @@
       "intl": "+966566240110",
       "whatsapp": "966566240110"
     },
-    "email": "support@waf.sa"
+    "email": "info@waf.sa"
   },
   "logo": "/images/brand/waf-logo.webp",
   "footerLogo": "/images/brand/waf-logo.webp",
@@ -28,9 +28,9 @@
     "en": "Founded in 2007"
   },
   "branchCountLabel": {
-    "value": 30,
-    "ar": "أكثر من 30 فرعاً في الرياض",
-    "en": "30+ branches in Riyadh"
+    "value": 20,
+    "ar": "أكثر من 20 فرعاً في الرياض",
+    "en": "20+ branches in Riyadh"
   },
   "social": {
     "instagram": "",

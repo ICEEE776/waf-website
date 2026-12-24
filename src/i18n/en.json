@@ -128,7 +128,7 @@
   "branchesSection": {
     "eyebrow": "OUR BRANCHES",
     "title": "Our branches in Riyadh",
-    "description": "More than 30 branches across Riyadh's neighborhoods, close to you wherever you are.",
+    "description": "More than 20 branches across Riyadh's neighborhoods, close to you wherever you are.",
     "cta": "View all branches",
     "searchPlaceholder": "Search by branch, district or address",
     "searchLabel": "Search branches",
@@ -150,7 +150,7 @@
     "eyebrow": "About us",
     "title": "Taking care of Riyadh's cars since 2007",
     "body": [
-      "WAF Modern is a company specialising in tyres, batteries, oils and car accessories. We started in 2007 and today we have more than 30 branches across Riyadh, so we are always close to you."
+      "WAF Modern is a company specialising in tyres, batteries, oils and car accessories. We started in 2007 and today we have more than 20 branches across Riyadh, so we are always close to you."
     ],
     "logoAlt": "WAF Modern Trading logo",
     "imageAlt": "A WAF Modern technician fitting a tyre next to the mobile service van",
@@ -171,12 +171,12 @@
     "call": "Call us",
     "whatsapp": "WhatsApp",
     "maps": "Our branches on the map",
-    "branchCount": "30+ branches in Riyadh",
+    "branchCount": "20+ branches in Riyadh",
     "toTop": "Back to top",
     "contactLabel": "Ways to reach us",
     "quickLinks": "Quick links",
     "mapsAddress": "Riyadh",
-    "branchCountShort": "30+ branches",
+    "branchCountShort": "20+ branches",
     "eyebrow": "Get in touch",
     "headline": "Wherever you are, we come to you",
     "company": "Company",
@@ -203,7 +203,7 @@
     "description": "WAF Modern Company branches in Riyadh: the services at each branch, open 24 hours, with directions on Google Maps.",
     "eyebrow": "Our branches in Riyadh",
     "heading": "Find your nearest branch",
-    "intro": "30+ branches across Riyadh, close to you wherever you are. See the services at each branch and get directions in one tap.",
+    "intro": "20+ branches across Riyadh, close to you wherever you are. See the services at each branch and get directions in one tap.",
     "statsLabel": "WAF in numbers",
     "statBranches": "branches in Riyadh",
     "statHours": "every branch, open 24 hours",
@@ -268,12 +268,12 @@
   },
   "aboutPage": {
     "title": "About us | WAF Modern Company",
-    "description": "WAF Modern Company: tyres, batteries, oils, alignment and balancing, wheels, accessories and roadside assistance across 30+ branches in Riyadh since 2007.",
+    "description": "WAF Modern Company: tyres, batteries, oils, alignment and balancing, wheels, accessories and roadside assistance across 20+ branches in Riyadh since 2007.",
     "home": "Home",
     "heading": "About us",
     "intro": "Taking care of Riyadh's cars since 2007.",
     "storyTitle": "Our story",
-    "story": "WAF Modern began in 2007 with a clear aim: that every car in Riyadh finds the tyres, batteries, oils and accessories it needs close by. Over the years our network has grown to more than 30 branches across the city.",
+    "story": "WAF Modern began in 2007 with a clear aim: that every car in Riyadh finds the tyres, batteries, oils and accessories it needs close by. Over the years our network has grown to more than 20 branches across the city.",
     "legalNameLabel": "Registered legal name:",
     "offerTitle": "What we offer",
     "whyTitle": "Why WAF",
@@ -281,7 +281,7 @@
       {
         "icon": "map-pin",
         "title": "Close to you",
-        "text": "More than 30 branches across Riyadh."
+        "text": "More than 20 branches across Riyadh."
       },
       {
         "icon": "car-crane",

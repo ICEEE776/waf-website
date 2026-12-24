@@ -1,58 +1,17 @@
 {
-  "_comment": "Single source for branches (home map + list, branches page, WhatsApp bot). Order = number. lat/lng are read from each mapsUrl; null means not read yet: the branch shows in the list with a Directions link, without a map pin. Do not guess coordinates. isMain: true marks the main branch (data only: it does not change the order or how branches are shown). serviceGroups name groups from service-groups.json (which pages each group links to). hours: every day, opens/closes in 24h time (\"24:00\" = open all day); data only, no Schema yet. landmark (optional) is shown before the address. image (optional) is a path under public/; null shows a neutral placeholder. No phone per branch.",
+  "_comment": "Single source for branches (home map + list, branches page, WhatsApp bot). Order = number (the company's own numbering; gaps allowed). mapsUrl null = link not received yet: no Directions button. serviceGroups [] = services not confirmed yet. lat/lng are read from each mapsUrl; null means not read yet: the branch shows in the list with a Directions link, without a map pin. Do not guess coordinates. isMain: true marks the main branch (data only: it does not change the order or how branches are shown). serviceGroups name groups from service-groups.json (which pages each group links to). hours: every day, opens/closes in 24h time (\"24:00\" = open all day); data only, no Schema yet. landmark (optional) is shown before the address. image (optional) is a path under public/; null shows a neutral placeholder. No phone per branch.",
   "branches": [
     {
       "id": "branch-1",
-      "slug": "al-qayrawan",
-      "number": 1,
-      "isMain": true,
-      "district": {
-        "ar": "القيروان",
-        "en": "Al-Qayrawan"
-      },
-      "name": {
-        "ar": "فرع 1 – حي القيروان",
-        "en": "Branch 1 – Al-Qayrawan"
-      },
-      "address": {
-        "ar": "طريق الملك فهد، القيروان، الرياض 13531",
-        "en": "King Fahd Road, Al-Qayrawan, Riyadh 13531"
-      },
-      "mapsUrl": "https://maps.app.goo.gl/P1EHdecM2S6Dhe2y8",
-      "lat": 24.8349213,
-      "lng": 46.6091426,
-      "serviceGroups": [
-        "tires",
-        "batteries",
-        "oils",
-        "balance"
-      ],
-      "hours": {
-        "days": [
-          "Mo",
-          "Tu",
-          "We",
-          "Th",
-          "Fr",
-          "Sa",
-          "Su"
-        ],
-        "opens": "00:00",
-        "closes": "24:00"
-      },
-      "image": null
-    },
-    {
-      "id": "branch-2",
       "slug": "al-arid",
-      "number": 2,
+      "number": 1,
       "district": {
         "ar": "العارض",
         "en": "Al-Arid"
       },
       "name": {
-        "ar": "فرع 2 – حي العارض",
-        "en": "Branch 2 – Al-Arid"
+        "ar": "فرع 1 – حي العارض",
+        "en": "Branch 1 – Al-Arid"
       },
       "landmark": {
         "ar": "محطة بترولي",
@@ -88,27 +47,30 @@
       "image": null
     },
     {
-      "id": "branch-3",
-      "slug": "al-narjis",
-      "number": 3,
+      "id": "branch-2",
+      "slug": "al-qayrawan",
+      "number": 2,
+      "isMain": true,
       "district": {
-        "ar": "النرجس",
-        "en": "Al-Narjis"
+        "ar": "القيروان",
+        "en": "Al-Qayrawan"
       },
       "name": {
-        "ar": "فرع 3 – حي النرجس",
-        "en": "Branch 3 – Al-Narjis"
+        "ar": "فرع 2 – حي القيروان",
+        "en": "Branch 2 – Al-Qayrawan"
       },
       "address": {
-        "ar": "النرجس، الرياض 13336",
-        "en": "Al-Narjis, Riyadh 13336"
+        "ar": "طريق الملك فهد، القيروان، الرياض 13531",
+        "en": "King Fahd Road, Al-Qayrawan, Riyadh 13531"
       },
-      "mapsUrl": "https://maps.app.goo.gl/B4shzv7JXhbLMPfM9",
-      "lat": 24.8809983,
-      "lng": 46.6510006,
+      "mapsUrl": "https://maps.app.goo.gl/P1EHdecM2S6Dhe2y8",
+      "lat": 24.8349213,
+      "lng": 46.6091426,
       "serviceGroups": [
         "tires",
-        "batteries"
+        "batteries",
+        "oils",
+        "balance"
       ],
       "hours": {
         "days": [
@@ -126,16 +88,16 @@
       "image": null
     },
     {
-      "id": "branch-4",
+      "id": "branch-3",
       "slug": "al-dar-al-baida",
-      "number": 4,
+      "number": 3,
       "district": {
         "ar": "الدار البيضاء",
         "en": "Al-Dar Al-Baida"
       },
       "name": {
-        "ar": "فرع 4 – حي الدار البيضاء",
-        "en": "Branch 4 – Al-Dar Al-Baida"
+        "ar": "فرع 3 – حي الدار البيضاء",
+        "en": "Branch 3 – Al-Dar Al-Baida"
       },
       "address": {
         "ar": "3987 محمد رشيد رضا، الرياض 14519",
@@ -166,16 +128,584 @@
       "image": null
     },
     {
+      "slug": "al-qayrawan-4",
+      "mapsUrl": null,
+      "lat": null,
+      "lng": null,
+      "serviceGroups": [],
+      "hours": {
+        "days": [
+          "Mo",
+          "Tu",
+          "We",
+          "Th",
+          "Fr",
+          "Sa",
+          "Su"
+        ],
+        "opens": "00:00",
+        "closes": "24:00"
+      },
+      "image": null,
+      "id": "branch-4",
+      "number": 4,
+      "district": {
+        "ar": "القيروان",
+        "en": "Al-Qayrawan"
+      },
+      "name": {
+        "ar": "فرع 4 – حي القيروان",
+        "en": "Branch 4 – Al-Qayrawan"
+      },
+      "address": {
+        "ar": "شارع ابن جلوي، القيروان، الرياض",
+        "en": "Ibn Jalawi Street, Al-Qayrawan, Riyadh"
+      }
+    },
+    {
+      "slug": "al-qayrawan-5",
+      "mapsUrl": null,
+      "lat": null,
+      "lng": null,
+      "serviceGroups": [],
+      "hours": {
+        "days": [
+          "Mo",
+          "Tu",
+          "We",
+          "Th",
+          "Fr",
+          "Sa",
+          "Su"
+        ],
+        "opens": "00:00",
+        "closes": "24:00"
+      },
+      "image": null,
       "id": "branch-5",
-      "slug": "al-mahdiyah",
       "number": 5,
+      "district": {
+        "ar": "القيروان",
+        "en": "Al-Qayrawan"
+      },
+      "name": {
+        "ar": "فرع 5 – حي القيروان",
+        "en": "Branch 5 – Al-Qayrawan"
+      },
+      "address": {
+        "ar": "طريق الخير، القيروان، الرياض",
+        "en": "Al-Khair Road, Al-Qayrawan, Riyadh"
+      }
+    },
+    {
+      "slug": "al-rimal-6",
+      "mapsUrl": null,
+      "lat": null,
+      "lng": null,
+      "serviceGroups": [],
+      "hours": {
+        "days": [
+          "Mo",
+          "Tu",
+          "We",
+          "Th",
+          "Fr",
+          "Sa",
+          "Su"
+        ],
+        "opens": "00:00",
+        "closes": "24:00"
+      },
+      "image": null,
+      "id": "branch-6",
+      "number": 6,
+      "district": {
+        "ar": "الرمال",
+        "en": "Al-Rimal"
+      },
+      "name": {
+        "ar": "فرع 6 – حي الرمال",
+        "en": "Branch 6 – Al-Rimal"
+      },
+      "address": {
+        "ar": "شارع علي البجادي، الرمال، الرياض",
+        "en": "Ali Al-Bijadi Street, Al-Rimal, Riyadh"
+      }
+    },
+    {
+      "slug": "al-arid-7",
+      "mapsUrl": null,
+      "lat": null,
+      "lng": null,
+      "serviceGroups": [],
+      "hours": {
+        "days": [
+          "Mo",
+          "Tu",
+          "We",
+          "Th",
+          "Fr",
+          "Sa",
+          "Su"
+        ],
+        "opens": "00:00",
+        "closes": "24:00"
+      },
+      "image": null,
+      "id": "branch-7",
+      "number": 7,
+      "district": {
+        "ar": "العارض",
+        "en": "Al-Arid"
+      },
+      "name": {
+        "ar": "فرع 7 – حي العارض",
+        "en": "Branch 7 – Al-Arid"
+      },
+      "address": {
+        "ar": "طريق الأمير بندر، العارض، الرياض",
+        "en": "Prince Bandar Road, Al-Arid, Riyadh"
+      }
+    },
+    {
+      "id": "branch-8",
+      "slug": "al-narjis",
+      "number": 8,
+      "district": {
+        "ar": "النرجس",
+        "en": "Al-Narjis"
+      },
+      "name": {
+        "ar": "فرع 8 – حي النرجس",
+        "en": "Branch 8 – Al-Narjis"
+      },
+      "address": {
+        "ar": "النرجس، الرياض 13336",
+        "en": "Al-Narjis, Riyadh 13336"
+      },
+      "mapsUrl": "https://maps.app.goo.gl/B4shzv7JXhbLMPfM9",
+      "lat": 24.8809983,
+      "lng": 46.6510006,
+      "serviceGroups": [
+        "tires",
+        "batteries"
+      ],
+      "hours": {
+        "days": [
+          "Mo",
+          "Tu",
+          "We",
+          "Th",
+          "Fr",
+          "Sa",
+          "Su"
+        ],
+        "opens": "00:00",
+        "closes": "24:00"
+      },
+      "image": null
+    },
+    {
+      "slug": "al-rimal-9",
+      "mapsUrl": null,
+      "lat": null,
+      "lng": null,
+      "serviceGroups": [],
+      "hours": {
+        "days": [
+          "Mo",
+          "Tu",
+          "We",
+          "Th",
+          "Fr",
+          "Sa",
+          "Su"
+        ],
+        "opens": "00:00",
+        "closes": "24:00"
+      },
+      "image": null,
+      "id": "branch-9",
+      "number": 9,
+      "district": {
+        "ar": "الرمال",
+        "en": "Al-Rimal"
+      },
+      "name": {
+        "ar": "فرع 9 – حي الرمال",
+        "en": "Branch 9 – Al-Rimal"
+      },
+      "address": {
+        "ar": "شارع علي البجادي، الرمال، الرياض",
+        "en": "Ali Al-Bijadi Street, Al-Rimal, Riyadh"
+      }
+    },
+    {
+      "slug": "al-aqiq-10",
+      "mapsUrl": null,
+      "lat": null,
+      "lng": null,
+      "serviceGroups": [],
+      "hours": {
+        "days": [
+          "Mo",
+          "Tu",
+          "We",
+          "Th",
+          "Fr",
+          "Sa",
+          "Su"
+        ],
+        "opens": "00:00",
+        "closes": "24:00"
+      },
+      "image": null,
+      "id": "branch-10",
+      "number": 10,
+      "district": {
+        "ar": "العقيق",
+        "en": "Al-Aqiq"
+      },
+      "name": {
+        "ar": "فرع 10 – حي العقيق",
+        "en": "Branch 10 – Al-Aqiq"
+      },
+      "address": {
+        "ar": "طريق ابن شهيون، العقيق، الرياض",
+        "en": "Ibn Shahyoun Road, Al-Aqiq, Riyadh"
+      }
+    },
+    {
+      "slug": "al-nasiriyah-11",
+      "mapsUrl": null,
+      "lat": null,
+      "lng": null,
+      "serviceGroups": [],
+      "hours": {
+        "days": [
+          "Mo",
+          "Tu",
+          "We",
+          "Th",
+          "Fr",
+          "Sa",
+          "Su"
+        ],
+        "opens": "00:00",
+        "closes": "24:00"
+      },
+      "image": null,
+      "id": "branch-11",
+      "number": 11,
+      "district": {
+        "ar": "الناصرية",
+        "en": "Al-Nasiriyah"
+      },
+      "name": {
+        "ar": "فرع 11 – حي الناصرية",
+        "en": "Branch 11 – Al-Nasiriyah"
+      },
+      "address": {
+        "ar": "طريق الأمير صدام، الناصرية، الرياض",
+        "en": "Prince Saddam Road, Al-Nasiriyah, Riyadh"
+      }
+    },
+    {
+      "id": "branch-12",
+      "slug": "al-yarmouk",
+      "number": 12,
+      "district": {
+        "ar": "اليرموك",
+        "en": "Al-Yarmouk"
+      },
+      "name": {
+        "ar": "فرع 12 – حي اليرموك",
+        "en": "Branch 12 – Al-Yarmouk"
+      },
+      "address": {
+        "ar": "طريق الدمام، اليرموك، الرياض 13243",
+        "en": "Dammam Road, Al-Yarmouk, Riyadh 13243"
+      },
+      "mapsUrl": "https://maps.app.goo.gl/uG1haPzDVst4kxNS7",
+      "lat": 24.8138125,
+      "lng": 46.7745625,
+      "serviceGroups": [
+        "tires",
+        "batteries",
+        "oils",
+        "balance"
+      ],
+      "hours": {
+        "days": [
+          "Mo",
+          "Tu",
+          "We",
+          "Th",
+          "Fr",
+          "Sa",
+          "Su"
+        ],
+        "opens": "00:00",
+        "closes": "24:00"
+      },
+      "image": null
+    },
+    {
+      "slug": "al-yarmouk-13",
+      "mapsUrl": null,
+      "lat": null,
+      "lng": null,
+      "serviceGroups": [],
+      "hours": {
+        "days": [
+          "Mo",
+          "Tu",
+          "We",
+          "Th",
+          "Fr",
+          "Sa",
+          "Su"
+        ],
+        "opens": "00:00",
+        "closes": "24:00"
+      },
+      "image": null,
+      "id": "branch-13",
+      "number": 13,
+      "district": {
+        "ar": "اليرموك",
+        "en": "Al-Yarmouk"
+      },
+      "name": {
+        "ar": "فرع 13 – حي اليرموك",
+        "en": "Branch 13 – Al-Yarmouk"
+      },
+      "address": {
+        "ar": "طريق الدمام، اليرموك، الرياض",
+        "en": "Dammam Road, Al-Yarmouk, Riyadh"
+      }
+    },
+    {
+      "slug": "al-narjis-14",
+      "mapsUrl": null,
+      "lat": null,
+      "lng": null,
+      "serviceGroups": [],
+      "hours": {
+        "days": [
+          "Mo",
+          "Tu",
+          "We",
+          "Th",
+          "Fr",
+          "Sa",
+          "Su"
+        ],
+        "opens": "00:00",
+        "closes": "24:00"
+      },
+      "image": null,
+      "id": "branch-14",
+      "number": 14,
+      "district": {
+        "ar": "النرجس",
+        "en": "Al-Narjis"
+      },
+      "name": {
+        "ar": "فرع 14 – حي النرجس",
+        "en": "Branch 14 – Al-Narjis"
+      },
+      "address": {
+        "ar": "شارع الأمير بندر، النرجس، الرياض",
+        "en": "Prince Bandar Street, Al-Narjis, Riyadh"
+      }
+    },
+    {
+      "slug": "al-narjis-15",
+      "mapsUrl": null,
+      "lat": null,
+      "lng": null,
+      "serviceGroups": [],
+      "hours": {
+        "days": [
+          "Mo",
+          "Tu",
+          "We",
+          "Th",
+          "Fr",
+          "Sa",
+          "Su"
+        ],
+        "opens": "00:00",
+        "closes": "24:00"
+      },
+      "image": null,
+      "id": "branch-15",
+      "number": 15,
+      "district": {
+        "ar": "النرجس",
+        "en": "Al-Narjis"
+      },
+      "name": {
+        "ar": "فرع 15 – حي النرجس",
+        "en": "Branch 15 – Al-Narjis"
+      },
+      "address": {
+        "ar": "شارع الأمير بندر، النرجس، الرياض",
+        "en": "Prince Bandar Street, Al-Narjis, Riyadh"
+      }
+    },
+    {
+      "slug": "al-arid-16",
+      "mapsUrl": null,
+      "lat": null,
+      "lng": null,
+      "serviceGroups": [],
+      "hours": {
+        "days": [
+          "Mo",
+          "Tu",
+          "We",
+          "Th",
+          "Fr",
+          "Sa",
+          "Su"
+        ],
+        "opens": "00:00",
+        "closes": "24:00"
+      },
+      "image": null,
+      "id": "branch-16",
+      "number": 16,
+      "district": {
+        "ar": "العارض",
+        "en": "Al-Arid"
+      },
+      "name": {
+        "ar": "فرع 16 – حي العارض",
+        "en": "Branch 16 – Al-Arid"
+      },
+      "address": {
+        "ar": "طريق الملك فهد، العارض، الرياض",
+        "en": "King Fahd Road, Al-Arid, Riyadh"
+      }
+    },
+    {
+      "slug": "abu-bakr-road-17",
+      "mapsUrl": null,
+      "lat": null,
+      "lng": null,
+      "serviceGroups": [],
+      "hours": {
+        "days": [
+          "Mo",
+          "Tu",
+          "We",
+          "Th",
+          "Fr",
+          "Sa",
+          "Su"
+        ],
+        "opens": "00:00",
+        "closes": "24:00"
+      },
+      "image": null,
+      "id": "branch-17",
+      "number": 17,
+      "district": {
+        "ar": "طريق أبو بكر الصديق",
+        "en": "Abu Bakr Al-Siddiq Road"
+      },
+      "name": {
+        "ar": "فرع 17 – طريق أبو بكر الصديق",
+        "en": "Branch 17 – Abu Bakr Al-Siddiq Road"
+      },
+      "address": {
+        "ar": "طريق أبو بكر الصديق، الرياض",
+        "en": "Abu Bakr Al-Siddiq Road, Riyadh"
+      }
+    },
+    {
+      "slug": "al-rimal-19",
+      "mapsUrl": null,
+      "lat": null,
+      "lng": null,
+      "serviceGroups": [],
+      "hours": {
+        "days": [
+          "Mo",
+          "Tu",
+          "We",
+          "Th",
+          "Fr",
+          "Sa",
+          "Su"
+        ],
+        "opens": "00:00",
+        "closes": "24:00"
+      },
+      "image": null,
+      "id": "branch-19",
+      "number": 19,
+      "district": {
+        "ar": "الرمال",
+        "en": "Al-Rimal"
+      },
+      "name": {
+        "ar": "فرع 19 – حي الرمال",
+        "en": "Branch 19 – Al-Rimal"
+      },
+      "address": {
+        "ar": "طريق الدمام، الرمال، الرياض",
+        "en": "Dammam Road, Al-Rimal, Riyadh"
+      }
+    },
+    {
+      "slug": "al-arid-20",
+      "mapsUrl": null,
+      "lat": null,
+      "lng": null,
+      "serviceGroups": [],
+      "hours": {
+        "days": [
+          "Mo",
+          "Tu",
+          "We",
+          "Th",
+          "Fr",
+          "Sa",
+          "Su"
+        ],
+        "opens": "00:00",
+        "closes": "24:00"
+      },
+      "image": null,
+      "id": "branch-20",
+      "number": 20,
+      "district": {
+        "ar": "العارض",
+        "en": "Al-Arid"
+      },
+      "name": {
+        "ar": "فرع 20 – حي العارض",
+        "en": "Branch 20 – Al-Arid"
+      },
+      "address": {
+        "ar": "طريق الملك عبدالعزيز، العارض، الرياض",
+        "en": "King Abdulaziz Road, Al-Arid, Riyadh"
+      }
+    },
+    {
+      "id": "branch-21",
+      "slug": "al-mahdiyah",
+      "number": 21,
       "district": {
         "ar": "المهدية",
         "en": "Al-Mahdiyah"
       },
       "name": {
-        "ar": "فرع 5 – حي المهدية",
-        "en": "Branch 5 – Al-Mahdiyah"
+        "ar": "فرع 21 – حي المهدية",
+        "en": "Branch 21 – Al-Mahdiyah"
       },
       "address": {
         "ar": "شارع الدهناء، المهدية، الرياض 11241",
@@ -207,30 +737,11 @@
       "image": null
     },
     {
-      "id": "branch-6",
-      "slug": "al-yarmouk",
-      "number": 6,
-      "district": {
-        "ar": "اليرموك",
-        "en": "Al-Yarmouk"
-      },
-      "name": {
-        "ar": "فرع 6 – حي اليرموك",
-        "en": "Branch 6 – Al-Yarmouk"
-      },
-      "address": {
-        "ar": "طريق الدمام، اليرموك، الرياض 13243",
-        "en": "Dammam Road, Al-Yarmouk, Riyadh 13243"
-      },
-      "mapsUrl": "https://maps.app.goo.gl/uG1haPzDVst4kxNS7",
-      "lat": 24.8138125,
-      "lng": 46.7745625,
-      "serviceGroups": [
-        "tires",
-        "batteries",
-        "oils",
-        "balance"
-      ],
+      "slug": "al-mahdiyah-22",
+      "mapsUrl": null,
+      "lat": null,
+      "lng": null,
+      "serviceGroups": [],
       "hours": {
         "days": [
           "Mo",
@@ -244,7 +755,21 @@
         "opens": "00:00",
         "closes": "24:00"
       },
-      "image": null
+      "image": null,
+      "id": "branch-22",
+      "number": 22,
+      "district": {
+        "ar": "المهدية",
+        "en": "Al-Mahdiyah"
+      },
+      "name": {
+        "ar": "فرع 22 – حي المهدية",
+        "en": "Branch 22 – Al-Mahdiyah"
+      },
+      "address": {
+        "ar": "شارع الدهناء، المهدية، الرياض",
+        "en": "Al-Dahna Street, Al-Mahdiyah, Riyadh"
+      }
     }
   ]
 }

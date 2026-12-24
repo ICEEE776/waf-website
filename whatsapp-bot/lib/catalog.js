@@ -30,7 +30,8 @@ export const domains = [...servicePages.pages].sort(byOrder).map((page) => {
 
 export const services = domains.flatMap((d) => d.subServices.map((s) => ({ ...s, domain: d.slug })));
 
-export const branches = branchesFile.branches;
+// The bot only offers branches it can send a map link for; the rest wait for their link.
+export const branches = branchesFile.branches.filter((b) => b.mapsUrl || typeof b.lat === "number");
 
 export const getDomain = (slug) => domains.find((d) => d.slug === slug) ?? null;
 export const getService = (slug) => services.find((s) => s.slug === slug) ?? null;

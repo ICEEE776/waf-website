@@ -43,23 +43,23 @@ const inRiyadh = (lat, lng) => lat > 24.35 && lat < 25.05 && lng > 46.35 && lng 
 const seenSlugs = new Set();
 branches.forEach((branch, i) => {
   const where = `branches.json: "${branch.slug ?? i}"`;
-  for (const key of ["id", "slug", "number", "mapsUrl"]) {
+  for (const key of ["id", "slug", "number"]) {
     if (branch[key] === undefined || branch[key] === null || branch[key] === "") throw new Error(`${where} is missing ${key}`);
   }
   for (const key of ["district", "name", "address"]) {
     if (!branch[key]?.ar || !branch[key]?.en) throw new Error(`${where} needs ${key}.ar and ${key}.en`);
   }
-  if (branch.number !== i + 1) throw new Error(`${where} has number ${branch.number}, expected ${i + 1}`);
+  if (!Number.isInteger(branch.number) || branch.number <= (branches[i - 1]?.number ?? 0)) throw new Error(`${where} numbers must be ascending`);
   if (seenSlugs.has(branch.slug)) throw new Error(`${where} is listed twice`);
   seenSlugs.add(branch.slug);
-  if (!/^https:\/\//.test(branch.mapsUrl)) throw new Error(`${where} mapsUrl must be an https link`);
+  if (branch.mapsUrl !== null && !/^https:\/\//.test(branch.mapsUrl)) throw new Error(`${where} mapsUrl must be an https link`);
   const hasLat = typeof branch.lat === "number";
   const hasLng = typeof branch.lng === "number";
   if (hasLat !== hasLng || (!hasLat && (branch.lat !== null || branch.lng !== null))) {
     throw new Error(`${where} needs lat and lng as two numbers, or both null`);
   }
   if (hasLat && !inRiyadh(branch.lat, branch.lng)) throw new Error(`${where} coordinates are outside Riyadh`);
-  if (!Array.isArray(branch.serviceGroups) || !branch.serviceGroups.length) throw new Error(`${where} needs serviceGroups`);
+  if (!Array.isArray(branch.serviceGroups)) throw new Error(`${where} needs serviceGroups`);
   for (const id of branch.serviceGroups) {
     if (!groupById.has(id)) throw new Error(`${where} lists unknown service group "${id}" (add it to service-groups.json)`);
   }
