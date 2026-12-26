@@ -9,17 +9,31 @@ const req = { code: 7, category: "tires", phone: "966500000001", payload: { size
 
 test("alert carries district, quantity, service and the customer's own notes", () => {
   const t = alertText(req);
-  for (const part of ["الحي: النرجس", "الكمية: 4", "الماركة: جودير", "الخدمة: مساعدة على الطريق", "تفاصيل: مصنوع خلال آخر 12 شهراً", "wa.me/966500000001"]) assert.ok(t.includes(part), part);
+  for (const part of ["عميل في حي النرجس يبغى إطارات", "مقاس 265/50R22", "ماركة جودير", "العدد 4", "لسيارة مرسيدس", "ويفضّل مساعدة على الطريق", "ملاحظات العميل: مصنوع خلال آخر 12 شهراً", "wa.me/966500000001"]) assert.ok(t.includes(part), part);
 });
 
 test("template text drops the buttons footer, keeps the details", () => {
   const b = templateBody(alertText(req));
   assert.ok(!b.includes("رد بالأزرار"));
-  assert.ok(b.includes("wa.me/966500000001") && b.includes("الحي: النرجس"));
+  assert.ok(b.includes("wa.me/966500000001") && b.includes("في حي النرجس"));
 });
 
 test("submit tool takes service (branch, roadside, staff) and notes", () => {
   const props = REQUEST_TOOLS.find((t) => t.name === "submit_availability_request").parameters.properties;
   assert.deepEqual(props.service.enum, ["branch", "roadside", "staff"]);
   assert.ok(props.notes);
+});
+
+test("quantity and tyre size the customer did not write are dropped", async () => {
+  const { requiredFieldsError } = await import("../agent/reqtools.js");
+  const a = { category: "oils", product_description: "زيت 5W-30", qty: 1, size: "5W/30", size_source: "customer" };
+  assert.equal(requiredFieldsError(a, { customerText: "سيارة كامري 2026 5W/30 وعندي سيارة وحده", round: { suggestedSizes: [] } }), null);
+  assert.equal(a.qty, undefined);
+  assert.equal(a.size, undefined);
+  const b = { category: "oils", product_description: "زيت", qty: 4 };
+  requiredFieldsError(b, { customerText: "ابغى 4 لتر", round: { suggestedSizes: [] } });
+  assert.equal(b.qty, 4);
+  const c = { category: "tires", size: "265/50R22", size_source: "customer", qty: 4 };
+  requiredFieldsError(c, { customerText: "ابغى طقم 265/50R22", round: { suggestedSizes: [] } });
+  assert.equal(c.qty, 4);
 });

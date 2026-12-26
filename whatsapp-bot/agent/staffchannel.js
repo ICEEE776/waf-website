@@ -88,25 +88,31 @@ export const setChannel = (c) => void (channel = c ?? whatsappStaffChannel);
 const CATEGORY_AR = { tires: "إطارات", batteries: "بطاريات", oils: "زيوت", accessories: "زينة" };
 export const categoryAr = (c) => CATEGORY_AR[c] ?? c;
 
-const SERVICE_AR = { branch: "زيارة الفرع", roadside: "مساعدة على الطريق", staff: "يرتب معه الموظف" };
+const SERVICE_PHRASE = { branch: "ويفضّل زيارة أقرب فرع", roadside: "ويفضّل مساعدة على الطريق", staff: "ويبغى الموظف يرتب معه" };
 
+/* One readable sentence for the staff member, then the customer's link. */
 export function alertText(req) {
   const p = req.payload ?? {};
   const car = [p.car_make, p.car_model, p.car_year].filter(Boolean).join(" ");
-  const sizeLine = p.size ? `${p.size}${p.size_source === "suggested" ? " ⚠️ مقترح من المساعد، غير مؤكد" : p.size_source === "photo" ? " (من صورة العميل)" : ""}` : null;
+  const flag = p.size_source === "suggested" ? " (مقاس مقترح من المساعد، غير مؤكد)" : p.size_source === "photo" ? " (من صورة العميل)" : "";
+  const brand = p.brand && !String(p.product_description ?? "").includes(p.brand) ? p.brand : null;
+  const what = {
+    tires: ["إطارات", p.size && `مقاس ${p.size}${flag}`, brand && `ماركة ${brand}`, p.qty && `العدد ${p.qty}`],
+    batteries: ["بطارية", p.battery_spec, brand && `ماركة ${brand}`, p.qty && `العدد ${p.qty}`],
+    oils: [p.product_description || "زيت", brand && `ماركة ${brand}`, p.qty && `الكمية ${p.qty}`],
+    accessories: [p.product_description || "زينة", brand && `ماركة ${brand}`, p.qty && `العدد ${p.qty}`],
+  }[req.category] ?? [categoryAr(req.category), p.product_description];
+  const parts = [what.filter(Boolean).join("، ")];
+  if (req.category === "tires" && p.product_description) parts.push(p.product_description);
+  const sentence = [
+    `عميل${p.district ? ` في حي ${p.district}` : ""} يبغى ${parts.filter(Boolean).join("، ")}`,
+    car && `، لسيارة ${car}`,
+    p.service && SERVICE_PHRASE[p.service],
+  ].filter(Boolean).join(" ").replace(" ،", "،");
   return [
-    `🔔 طلب توفر رقم ${req.code}`,
-    `الفئة: ${categoryAr(req.category)}`,
-    sizeLine && `المقاس: ${sizeLine}`,
-    p.product_description && `المنتج: ${p.product_description}`,
-    p.battery_spec && `مواصفة البطارية: ${p.battery_spec}`,
-    p.brand && `الماركة: ${p.brand}`,
-    p.qty && `الكمية: ${p.qty}`,
-    car && `السيارة: ${car}`,
-    p.district && `الحي: ${p.district}`,
-    p.service && `الخدمة: ${SERVICE_AR[p.service] ?? p.service}`,
-    p.notes && `تفاصيل: ${p.notes}`,
-    `العميل: wa.me/${req.phone}`,
+    `🔔 طلب رقم ${req.code}: ${sentence}.`,
+    p.notes && `ملاحظات العميل: ${p.notes}`,
+    `رقم العميل للتواصل المباشر: wa.me/${req.phone}`,
     "",
     `تواصل مع العميل مباشرة عبر الرابط أعلاه، أو رد بالأزرار، أو اكتب: ${req.code} متوفر النرجس 450 للحبة`,
   ].filter((x) => x !== null && x !== undefined && x !== false).join("\n");
