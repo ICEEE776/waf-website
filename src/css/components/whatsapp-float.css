@@ -1,0 +1,52 @@
+/* Floating WhatsApp button: inline-end corner, same accent and pill shape as
+   the site's main buttons. Sits under the header/menu (z-index 1000). */
+.wa-float {
+  position: fixed;
+  z-index: 900;
+  inset-block-end: calc(20px + env(safe-area-inset-bottom));
+  inset-inline-end: calc(20px + env(safe-area-inset-right));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 56px;
+  height: 56px;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: var(--color-ink);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  font-size: var(--fs-body);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.wa-float:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+.wa-float:focus-visible {
+  outline: 2px solid var(--color-white);
+  outline-offset: 3px;
+}
+
+.wa-float-label { display: none; }
+
+@media (min-width: 901px) {
+  .wa-float { padding-inline: 18px 22px; }
+  .wa-float-label { display: inline; }
+}
+
+/* Keep the last footer row clear of the button (all widths) */
+.site-footer { padding-block-end: 64px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .wa-float { transition: none; }
+  .wa-float:hover { transform: none; }
+}
+
+@media print {
+  .wa-float { display: none; }
+}
