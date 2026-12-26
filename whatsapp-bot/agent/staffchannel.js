@@ -29,6 +29,8 @@ export async function getStaff() {
 export const isStaffPhone = async (phone) => (await getStaff()).some((s) => s.phone === digits(phone));
 export const staffByRole = async (role) => (await getStaff()).filter((s) => s.role === role);
 
+/* The template has no buttons, so the "reply with buttons" footer is dropped from its text. */
+export const templateBody = (s) => String(s).replace(/\n\nتواصل مع العميل مباشرة[\s\S]*$/, "");
 const oneLine = (s) => s.replace(/\s*\n\s*/g, " | ").replace(/\s{2,}/g, " ").slice(0, 1000);
 
 async function post(to, message, { template = true } = {}) {
@@ -49,7 +51,7 @@ async function post(to, message, { template = true } = {}) {
 async function sendTemplate(to, body) {
   const res = await sendMessage(to, {
     type: "template",
-    template: { name: config.staffAlertTemplate, language: { code: config.staffAlertTemplateLang || "ar" }, components: [{ type: "body", parameters: [{ type: "text", text: oneLine(body) }] }] },
+    template: { name: config.staffAlertTemplate, language: { code: config.staffAlertTemplateLang || "ar" }, components: [{ type: "body", parameters: [{ type: "text", text: oneLine(templateBody(body)) }] }] },
   });
   if (res?.dryRun) return { ok: true, viaTemplate: true, waMessageId: `dry.${++dry}` };
   if (!res?.ok) return { ok: false };
@@ -86,6 +88,8 @@ export const setChannel = (c) => void (channel = c ?? whatsappStaffChannel);
 const CATEGORY_AR = { tires: "إطارات", batteries: "بطاريات", oils: "زيوت", accessories: "زينة" };
 export const categoryAr = (c) => CATEGORY_AR[c] ?? c;
 
+const SERVICE_AR = { branch: "زيارة الفرع", roadside: "مساعدة على الطريق", staff: "يرتب معه الموظف" };
+
 export function alertText(req) {
   const p = req.payload ?? {};
   const car = [p.car_make, p.car_model, p.car_year].filter(Boolean).join(" ");
@@ -100,6 +104,8 @@ export function alertText(req) {
     p.qty && `الكمية: ${p.qty}`,
     car && `السيارة: ${car}`,
     p.district && `الحي: ${p.district}`,
+    p.service && `الخدمة: ${SERVICE_AR[p.service] ?? p.service}`,
+    p.notes && `تفاصيل: ${p.notes}`,
     `العميل: wa.me/${req.phone}`,
     "",
     `تواصل مع العميل مباشرة عبر الرابط أعلاه، أو رد بالأزرار، أو اكتب: ${req.code} متوفر النرجس 450 للحبة`,
