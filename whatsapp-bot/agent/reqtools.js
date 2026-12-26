@@ -44,7 +44,7 @@ export const REQUEST_TOOLS = [
   ...PROFILE_TOOLS,
   {
     name: "submit_availability_request",
-    description: "Ask the staff whether a product is available and where. Create it only when the required fields for the category are known. After it succeeds tell the customer the request was raised to the specialist staff member who will contact them, with no time and no number.",
+    description: "Raise a customer request to the staff. Create it when the request is ready: the product is clear and you asked for the useful details (district, brand, quantity, tyre manufacture age, oil type, how he wants the service). Put anything else the customer said in notes, in his own words. Never fill a field he did not say. After it succeeds tell the customer the request was raised to the specialist staff member who will contact them, with no time and no number.",
     parameters: {
       type: "object",
       additionalProperties: false,
@@ -61,6 +61,8 @@ export const REQUEST_TOOLS = [
         district: str(60),
         product_description: str(200),
         battery_spec: str(80),
+        service: { type: "string", enum: ["branch", "roadside", "staff"], description: "How the customer wants it: visit a branch, roadside help, or the staff arranges it with him. Only what he said." },
+        notes: str(300),
       },
     },
     async run(a, ctx) {
