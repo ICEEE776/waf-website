@@ -95,17 +95,22 @@ export function alertText(req) {
   const p = req.payload ?? {};
   const car = [p.car_make, p.car_model, p.car_year].filter(Boolean).join(" ");
   const flag = p.size_source === "suggested" ? " (مقاس مقترح من المساعد، غير مؤكد)" : p.size_source === "photo" ? " (من صورة العميل)" : "";
-  const brand = p.brand && !String(p.product_description ?? "").includes(p.brand) ? p.brand : null;
+  const description = String(p.product_description ?? "");
+  const brandName = p.brand && !description.includes(p.brand) ? p.brand : null;
+  const brand = brandName && (/^(أي|اي) ماركة$/.test(brandName) ? brandName : `ماركة ${brandName}`);
+  /* The description often says the quantity already ("4 لتر"). */
+  const qty = p.qty && !new RegExp(`(^|\\s)${p.qty}(\\s|،|$)`).test(description.replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d))) ? p.qty : null;
+  const district = String(p.district ?? "").replace(/^\s*(حي\s+)+/, "").trim();
   const what = {
-    tires: ["إطارات", p.size && `مقاس ${p.size}${flag}`, brand && `ماركة ${brand}`, p.qty && `العدد ${p.qty}`],
-    batteries: ["بطارية", p.battery_spec, brand && `ماركة ${brand}`, p.qty && `العدد ${p.qty}`],
-    oils: [p.product_description || "زيت", brand && `ماركة ${brand}`, p.qty && `الكمية ${p.qty}`],
-    accessories: [p.product_description || "زينة", brand && `ماركة ${brand}`, p.qty && `العدد ${p.qty}`],
+    tires: ["إطارات", p.size && `مقاس ${p.size}${flag}`, brand, qty && `العدد ${qty}`],
+    batteries: ["بطارية", p.battery_spec, brand, qty && `العدد ${qty}`],
+    oils: [p.product_description || "زيت", brand, qty && `الكمية ${qty}`],
+    accessories: [p.product_description || "زينة", brand, qty && `العدد ${qty}`],
   }[req.category] ?? [categoryAr(req.category), p.product_description];
   const parts = [what.filter(Boolean).join("، ")];
   if (req.category === "tires" && p.product_description) parts.push(p.product_description);
   const sentence = [
-    `عميل${p.district ? ` في حي ${p.district}` : ""} يبغى ${parts.filter(Boolean).join("، ")}`,
+    `عميل${district ? ` في حي ${district}` : ""} يبغى ${parts.filter(Boolean).join("، ")}`,
     car && `، لسيارة ${car}`,
     p.service && SERVICE_PHRASE[p.service],
   ].filter(Boolean).join(" ").replace(" ،", "،");

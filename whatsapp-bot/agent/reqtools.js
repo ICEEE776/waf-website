@@ -95,7 +95,8 @@ export const REQUEST_TOOLS = [
       } else console.error("[requests] no primary staff number configured");
       await updateRequest(req.code, { alert_wa_message_ids: ids });
       await setFlag({ ...req, payload: req.payload }, notified ? "alerted" : "alert_failed");
-      return { code: req.code, status: "open", category_ar: categoryAr(a.category), staff_notified: notified, note: "tell the customer you raised the request to the specialist staff member who will contact them, no time promise. Do not give any staff or customer-service number, and do not say whether an alert was delivered." };
+      const branchNote = a.service === "branch" && a.district ? " The customer wants to visit a branch: call find_nearest_branches for his district and include the nearest branch with its map link." : "";
+      return { code: req.code, status: "open", category_ar: categoryAr(a.category), staff_notified: notified, note: `tell the customer you raised the request to the specialist staff member who will contact them, no time promise. Do not give any staff or customer-service number, and do not say whether an alert was delivered.${branchNote}` };
     },
   },
   {

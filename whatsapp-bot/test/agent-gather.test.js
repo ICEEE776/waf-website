@@ -37,3 +37,11 @@ test("quantity and tyre size the customer did not write are dropped", async () =
   requiredFieldsError(c, { customerText: "ابغى طقم 265/50R22", round: { suggestedSizes: [] } });
   assert.equal(c.qty, 4);
 });
+
+test("alert does not repeat the word حي, the quantity, or ماركة", () => {
+  const t = alertText({ code: 10, category: "oils", phone: "966500000001", payload: { district: "حي الوادي", product_description: "زيت مكينة 5W-30، 4 لتر، تغيير مع الفلتر", brand: "أي ماركة", qty: 4 } });
+  assert.ok(t.includes("في حي الوادي") && !t.includes("حي حي"));
+  assert.ok(!t.includes("الكمية 4"));
+  assert.ok(t.includes("أي ماركة") && !t.includes("ماركة أي"));
+  assert.ok(alertText({ code: 11, category: "oils", phone: "9665", payload: { product_description: "زيت 5W-30", qty: 5 } }).includes("الكمية 5"));
+});
