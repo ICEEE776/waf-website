@@ -1,10 +1,11 @@
 /* WAF — Contact links, all from site.json → contact (single source).
    customerService: header, hero, home roadside section, footer, service pages, About, privacy, bot.
-   roadside (the mobile service bus): the roadside-assistance page only. */
+   roadside (the mobile service bus): the roadside-assistance page only.
+   floatingWhatsapp: the floating WhatsApp button on every page only. */
 import site from "./site.json";
 
 const { contact } = site;
-const LINES = ["customerService", "roadside"];
+const LINES = ["customerService", "roadside", "floatingWhatsapp"];
 
 /* Build-time check: each number written three ways must agree, and the old
    temporary number may never come back. */

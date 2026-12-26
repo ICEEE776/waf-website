@@ -16,6 +16,8 @@ import "../css/components/edges.css";
 import "../css/components/listing.css";
 import "../css/components/store.css";
 import "../css/components/home-apple.css";
+import "../css/components/whatsapp-float.css";
+import WhatsappFloat from "../components/whatsapp-float.astro";
 
 import { langs, defaultLang, dirOf, switchLangPath } from "../i18n/index.js";
 import { searchIndexingEnabled } from "../data/indexing.js";
@@ -64,6 +66,7 @@ const ogImage = new URL("/images/og-image.png", Astro.site);
 
   <body>
     <slot />
+    <WhatsappFloat lang={lang} />
     <script>
       import "../js/edges.js";
     </script>

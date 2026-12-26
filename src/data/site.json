@@ -18,6 +18,11 @@
       "intl": "+966566240110",
       "whatsapp": "966566240110"
     },
+    "floatingWhatsapp": {
+      "display": "0560302623",
+      "intl": "+966560302623",
+      "whatsapp": "966560302623"
+    },
     "email": "info@waf.sa"
   },
   "logo": "/images/brand/waf-logo.webp",
