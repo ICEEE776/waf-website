@@ -1,6 +1,6 @@
 /* WAF — Contact links, all from site.json → contact (single source).
-   customerService: header, hero, home roadside section, footer, service pages, About, privacy, bot.
-   roadside (the mobile service bus): the roadside-assistance page only.
+   customerService: header, footer, service pages, About, privacy, bot.
+   roadside (the mobile service bus): every roadside call button (hero mobile-service slide, home roadside section, roadside-assistance page) and the bot.
    floatingWhatsapp: the floating WhatsApp button on every page only. */
 import site from "./site.json";
 
