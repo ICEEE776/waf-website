@@ -17,7 +17,17 @@ const str = (max = 120, min = 0) => ({ type: "string", maxLength: max, ...(min ?
 /* Required fields per category (section 6 of the brief). Returns an error string or null. */
 const westernDigits = (t) => String(t ?? "").replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d));
 
+const NUM_WORDS = { 1: ["واحد"], 2: ["اثنين", "إثنين", "ثنتين"], 3: ["ثلاث", "ثلاثة", "ثلاثه"], 4: ["اربع", "أربع", "اربعة", "أربعة", "اربعه", "طقم"], 5: ["خمس", "خمسة", "خمسه"], 6: ["ست", "ستة", "سته"] };
+/* The customer wrote the quantity: as a standalone number or as a number word. */
+const saidQty = (text, n) => {
+  const t = westernDigits(text);
+  return new RegExp(`(^|[^\\d])${n}([^\\d]|$)`).test(t) || (NUM_WORDS[n] ?? []).some((w) => t.includes(w));
+};
+
 export function requiredFieldsError(a, ctx) {
+  /* Same for the quantity, and the size field belongs to tyres only. */
+  if (a.qty && !saidQty(ctx.customerText, a.qty)) a.qty = undefined;
+  if (a.category !== "tires" && (a.size || a.size_source)) { a.size = undefined; a.size_source = undefined; }
   /* The model sometimes fills car_year with a number of its own. Keep it only with make + model, and only when the customer wrote that year. */
   if (a.car_year && !(a.car_make && a.car_model && westernDigits(ctx.customerText).includes(String(a.car_year)))) a.car_year = undefined;
   const car = a.car_make && a.car_model && a.car_year;

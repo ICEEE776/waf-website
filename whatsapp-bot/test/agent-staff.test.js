@@ -64,7 +64,7 @@ test("FULL SCENARIO: customer asks a size → staff alerted → button answer �
   assert.equal(req.status, "open");
   const alert = sent.find((s) => s.buttons);
   assert.equal(alert.to, STAFF);
-  assert.match(alert.body, new RegExp(`طلب توفر رقم ${req.code}`));
+  assert.match(alert.body, new RegExp(`طلب رقم ${req.code}`));
   assert.match(alert.body, /265\/50R22/);
   assert.deepEqual(alert.buttons.map((b) => b.id), [`av:${req.code}:yes`, `av:${req.code}:no`, `av:${req.code}:me`]);
   assert.equal(customerMsgs.at(-1), "أبشر، أتأكد لك من التوفر وأرجع لك.");
