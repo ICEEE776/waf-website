@@ -38,15 +38,15 @@
     "en": "20+ branches in Riyadh"
   },
   "social": {
-    "instagram": "",
+    "instagram": "https://www.instagram.com/waf_alhadith/",
     "x": "",
-    "tiktok": "",
-    "snapchat": ""
+    "tiktok": "https://www.tiktok.com/@waf_alhadith",
+    "snapchat": "https://www.snapchat.com/add/waf_alhadith"
   },
   "legal": {
     "privacyUrl": "/privacy-policy/",
     "termsUrl": ""
   },
-  "_sample": "social: empty until the real WAF accounts are added (empty values are not shown). legal.termsUrl: empty until the terms page exists (not shown).",
+  "_sample": "social: an empty value is not shown. legal.termsUrl: empty until the terms page exists (not shown).",
   "mapAttribution": "© OpenStreetMap contributors"
 }
