@@ -17,6 +17,13 @@ const RIYADH = [
   [47.1, 25.05],
 ];
 
+/* Pan limit, wider than the basemap: with a tight limit a wide screen cannot
+   zoom out far enough, and the northern and southern pins end up on the edges. */
+const PAN_LIMIT = [
+  [46.0, 24.25],
+  [47.45, 25.15],
+];
+
 const BG = "#181818"; // section background
 const EARTH = "#1f1f1f"; // charcoal land
 const ROAD = "#C2AB95"; // desert titanium
@@ -93,7 +100,7 @@ export async function createMap(host, { lang, strings, branches, onPick, panelSi
     style,
     bounds: boundsOf(branches),
     fitBoundsOptions: { padding: 60 },
-    maxBounds: RIYADH,
+    maxBounds: PAN_LIMIT,
     minZoom: 9,
     maxZoom: 16,
     attributionControl: false,
