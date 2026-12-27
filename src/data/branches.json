@@ -344,9 +344,9 @@
     },
     {
       "slug": "al-aqiq-10",
-      "mapsUrl": null,
-      "lat": null,
-      "lng": null,
+      "mapsUrl": "https://maps.app.goo.gl/7fFfoPpuMcGpkaN1A",
+      "lat": 24.782633,
+      "lng": 46.6245051,
       "serviceGroups": [
         "tires",
         "batteries",
