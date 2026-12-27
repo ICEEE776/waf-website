@@ -5,9 +5,11 @@
 // Each row shows "فرع 3 – حي النرجس"; its detail shows the address and a Directions link (mapsUrl).
 // No per-branch phone, hours or services until real data exists. A branch without
 // coordinates stays in the list and the search, with no map pin.
+// Without a map link the row offers a customer-service call instead of Directions.
 import { getBranches } from "../../data/index.js";
 import { t, pick } from "../../i18n/index.js";
 import { directionsUrl } from "../../js/branch-links.js";
+import { telHref } from "../../data/contact.js";
 import "../../css/components/branches-map.css";
 
 interface Props {
@@ -96,8 +98,10 @@ const strings = {
               <div class="bx-detail" id={`bx-detail-${b.slug}`} hidden>
                 <p class="bx-address">{b.address}</p>
                 <div class="bx-actions">
-                  {b.directions && (
+                  {b.directions ? (
                     <a class="bx-btn bx-btn--primary" href={b.directions} target="_blank" rel="noopener">{tx.directions}</a>
+                  ) : (
+                    <a class="bx-btn" href={telHref("customerService")}>{tx.callUs}</a>
                   )}
                 </div>
               </div>
