@@ -3,6 +3,7 @@
    Flags: whatsapp-bot/data/meta.json (branches_complete, hours_verified; both false by default). */
 
 import fs from "node:fs";
+import servicePages from "../../src/data/service-pages.json" with { type: "json" };
 import { branches as siteBranches, site } from "../lib/catalog.js";
 
 const dataDir = new URL("../data/", import.meta.url);
@@ -27,6 +28,9 @@ export const flags = {
 
 /* Tests can flip the flags. */
 export const _setFlags = (f) => Object.assign(flags, f);
+
+/* Where and when roadside help runs, in the words of its service page. */
+export const roadsideCoverage = servicePages.pages.flatMap((p) => p.sections ?? []).find((s) => s.id === "coverage")?.blocks?.[0]?.text?.ar;
 
 /* The customer-service number is deliberately NOT exposed: customers are never sent to a staff line, staff contact them. */
 export const contacts = () => ({
