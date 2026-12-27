@@ -604,8 +604,8 @@
     {
       "slug": "abu-bakr-road-17",
       "mapsUrl": "https://maps.app.goo.gl/eG3Wr3svPp2iWXRr9",
-      "lat": null,
-      "lng": null,
+      "lat": 24.9104864,
+      "lng": 46.6201589,
       "serviceGroups": [
         "tires",
         "batteries",
