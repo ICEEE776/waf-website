@@ -39,7 +39,7 @@ test("guard failing twice: safe reply, hand-off to staff, owner alert, and the b
   assert.match(out[0].text.body, /وصلتني رسالتك/);
   assert.doesNotMatch(JSON.stringify(out), /300/);
   assert.ok(sent.some((s) => s.to === "966511111111" && /تحويل من مساعد واف/.test(s.body)), "staff handed the chat");
-  assert.equal((await store.getSession(P)).agentSilentUntil > Date.now(), true, "agent goes quiet");
+  assert.equal((await store.getSession(P)).agentSilentUntil, undefined, "agent keeps answering");
   assert.equal(runs._runs()[0].status, "fallback");
   assert.ok(runs._runs()[0].guard.length === 2);
 });

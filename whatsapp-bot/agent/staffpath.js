@@ -72,9 +72,6 @@ export async function handleStaffMessage({ message, staffPhone, deps = {} }) {
     const [kind, , act] = (input.id ?? "").split(":");
     if (kind === "av" && act === "me") {
       await setFlag(req, "staff_takeover");
-      const s = (await store.getSession(req.phone)) ?? {};
-      s.agentSilentUntil = Date.now() + 8 * 3600_000;
-      await store.saveSession(req.phone, s);
       return say(staffPhone, `تمام، الطلب ${code} عليك. العميل: wa.me/${req.phone}`);
     }
     if (req.status === "cancelled") return say(staffPhone, `الطلب ${code} أُلغي من العميل.`);
