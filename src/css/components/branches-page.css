@@ -629,3 +629,16 @@
     transition: none;
   }
 }
+
+/* No map link yet: an outlined "call us" button instead of Directions */
+.bd-directions--call {
+  background: transparent;
+  border: 1px solid var(--color-accent);
+  color: var(--color-accent);
+}
+
+.bd-directions--call:hover,
+.bd-directions--call:focus-visible {
+  background: var(--color-accent);
+  color: #181818;
+}
