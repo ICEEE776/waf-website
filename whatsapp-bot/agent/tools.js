@@ -71,6 +71,9 @@ function findNearest({ district, lat, lng, service }) {
   return answer([bySlug(first), second && bySlug(second)].filter(Boolean), { match: "nearest_known", ...(complete ? {} : { nearest_among_known_branches_only: true }) });
 }
 
+/* Coordinates count only when the customer shared them: the model must never place him on the map itself. */
+const shared = (text, lat, lng) => [...String(text).matchAll(/lat=(-?\d+(?:\.\d+)?) lng=(-?\d+(?:\.\d+)?)/g)].some((m) => Math.abs(m[1] - lat) < 0.001 && Math.abs(m[2] - lng) < 0.001);
+
 const serviceProp = { type: "string", enum: SERVICE_SLUGS, description: "service or service-area slug" };
 
 export const TOOL_DEFS = [
@@ -87,7 +90,13 @@ export const TOOL_DEFS = [
         service: serviceProp,
       },
     },
-    run: (a) => {
+    run: (input, ctx) => {
+      let a = input;
+      if ((a.lat !== undefined || a.lng !== undefined) && typeof ctx?.customerText === "string" && !shared(ctx.customerText, a.lat, a.lng)) {
+        const { lat, lng, ...rest } = a;
+        if (!rest.district?.trim()) return { error: "the customer did not share a location: pass the district he named, never coordinates" };
+        a = rest;
+      }
       const hasPoint = a.lat !== undefined || a.lng !== undefined;
       if (hasPoint && (a.lat === undefined || a.lng === undefined)) return { error: "lat and lng must be given together" };
       if (!hasPoint && !a.district?.trim()) return { error: "give a district or lat+lng" };
