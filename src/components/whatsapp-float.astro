@@ -1,5 +1,5 @@
 ---
-// Floating WhatsApp button on every page. Number: site.json → contact.floatingWhatsapp.
+// Floating WhatsApp button on every page. Number: site.json → contact.whatsappAgent.
 import Icon from "./Icon.astro";
 import { whatsappHref } from "../data/contact.js";
 import { t } from "../i18n/index.js";
@@ -11,7 +11,7 @@ interface Props {
 const tx = t(Astro.props.lang).footer;
 ---
 
-<a class="wa-float" href={whatsappHref("floatingWhatsapp")} target="_blank" rel="noopener" aria-label={tx.whatsappFloat}>
+<a class="wa-float" href={whatsappHref()} target="_blank" rel="noopener" aria-label={tx.whatsappFloat}>
   <Icon name="brand-whatsapp" size={28} />
   <span class="wa-float-label" aria-hidden="true">{tx.whatsapp}</span>
 </a>

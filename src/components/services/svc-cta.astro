@@ -1,7 +1,7 @@
 ---
 // Closing "get in touch" block. Numbers come from site.json → contact (src/data/contact.js).
-// Default: customer-service WhatsApp + branches. line="roadside" (roadside-assistance page only):
-// the mobile bus's call + WhatsApp.
+// Default: WhatsApp (the agent) + branches. line="roadside" (roadside-assistance page only):
+// the mobile bus's call + the same WhatsApp.
 import { whatsappHref, telHref, phoneOf } from "../../data/contact.js";
 import { t, localizePath } from "../../i18n/index.js";
 
@@ -26,7 +26,7 @@ const [before, after] = (tx.ctaRoadsideText as string).split("{phone}");
     )}
     <div class="svc-cta-actions">
       {roadside && <a class="svc-pill svc-pill--accent" href={telHref("roadside")}>{tx.ctaCallBus}</a>}
-      <a class:list={["svc-pill", roadside ? "svc-pill--ghost" : "svc-pill--accent"]} href={whatsappHref(line)} target="_blank" rel="noopener">{tx.ctaWhatsapp}</a>
+      <a class:list={["svc-pill", roadside ? "svc-pill--ghost" : "svc-pill--accent"]} href={whatsappHref()} target="_blank" rel="noopener">{tx.ctaWhatsapp}</a>
       {!roadside && <a class="svc-pill svc-pill--ghost" href={localizePath("/branches/", lang)}>{tx.ctaBranches}</a>}
     </div>
   </div>

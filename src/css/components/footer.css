@@ -195,6 +195,22 @@ html[dir="rtl"] .ft-btn svg {
 
 /* Copyright row */
 
+.ft-phone {
+    margin: 0;
+    text-align: center;
+    font-size: var(--fs-body);
+    color: var(--color-text-on-dark);
+}
+
+.ft-phone a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-size);
+    color: var(--color-accent);
+    font-weight: var(--weight-semibold);
+    text-decoration: none;
+}
+
 .ft-bottom {
     display: flex;
     flex-wrap: wrap;

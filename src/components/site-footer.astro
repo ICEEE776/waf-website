@@ -5,7 +5,7 @@
 // Mobile:  huge logo, tagline, social icons, copyright row only.
 // Data: src/data/site.json. Text: src/i18n. Earlier versions: git history.
 import { site } from "../data/index.js";
-import { whatsappHref } from "../data/contact.js";
+import { whatsappHref, telHref, phoneOf } from "../data/contact.js";
 import { t, localizePath } from "../i18n/index.js";
 
 interface Props {
@@ -15,7 +15,7 @@ interface Props {
 const { lang } = Astro.props;
 const tx = t(lang).footer;
 
-const whatsapp = whatsappHref("customerService");
+const whatsapp = whatsappHref();
 
 const links = [
   { href: localizePath("/branches/", lang), label: tx.linkBranches },
@@ -108,6 +108,10 @@ const arrow = '<path d="M5 12h14M13 6l6 6-6 6"/>';
         <span class="ft-spacer" aria-hidden="true"></span>
       )}
     </div>
+
+    <p class="ft-phone">
+      {tx.customerService}: <a href={telHref("customerService")} dir="ltr">{phoneOf("customerService")}</a>
+    </p>
 
     <div class="ft-bottom">
       <p class="ft-rights">© {year} <span class="legal-name" lang="ar" dir="rtl">{site.legalName}</span>. {tx.rights}.</p>
