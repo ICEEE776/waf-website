@@ -1,7 +1,7 @@
 {
   "meta": {
-    "homeTitle": "WAF Modern Company | Tires, Batteries, Oils and Car Accessories",
-    "homeDescription": "WAF Modern Company for tires, batteries, engine oils and roadside assistance in Riyadh. Explore our services and branches."
+    "homeTitle": "WAF Modern Company | Tires, Batteries and Oils in Riyadh",
+    "homeDescription": "WAF shops in Riyadh: tires, batteries and oils, 20+ branches and a mobile service around the clock."
   },
   "header": {
     "navLabel": "Main menu",
@@ -32,8 +32,8 @@
     "slides": [
       {
         "eyebrow": "WAF MODERN COMPANY",
-        "title": "Your complete destination",
-        "titleAccent": "for everything automotive.",
+        "title": "Tires, batteries and oils",
+        "titleAccent": "in Riyadh.",
         "description": "Tires, batteries, oils and car essentials, all in one place.",
         "actions": [
           "Explore our branches",
