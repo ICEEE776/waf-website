@@ -199,10 +199,12 @@
     },
     {
       "slug": "al-rimal-6",
-      "mapsUrl": null,
-      "lat": null,
-      "lng": null,
-      "serviceGroups": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=24.8434125,46.8267344",
+      "lat": 24.8434125,
+      "lng": 46.8267344,
+      "serviceGroups": [
+        "accessories"
+      ],
       "hours": {
         "days": [
           "Mo",
@@ -342,10 +344,15 @@
     },
     {
       "slug": "al-aqiq-10",
-      "mapsUrl": null,
-      "lat": null,
-      "lng": null,
-      "serviceGroups": [],
+      "mapsUrl": "https://maps.app.goo.gl/7fFfoPpuMcGpkaN1A",
+      "lat": 24.782633,
+      "lng": 46.6245051,
+      "serviceGroups": [
+        "tires",
+        "batteries",
+        "oils",
+        "accessories"
+      ],
       "hours": {
         "days": [
           "Mo",
@@ -452,10 +459,14 @@
     },
     {
       "slug": "al-yarmouk-13",
-      "mapsUrl": null,
-      "lat": null,
-      "lng": null,
-      "serviceGroups": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=24.8137875,46.7745469",
+      "lat": 24.8137875,
+      "lng": 46.7745469,
+      "serviceGroups": [
+        "tires",
+        "batteries",
+        "oils"
+      ],
       "hours": {
         "days": [
           "Mo",
@@ -592,10 +603,15 @@
     },
     {
       "slug": "abu-bakr-road-17",
-      "mapsUrl": null,
-      "lat": null,
-      "lng": null,
-      "serviceGroups": [],
+      "mapsUrl": "https://maps.app.goo.gl/eG3Wr3svPp2iWXRr9",
+      "lat": 24.9104864,
+      "lng": 46.6201589,
+      "serviceGroups": [
+        "tires",
+        "batteries",
+        "oils",
+        "balance"
+      ],
       "hours": {
         "days": [
           "Mo",

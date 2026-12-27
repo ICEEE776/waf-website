@@ -166,13 +166,13 @@ const { branchesFor } = await import("../lib/catalog.js");
 const numbers = (list) => list.map((b) => b.number).sort((a, b) => a - b);
 
 for (const [group, service, expected] of [
-  ["tires", "tire-sales", [1, 2, 3, 8, 12, 21]],
-  ["tires (puncture repair)", "plug-patch-repair", [1, 2, 3, 8, 12, 21]],
-  ["batteries", "battery-replacement", [1, 2, 3, 8, 12, 21]],
-  ["oils", "engine-oil", [1, 2, 3, 12, 21]],
-  ["balance (balancing)", "wheel-balancing", [1, 2, 3, 12, 21]],
-  ["balance (alignment)", "electronic-wheel-alignment", [1, 2, 3, 12, 21]],
-  ["accessories", "window-tinting", [1, 21]],
+  ["tires", "tire-sales", [1, 2, 3, 8, 10, 12, 13, 17, 21]],
+  ["tires (puncture repair)", "plug-patch-repair", [1, 2, 3, 8, 10, 12, 13, 17, 21]],
+  ["batteries", "battery-replacement", [1, 2, 3, 8, 10, 12, 13, 17, 21]],
+  ["oils", "engine-oil", [1, 2, 3, 10, 12, 13, 17, 21]],
+  ["balance (balancing)", "wheel-balancing", [1, 2, 3, 12, 17, 21]],
+  ["balance (alignment)", "electronic-wheel-alignment", [1, 2, 3, 12, 17, 21]],
+  ["accessories", "window-tinting", [1, 6, 10, 21]],
 ]) {
   test(`which branch offers ${group}?`, () => {
     const { list, confirmed } = branchesFor(service);
