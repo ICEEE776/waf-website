@@ -7,18 +7,16 @@
   "legalName": "شركة واف الحديث للتجارة",
   "_legalNameNote": "Registered legal name, word for word from the official documents. No approved English name yet: shown in Arabic on both languages. Footer, About page and Organization schema read it from here. Never add the CR or VAT number.",
   "contact": {
-    "_note": "Single source for every phone, WhatsApp and email link on the site and in the bot. display = shown to visitors (local); intl = tel: links; whatsapp = wa.me links. Read through src/data/contact.js.",
+    "_note": "Single source for every phone, WhatsApp and email link on the site and in the bot. display = shown to visitors (local); intl = tel: links. Every WhatsApp button opens whatsappAgent (the AI agent); customerService and roadside are phone calls only. Read through src/data/contact.js.",
     "customerService": {
       "display": "0548900905",
-      "intl": "+966548900905",
-      "whatsapp": "966548900905"
+      "intl": "+966548900905"
     },
     "roadside": {
       "display": "0566240110",
-      "intl": "+966566240110",
-      "whatsapp": "966566240110"
+      "intl": "+966566240110"
     },
-    "floatingWhatsapp": {
+    "whatsappAgent": {
       "display": "0560302623",
       "intl": "+966560302623",
       "whatsapp": "966560302623"
