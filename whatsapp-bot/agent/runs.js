@@ -5,6 +5,7 @@
 import { config } from "../lib/config.js";
 import { getDb } from "../lib/store.js";
 import { sendMessage } from "../lib/whatsapp.js";
+import { rememberSent } from "./outbox.js";
 
 const mem = [];
 const mask = (p) => `...${String(p).slice(-4)}`;
@@ -80,6 +81,7 @@ export async function alertOwner(kind, message) {
   const body = `⚠️ مساعد واف: ${message}`.slice(0, 900);
   try {
     let res = await sendMessage(to, { type: "text", text: { body, preview_url: false } });
+    if (res?.ok && config.ownerAlertTemplate) await rememberSent(to, (await res.json().catch(() => null))?.messages?.[0]?.id, body, config.ownerAlertTemplate);
     if (!res?.ok && config.ownerAlertTemplate) {
       res = await sendMessage(to, { type: "template", template: { name: config.ownerAlertTemplate, language: { code: "ar" }, components: [{ type: "body", parameters: [{ type: "text", text: body.replace(/\s*\n\s*/g, " | ") }] }] } });
     }

@@ -8,10 +8,14 @@ import { branchDistrictInText } from "../lib/catalog.js";
 import { normalizeAr } from "../lib/text.js";
 import { branches } from "./data.js";
 import { listRequests, findByAlertId, getRequest } from "./requests.js";
+import { handoffCustomers } from "./outbox.js";
 
 const latin = (s) => String(s ?? "").replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)));
 
 const UNAVAILABLE = /(غير\s*متوفر|مو\s*متوفر|ما\s*(هو\s*)?(متوفر|موجود|عندنا|يوجد)|خلص(ت|ان)?|منتهي|نفد|مافي|ما\s*في|unavailable|not\s+available|out\s+of\s+stock|\bno\b)/i;
+/* "ما فيه مشكلة متوفر" is not a "no". */
+const HARMLESS = /(ما|لا)\s*(في(ه)?|عندنا|يوجد)\s*(أي\s*|اي\s*)?(مشكل[ةه]|مشاكل|تأخير|تاخير|خلاف|باس|بأس|داعي)/g;
+const STOCKED = /(متوفر|موجود|available|in\s+stock)/i;
 const ALTERNATIVE = /(بديل|بدائل|alternative|بدله|بدلها|عندنا\s+مقاس|عندنا\s+ماركه|عندنا\s+ماركة)/i;
 const PARTIAL = /(جزئي|partial|بس\s*\d+\s*(حبه|حبة|حبات)|متوفر\s*\d+\s*(حبه|حبة|حبات)|الكميه\s*ناقصه)/i;
 const AVAILABLE = /(متوفر|موجود|عندنا|يوجد|available|in\s+stock|\byes\b|ابشر)/i;
@@ -41,8 +45,14 @@ export async function matchRequest(message, input, { staffPhone }) {
     const r = await getRequest(n);
     if (r) return { request: r, via: "text" };
   }
-  if (open.length === 1) return { request: open[0], via: "single-open" };
   if (!open.length) return { ask: "ما فيه طلبات مفتوحة حالياً." };
+  /* No request number: take the only open request just when the message cannot be about someone else. */
+  if (open.length === 1) {
+    const { code, phone } = open[0];
+    const elsewhere = quoted || (await handoffCustomers(staffPhone)).some((c) => c !== phone);
+    if (!elsewhere) return { request: open[0], via: "single-open" };
+    return { ask: `ما قدرت أعرف ردك على أي زبون، وما أرسلت شي للعميل. لو تقصد الطلب ${code} اكتب رقمه مع ردك، مثل: ${code} متوفر` };
+  }
   return { ask: `عندي أكثر من طلب مفتوح (${open.map((r) => r.code).join("، ")}). اكتب رقم الطلب مع ردك، أو رد على رسالة الطلب نفسها.` };
 }
 
@@ -77,10 +87,15 @@ export function readByRules(textRaw, code) {
   const text = latin(textRaw);
   const clean = text.replace(SIZE_RE, " ").replace(new RegExp(`(?<![\\d/.])${code}(?![\\d/])`), " ");
   let status = null;
-  if (UNAVAILABLE.test(clean)) status = "unavailable";
-  else if (ALTERNATIVE.test(clean)) status = "alternative";
-  else if (PARTIAL.test(clean)) status = "partial";
-  else if (AVAILABLE.test(clean)) status = "available";
+  const answer = clean.replace(HARMLESS, " ");
+  const no = UNAVAILABLE.test(answer);
+  /* A "no" and a "yes" in one message: do not guess (the model reads it, or the staff is asked). */
+  const both = no && STOCKED.test(answer.replace(new RegExp(UNAVAILABLE.source, "gi"), " "));
+  if (both) status = ALTERNATIVE.test(answer) ? "alternative" : null;
+  else if (no) status = "unavailable";
+  else if (ALTERNATIVE.test(answer)) status = "alternative";
+  else if (PARTIAL.test(answer)) status = "partial";
+  else if (AVAILABLE.test(answer)) status = "available";
   const slugs = branchSlugsFromText(clean);
   let price = null;
   let priceNoUnit = null;

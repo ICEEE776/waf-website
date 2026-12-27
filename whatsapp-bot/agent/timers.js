@@ -28,7 +28,14 @@ export async function tickRequests({ now = Date.now(), run } = {}) {
     }
     if (ageMin >= config.staffReminderMin && !f.reminded) {
       await setFlag(r, "reminded");
-      for (const s of await staffByRole("backup")) await alertStaff(s.phone, r, { reminder: true }).catch(() => {});
+      const backup = await staffByRole("backup");
+      const ids = [];
+      for (const s of backup.length ? backup : await staffByRole("primary")) {
+        const sent = await alertStaff(s.phone, r, { reminder: true }).catch(() => null);
+        if (sent?.waMessageId) ids.push(sent.waMessageId);
+      }
+      /* A quoted reply to the reminder must find the request too. */
+      if (ids.length) await updateRequest(r.code, { alert_wa_message_ids: [...(r.alert_wa_message_ids ?? []), ...ids] });
       done.reminded++;
     }
   }

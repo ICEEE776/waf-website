@@ -6,6 +6,8 @@ import { sizesIn, saidYear } from "./guard.js";
 import { createRequest, listRequests, getRequest, updateRequest, setFlag } from "./requests.js";
 import { PROFILE_TOOLS, profileNote, profileFactsText } from "./profile.js";
 import { alertStaff, staffByRole, getChannel, categoryAr } from "./staffchannel.js";
+import { rememberHandoff } from "./outbox.js";
+import { normalizeAr } from "../lib/text.js";
 
 const shadow = () => config.agentMode === "shadow"; // shadow: tools validate but change nothing and alert nobody
 const SIZE = /^\d{3}\/\d{2}R\d{2}$/;
@@ -157,16 +159,29 @@ export const handoffText = (phone, reason, s) =>
   ["🔔 تحويل من مساعد واف", `العميل: wa.me/${phone}`, `السبب: ${reason}`, `يريد: ${s.wants}`, s.done && `تم: ${s.done}`, `المطلوب: ${s.needed}`, `الأهمية: ${URG[s.urgency] ?? "عادي"}`].filter(Boolean).join("\n");
 
 /* The bot number has no phone app: staff answer from their own WhatsApp. So a hand-off never silences the agent.
-   It only avoids sending the same customer to staff again and again. */
+   Within an hour only a repeat of the same matter is held back (a complaint after a price question still goes),
+   with a ceiling so one customer cannot flood the staff. */
 const HANDOFF_REPEAT_MS = 60 * 60_000;
+const HANDOFF_MAX_PER_HOUR = 4;
+
+const words = (s) => new Set(normalizeAr(String(s ?? "")).split(/\s+/).filter(Boolean));
+const sameMatter = (a, b) => {
+  const [x, y] = [words(a), words(b)];
+  const shared = [...x].filter((w) => y.has(w)).length;
+  return shared / (x.size + y.size - shared || 1) >= 0.5;
+};
 
 export async function handoff({ phone, reason, summary }) {
   const session = (await store.getSession(phone)) ?? {};
-  if (Date.now() - (session.handoffSentAt ?? 0) < HANDOFF_REPEAT_MS) return { staff_notified: true, already_sent: true };
+  const sent = (session.handoffs ?? []).filter((h) => Date.now() - h.at < HANDOFF_REPEAT_MS);
+  if (sent.length >= HANDOFF_MAX_PER_HOUR || sent.some((h) => h.reason === reason && sameMatter(h.wants, summary.wants))) return { staff_notified: true, already_sent: true };
   const primary = (await staffByRole("primary"))[0];
   let ok = false;
   if (primary) ok = !!(await getChannel().text(primary.phone, handoffText(phone, reason, summary)).catch(() => ({ ok: false }))).ok;
-  if (ok) await store.saveSession(phone, { ...((await store.getSession(phone)) ?? {}), handoffSentAt: Date.now() });
+  if (ok) {
+    await store.saveSession(phone, { ...((await store.getSession(phone)) ?? {}), handoffs: [...sent, { reason, wants: summary.wants, at: Date.now() }] });
+    await rememberHandoff(primary.phone, phone);
+  }
   await store.logRequest({ phone, intent: "human", source: "agent", message: `${reason}: ${summary.wants}` });
   return { staff_notified: ok };
 }
