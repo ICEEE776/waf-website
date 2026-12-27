@@ -2309,7 +2309,7 @@
             {
               "type": "p",
               "text": {
-                "ar": "تشغيل السيارة عند نفاد البطارية يتم بتوصيل بطارية سليمة عبر كابلات بترتيب محدد: الأحمر بقطب البطارية الضعيفة الموجب، ثم الأحمر بالموجب في البطارية السليمة، ثم الأسود بسالب البطارية السليمة، وأخيرًا الأسود بمعدن غير مطلي في السيارة المتعطلة. تُفصل الكابلات بالترتيب المعاكس، ويُنصح بالقيادة 20 دقيقة على الأقل بعدها لتشحن الدينامو البطارية. إن عاد التعطل بعد التشغيل فالسبب قد يكون البطارية أو الدينامو، ونفحصها.",
+                "ar": "تشغيل السيارة عند نفاد البطارية يتم بتوصيل بطارية سليمة عبر كابلات بترتيب محدد: الأحمر بقطب البطارية الضعيفة الموجب، ثم الأحمر بالموجب في البطارية السليمة، ثم الأسود بسالب البطارية السليمة، وأخيرًا الأسود بمعدن غير مطلي في السيارة المتعطلة. تُفصل الكابلات بالترتيب المعاكس، ويُنصح بالقيادة 20 دقيقة على الأقل بعدها ليشحن الدينامو البطارية. إن عاد التعطل بعد التشغيل فالسبب قد يكون البطارية أو الدينامو، ونفحصها.",
                 "en": "A jump-start connects a healthy battery with cables in a set order: red to the flat battery's positive, red to the good battery's positive, black to the good battery's negative, and finally black to bare metal on the stalled car. The cables come off in reverse order, and you should drive for at least 20 minutes afterwards so the alternator charges the battery. If the car fails again, the cause may be the battery or the alternator, and we check both."
               }
             },
@@ -2333,18 +2333,18 @@
               "type": "list",
               "items": [
                 {
-                  "ar": "للإطارات ومقاساتها: صفحة الإطارات.",
-                  "en": "Tires and sizes: the tires page.",
+                  "ar": "للإطارات ومقاساتها",
+                  "en": "Tires and sizes",
                   "page": "tires"
                 },
                 {
-                  "ar": "لإصلاح الثقوب ومتى يصلح الإطار: صفحة البنشر.",
-                  "en": "Punctures and when a tire can be repaired: the puncture repair page.",
+                  "ar": "لإصلاح الثقوب ومتى يصلح الإطار",
+                  "en": "Punctures and when a tire can be repaired",
                   "page": "tire-repair"
                 },
                 {
-                  "ar": "لأنواع البطاريات ومتى تستبدل: صفحة البطاريات.",
-                  "en": "Battery types and when to replace: the batteries page.",
+                  "ar": "لأنواع البطاريات ومتى تستبدل",
+                  "en": "Battery types and when to replace",
                   "page": "batteries"
                 }
               ]
