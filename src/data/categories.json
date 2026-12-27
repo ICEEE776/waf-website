@@ -25,7 +25,7 @@
   {
     "id": "wheel-alignment",
     "order": 2,
-    "image": null,
+    "image": "/images/services/alignment.jpg",
     "label": {
       "ar": "ضبط الزوايا",
       "en": "WHEEL ALIGNMENT"
@@ -39,8 +39,8 @@
       "en": "Precise wheel alignment with an electronic system."
     },
     "imageAlt": {
-      "ar": "الميزان الإلكتروني",
-      "en": "Electronic wheel alignment"
+      "ar": "عجلة عليها هدف قياس وخطوط ضبط الزوايا",
+      "en": "A wheel with a measuring target and alignment guide lines"
     },
     "placeholder": false,
     "icon": "gradienter",
