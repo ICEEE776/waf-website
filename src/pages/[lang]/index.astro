@@ -9,14 +9,32 @@ import BranchesSection from "../../components/sections/branches-section.astro";
 import AboutSection from "../../components/sections/about-section.astro";
 import SiteFooter from "../../components/site-footer.astro";
 import { t, getLangStaticPaths } from "../../i18n/index.js";
+import { organization } from "../../data/schema.js";
+// The hero's own font (title and text), preloaded so its first paint is final.
+import arRegular from "@fontsource/alexandria/files/alexandria-arabic-400-normal.woff2?url";
+import arBold from "@fontsource/alexandria/files/alexandria-arabic-700-normal.woff2?url";
+import enRegular from "@fontsource/manrope/files/manrope-latin-400-normal.woff2?url";
+import enBold from "@fontsource/manrope/files/manrope-latin-700-normal.woff2?url";
+// Home-only styles, kept out of the other pages.
+import "../../css/hero/hero.css";
+import "../../css/hero/services.css";
+import "../../css/hero/responsive.css";
+import "../../css/components/services-fix.css";
+import "../../css/roadside/roadside.css";
+import "../../css/roadside/mobile.css";
+import "../../css/components/store.css";
+import "../../css/components/home-apple.css";
 
 export const getStaticPaths = getLangStaticPaths;
 
 const lang = Astro.params.lang as "ar" | "en";
 const { meta } = t(lang);
+const heroFonts = lang === "ar" ? [arRegular, arBold] : [enRegular, enBold];
 ---
 
 <BaseLayout lang={lang} title={meta.homeTitle} description={meta.homeDescription}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(organization(lang))} />
+  {heroFonts.map((href) => <link slot="head" rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
   <SiteHeader lang={lang} />
 
   <main>

@@ -2,25 +2,22 @@
 // Base page layout: sets lang/dir from the current locale and loads global styles.
 import "../css/main.css";
 import "../css/navbar.css";
-import "../css/hero/hero.css";
-import "../css/hero/services.css";
-import "../css/hero/responsive.css";
-import "../css/components/services-fix.css";
-import "../css/roadside/roadside.css";
-import "../css/roadside/mobile.css";
 import "../css/components/common.css";
 import "../css/components/branches.css";
 import "../css/components/about.css";
 import "../css/components/footer.css";
 import "../css/components/edges.css";
 import "../css/components/listing.css";
-import "../css/components/store.css";
-import "../css/components/home-apple.css";
 import "../css/components/whatsapp-float.css";
 import WhatsappFloat from "../components/whatsapp-float.astro";
 
 import { langs, defaultLang, dirOf, switchLangPath } from "../i18n/index.js";
 import { searchIndexingEnabled } from "../data/indexing.js";
+// Body-text fonts, preloaded so text does not move when they arrive.
+import arabicRegular from "@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2?url";
+import arabicBold from "@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-700-normal.woff2?url";
+import latinRegular from "@fontsource/inter/files/inter-latin-400-normal.woff2?url";
+import latinBold from "@fontsource/inter/files/inter-latin-700-normal.woff2?url";
 
 interface Props {
   lang: "ar" | "en";
@@ -35,6 +32,7 @@ const canonical = new URL(path, Astro.site);
 const alternates = langs.map((l) => ({ lang: l, href: new URL(switchLangPath(path, l), Astro.site) }));
 const xDefault = new URL(switchLangPath(path, defaultLang), Astro.site);
 const ogImage = new URL("/images/og-image.png", Astro.site);
+const fonts = lang === "ar" ? [arabicRegular, arabicBold] : [latinRegular, latinBold];
 ---
 
 <!doctype html>
@@ -43,6 +41,10 @@ const ogImage = new URL("/images/og-image.png", Astro.site);
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>{title}</title>
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" href="/favicon-192.png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    {fonts.map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {alternates.map((alt) => <link rel="alternate" hreflang={alt.lang} href={alt.href} />)}

@@ -18,7 +18,7 @@
         "en": "Tires"
       },
       "title": {
-        "ar": "بيع وتركيب الإطارات في الرياض | واف",
+        "ar": "بيع وتركيب الإطارات (الكفرات) في الرياض | واف",
         "en": "Tire Sales and Fitting in Riyadh | WAF"
       },
       "h1": {
@@ -26,11 +26,11 @@
         "en": "Tire Sales and Fitting"
       },
       "description": {
-        "ar": "إطارات سيارات من ماركات متعددة، مع فك وتركيب وتدوير وتعبئة نيتروجين. أرسل لنا مقاس إطارك ونؤكد لك المتوفر.",
+        "ar": "إطارات (كفرات) سيارات من ماركات متعددة، مع فك وتركيب وتدوير وتعبئة نيتروجين. أرسل لنا مقاس إطارك ونؤكد لك المتوفر.",
         "en": "Car tires from several brands, with fitting, rotation and nitrogen inflation. Send us your tire size and we will confirm what is in stock."
       },
       "intro": {
-        "ar": "اختيار الإطار يبدأ من مقاس سيارتك. أرسل لنا المقاس المكتوب على جدار الإطار أو في ملصق الباب، ونؤكد لك المتوفر وأقرب فرع.",
+        "ar": "اختيار الإطار (الكفر) يبدأ من مقاس سيارتك. أرسل لنا المقاس المكتوب على جدار الإطار أو في ملصق الباب، ونؤكد لك المتوفر وأقرب فرع.",
         "en": "Choosing a tire starts with your car's size. Send us the size printed on the tire sidewall or on the door sticker, and we will confirm what is in stock and the nearest branch."
       },
       "sections": [
@@ -817,7 +817,7 @@
         "en": "Puncture Repair"
       },
       "title": {
-        "ar": "إصلاح البنشر وترقيع الإطارات في الرياض | واف",
+        "ar": "إصلاح البنشر وترقيع الكفرات في الرياض | واف",
         "en": "Tire Puncture Repair in Riyadh | WAF"
       },
       "h1": {
@@ -825,7 +825,7 @@
         "en": "Puncture and Tire Repair"
       },
       "description": {
-        "ar": "إطارك فيه مسمار أو تسريب؟ نفحصه من الداخل ونصلح الثقوب القابلة للإصلاح. تواصل معنا.",
+        "ar": "كفرك فيه مسمار أو تسريب؟ نفحصه من الداخل ونصلح الثقوب القابلة للإصلاح. تواصل معنا.",
         "en": "Nail in your tire or a slow leak? We check it from the inside and fix punctures that can be repaired. Get in touch."
       },
       "intro": {
@@ -1549,8 +1549,8 @@
             {
               "type": "p",
               "text": {
-                "ar": "القاعدة القديمة «كل 3,000 ميل» لم تعد تنطبق على معظم المحركات الحديثة. المرجع الأهم هو دليل سيارتك، لأن المصنعين يحددون الفترة، وبعضهم يحدد فترات مختلفة للاستخدام العادي والشاق.",
-                "en": "The old \"every 3,000 miles\" rule no longer applies to most modern engines. Your owner's manual is the main reference, because carmakers set the interval, and some give different intervals for normal and severe use."
+                "ar": "القاعدة القديمة «كل 3,000 ميل» (نحو 5,000 كم) لم تعد تنطبق على معظم المحركات الحديثة. المرجع الأهم هو دليل سيارتك، لأن المصنعين يحددون الفترة، وبعضهم يحدد فترات مختلفة للاستخدام العادي والشاق.",
+                "en": "The old \"every 5,000 km\" (3,000 miles) rule no longer applies to most modern engines. Your owner's manual is the main reference, because carmakers set the interval, and some give different intervals for normal and severe use."
               }
             },
             {
@@ -1572,8 +1572,8 @@
                     "en": "Most engines"
                   },
                   {
-                    "ar": "من 5,000 إلى 7,500 ميل (نحو 8,000 إلى 12,000 كم)",
-                    "en": "5,000 to 7,500 miles (about 8,000 to 12,000 km)"
+                    "ar": "من 8,000 إلى 12,000 كم (5,000 إلى 7,500 ميل)",
+                    "en": "8,000 to 12,000 km (5,000 to 7,500 miles)"
                   }
                 ],
                 [
@@ -1582,8 +1582,8 @@
                     "en": "Synthetic blend"
                   },
                   {
-                    "ar": "نحو 6,000 ميل (نحو 10,000 كم)",
-                    "en": "About 6,000 miles (about 10,000 km)"
+                    "ar": "نحو 10,000 كم (6,000 ميل)",
+                    "en": "About 10,000 km (6,000 miles)"
                   }
                 ],
                 [
@@ -1592,8 +1592,8 @@
                     "en": "Full synthetic"
                   },
                   {
-                    "ar": "من 10,000 إلى 15,000 ميل (نحو 16,000 إلى 24,000 كم)",
-                    "en": "10,000 to 15,000 miles (about 16,000 to 24,000 km)"
+                    "ar": "من 16,000 إلى 24,000 كم (10,000 إلى 15,000 ميل)",
+                    "en": "16,000 to 24,000 km (10,000 to 15,000 miles)"
                   }
                 ]
               ]
@@ -1671,15 +1671,15 @@
             {
               "type": "p",
               "text": {
-                "ar": "توصي معظم الشركات بتغيير زيت ناقل الحركة الأوتوماتيكي بين 30 ألف و60 ألف ميل (نحو 48 إلى 96 ألف كم تقريبًا)، وبعض السيارات تأتي بزيت «مدى الحياة» لا يخدمه المالك، ويُعجَّل التغيير مع الأحمال الثقيلة. التغيير الصحيح يشمل الزيت والفلتر، ولا يكفي تفريغ الحوض فقط. ومرجع الفترة دليل السيارة.",
-                "en": "Most makers advise changing automatic transmission fluid between 30,000 and 60,000 miles (about 48,000 to 96,000 km); some cars come with \"lifetime\" fluid that the owner does not service, and heavy loads call for earlier changes. A proper change replaces the fluid and the filter; draining the pan alone is not enough. Your owner's manual sets the interval."
+                "ar": "توصي معظم الشركات بتغيير زيت ناقل الحركة الأوتوماتيكي بين 48 ألف و96 ألف كم تقريبًا (30 إلى 60 ألف ميل)، وبعض السيارات تأتي بزيت «مدى الحياة» لا يخدمه المالك، ويُعجَّل التغيير مع الأحمال الثقيلة. التغيير الصحيح يشمل الزيت والفلتر، ولا يكفي تفريغ الحوض فقط. ومرجع الفترة دليل السيارة.",
+                "en": "Most makers advise changing automatic transmission fluid between about 48,000 and 96,000 km (30,000 to 60,000 miles); some cars come with \"lifetime\" fluid that the owner does not service, and heavy loads call for earlier changes. A proper change replaces the fluid and the filter; draining the pan alone is not enough. Your owner's manual sets the interval."
               }
             },
             {
               "type": "p",
               "text": {
-                "ar": "فلتر هواء المحرك يُغيَّر عادة بعد نحو 20 ألف ميل (نحو 32 ألف كم) أو عند ظهور الاتساخ. وفلتر المكيف (Cabin) غالبًا مرة في السنة، ويقصر عمره في الأجواء المغبرة. وفلاتر الوقود تُغيَّر بحسب توصية الشركة.",
-                "en": "The engine air filter is usually changed after about 20,000 miles (about 32,000 km) or when it looks dirty. The cabin filter is usually changed once a year, and sooner in dusty conditions. Fuel filters follow the carmaker's recommendation."
+                "ar": "فلتر هواء المحرك يُغيَّر عادة بعد نحو 32 ألف كم (20 ألف ميل) أو عند ظهور الاتساخ. وفلتر المكيف (Cabin) غالبًا مرة في السنة، ويقصر عمره في الأجواء المغبرة. وفلاتر الوقود تُغيَّر بحسب توصية الشركة.",
+                "en": "The engine air filter is usually changed after about 32,000 km (20,000 miles) or when it looks dirty. The cabin filter is usually changed once a year, and sooner in dusty conditions. Fuel filters follow the carmaker's recommendation."
               }
             }
           ]
@@ -2204,20 +2204,20 @@
         "en": "Roadside Assistance"
       },
       "title": {
-        "ar": "المساعدة على الطريق: تبديل إطارات وبنشر وبطاريات في الرياض | واف",
-        "en": "Roadside Assistance: Tire Change, Puncture Repair and Batteries in Riyadh | WAF"
+        "ar": "بنشر متنقل ومساعدة على الطريق في الرياض | واف",
+        "en": "Mobile Tire Repair and Roadside Help in Riyadh | WAF"
       },
       "h1": {
         "ar": "المساعدة على الطريق: نصلك في موقعك",
         "en": "Roadside Assistance: We Come to You"
       },
       "description": {
-        "ar": "إطارك أو بطاريتك تعطلت؟ نصل إليك لتبديل الإطارات وإصلاح البنشر واستبدال البطارية وتشغيل السيارة وتعبئة الهواء. اتصل بنا.",
-        "en": "Tire or battery let you down? We come to you to change tires, repair punctures, replace or jump-start batteries and top up air. Call us."
+        "ar": "بنشر متنقل في الرياض: كفرك أو بطاريتك تعطلت؟ نصل إليك لتبديل الإطارات وإصلاح البنشر واستبدال البطارية وتشغيل السيارة وتعبئة الهواء. اتصل بنا.",
+        "en": "Mobile tire repair in Riyadh. Tire or battery let you down? We come to change tires, repair punctures, replace or jump-start batteries and top up air. Call us."
       },
       "intro": {
-        "ar": "خدمة المساعدة على الطريق تصلك في المكان الذي توقفت فيه سيارتك. تشمل: تغيير الإطار، وإصلاح البنشر، وتغيير البطارية، وتشغيل السيارة عند نفاد البطارية في موقعك، وتعبئة الهواء، وكل ما يتعلق بالإطارات والجنوط.",
-        "en": "Our roadside assistance comes to wherever your car has stopped. It covers: changing a tire, repairing a puncture, replacing a battery, jump-starting a flat battery on the spot, topping up air, and anything to do with tires and wheels."
+        "ar": "خدمة المساعدة على الطريق (بنشر متنقل) تصلك في المكان الذي توقفت فيه سيارتك. تشمل: تغيير الإطار، وإصلاح البنشر، وتغيير البطارية، وتشغيل السيارة عند نفاد البطارية في موقعك، وتعبئة الهواء، وكل ما يتعلق بالإطارات والجنوط.",
+        "en": "Our roadside assistance, a mobile tire repair service, comes to wherever your car has stopped. It covers: changing a tire, repairing a puncture, replacing a battery, jump-starting a flat battery on the spot, topping up air, and anything to do with tires and wheels."
       },
       "sections": [
         {
@@ -2309,7 +2309,7 @@
             {
               "type": "p",
               "text": {
-                "ar": "تشغيل السيارة عند نفاد البطارية يتم بتوصيل بطارية سليمة عبر كابلات بترتيب محدد: الأحمر بقطب البطارية الضعيفة الموجب، ثم الأحمر بالموجب في البطارية السليمة، ثم الأسود بسالب البطارية السليمة، وأخيرًا الأسود بمعدن غير مطلي في السيارة المتعطلة. تُفصل الكابلات بالترتيب المعاكس، ويُنصح بالقيادة 20 دقيقة على الأقل بعدها لتشحن الدينامو البطارية. إن عاد التعطل بعد التشغيل فالسبب قد يكون البطارية أو الدينامو، ونفحصها.",
+                "ar": "تشغيل السيارة عند نفاد البطارية يتم بتوصيل بطارية سليمة عبر كابلات بترتيب محدد: الأحمر بقطب البطارية الضعيفة الموجب، ثم الأحمر بالموجب في البطارية السليمة، ثم الأسود بسالب البطارية السليمة، وأخيرًا الأسود بمعدن غير مطلي في السيارة المتعطلة. تُفصل الكابلات بالترتيب المعاكس، ويُنصح بالقيادة 20 دقيقة على الأقل بعدها ليشحن الدينامو البطارية. إن عاد التعطل بعد التشغيل فالسبب قد يكون البطارية أو الدينامو، ونفحصها.",
                 "en": "A jump-start connects a healthy battery with cables in a set order: red to the flat battery's positive, red to the good battery's positive, black to the good battery's negative, and finally black to bare metal on the stalled car. The cables come off in reverse order, and you should drive for at least 20 minutes afterwards so the alternator charges the battery. If the car fails again, the cause may be the battery or the alternator, and we check both."
               }
             },
@@ -2333,18 +2333,18 @@
               "type": "list",
               "items": [
                 {
-                  "ar": "للإطارات ومقاساتها: صفحة الإطارات.",
-                  "en": "Tires and sizes: the tires page.",
+                  "ar": "للإطارات ومقاساتها",
+                  "en": "Tires and sizes",
                   "page": "tires"
                 },
                 {
-                  "ar": "لإصلاح الثقوب ومتى يصلح الإطار: صفحة البنشر.",
-                  "en": "Punctures and when a tire can be repaired: the puncture repair page.",
+                  "ar": "لإصلاح الثقوب ومتى يصلح الإطار",
+                  "en": "Punctures and when a tire can be repaired",
                   "page": "tire-repair"
                 },
                 {
-                  "ar": "لأنواع البطاريات ومتى تستبدل: صفحة البطاريات.",
-                  "en": "Battery types and when to replace: the batteries page.",
+                  "ar": "لأنواع البطاريات ومتى تستبدل",
+                  "en": "Battery types and when to replace",
                   "page": "batteries"
                 }
               ]

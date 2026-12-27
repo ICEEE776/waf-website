@@ -1,7 +1,7 @@
 {
   "meta": {
-    "homeTitle": "WAF Modern Company | Tires, Batteries, Oils and Car Accessories",
-    "homeDescription": "WAF Modern Company for tires, batteries, engine oils and roadside assistance in Riyadh. Explore our services and branches."
+    "homeTitle": "WAF Modern Company | Tires, Batteries and Oils in Riyadh",
+    "homeDescription": "WAF shops in Riyadh: tires, batteries and oils, 20+ branches and a mobile service around the clock."
   },
   "header": {
     "navLabel": "Main menu",
@@ -32,8 +32,8 @@
     "slides": [
       {
         "eyebrow": "WAF MODERN COMPANY",
-        "title": "Your complete destination",
-        "titleAccent": "for everything automotive.",
+        "title": "Tires, batteries and oils",
+        "titleAccent": "in Riyadh.",
         "description": "Tires, batteries, oils and car essentials, all in one place.",
         "actions": [
           "Explore our branches",
@@ -151,10 +151,10 @@
     "eyebrow": "About us",
     "title": "Taking care of Riyadh's cars since 2007",
     "body": [
-      "WAF Modern is a company specialising in tyres, batteries, oils and car accessories. We started in 2007 and today we have more than 20 branches across Riyadh, so we are always close to you."
+      "WAF Modern is a company specialising in tires, batteries, oils and car accessories. We started in 2007 and today we have more than 20 branches across Riyadh, so we are always close to you."
     ],
     "logoAlt": "WAF Modern Trading logo",
-    "imageAlt": "A WAF Modern technician fitting a tyre next to the mobile service van",
+    "imageAlt": "A WAF Modern technician fitting a tire next to the mobile service van",
     "statFounded": "Founded",
     "statBranches": "branches in Riyadh",
     "statBranchesPrefix": "+",
@@ -272,12 +272,12 @@
   },
   "aboutPage": {
     "title": "About us | WAF Modern Company",
-    "description": "WAF Modern Company: tyres, batteries, oils, alignment and balancing, wheels, accessories and roadside assistance across 20+ branches in Riyadh since 2007.",
+    "description": "WAF Modern Company: tires, batteries, oils, alignment and balancing, wheels, accessories and roadside assistance across 20+ branches in Riyadh since 2007.",
     "home": "Home",
     "heading": "About us",
     "intro": "Taking care of Riyadh's cars since 2007.",
     "storyTitle": "Our story",
-    "story": "WAF Modern began in 2007 with a clear aim: that every car in Riyadh finds the tyres, batteries, oils and accessories it needs close by. Over the years our network has grown to more than 20 branches across the city.",
+    "story": "WAF Modern began in 2007 with a clear aim: that every car in Riyadh finds the tires, batteries, oils and accessories it needs close by. Over the years our network has grown to more than 20 branches across the city.",
     "legalNameLabel": "Registered legal name:",
     "offerTitle": "What we offer",
     "whyTitle": "Why WAF",
@@ -290,12 +290,12 @@
       {
         "icon": "car-crane",
         "title": "We come to you",
-        "text": "Mobile tyre and battery service wherever you are."
+        "text": "Mobile tire and battery service wherever you are."
       },
       {
         "icon": "layout-grid",
-        "title": "More than tyres",
-        "text": "Tyres, batteries, oils, alignment and balancing, accessories, wheels and roadside assistance."
+        "title": "More than tires",
+        "text": "Tires, batteries, oils, alignment and balancing, accessories, wheels and roadside assistance."
       }
     ],
     "numbersTitle": "WAF in numbers",
@@ -324,7 +324,7 @@
       {
         "title": "Data we collect",
         "body": [
-          "When you message us on WhatsApp: your mobile number and WhatsApp profile name, the text of your messages, and the district or location you send us to find the nearest branch.",
+          "When you message us on WhatsApp: your mobile number and WhatsApp profile name, the text of your messages, the details of your request (such as the service, your car make and model, tire size and quantity), and the district or location you send us to find the nearest branch.",
           "When you browse the website: we do not ask you to create an account and we do not collect personal data through forms. Hosting servers may log general technical data (such as browser type and visit time) for operation and security."
         ]
       },
@@ -351,7 +351,7 @@
       {
         "title": "Storage and protection",
         "body": [
-          "Chat and request records are kept in a protected database that only authorised staff can access. We keep chat messages for 90 days and request records (service, district, branch) for 12 months to improve the service, then delete them automatically."
+          "Chat and request records are kept in a protected database that only authorised staff can access. We keep chat messages for 90 days and request records (service, car and order details, district, branch) for 12 months to improve the service, then delete them automatically."
         ]
       },
       {

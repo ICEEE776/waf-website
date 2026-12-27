@@ -10,6 +10,7 @@ import SiteFooter from "../../components/site-footer.astro";
 import { getBranches, getServiceGroups, getGroupsForBranch, isOpen24h, site } from "../../data/index.js";
 import { directionsUrl } from "../../js/branch-links.js";
 import { telHref } from "../../data/contact.js";
+import { branchList } from "../../data/schema.js";
 import { t, pick, localizePath, getLangStaticPaths } from "../../i18n/index.js";
 import "../../css/components/branches-map.css";
 import "../../css/components/branches-page.css";
@@ -61,6 +62,7 @@ const strings = {
 ---
 
 <BaseLayout lang={lang} title={tx.title} description={tx.description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(branchList(lang))} />
   <SiteHeader lang={lang} />
 
   <main class="bd" data-header-theme="dark" data-lang={lang} data-strings={JSON.stringify(strings)}>
