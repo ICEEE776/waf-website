@@ -65,8 +65,9 @@ export async function runAgent({ phone, llm, suggester = null, hooks = {}, maxTo
   const started = now();
   const deadline = started + config.agentTurnTimeoutMs;
   const usage = { input: 0, output: 0, cached: 0, calls: 0 };
-  const result = (r) => ({ texts: [], usage, toolsUsed, guardRejections, tags: null, ...r });
+  const result = (r) => ({ texts: [], usage, toolsUsed, toolLog, guardRejections, tags: null, ...r });
   const toolsUsed = [];
+  const toolLog = []; // what is recorded: branch lookups keep their arguments, to explain a wrong suggestion later
   const guardRejections = [];
 
   if (!config.modelAgent) return result({ status: "fallback", reason: "OPENAI_MODEL_AGENT is not set" });
@@ -110,6 +111,7 @@ export async function runAgent({ phone, llm, suggester = null, hooks = {}, maxTo
       for (const c of res.toolCalls) {
         toolCount++;
         toolsUsed.push(c.name);
+        toolLog.push(c.name === "find_nearest_branches" ? `${c.name} ${JSON.stringify(c.args)}` : c.name);
         const out = await toolset.call(c.name, c.args);
         turn.push({ role: "tool", callId: c.id, name: c.name, content: JSON.stringify(out) });
       }

@@ -24,7 +24,7 @@ export async function recordRun({ phone, run, durationMs }) {
     model: config.modelAgent || null,
     status: run.status,
     reason: run.reason ?? null,
-    tools: run.toolsUsed ?? [],
+    tools: run.toolLog ?? run.toolsUsed ?? [],
     guard: run.guardRejections?.length ? run.guardRejections : null,
     input_tokens: run.usage?.input ?? 0,
     output_tokens: run.usage?.output ?? 0,
