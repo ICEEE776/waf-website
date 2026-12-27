@@ -131,10 +131,10 @@ test("district with a branch: «فرع n – حي X», 24 hours, its services, m
   assert.match(cards[1].interactive.body.text, /وفيه فرع قريب ثاني:\n📍 \*فرع 1 – حي العارض\*/);
 });
 
-test("second branch only when close: Al-Narjis has no other branch within 5 km", async () => {
-  const r = await say(phone(), "حي النرجس");
+test("second branch only when close: Al-Dar Al-Baida has no other branch within 5 km", async () => {
+  const r = await say(phone(), "حي الدار البيضاء");
   assert.equal(r.filter((m) => m.interactive?.type === "cta_url").length, 1);
-  assert.match(bodies(r), /فرع 8 – حي النرجس/);
+  assert.match(bodies(r), /فرع 3 – حي الدار البيضاء/);
 });
 
 test("district without a branch: no guessed branch, asks for the location 📍", async () => {
