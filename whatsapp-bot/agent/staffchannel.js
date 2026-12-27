@@ -9,6 +9,7 @@ import { getDb } from "../lib/store.js";
 import { sendMessage } from "../lib/whatsapp.js";
 import { site } from "../lib/catalog.js";
 import { findByAlertId, updateRequest } from "./requests.js";
+import { rememberSent, findSent } from "./outbox.js";
 
 const digits = (s) => String(s ?? "").replace(/\D/g, "");
 let dry = 0;
@@ -34,11 +35,12 @@ export const templateBody = (s) => String(s).replace(/\n\nتواصل مع الع
 const oneLine = (s) => s.replace(/\s*\n\s*/g, " | ").replace(/\s{2,}/g, " ").slice(0, 1000);
 
 async function post(to, message, { template = true } = {}) {
-  let res = await sendMessage(to, message);
-  if (res?.dryRun) return { ok: true, waMessageId: `dry.${++dry}` };
-  if (res?.ok) {
-    const j = await res.json().catch(() => null);
-    return { ok: true, waMessageId: j?.messages?.[0]?.id ?? null };
+  const res = await sendMessage(to, message);
+  if (res?.ok || res?.dryRun) {
+    const waMessageId = res.dryRun ? `dry.${++dry}` : ((await res.json().catch(() => null))?.messages?.[0]?.id ?? null);
+    /* Meta may still refuse it later (closed window): keep it so it can go again as a template. */
+    if (template) await rememberSent(to, waMessageId, message.interactive?.body?.text ?? message.text?.body, config.staffAlertTemplate);
+    return { ok: true, waMessageId };
   }
   const closed = /131047|131026|re-engagement|24 hour/i.test(res?.errorText ?? "");
   if (closed && template && config.staffAlertTemplate) {
@@ -48,10 +50,10 @@ async function post(to, message, { template = true } = {}) {
   return { ok: false, windowClosed: closed, noTemplate: closed && !config.staffAlertTemplate };
 }
 
-async function sendTemplate(to, body) {
+async function sendTemplate(to, body, name = config.staffAlertTemplate) {
   const res = await sendMessage(to, {
     type: "template",
-    template: { name: config.staffAlertTemplate, language: { code: config.staffAlertTemplateLang || "ar" }, components: [{ type: "body", parameters: [{ type: "text", text: oneLine(templateBody(body)) }] }] },
+    template: { name, language: { code: config.staffAlertTemplateLang || "ar" }, components: [{ type: "body", parameters: [{ type: "text", text: oneLine(templateBody(body)) }] }] },
   });
   if (res?.dryRun) return { ok: true, viaTemplate: true, waMessageId: `dry.${++dry}` };
   if (!res?.ok) return { ok: false };
@@ -59,18 +61,26 @@ async function sendTemplate(to, body) {
 }
 
 /* Meta accepts a free-form message to a closed 24h window (HTTP 200) and only reports the refusal later, as a
-   webhook status "failed" with code 131047. For a staff alert, send it again as the approved template. */
+   webhook status "failed" with code 131047. For staff and owner messages, send it again as the approved template. */
 export async function retryFailedStatus(status) {
   const code = status?.errors?.[0]?.code;
   console.log(`[webhook] status failed to ...${String(status?.recipient_id ?? "").slice(-4)} code=${code ?? "?"} ${status?.errors?.[0]?.title ?? ""}`);
-  if (Number(code) !== 131047 || !config.staffAlertTemplate) return { retried: false };
-  if (!(await isStaffPhone(status.recipient_id))) return { retried: false };
-  const req = await findByAlertId(status.id);
-  if (!req || req.status !== "open") return { retried: false };
-  const t = await sendTemplate(status.recipient_id, alertText(req));
-  if (t.ok && t.waMessageId) await updateRequest(req.code, { alert_wa_message_ids: [...(req.alert_wa_message_ids ?? []), t.waMessageId] });
-  console.log(`[webhook] alert ${req.code} resent as template: ${t.ok}`);
-  return { retried: t.ok, code: req.code };
+  if (Number(code) !== 131047) return { retried: false };
+  const to = status.recipient_id;
+  const req = config.staffAlertTemplate && (await isStaffPhone(to)) ? await findByAlertId(status.id) : null;
+  if (req) {
+    if (req.status !== "open") return { retried: false };
+    const t = await sendTemplate(to, alertText(req));
+    if (t.ok && t.waMessageId) await updateRequest(req.code, { alert_wa_message_ids: [...(req.alert_wa_message_ids ?? []), t.waMessageId] });
+    console.log(`[webhook] alert ${req.code} resent as template: ${t.ok}`);
+    return { retried: t.ok, code: req.code };
+  }
+  /* Hand-offs, notices and owner alerts. */
+  const sent = await findSent(to, status.id);
+  if (!sent) return { retried: false };
+  const t = await sendTemplate(to, sent.body, sent.template);
+  console.log(`[webhook] message resent as template: ${t.ok}`);
+  return { retried: t.ok };
 }
 
 export const whatsappStaffChannel = {
