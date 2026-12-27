@@ -2,7 +2,7 @@
 
 import { config } from "../lib/config.js";
 import * as store from "../lib/store.js";
-import { sizesIn } from "./guard.js";
+import { sizesIn, saidYear } from "./guard.js";
 import { createRequest, listRequests, getRequest, updateRequest, setFlag } from "./requests.js";
 import { PROFILE_TOOLS, profileNote, profileFactsText } from "./profile.js";
 import { alertStaff, staffByRole, getChannel, categoryAr } from "./staffchannel.js";
@@ -29,7 +29,7 @@ export function requiredFieldsError(a, ctx) {
   if (a.qty && !saidQty(ctx.customerText, a.qty)) a.qty = undefined;
   if (a.category !== "tires" && (a.size || a.size_source)) { a.size = undefined; a.size_source = undefined; }
   /* The model sometimes fills car_year with a number of its own. Keep it only with make + model, and only when the customer wrote that year. */
-  if (a.car_year && !(a.car_make && a.car_model && westernDigits(ctx.customerText).includes(String(a.car_year)))) a.car_year = undefined;
+  if (a.car_year && !(a.car_make && a.car_model && saidYear(ctx.customerText, a.car_year))) a.car_year = undefined;
   const car = a.car_make && a.car_model && a.car_year;
   if (a.category === "tires") {
     if (!a.size && !car) return "tires need a size, or car_make + car_model + car_year. Ask the customer for what is missing in one message.";
