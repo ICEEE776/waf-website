@@ -61,6 +61,14 @@ function placeMentions(reply) {
   return out;
 }
 
+/* The customer wrote this year, in full (2021) or the way people say a model year (21), in Arabic or Western digits. */
+export function saidYear(text, year) {
+  const y = String(year);
+  const t = latin(text);
+  if (new RegExp(`(^|\\D)${y}(\\D|$)`).test(t)) return true;
+  return /^(19|20)\d\d$/.test(y) && new RegExp(`(^|[^\\dA-Za-z/.-])${y.slice(2)}($|[^\\dA-Za-z/.-])`).test(t);
+}
+
 export function checkReply(reply, facts = {}) {
   const reasons = [];
   const text = String(reply ?? "");
@@ -141,7 +149,7 @@ export function checkReply(reply, facts = {}) {
   /* any other number (quantities, years, branch numbers): must come from the customer's words, the request payload or the tools */
   for (const m of rest.matchAll(/\d+/g)) {
     const n = m[0];
-    if (!new RegExp(`(^|\\D)${n}(\\D|$)`).test(allowedText)) reasons.push(`number not from allowed sources: ${n}`);
+    if (!new RegExp(`(^|\\D)${n}(\\D|$)`).test(allowedText) && !saidYear(customerText, n)) reasons.push(`number not from allowed sources: ${n}`);
   }
 
   /* branch / district names */
