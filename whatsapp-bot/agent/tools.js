@@ -2,7 +2,7 @@
    Each call is validated against a strict schema; a bad call returns { error } the agent can read and fix.
    ctx.round records what the tools returned this round: the output guard (guard.js) checks the reply against it. */
 
-import { branchOffers, getDomain, getService, domains, services, guessService, branchesInDistrict, mapsUrl, branchName } from "../lib/catalog.js";
+import { branchOffers, getDomain, getService, domains, services, guessService, branchesInDistrict, mapsUrl, branchName, isOpen24h } from "../lib/catalog.js";
 import { findDistrict, nearestBranches, distanceKm } from "../lib/geo.js";
 import { branches, flags, contacts, branchPhone, roadsideCoverage } from "./data.js";
 import { validate } from "./schema.js";
@@ -22,7 +22,10 @@ function branchView(b) {
     maps_url: mapsUrl(b),
     phone: branchPhone(b),
   };
-  if (flags.hoursVerified && b.hours) out.hours = b.hours;
+  if (flags.hoursVerified && b.hours) {
+    out.hours = b.hours;
+    if (isOpen24h(b)) out.open_24_hours = true;
+  }
   return out;
 }
 
