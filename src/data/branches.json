@@ -199,10 +199,12 @@
     },
     {
       "slug": "al-rimal-6",
-      "mapsUrl": null,
-      "lat": null,
-      "lng": null,
-      "serviceGroups": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=24.8434125,46.8267344",
+      "lat": 24.8434125,
+      "lng": 46.8267344,
+      "serviceGroups": [
+        "accessories"
+      ],
       "hours": {
         "days": [
           "Mo",
@@ -345,7 +347,12 @@
       "mapsUrl": null,
       "lat": null,
       "lng": null,
-      "serviceGroups": [],
+      "serviceGroups": [
+        "tires",
+        "batteries",
+        "oils",
+        "accessories"
+      ],
       "hours": {
         "days": [
           "Mo",
@@ -452,10 +459,14 @@
     },
     {
       "slug": "al-yarmouk-13",
-      "mapsUrl": null,
-      "lat": null,
-      "lng": null,
-      "serviceGroups": [],
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=24.8137875,46.7745469",
+      "lat": 24.8137875,
+      "lng": 46.7745469,
+      "serviceGroups": [
+        "tires",
+        "batteries",
+        "oils"
+      ],
       "hours": {
         "days": [
           "Mo",
@@ -595,7 +606,12 @@
       "mapsUrl": null,
       "lat": null,
       "lng": null,
-      "serviceGroups": [],
+      "serviceGroups": [
+        "tires",
+        "batteries",
+        "oils",
+        "balance"
+      ],
       "hours": {
         "days": [
           "Mo",
