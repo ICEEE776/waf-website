@@ -127,7 +127,7 @@ export const REQUEST_TOOLS = [
   },
   {
     name: "handoff_to_staff",
-    description: "Full hand-off to a person (complaint, anger, after-sales, request the tools cannot serve). Write the summary for the staff member. The agent goes quiet for this customer afterwards.",
+    description: "Full hand-off to a person (complaint, anger, after-sales, request the tools cannot serve). Write the summary for the staff member. You keep answering the customer afterwards.",
     parameters: {
       type: "object",
       additionalProperties: false,
@@ -146,7 +146,7 @@ export const REQUEST_TOOLS = [
       if (shadow()) return { ok: true, staff_notified: true, note: "shadow mode: nothing was sent" };
       const out = await handoff({ phone: ctx.phone, reason: a.reason, summary: a.summary });
       return out.staff_notified
-        ? { ok: true, staff_notified: true, note: "tell the customer a colleague will follow up, no time promise" }
+        ? { ok: true, staff_notified: true, note: out.already_sent ? "already passed to staff: reassure the customer briefly, no time promise, and keep helping" : "tell the customer a colleague will follow up, no time promise, and keep helping with anything else" }
         : { ok: true, staff_notified: false, note: "tell the customer the request was raised and a colleague will contact them. Do not give any staff or customer-service number." };
     },
   },
@@ -156,15 +156,17 @@ const URG = { low: "عادي", normal: "عادي", high: "🔴 مستعجل" };
 export const handoffText = (phone, reason, s) =>
   ["🔔 تحويل من مساعد واف", `العميل: wa.me/${phone}`, `السبب: ${reason}`, `يريد: ${s.wants}`, s.done && `تم: ${s.done}`, `المطلوب: ${s.needed}`, `الأهمية: ${URG[s.urgency] ?? "عادي"}`].filter(Boolean).join("\n");
 
+/* The bot number has no phone app: staff answer from their own WhatsApp. So a hand-off never silences the agent.
+   It only avoids sending the same customer to staff again and again. */
+const HANDOFF_REPEAT_MS = 60 * 60_000;
+
 export async function handoff({ phone, reason, summary }) {
+  const session = (await store.getSession(phone)) ?? {};
+  if (Date.now() - (session.handoffSentAt ?? 0) < HANDOFF_REPEAT_MS) return { staff_notified: true, already_sent: true };
   const primary = (await staffByRole("primary"))[0];
   let ok = false;
   if (primary) ok = !!(await getChannel().text(primary.phone, handoffText(phone, reason, summary)).catch(() => ({ ok: false }))).ok;
-  if (ok) {
-    const s = (await store.getSession(phone)) ?? {};
-    s.agentSilentUntil = Date.now() + config.humanTakeoverSilenceH * 3600_000;
-    await store.saveSession(phone, s);
-  }
+  if (ok) await store.saveSession(phone, { ...((await store.getSession(phone)) ?? {}), handoffSentAt: Date.now() });
   await store.logRequest({ phone, intent: "human", source: "agent", message: `${reason}: ${summary.wants}` });
   return { staff_notified: ok };
 }
