@@ -2,7 +2,7 @@
 
 import { config } from "../lib/config.js";
 import * as store from "../lib/store.js";
-import { sizesIn, saidYear } from "./guard.js";
+import { sizesIn, saidYear, saidCount } from "./guard.js";
 import { createRequest, listRequests, getRequest, updateRequest, setFlag } from "./requests.js";
 import { PROFILE_TOOLS, profileNote, profileFactsText } from "./profile.js";
 import { alertStaff, staffByRole, getChannel, categoryAr } from "./staffchannel.js";
@@ -19,12 +19,8 @@ const str = (max = 120, min = 0) => ({ type: "string", maxLength: max, ...(min ?
 /* Required fields per category (section 6 of the brief). Returns an error string or null. */
 const westernDigits = (t) => String(t ?? "").replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d));
 
-const NUM_WORDS = { 1: ["واحد"], 2: ["اثنين", "إثنين", "ثنتين"], 3: ["ثلاث", "ثلاثة", "ثلاثه"], 4: ["اربع", "أربع", "اربعة", "أربعة", "اربعه", "طقم"], 5: ["خمس", "خمسة", "خمسه"], 6: ["ست", "ستة", "سته"] };
-/* The customer wrote the quantity: as a standalone number or as a number word. */
-const saidQty = (text, n) => {
-  const t = westernDigits(text);
-  return new RegExp(`(^|[^\\d])${n}([^\\d]|$)`).test(t) || (NUM_WORDS[n] ?? []).some((w) => t.includes(w));
-};
+/* The customer wrote the quantity: as a standalone number or as a word. */
+const saidQty = (text, n) => new RegExp(`(^|[^\\d])${n}([^\\d]|$)`).test(westernDigits(text)) || saidCount(text, n);
 
 export function requiredFieldsError(a, ctx) {
   /* Same for the quantity, and the size field belongs to tyres only. */

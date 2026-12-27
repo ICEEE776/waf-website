@@ -69,6 +69,21 @@ export function saidYear(text, year) {
   return /^(19|20)\d\d$/.test(y) && new RegExp(`(^|[^\\dA-Za-z/.-])${y.slice(2)}($|[^\\dA-Za-z/.-])`).test(t);
 }
 
+/* A count the customer said in words: "حبتين" is 2, "طقم" is 4. */
+const COUNT_WORDS = { 1: "واحد", 2: "اثنين|ثنتين|اثنتين|حبتين|كفرين|بطاريتين|جوز|زوج|two|pair", 3: "ثلاث|ثلاثه|three", 4: "اربع|اربعه|طقم|four|set", 5: "خمس|خمسه|five", 6: "ست|سته|six" };
+export function saidCount(text, n) {
+  const words = COUNT_WORDS[n];
+  return !!words && new RegExp(`(^|[^\\u0621-\\u064Aa-z])[وب]?(${words})($|[^\\u0621-\\u064Aa-z])`).test(normalizeAr(String(text ?? "")).toLowerCase());
+}
+
+/* "ما عندنا خصم" denies an offer. Only a denial right before the word counts. */
+const NO_OFFER = /(?<![\u0621-\u064A])(ما\s*(عندنا|عندي|فيه|في|أقدر\s*[أا]?[أا]?كد(\s*لك)?|اقدر\s*[أا]كد(\s*لك)?)|لا\s*يوجد|ما\s*يوجد)\s*((معلومة|تأكيد|شي)\s*(مؤكدة?\s*)?(عن|على)?\s*)?((أي|اي)\s*)?(خصم|تخفيض)|\b(no|not\s+(aware\s+of\s+)?(a|any)|don'?t\s+have\s+(a|any))\s+(discount|promo)/gi;
+
+/* Published on the site: roadside help runs 24 hours, 7 days. Said of anything else, 24 still needs a source. */
+const ROADSIDE = /(المساعدة على الطريق|مساعدة على الطريق|متنقل|roadside|mobile)/i;
+const AROUND_CLOCK = /(على\s*مدار\s*)?24\s*(ساعة|ساعه|hours?)|24\s*\/\s*7|7\s*(أيام|ايام|days)/gi;
+const dropRoadsideHours = (t) => t.split(/(?<=[.!؟?\n])/).map((s) => (ROADSIDE.test(s) ? s.replace(AROUND_CLOCK, " ") : s)).join("");
+
 export function checkReply(reply, facts = {}) {
   const reasons = [];
   const text = String(reply ?? "");
@@ -90,9 +105,10 @@ export function checkReply(reply, facts = {}) {
 
   /* banned phrases (an apology that says we do NOT do something is fine) */
   for (const [re, label] of BANNED) {
-    const m = text.match(re);
+    const checked = label === "offer/discount claim" ? text.replace(NO_OFFER, " ") : text;
+    const m = checked.match(re);
     if (!m) continue;
-    const sentence = text.split(/[.!؟?\n]/).find((s) => re.test(s)) ?? "";
+    const sentence = checked.split(/[.!؟?\n]/).find((s) => re.test(s)) ?? "";
     const apology = label === "towing/fuel/unlock offer" && NEGATION.test(sentence);
     if (!apology) reasons.push(`banned: ${label}`);
   }
@@ -101,7 +117,7 @@ export function checkReply(reply, facts = {}) {
   for (const u of urlsIn(text)) if (!allowedText.includes(u.replace(/[.,،]+$/, ""))) reasons.push(`link not from tools: ${u.slice(0, 40)}`);
 
   /* money: must equal a staff price of this customer's request, with the same unit */
-  let rest = t;
+  let rest = dropRoadsideHours(t);
   const moneyHits = [...t.matchAll(MONEY_RE)];
   for (const m of moneyHits) {
     const amount = Number(String(m[1] ?? m[2]).replace(/,/g, ""));
@@ -149,7 +165,7 @@ export function checkReply(reply, facts = {}) {
   /* any other number (quantities, years, branch numbers): must come from the customer's words, the request payload or the tools */
   for (const m of rest.matchAll(/\d+/g)) {
     const n = m[0];
-    if (!new RegExp(`(^|\\D)${n}(\\D|$)`).test(allowedText) && !saidYear(customerText, n)) reasons.push(`number not from allowed sources: ${n}`);
+    if (!new RegExp(`(^|\\D)${n}(\\D|$)`).test(allowedText) && !saidYear(customerText, n) && !saidCount(customerText, Number(n))) reasons.push(`number not from allowed sources: ${n}`);
   }
 
   /* branch / district names */

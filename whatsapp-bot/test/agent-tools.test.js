@@ -52,9 +52,9 @@ test("hours appear only when verified", async () => {
   _setFlags({ hoursVerified: false });
 });
 
-test("unified number is used when a branch has no phone", async () => {
+test("a branch with no phone of its own offers no number", async () => {
   const r = await mk().t.call("get_branch", { slug: "al-qayrawan" });
-  assert.equal(r.branch.phone_is_unified_number, true);
+  assert.equal("phone" in JSON.parse(JSON.stringify(r.branch)), false);
 });
 
 test("suggest_size: marks suggestions, rejects malformed or low-confidence", async () => {

@@ -4,7 +4,7 @@
 
 import { branchOffers, getDomain, getService, domains, services, guessService, branchesInDistrict, mapsUrl, branchName } from "../lib/catalog.js";
 import { findDistrict, nearestBranches, distanceKm } from "../lib/geo.js";
-import { branches, flags, contacts, branchPhone } from "./data.js";
+import { branches, flags, contacts, branchPhone, roadsideCoverage } from "./data.js";
 import { validate } from "./schema.js";
 
 const SECOND_BRANCH_KM = 5;
@@ -21,7 +21,6 @@ function branchView(b) {
     address: b.address?.ar ?? null,
     maps_url: mapsUrl(b),
     phone: branchPhone(b),
-    phone_is_unified_number: !b.phone,
   };
   if (flags.hoursVerified && b.hours) out.hours = b.hours;
   return out;
@@ -123,7 +122,7 @@ export const TOOL_DEFS = [
     name: "get_contacts",
     description: "The roadside-assistance number (the only number you may give for roadside needs: flat tyre, puncture, air, battery, jump start, fitting a full tyre set at home or on the road). There is no other number to give the customer.",
     parameters: { type: "object", additionalProperties: false, properties: {} },
-    run: () => ({ ...contacts(), roadside_scope: "mobile tyre service (fitting a full set of tyres at the customer's home or on the road, mobile puncture repair), air, battery and jump start only. No towing, fuel or unlocking. Give the number ready to call." }),
+    run: () => ({ ...contacts(), roadside_coverage: roadsideCoverage, roadside_scope: "mobile tyre service (fitting a full set of tyres at the customer's home or on the road, mobile puncture repair), air, battery and jump start only. No towing, fuel or unlocking. Give the number ready to call." }),
   },
   {
     name: "suggest_size",
