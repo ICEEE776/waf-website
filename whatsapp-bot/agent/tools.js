@@ -72,7 +72,7 @@ function findNearest({ district, lat, lng, service }) {
 }
 
 /* Coordinates count only when the customer shared them: the model must never place him on the map itself. */
-const shared = (text, lat, lng) => [...String(text).matchAll(/lat=(-?[\d.]+) lng=(-?[\d.]+)/g)].some((m) => Math.abs(m[1] - lat) < 0.001 && Math.abs(m[2] - lng) < 0.001);
+const shared = (text, lat, lng) => [...String(text).matchAll(/lat=(-?\d+(?:\.\d+)?) lng=(-?\d+(?:\.\d+)?)/g)].some((m) => Math.abs(m[1] - lat) < 0.001 && Math.abs(m[2] - lng) < 0.001);
 
 const serviceProp = { type: "string", enum: SERVICE_SLUGS, description: "service or service-area slug" };
 
