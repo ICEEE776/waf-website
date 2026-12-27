@@ -101,7 +101,7 @@ export async function createMap(host, { lang, strings, branches, onPick, panelSi
     bounds: boundsOf(branches),
     fitBoundsOptions: { padding: 60 },
     maxBounds: PAN_LIMIT,
-    minZoom: 9,
+    minZoom: 8,
     maxZoom: 16,
     attributionControl: false,
     // Every device: the wheel / one finger scrolls the page;
@@ -115,7 +115,9 @@ export async function createMap(host, { lang, strings, branches, onPick, panelSi
   map.touchZoomRotate.disableRotation();
   map.keyboard.disableRotation();
 
-  const padding = (edge = 60) => {
+  const padding = (wanted = 60) => {
+    // Short maps (branches page on phones) get a smaller margin so all pins fit
+    const edge = Math.min(wanted, Math.round(host.clientHeight * 0.12));
     const side = panelSide();
     const base = { top: edge, bottom: edge, left: edge, right: edge };
     if (!side) return { ...base, bottom: edge + 28 }; // the panel climbs 28px over the map
