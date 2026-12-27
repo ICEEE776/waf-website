@@ -20,3 +20,7 @@ select cron.schedule('wa-agent-timers', '* * * * *', $$
     timeout_milliseconds := 60000
   )
 $$);
+
+-- pg_cron logs every run (1440 a day): keep one week.
+select cron.unschedule('wa-cron-log-cleanup') where exists (select 1 from cron.job where jobname = 'wa-cron-log-cleanup');
+select cron.schedule('wa-cron-log-cleanup', '20 3 * * *', $$delete from cron.job_run_details where end_time < now() - interval '7 days'$$);
