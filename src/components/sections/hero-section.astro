@@ -56,6 +56,9 @@ const slides = [
   },
 ].map((slide, i) => ({ ...slide, text: tx.slides[i] }));
 
+// Only the first slide's picture loads with the page; hero.js fills in the others.
+const src = (i: number, name: string, url: string) => ({ [i === 0 ? name : `data-${name}`]: url });
+
 const pad = (n: number) => String(n).padStart(2, "0");
 ---
 
@@ -73,14 +76,14 @@ const pad = (n: number) => String(n).padStart(2, "0");
           inert={i !== 0}
         >
           <picture class="hero-picture">
-            <source media="(max-width: 767px)" srcset={`/images/hero/mobile/${slide.images.mobile}`} />
+            <source media="(max-width: 767px)" {...src(i, "srcset", `/images/hero/mobile/${slide.images.mobile}`)} />
             <source
               media="(min-width: 768px) and (max-width: 1023px)"
-              srcset={`/images/hero/tablet/${slide.images.tablet}`}
+              {...src(i, "srcset", `/images/hero/tablet/${slide.images.tablet}`)}
             />
             <img
               class="hero-image"
-              src={`/images/hero/desktop/${slide.images.desktop}`}
+              {...src(i, "src", `/images/hero/desktop/${slide.images.desktop}`)}
               alt=""
               fetchpriority={i === 0 ? "high" : undefined}
               decoding={i === 0 ? undefined : "async"}

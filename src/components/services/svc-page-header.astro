@@ -2,6 +2,7 @@
 // Dark page header for the services pages: breadcrumb, the page's single H1, one intro line.
 // Optional "media" slot: a picture beside the text on desktop, under it on phones.
 import SvcBreadcrumb from "./svc-breadcrumb.astro";
+import { breadcrumbs } from "../../data/schema.js";
 
 interface Props {
   lang: "ar" | "en";
@@ -17,6 +18,7 @@ const hasMedia = Astro.slots.has("media");
 <section class:list={["svc-head", hasMedia && "svc-head--media"]} data-header-theme="dark">
   <div class="svc-wrap">
     <SvcBreadcrumb lang={lang} items={crumbs} />
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbs(crumbs, Astro.url.pathname))} />
     <h1 class="svc-title">{title}</h1>
     <p class="svc-lead">{intro}</p>
     <slot />

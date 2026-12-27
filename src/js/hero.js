@@ -53,7 +53,7 @@ if (hero) {
 
     // Cinematic animations
 
-    function animateSlide(index) {
+    function animateSlide(index, firstPaint = false) {
 
         const slide = slides[index];
         const image = slide.querySelector('.hero-image');
@@ -91,7 +91,8 @@ if (hero) {
         gsap.fromTo(
             elements,
             {
-                opacity: 0,
+                // The first slide is the page's largest paint: never hide it.
+                opacity: firstPaint ? 1 : 0,
                 y: 35
             },
             {
@@ -105,11 +106,34 @@ if (hero) {
         );
     }
 
+    // Pictures of the other slides wait until the page has loaded.
+
+    function loadPicture(slide) {
+        // <source> first, so the <img> never fetches the wrong size
+        slide.querySelectorAll('[data-srcset]').forEach(el => {
+            el.srcset = el.dataset.srcset;
+            delete el.dataset.srcset;
+        });
+        slide.querySelectorAll('[data-src]').forEach(el => {
+            el.src = el.dataset.src;
+            delete el.dataset.src;
+        });
+    }
+
+    const loadAllPictures = () => slides.forEach(loadPicture);
+
+    if (document.readyState === 'complete') {
+        loadAllPictures();
+    } else {
+        window.addEventListener('load', loadAllPictures, { once: true });
+    }
+
     // Change active slide
 
-    function showSlide(index) {
+    function showSlide(index, firstPaint = false) {
 
         currentSlide = (index + slides.length) % slides.length;
+        loadPicture(slides[currentSlide]);
 
         slides.forEach((slide, i) => {
 
@@ -137,7 +161,7 @@ if (hero) {
         currentLabel.textContent =
             String(currentSlide + 1).padStart(2, '0');
 
-        animateSlide(currentSlide);
+        animateSlide(currentSlide, firstPaint);
         applyHeroColor();
     }
 
@@ -235,7 +259,7 @@ if (hero) {
     // Initialize
 
     updatePauseButton();
-    showSlide(0);
+    showSlide(0, true);
     startSlider();
 }
 
