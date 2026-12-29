@@ -8,4 +8,4 @@
 
    To turn indexing back on: set this to true AND delete the
    "X-Robots-Tag" header block in vercel.json, then deploy. */
-export const searchIndexingEnabled = false;
+export const searchIndexingEnabled = true;
