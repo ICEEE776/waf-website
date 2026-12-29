@@ -134,6 +134,12 @@ html[dir="ltr"] .hero-overlay {
     color: var(--color-primary);
 }
 
+/* First slide: one text block (the <br> breaks the line), so it stays the
+   page's largest paint when the other slides appear. */
+h1.hero-title span {
+    display: inline;
+}
+
 .hero-description {
     margin-top: 24px;
     color: #eeeeee;
