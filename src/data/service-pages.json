@@ -1420,7 +1420,7 @@
                   "id": "battery-replacement"
                 },
                 {
-                  "ar": "تشغيل السيارة عند نفاد البطارية.",
+                  "ar": "تشغيل السيارة عند نفاذ البطارية.",
                   "en": "Starting your car when the battery is flat.",
                   "id": "jump-start"
                 },
@@ -2216,7 +2216,7 @@
         "en": "Mobile tire repair in Riyadh. Tire or battery let you down? We come to change tires, repair punctures, replace or jump-start batteries and top up air. Call us."
       },
       "intro": {
-        "ar": "خدمة المساعدة على الطريق (بنشر متنقل) تصلك في المكان الذي توقفت فيه سيارتك. تشمل: تغيير الإطار، وإصلاح البنشر، وتغيير البطارية، وتشغيل السيارة عند نفاد البطارية في موقعك، وتعبئة الهواء، وكل ما يتعلق بالإطارات والجنوط.",
+        "ar": "خدمة المساعدة على الطريق (بنشر متنقل) تصلك في المكان الذي توقفت فيه سيارتك. تشمل: تغيير الإطار، وإصلاح البنشر، وتغيير البطارية، وتشغيل السيارة عند نفاذ البطارية في موقعك، وتعبئة الهواء، وكل ما يتعلق بالإطارات والجنوط.",
         "en": "Our roadside assistance, a mobile tire repair service, comes to wherever your car has stopped. It covers: changing a tire, repairing a puncture, replacing a battery, jump-starting a flat battery on the spot, topping up air, and anything to do with tires and wheels."
       },
       "sections": [
@@ -2286,7 +2286,7 @@
                   "id": "roadside-battery"
                 },
                 {
-                  "ar": "تشغيل السيارة عند نفاد البطارية.",
+                  "ar": "تشغيل السيارة عند نفاذ البطارية.",
                   "en": "Jump-starting a flat battery.",
                   "id": "roadside-jump-start"
                 },
@@ -2309,7 +2309,7 @@
             {
               "type": "p",
               "text": {
-                "ar": "تشغيل السيارة عند نفاد البطارية يتم بتوصيل بطارية سليمة عبر كابلات بترتيب محدد: الأحمر بقطب البطارية الضعيفة الموجب، ثم الأحمر بالموجب في البطارية السليمة، ثم الأسود بسالب البطارية السليمة، وأخيرًا الأسود بمعدن غير مطلي في السيارة المتعطلة. تُفصل الكابلات بالترتيب المعاكس، ويُنصح بالقيادة 20 دقيقة على الأقل بعدها ليشحن الدينامو البطارية. إن عاد التعطل بعد التشغيل فالسبب قد يكون البطارية أو الدينامو، ونفحصها.",
+                "ar": "تشغيل السيارة عند نفاذ البطارية يتم بتوصيل بطارية سليمة عبر كابلات بترتيب محدد: الأحمر بقطب البطارية الضعيفة الموجب، ثم الأحمر بالموجب في البطارية السليمة، ثم الأسود بسالب البطارية السليمة، وأخيرًا الأسود بمعدن غير مطلي في السيارة المتعطلة. تُفصل الكابلات بالترتيب المعاكس، ويُنصح بالقيادة 20 دقيقة على الأقل بعدها ليشحن الدينامو البطارية. إن عاد التعطل بعد التشغيل فالسبب قد يكون البطارية أو الدينامو، ونفحصها.",
                 "en": "A jump-start connects a healthy battery with cables in a set order: red to the flat battery's positive, red to the good battery's positive, black to the good battery's negative, and finally black to bare metal on the stalled car. The cables come off in reverse order, and you should drive for at least 20 minutes afterwards so the alternator charges the battery. If the car fails again, the cause may be the battery or the alternator, and we check both."
               }
             },
@@ -2359,7 +2359,7 @@
             "en": "Which services come to me?"
           },
           "a": {
-            "ar": "تغيير الإطار، إصلاح البنشر، تغيير البطارية، تشغيل السيارة عند نفاد البطارية، تعبئة الهواء، وما يتعلق بالإطارات والجنوط.",
+            "ar": "تغيير الإطار، إصلاح البنشر، تغيير البطارية، تشغيل السيارة عند نفاذ البطارية، تعبئة الهواء، وما يتعلق بالإطارات والجنوط.",
             "en": "Tire changes, puncture repair, battery replacement, jump-starts, air top-ups, and anything to do with tires and wheels."
           }
         },

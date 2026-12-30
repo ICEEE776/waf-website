@@ -110,7 +110,7 @@ export const brands = (brandsFile.brands ?? []).filter((b) => b.confirmed);
 
 export function brandInText(text) {
   const t = ` ${normalizeAr(text)} `;
-  return brands.find((b) => [b.name, b.nameAr].filter(Boolean).some((n) => t.includes(` ${normalizeAr(n)} `))) ?? null;
+  return brands.find((b) => [b.name, b.nameAr, ...(b.aliases ?? [])].filter(Boolean).some((n) => t.includes(` ${normalizeAr(n)} `))) ?? null;
 }
 
 export function mapsUrl(b) {

@@ -10,7 +10,8 @@
     },
     {
       "name": "Bridgestone",
-      "nameAr": "بريدجستون",
+      "nameAr": "برجستون",
+      "aliases": ["بريدجستون"],
       "type": "tires",
       "logo": "bridgestone.svg",
       "confirmed": true
@@ -55,6 +56,13 @@
       "nameAr": "دنلوب",
       "type": "tires",
       "logo": "dunlop.svg",
+      "confirmed": true
+    },
+    {
+      "name": "Roadstone",
+      "nameAr": "رودستون",
+      "type": "tires",
+      "logo": null,
       "confirmed": true
     },
     {
