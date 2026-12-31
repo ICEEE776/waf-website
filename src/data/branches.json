@@ -199,7 +199,7 @@
     },
     {
       "slug": "al-rimal-6",
-      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=24.8434125,46.8267344",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=24.8434125,46.8267344&query_place_id=ChIJn0BGeABVLj4RewbCw1HNMUo",
       "lat": 24.8434125,
       "lng": 46.8267344,
       "serviceGroups": [
@@ -309,9 +309,9 @@
     },
     {
       "slug": "al-rimal-9",
-      "mapsUrl": null,
-      "lat": null,
-      "lng": null,
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=%D9%88%D8%A7%D9%81%20%D9%84%D9%84%D8%A5%D8%B7%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%A8%D8%B7%D8%A7%D8%B1%D9%8A%D8%A7%D8%AA%20%D9%88%D9%85%D9%8A%D8%B2%D8%A7%D9%86%20%D8%A7%D9%84%D8%B1%D9%85%D8%A7%D9%84&query_place_id=ChIJuwQljDBVLj4RqXsRwvL-djE",
+      "lat": 24.8425693,
+      "lng": 46.8270787,
       "serviceGroups": [],
       "hours": {
         "days": [
@@ -384,9 +384,9 @@
     },
     {
       "slug": "al-nasiriyah-11",
-      "mapsUrl": null,
-      "lat": null,
-      "lng": null,
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=24.6581875,46.6744375&query_place_id=ChIJbbr_C7IELz4R6XkoHs0k0Pw",
+      "lat": 24.6581875,
+      "lng": 46.6744375,
       "serviceGroups": [],
       "hours": {
         "days": [
@@ -459,7 +459,7 @@
     },
     {
       "slug": "al-yarmouk-13",
-      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=24.8137875,46.7745469",
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=24.8137875,46.7745469&query_place_id=ChIJe5hHgln-Lj4R_jQfLTkmxck",
       "lat": 24.8137875,
       "lng": 46.7745469,
       "serviceGroups": [
@@ -498,9 +498,9 @@
     },
     {
       "slug": "al-narjis-14",
-      "mapsUrl": null,
-      "lat": null,
-      "lng": null,
+      "mapsUrl": "https://www.google.com/maps/search/?api=1&query=24.8315612,46.6932534&query_place_id=ChIJxXDpYADlLj4RbZssdd_QuuM",
+      "lat": 24.8315612,
+      "lng": 46.6932534,
       "serviceGroups": [],
       "hours": {
         "days": [

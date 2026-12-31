@@ -95,7 +95,8 @@ test("staff text with price and unit: the agent may repeat the price with its un
   ]);
   const saved = await reqs.getRequest(req.code);
   assert.deepEqual(saved.reply.price, { amount: 450, unit: "piece" });
-  assert.deepEqual(saved.reply.branches, [{ slug: "al-narjis" }]);
+  // Al-Narjis has two listed branches (8 and 14): the district name matches both.
+  assert.deepEqual(saved.reply.branches, [{ slug: "al-narjis" }, { slug: "al-narjis-14" }]);
   assert.equal(customerMsgs.at(-1), "متوفر في حي النرجس، والسعر اللي ذكره الموظف 450 ريال للحبة.");
   assert.equal(llm.calls.length, 2);
 });
@@ -126,7 +127,7 @@ test("two branches, partial and alternative answers", async () => {
   await customerSays("بطارية كامري 2020", [submit({ category: "batteries", car_make: "Toyota", car_model: "Camry", car_year: 2020 }), { text: "أتأكد." }]);
   const [req] = await reqs.listRequests({ phone: CUSTOMER });
   await staffSends(text(STAFF, "s2", `${req.code} متوفر في النرجس والعارض`), [{ text: "متوفرة في فرعين، النرجس والعارض." }]);
-  assert.deepEqual((await reqs.getRequest(req.code)).reply.branches.map((b) => b.slug).sort(), ["al-arid", "al-narjis"]);
+  assert.deepEqual((await reqs.getRequest(req.code)).reply.branches.map((b) => b.slug).sort(), ["al-arid", "al-narjis", "al-narjis-14"]);
   const r2 = await reqs.createRequest({ phone: CUSTOMER, category: "oils", payload: { product_description: "5W-30" } });
   await staffSends(text(STAFF, "s3", `${r2.code} عندنا بديل بماركة ثانية`), [{ text: "يوجد بديل بماركة ثانية، تبغى أحوّلك لموظف؟" }]);
   assert.equal((await reqs.getRequest(r2.code)).reply.status, "alternative");
