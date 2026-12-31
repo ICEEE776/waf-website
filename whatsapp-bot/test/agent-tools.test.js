@@ -38,16 +38,16 @@ test("complete data may say not found, without the incomplete warning", async ()
 test("district with a branch is matched by name, typos included; no distances in output", async () => {
   const { t } = mk();
   const r = await t.call("find_nearest_branches", { district: "النرجز" });
-  assert.equal(r.branches[0].slug, "al-narjis");
+  assert.equal(r.branches[0].slug, "al-narjis-14");
   assert.ok(!/distance|km/i.test(JSON.stringify(r)));
 });
 
 test("hours appear only when verified", async () => {
   _setFlags({ hoursVerified: false });
-  let r = await mk().t.call("get_branch", { slug: "al-narjis" });
+  let r = await mk().t.call("get_branch", { slug: "al-narjis-14" });
   assert.equal(r.branch.hours, undefined);
   _setFlags({ hoursVerified: true });
-  r = await mk().t.call("get_branch", { slug: "al-narjis" });
+  r = await mk().t.call("get_branch", { slug: "al-narjis-14" });
   assert.ok(r.branch.hours);
   _setFlags({ hoursVerified: false });
 });

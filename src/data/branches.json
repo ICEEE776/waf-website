@@ -285,13 +285,10 @@
         "ar": "النرجس، الرياض 13336",
         "en": "Al-Narjis, Riyadh 13336"
       },
-      "mapsUrl": "https://maps.app.goo.gl/B4shzv7JXhbLMPfM9",
-      "lat": 24.8809983,
-      "lng": 46.6510006,
-      "serviceGroups": [
-        "tires",
-        "batteries"
-      ],
+      "mapsUrl": null,
+      "lat": null,
+      "lng": null,
+      "serviceGroups": [],
       "hours": {
         "days": [
           "Mo",
@@ -533,10 +530,13 @@
     },
     {
       "slug": "al-narjis-15",
-      "mapsUrl": null,
-      "lat": null,
-      "lng": null,
-      "serviceGroups": [],
+      "mapsUrl": "https://maps.app.goo.gl/B4shzv7JXhbLMPfM9",
+      "lat": 24.8809983,
+      "lng": 46.6510006,
+      "serviceGroups": [
+        "tires",
+        "batteries"
+      ],
       "hours": {
         "days": [
           "Mo",
