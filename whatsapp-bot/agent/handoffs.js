@@ -6,7 +6,7 @@ import { getDb, memoryHandoffs } from "../lib/store.js";
 
 export const ACTIVE = ["open", "contacted"];
 export const STATUS_AR = { open: "مفتوح", contacted: "تم التواصل", closed: "مغلق" };
-const COLS = "id,phone,message,status,created_at,closed_at,closed_by,close_note";
+const COLS = "id,phone,message,status,created_at,closed_at,closed_by,close_note,escalated_at,alert_text";
 
 const mem = () => memoryHandoffs();
 
@@ -14,7 +14,7 @@ export async function createHandoff({ phone, reason, wants }) {
   const row = { phone, intent: "human", source: "agent", message: `${reason}: ${wants}`, status: "open" };
   const db = getDb();
   if (!db) {
-    const r = { id: mem().reduce((m, x) => Math.max(m, x.id), 0) + 1, ...row, created_at: new Date().toISOString(), closed_at: null, closed_by: null, close_note: null };
+    const r = { id: mem().reduce((m, x) => Math.max(m, x.id), 0) + 1, ...row, created_at: new Date().toISOString(), closed_at: null, closed_by: null, close_note: null, escalated_at: null, alert_text: null };
     mem().push(r);
     return { ...r };
   }
@@ -79,15 +79,45 @@ export async function appendToHandoff(id, text) {
   return { ...h, message };
 }
 
-/* Closes every open or contacted hand-off of this customer. Returns the ids it closed. */
+/* Closes every open or contacted hand-off of this customer. Returns what it closed: [{ id, escalated }]. */
 export async function closeActiveHandoffs(phone, { by, note } = {}) {
-  const ids = [];
+  const out = [];
   for (let h = await activeHandoff(phone); h; h = await activeHandoff(phone)) {
     await setHandoffStatus(h.id, "closed", { by, note });
-    ids.push(h.id);
-    if (ids.length > 50) break; // safety net
+    out.push({ id: h.id, escalated: !!h.escalated_at });
+    if (out.length > 50) break; // safety net
   }
-  return ids;
+  return out;
+}
+
+/* Fields written once the alert is out: the text the staff got, or when it went on to the backup. */
+async function patchHandoff(id, patch) {
+  const db = getDb();
+  if (!db) {
+    const r = mem().find((x) => x.id === Number(id));
+    if (r) Object.assign(r, patch);
+    return;
+  }
+  const { error } = await db.from("wa_requests").update(patch).eq("id", Number(id));
+  if (error) throw error;
+}
+export const saveAlertText = (id, text) => patchHandoff(id, { alert_text: text });
+export const markEscalated = (id) => patchHandoff(id, { escalated_at: new Date().toISOString() });
+
+/* Hand-offs still "open" (nobody wrote تم or اغلاق) longer than `min` minutes, not yet sent on to the backup. */
+export async function handoffsToEscalate(min, now = Date.now()) {
+  const before = new Date(now - min * 60_000).toISOString();
+  const db = getDb();
+  if (!db) return mem().filter((x) => x.status === "open" && !x.escalated_at && x.created_at <= before).map((x) => ({ ...x }));
+  const { data, error } = await db.from("wa_requests").select(COLS).eq("intent", "human").eq("status", "open").is("escalated_at", null).lte("created_at", before).order("created_at").limit(20);
+  if (error) throw error;
+  return data ?? [];
+}
+
+/* The same alert the primary got, with a first line saying why it reaches the backup. */
+export function escalationText(h, min) {
+  const body = h.alert_text || ["🔔 تحويل من مساعد واف", `رقم التحويل: ت${h.id}`, `العميل: wa.me/${h.phone}`, `يريد: ${h.message ?? ""}`, `\nبعد ما تتواصل معه اكتب: تم ت${h.id}، وللإغلاق: اغلاق ت${h.id}`].join("\n");
+  return `⏰ الموظف الأساسي ما رد على هذا التحويل خلال ${min} دقائق، نرسله لك لتتصرف:\n\n${body}`;
 }
 
 /* Staff commands, written with the "ت" mark so they never clash with availability codes ("14 متوفر"):

@@ -4,6 +4,8 @@ import assert from "node:assert/strict";
 process.env.DRY_RUN = "1";
 process.env.AGENT_MODE = "live";
 process.env.STAFF_PRIMARY_NUMBER = "966511111111";
+process.env.STAFF_BACKUP_NUMBER = "966522222222";
+process.env.STAFF_REMINDER_MIN = "10";
 
 const store = await import("../lib/store.js");
 const reqs = await import("../agent/requests.js");
@@ -11,8 +13,10 @@ const { handoff, REQUEST_TOOLS, requestsNote } = await import("../agent/reqtools
 const { setChannel } = await import("../agent/staffchannel.js");
 const { handleStaffMessage } = await import("../agent/staffpath.js");
 const { activeHandoff, getHandoff, parseHandoffCommand } = await import("../agent/handoffs.js");
+const { tickRequests } = await import("../agent/timers.js");
 
 const STAFF = "966511111111";
+const BACKUP = "966522222222";
 const C = "966500000088";
 const sent = [];
 setChannel({ text: async (to, body) => (sent.push({ to, body }), { ok: true }), buttons: async (to, body) => (sent.push({ to, body }), { ok: true }), send: async () => ({ ok: true }) });
@@ -90,4 +94,48 @@ test("hand-off commands need the ت mark, so availability answers are never read
   assert.equal(parseHandoffCommand("تم التواصل ت7").status, "contacted");
   assert.equal(parseHandoffCommand("فتح ت7").status, "open");
   for (const t of ["14 متوفر النرجس 450 للحبة", "اغلاق 12", "تم", "متوفر", "ت12"]) assert.equal(parseHandoffCommand(t), null, t);
+});
+
+const age = (id, min) => Object.assign(store.memoryHandoffs().find((h) => h.id === id), { created_at: new Date(Date.now() - min * 60000).toISOString() });
+const tick = () => tickRequests({ run: async () => {} });
+
+test("a hand-off nobody marks within 10 minutes goes to the backup with the same alert, once", async () => {
+  const { handoff_id: id } = await handoff({ phone: C, reason: "beyond_tools", summary: note("4 كفرات") });
+  const alert = sent[0].body;
+  sent.length = 0;
+  age(id, 9);
+  assert.equal((await tick()).escalated, 0, "not before 10 minutes");
+  age(id, 11);
+  assert.equal((await tick()).escalated, 1);
+  assert.equal(sent.length, 1);
+  assert.equal(sent[0].to, BACKUP);
+  assert.match(sent[0].body, /ما رد على هذا التحويل خلال 10 دقائق/);
+  assert.ok(sent[0].body.endsWith(alert), "the same alert the primary got");
+  assert.equal((await tick()).escalated, 0, "only once");
+  assert.equal(sent.length, 1);
+});
+
+test("a hand-off marked contacted or closed in time never reaches the backup", async () => {
+  const a = await handoff({ phone: C, reason: "complaint", summary: note("شكوى") });
+  const b = await handoff({ phone: "966500000099", reason: "after_sales", summary: note("ضمان") });
+  await staffSays(`تم ت${a.handoff_id}`);
+  await staffSays(`اغلاق ت${b.handoff_id}`);
+  age(a.handoff_id, 30);
+  age(b.handoff_id, 30);
+  sent.length = 0;
+  assert.equal((await tick()).escalated, 0);
+  assert.equal(sent.filter((s) => s.to === BACKUP).length, 0);
+});
+
+test("once it reached the backup, updates and the customer's close reach the backup too", async () => {
+  const { handoff_id: id } = await handoff({ phone: C, reason: "beyond_tools", summary: note("توفر كفرات") });
+  age(id, 11);
+  await tick();
+  sent.length = 0;
+  await handoff({ phone: C, reason: "other", summary: note("الكفر انسلخ", "high") });
+  assert.deepEqual(sent.map((s) => s.to).sort(), [STAFF, BACKUP].sort());
+  sent.length = 0;
+  await closeTool.run({ why: "خلص من الفرع" }, { phone: C });
+  assert.deepEqual(sent.map((s) => s.to).sort(), [STAFF, BACKUP].sort());
+  assert.ok(sent.every((s) => /قال إن طلبه انتهى/.test(s.body)));
 });

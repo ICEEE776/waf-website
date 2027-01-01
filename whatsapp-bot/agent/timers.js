@@ -6,9 +6,10 @@ import { config } from "../lib/config.js";
 import { listRequests, updateRequest, setFlag, flagsOf } from "./requests.js";
 import { alertStaff, staffByRole, getChannel } from "./staffchannel.js";
 import { customerEvent } from "./staffpath.js";
+import { handoffsToEscalate, markEscalated, escalationText } from "./handoffs.js";
 
 export async function tickRequests({ now = Date.now(), run } = {}) {
-  const done = { reminded: 0, honest: 0, expired: 0 };
+  const done = { reminded: 0, honest: 0, expired: 0, escalated: 0 };
   for (const r of await listRequests({ status: "open" })) {
     const f = flagsOf(r);
     if (f.staff_takeover) continue; // a person said "I'll contact them"
@@ -37,6 +38,15 @@ export async function tickRequests({ now = Date.now(), run } = {}) {
       /* A quoted reply to the reminder must find the request too. */
       if (ids.length) await updateRequest(r.code, { alert_wa_message_ids: [...(r.alert_wa_message_ids ?? []), ...ids] });
       done.reminded++;
+    }
+  }
+  /* Hand-offs nobody marked (تم / اغلاق) within STAFF_REMINDER_MIN go on to the backup staff, once. */
+  const backup = await staffByRole("backup");
+  if (backup.length) {
+    for (const h of await handoffsToEscalate(config.staffReminderMin, now).catch((e) => (console.error("[timers] hand-off lookup failed:", e?.message ?? e), []))) {
+      await markEscalated(h.id); // first, so an overlapping cron run does not send it twice
+      for (const s of backup) await getChannel().text(s.phone, escalationText(h, config.staffReminderMin)).catch(() => {});
+      done.escalated++;
     }
   }
   return done;

@@ -7,7 +7,7 @@ import { createRequest, listRequests, getRequest, updateRequest, setFlag } from 
 import { PROFILE_TOOLS, profileNote, profileFactsText } from "./profile.js";
 import { alertStaff, staffByRole, getChannel, categoryAr } from "./staffchannel.js";
 import { rememberHandoff } from "./outbox.js";
-import { createHandoff, activeHandoff, appendToHandoff, closeActiveHandoffs } from "./handoffs.js";
+import { createHandoff, activeHandoff, appendToHandoff, closeActiveHandoffs, saveAlertText } from "./handoffs.js";
 import { normalizeAr } from "../lib/text.js";
 
 const shadow = () => config.agentMode === "shadow"; // shadow: tools validate but change nothing and alert nobody
@@ -135,9 +135,11 @@ export const REQUEST_TOOLS = [
       for (const r of open) await updateRequest(r.code, { status: "cancelled" });
       const codes = open.map((r) => r.code);
       if (closed.length || codes.length) {
-        const primary = (await staffByRole("primary"))[0];
-        const what = [closed.length && `التحويل ${closed.map((id) => `ت${id}`).join("، ")}`, codes.length && `الطلب ${codes.join("، ")}`].filter(Boolean).join(" و");
-        if (primary) await getChannel().text(primary.phone, `✅ العميل wa.me/${ctx.phone} قال إن طلبه انتهى (${why}). أغلقت ${what}، فلا حاجة للتواصل معه.\nلو كان الإغلاق خطأ اكتب: فتح ت<رقم التحويل>`).catch(() => {});
+        const what = [closed.length && `التحويل ${closed.map((h) => `ت${h.id}`).join("، ")}`, codes.length && `الطلب ${codes.join("، ")}`].filter(Boolean).join(" و");
+        const body = `✅ العميل wa.me/${ctx.phone} قال إن طلبه انتهى (${why}). أغلقت ${what}، فلا حاجة للتواصل معه.\nلو كان الإغلاق خطأ اكتب: فتح ت<رقم التحويل>`;
+        /* The primary always; the backup too when one of these hand-offs had gone on to him. */
+        const to = [...(await staffByRole("primary")).slice(0, 1), ...(closed.some((h) => h.escalated) ? await staffByRole("backup") : [])];
+        for (const s of to) await getChannel().text(s.phone, body).catch(() => {});
       }
       return { ok: true, closed_handoffs: closed.length, cancelled_requests: codes.length, note: "thank the customer briefly. Do not mention staff alerts, request numbers or hand-off numbers." };
     },
@@ -211,14 +213,18 @@ export async function handoff({ phone, reason, summary }) {
   if (open) {
     await appendToHandoff(open.id, `تحديث: ${reason}: ${summary.wants}`).catch((e) => console.error("[handoff] append failed:", e?.message ?? e));
     let sentUpdate = false;
-    if (primary) sentUpdate = !!(await getChannel().text(primary.phone, handoffUpdateText(open.id, phone, reason, summary)).catch(() => ({ ok: false }))).ok;
+    const update = handoffUpdateText(open.id, phone, reason, summary);
+    if (primary) sentUpdate = !!(await getChannel().text(primary.phone, update).catch(() => ({ ok: false }))).ok;
+    if (open.escalated_at) for (const s of await staffByRole("backup")) await getChannel().text(s.phone, update).catch(() => {});
     if (sentUpdate) await store.saveSession(phone, { ...((await store.getSession(phone)) ?? {}), handoffs: [...sent, { reason, wants: summary.wants, at: Date.now() }] });
     return { staff_notified: sentUpdate, handoff_id: open.id, appended: true };
   }
 
   const row = await createHandoff({ phone, reason, wants: summary.wants }).catch((e) => (console.error("[handoff] record failed:", e?.message ?? e), null));
+  const alert = handoffText(phone, reason, summary, row?.id ?? null);
+  if (row) await saveAlertText(row.id, alert).catch((e) => console.error("[handoff] save alert failed:", e?.message ?? e)); // resent to the backup if nobody answers
   let ok = false;
-  if (primary) ok = !!(await getChannel().text(primary.phone, handoffText(phone, reason, summary, row?.id ?? null)).catch(() => ({ ok: false }))).ok;
+  if (primary) ok = !!(await getChannel().text(primary.phone, alert).catch(() => ({ ok: false }))).ok;
   if (ok) {
     await store.saveSession(phone, { ...((await store.getSession(phone)) ?? {}), handoffs: [...sent, { reason, wants: summary.wants, at: Date.now() }] });
     await rememberHandoff(primary.phone, phone);
