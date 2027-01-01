@@ -6,7 +6,10 @@
 import { createClient } from "@supabase/supabase-js";
 import { config } from "./config.js";
 
-const memory = { sessions: new Map(), seen: new Set(), hits: new Map(), locks: new Map(), messages: [] };
+const memory = { sessions: new Map(), seen: new Set(), hits: new Map(), locks: new Map(), messages: [], handoffs: [] };
+
+/* Hand-off rows in memory mode (agent/handoffs.js). */
+export const memoryHandoffs = () => memory.handoffs;
 
 let db = null;
 if (config.supabaseUrl && config.supabaseKey) {
@@ -208,4 +211,5 @@ export function _resetMemory() {
   memory.hits.clear();
   memory.locks.clear();
   memory.messages.length = 0;
+  memory.handoffs.length = 0;
 }

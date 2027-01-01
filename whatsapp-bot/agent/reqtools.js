@@ -7,6 +7,7 @@ import { createRequest, listRequests, getRequest, updateRequest, setFlag } from 
 import { PROFILE_TOOLS, profileNote, profileFactsText } from "./profile.js";
 import { alertStaff, staffByRole, getChannel, categoryAr } from "./staffchannel.js";
 import { rememberHandoff } from "./outbox.js";
+import { createHandoff, activeHandoff, appendToHandoff, closeActiveHandoffs } from "./handoffs.js";
 import { normalizeAr } from "../lib/text.js";
 
 const shadow = () => config.agentMode === "shadow"; // shadow: tools validate but change nothing and alert nobody
@@ -124,6 +125,24 @@ export const REQUEST_TOOLS = [
     },
   },
   {
+    name: "close_customer_requests",
+    description: "The customer says his need is finished or he no longer wants it (he bought it, found it elsewhere, the problem is solved). Closes his open hand-offs and cancels his open availability requests, and tells the staff so nobody calls him for nothing. Not for a plain thank-you while he is still waiting.",
+    parameters: { type: "object", additionalProperties: false, required: ["why"], properties: { why: str(200, 2) } },
+    async run({ why }, ctx) {
+      if (shadow()) return { ok: true, note: "shadow mode: nothing was changed" };
+      const closed = await closeActiveHandoffs(ctx.phone, { by: "customer", note: why });
+      const open = await listRequests({ phone: ctx.phone, status: "open" });
+      for (const r of open) await updateRequest(r.code, { status: "cancelled" });
+      const codes = open.map((r) => r.code);
+      if (closed.length || codes.length) {
+        const primary = (await staffByRole("primary"))[0];
+        const what = [closed.length && `التحويل ${closed.map((id) => `ت${id}`).join("، ")}`, codes.length && `الطلب ${codes.join("، ")}`].filter(Boolean).join(" و");
+        if (primary) await getChannel().text(primary.phone, `✅ العميل wa.me/${ctx.phone} قال إن طلبه انتهى (${why}). أغلقت ${what}، فلا حاجة للتواصل معه.\nلو كان الإغلاق خطأ اكتب: فتح ت<رقم التحويل>`).catch(() => {});
+      }
+      return { ok: true, closed_handoffs: closed.length, cancelled_requests: codes.length, note: "thank the customer briefly. Do not mention staff alerts, request numbers or hand-off numbers." };
+    },
+  },
+  {
     name: "handoff_to_staff",
     description: "Full hand-off to a person (complaint, anger, after-sales, request the tools cannot serve). Write the summary for the staff member. You keep answering the customer afterwards.",
     parameters: {
@@ -151,8 +170,21 @@ export const REQUEST_TOOLS = [
 ];
 
 const URG = { low: "عادي", normal: "عادي", high: "🔴 مستعجل" };
-export const handoffText = (phone, reason, s) =>
-  ["🔔 تحويل من مساعد واف", `العميل: wa.me/${phone}`, `السبب: ${reason}`, `يريد: ${s.wants}`, s.done && `تم: ${s.done}`, `المطلوب: ${s.needed}`, `الأهمية: ${URG[s.urgency] ?? "عادي"}`].filter(Boolean).join("\n");
+export const handoffText = (phone, reason, s, id = null) =>
+  [
+    "🔔 تحويل من مساعد واف",
+    id && `رقم التحويل: ت${id}`,
+    `العميل: wa.me/${phone}`,
+    `السبب: ${reason}`,
+    `يريد: ${s.wants}`,
+    s.done && `تم: ${s.done}`,
+    `المطلوب: ${s.needed}`,
+    `الأهمية: ${URG[s.urgency] ?? "عادي"}`,
+    id && `\nبعد ما تتواصل معه اكتب: تم ت${id}، وللإغلاق: اغلاق ت${id}`,
+  ].filter(Boolean).join("\n");
+/* A new matter on a hand-off that is still open: a short update on the same number, not a second full alert. */
+export const handoffUpdateText = (id, phone, reason, s) =>
+  [`${s.urgency === "high" ? "🔴 تحديث مستعجل" : "🔔 تحديث"} على التحويل ت${id}`, `العميل: wa.me/${phone}`, `السبب: ${reason}`, `يريد: ${s.wants}`, `المطلوب: ${s.needed}`].join("\n");
 
 /* The bot number has no phone app: staff answer from their own WhatsApp. So a hand-off never silences the agent.
    Within an hour only a repeat of the same matter is held back (a complaint after a price question still goes),
@@ -172,14 +204,26 @@ export async function handoff({ phone, reason, summary }) {
   const sent = (session.handoffs ?? []).filter((h) => Date.now() - h.at < HANDOFF_REPEAT_MS);
   if (sent.length >= HANDOFF_MAX_PER_HOUR || sent.some((h) => h.reason === reason && sameMatter(h.wants, summary.wants))) return { staff_notified: true, already_sent: true };
   const primary = (await staffByRole("primary"))[0];
+
+  /* One open hand-off per customer: a new matter is added to it and reaches staff as a short update on that
+     number, not as a second full alert with a second record. */
+  const open = await activeHandoff(phone).catch((e) => (console.error("[handoff] lookup failed:", e?.message ?? e), null));
+  if (open) {
+    await appendToHandoff(open.id, `تحديث: ${reason}: ${summary.wants}`).catch((e) => console.error("[handoff] append failed:", e?.message ?? e));
+    let sentUpdate = false;
+    if (primary) sentUpdate = !!(await getChannel().text(primary.phone, handoffUpdateText(open.id, phone, reason, summary)).catch(() => ({ ok: false }))).ok;
+    if (sentUpdate) await store.saveSession(phone, { ...((await store.getSession(phone)) ?? {}), handoffs: [...sent, { reason, wants: summary.wants, at: Date.now() }] });
+    return { staff_notified: sentUpdate, handoff_id: open.id, appended: true };
+  }
+
+  const row = await createHandoff({ phone, reason, wants: summary.wants }).catch((e) => (console.error("[handoff] record failed:", e?.message ?? e), null));
   let ok = false;
-  if (primary) ok = !!(await getChannel().text(primary.phone, handoffText(phone, reason, summary)).catch(() => ({ ok: false }))).ok;
+  if (primary) ok = !!(await getChannel().text(primary.phone, handoffText(phone, reason, summary, row?.id ?? null)).catch(() => ({ ok: false }))).ok;
   if (ok) {
     await store.saveSession(phone, { ...((await store.getSession(phone)) ?? {}), handoffs: [...sent, { reason, wants: summary.wants, at: Date.now() }] });
     await rememberHandoff(primary.phone, phone);
   }
-  await store.logRequest({ phone, intent: "human", source: "agent", message: `${reason}: ${summary.wants}` });
-  return { staff_notified: ok };
+  return { staff_notified: ok, handoff_id: row?.id ?? null };
 }
 
 /* What the agent knows about this customer's requests: staff text and prices the guard may allow. */
@@ -202,5 +246,7 @@ export async function requestFacts(phone) {
 export async function requestsNote(phone) {
   const open = await listRequests({ phone, status: "open" });
   const profile = await profileNote(phone);
-  return [profile, ...open.map((r) => `طلب توفر مفتوح رقم ${r.code} (${categoryAr(r.category)}${r.payload?.size ? " " + r.payload.size : ""}) منذ ${Math.max(1, Math.round((Date.now() - Date.parse(r.created_at)) / 60000))} دقيقة: لا تكرره.`)].filter(Boolean).join("\n");
+  const h = await activeHandoff(phone).catch(() => null);
+  const handoffLine = h && `الزبون عنده تحويل مفتوح عند الموظف منذ ${Math.max(1, Math.round((Date.now() - Date.parse(h.created_at)) / 60000))} دقيقة: لا تحوّل من جديد إلا لأمر جديد، ولو قال إن حاجته انتهت أغلقه بـ close_customer_requests.`;
+  return [profile, handoffLine, ...open.map((r) => `طلب توفر مفتوح رقم ${r.code} (${categoryAr(r.category)}${r.payload?.size ? " " + r.payload.size : ""}) منذ ${Math.max(1, Math.round((Date.now() - Date.parse(r.created_at)) / 60000))} دقيقة: لا تكرره.`)].filter(Boolean).join("\n");
 }

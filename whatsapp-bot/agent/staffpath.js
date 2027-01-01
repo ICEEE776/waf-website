@@ -9,6 +9,7 @@ import { matchRequest, readStaffText, eventText } from "./staffreply.js";
 import { updateRequest, getRequest, setFlag, flagsOf } from "./requests.js";
 import { enqueueJob } from "./jobs.js";
 import { runPhone } from "./worker.js";
+import { parseHandoffCommand, getHandoff, setHandoffStatus, STATUS_AR as HANDOFF_AR } from "./handoffs.js";
 
 const say = (to, text) => getChannel().text(to, text);
 const UNIT_BUTTONS = (code) => [{ id: `un:${code}:piece`, title: "للحبة" }, { id: `un:${code}:set`, title: "للطقم" }];
@@ -62,6 +63,10 @@ export async function handleStaffMessage({ message, staffPhone, deps = {} }) {
     return say(staffPhone, "أرسل الرد نصاً أو بالأزرار مع رقم الطلب.");
   }
 
+  /* Hand-off commands ("اغلاق ت12", "تم ت12", "فتح ت12"): change the record only, the customer hears nothing. */
+  const cmd = input.kind === "text" ? parseHandoffCommand(text) : null;
+  if (cmd) return handoffCommand(cmd, staffPhone);
+
   const hit = await matchRequest(message, { ...input, text }, { staffPhone });
   if (hit.ask) return say(staffPhone, hit.ask);
   let req = hit.request;
@@ -112,4 +117,13 @@ async function finishOrConfirm(req, reply, { staffPhone, run }) {
     return getChannel().buttons(staffPhone, `${req.code}: ${describeReply(reply)}؟ أأبلّغ العميل؟`, CONFIRM_BUTTONS(req.code));
   }
   return applyAnswer(req, reply, { staffPhone, run });
+}
+
+async function handoffCommand({ id, status, note }, staffPhone) {
+  const h = await getHandoff(id).catch(() => null);
+  if (!h) return say(staffPhone, `ما لقيت تحويل رقم ت${id}.`);
+  if (h.status === status) return say(staffPhone, `التحويل ت${id} ${HANDOFF_AR[status]} من قبل.`);
+  await setHandoffStatus(id, status, { by: staffPhone, note });
+  const hint = status === "closed" ? ` لو كان خطأ اكتب: فتح ت${id}` : status === "contacted" ? ` وللإغلاق: اغلاق ت${id}` : "";
+  return say(staffPhone, `تمام ✅ التحويل ت${id} (العميل wa.me/${h.phone}) صار: ${HANDOFF_AR[status]}.${hint}`);
 }
