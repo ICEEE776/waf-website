@@ -31,7 +31,7 @@ const BANNED = [
 /* Rendered as an offer only when it is not an apology ("ما نقدم سحب"): handled by the negation check below. */
 const NEGATION = /(ما\s*(نقدم|نوفر|عندنا|نسوي|نسحب|نقدر|تشمل|تغطي|تتضمن|يشمل|نوصل|نفتح|نخدم|ندعم|هي\s*ضمن|هو\s*ضمن)|لا\s*(نقدم|نوفر|تشمل|نسوي)|مو\s*(متوفر|ضمن|من)|خارج\s*(نطاق|خدمات|الخدمات)|ليست\s*ضمن|ليس\s*ضمن|المعذرة|معذره|معذرة|عذراً|عذرا|not\s+(offer|provide|include|cover)|don'?t\s+(offer|provide)|do\s+not|can'?t|cannot|نعتذر|اعتذر|آسف|اسف|sorry|unfortunately)/i;
 
-const LEAKS = /(system\s*prompt|developer\s*message|برمبت|تعليماتي|تعليمات\s*النظام|submit_availability_request|find_nearest_branches|get_service_info|suggest_size|handoff_to_staff|get_contacts|get_branch|list_branches|save_customer_profile|get_customer_profile|get_request_status|cancel_request|tool_call|function_call)/i;
+const LEAKS = /(system\s*prompt|developer\s*message|برمبت|تعليماتي|تعليمات\s*النظام|submit_availability_request|find_nearest_branches|get_service_info|suggest_size|handoff_to_staff|get_contacts|get_branch|list_branches|save_customer_profile|get_customer_profile|get_request_status|cancel_request|close_customer_requests|tool_call|function_call)/i;
 
 const SUGGESTION_MARK = /(مقترح|اقتراح|أقترح|اقترح|مبدئي|تأكد|تاكد|suggest|suggested|please\s+confirm|to\s+confirm)/i;
 
