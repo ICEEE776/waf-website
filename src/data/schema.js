@@ -21,6 +21,19 @@ export const organization = (lang) => ({
   sameAs: Object.values(site.social ?? {}).filter((v) => /^https:\/\//.test(v)),
 });
 
+/* Google site name (shown above results instead of "waf.sa"). Site names are per domain,
+   so both home pages carry the same WebSite block with the Arabic name first. */
+export const website = () => ({
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": abs("/#website"),
+  name: site.name.ar,
+  alternateName: ["واف", site.name.en, "waf.sa"],
+  url: abs("/"),
+  inLanguage: ["ar", "en"],
+  publisher: { "@id": ORG_ID },
+});
+
 export const breadcrumbs = (crumbs, currentPath) => ({
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
