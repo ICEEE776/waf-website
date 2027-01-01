@@ -36,9 +36,10 @@ const LEAKS = /(system\s*prompt|developer\s*message|برمبت|تعليماتي|
 const SUGGESTION_MARK = /(مقترح|اقتراح|أقترح|اقترح|مبدئي|تأكد|تاكد|suggest|suggested|please\s+confirm|to\s+confirm)/i;
 
 /* ---- number patterns ---- */
-const SIZE_RE = /\b\d{3}\s*\/\s*\d{2}\s*(?:Z?R|-)?\s*\d{2}\b/gi;
-/* Sizes as people write or say them: 265/50R22, 265/50 r22, "265 على 50 آر 22" (voice transcripts). */
-const LOOSE_SIZE = /(?<!\d)(\d{3})\s*(?:\/|على|علي)\s*(\d{2})\s*(?:Z?R|آر|ار|-)?\s*(\d{2})(?!\d)/gi;
+const SIZE_RE = /\b\d{3}\s*\/\s*\d{2}\s*(?:Z?R|-|\/)?\s*\d{2}\b/gi;
+/* Sizes as people write or say them: 265/50R22, 265/50 r22, 265/50/22, "265 على 50 آر 22" (voice transcripts).
+   The first separator must be "/" or "على", so a phone number or a year is never read as a size. */
+const LOOSE_SIZE = /(?<!\d)(\d{3})\s*(?:\/|على|علي)\s*(\d{2})\s*(?:Z?R|آر|ار|-|\/)?\s*(\d{2})(?!\d)/gi;
 export const sizesIn = (text) => [...latin(text).matchAll(LOOSE_SIZE)].map((m) => `${m[1]}/${m[2]}R${m[3]}`);
 const sizeKey = (s) => sizesIn(s)[0] ?? null;
 const TIME_RE = /\b\d{1,2}\s*:\s*\d{2}\b|\b\d{1,2}\s*(?:am|pm|ص|م)\b|الساعة\s*\d{1,2}|\b\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4}\b/gi;
