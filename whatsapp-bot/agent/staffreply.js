@@ -22,7 +22,7 @@ const AVAILABLE = /(متوفر|موجود|عندنا|يوجد|available|in\s+sto
 const UNIT_PIECE = /(للحبه|للحبة|حبه|حبة|للكفر|للواحد|للواحده|للواحدة|per\s*(piece|tyre|tire)|each|للبطاريه|للبطارية|للقطعه|للقطعة)/i;
 const UNIT_SET = /(للطقم|طقم|set|للاربع|للأربع|ل4)/i;
 
-const SIZE_RE = /\d{3}\s*\/\s*\d{2}\s*(?:Z?R|-)?\s*\d{2}/gi;
+const SIZE_RE = /\d{3}\s*\/\s*\d{2}\s*(?:Z?R|-|\/)?\s*\d{2}/gi;
 
 /* The request this message is about: { request, via } | { ask: "..." } */
 export async function matchRequest(message, input, { staffPhone }) {
